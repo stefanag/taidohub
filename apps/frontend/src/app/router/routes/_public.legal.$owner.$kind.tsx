@@ -7,7 +7,7 @@ import { LegalPage } from '@/pages/legal';
 
 const ParamsSchema = z.object({
   owner: z.union([z.literal('platform'), z.uuid()]),
-  kind: z.enum(['terms', 'privacy']),
+  kind: z.enum(['terms', 'privacy', 'cookies']),
 });
 
 interface LegalSearch {
@@ -17,8 +17,8 @@ interface LegalSearch {
 const SearchSchema = z.object({ audience: z.enum(['members', 'self_registered']).optional() });
 
 /**
- * Public text: `/legal/platform/terms`, `/legal/<organisation id>/privacy`,
- * `?audience=self_registered` for the platform's texts for self-registered
+ * Public text: `/legal/platform/terms`, `/legal/platform/cookies`,
+ * `/legal/<organisation id>/privacy`, `?audience=self_registered` for the platform's texts for self-registered
  * users.
  */
 export const legalRoute = createRoute({

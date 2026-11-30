@@ -2936,9 +2936,12 @@ paths:
                 - terms
                 - privacy
                 - dpa
+                - cookies
               description: "`terms` are accepted, `privacy` notices are acknowledged as
                 received, `dpa` is a data processing agreement (platform only,
-                not yet in use)."
+                not yet in use), `cookies` is the platform's cookie policy
+                (platform and `members` audience only; informational: never
+                accepted or acknowledged)."
             LegalAudience:
               type: string
               enum:
@@ -8717,9 +8720,12 @@ components:
                 - terms
                 - privacy
                 - dpa
+                - cookies
               description: "`terms` are accepted, `privacy` notices are acknowledged as
                 received, `dpa` is a data processing agreement (platform only,
-                not yet in use)."
+                not yet in use), `cookies` is the platform's cookie policy
+                (platform and `members` audience only; informational: never
+                accepted or acknowledged)."
             LegalAudience:
               type: string
               enum:
@@ -8931,6 +8937,7 @@ components:
           enum:
             - terms
             - privacy
+            - cookies
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-id: CreateLegalDocumentInput
           x-nestjs_zod-parent-metadata:
@@ -9074,9 +9081,12 @@ components:
                 - terms
                 - privacy
                 - dpa
+                - cookies
               description: "`terms` are accepted, `privacy` notices are acknowledged as
                 received, `dpa` is a data processing agreement (platform only,
-                not yet in use)."
+                not yet in use), `cookies` is the platform's cookie policy
+                (platform and `members` audience only; informational: never
+                accepted or acknowledged)."
             LegalAudience:
               type: string
               enum:
@@ -9391,9 +9401,12 @@ components:
                 - terms
                 - privacy
                 - dpa
+                - cookies
               description: "`terms` are accepted, `privacy` notices are acknowledged as
                 received, `dpa` is a data processing agreement (platform only,
-                not yet in use)."
+                not yet in use), `cookies` is the platform's cookie policy
+                (platform and `members` audience only; informational: never
+                accepted or acknowledged)."
             LegalAudience:
               type: string
               enum:
@@ -9781,9 +9794,12 @@ components:
                 - terms
                 - privacy
                 - dpa
+                - cookies
               description: "`terms` are accepted, `privacy` notices are acknowledged as
                 received, `dpa` is a data processing agreement (platform only,
-                not yet in use)."
+                not yet in use), `cookies` is the platform's cookie policy
+                (platform and `members` audience only; informational: never
+                accepted or acknowledged)."
             LegalAudience:
               type: string
               enum:

@@ -16,9 +16,16 @@ export interface CreateLegalDocumentFormProps {
 }
 
 type Choice =
-  'terms:members' | 'privacy:members' | 'terms:self_registered' | 'privacy:self_registered';
+  | 'terms:members'
+  | 'privacy:members'
+  | 'cookies:members'
+  | 'terms:self_registered'
+  | 'privacy:self_registered';
 
-/** Adds a text the owner does not have yet. Self-registration texts are platform-only. */
+/**
+ * Adds a text the owner does not have yet. Self-registration texts and the cookie policy are
+ * platform-only.
+ */
 export function CreateLegalDocumentForm({
   owner,
   existing,
@@ -26,13 +33,22 @@ export function CreateLegalDocumentForm({
   const { t } = useTranslation();
   const all: Choice[] =
     owner === 'platform'
-      ? ['terms:members', 'privacy:members', 'terms:self_registered', 'privacy:self_registered']
+      ? [
+          'terms:members',
+          'privacy:members',
+          'cookies:members',
+          'terms:self_registered',
+          'privacy:self_registered',
+        ]
       : ['terms:members', 'privacy:members'];
   const available = all.filter((c) => !existing.some((d) => `${d.kind}:${d.audience}` === c));
   const [choice, setChoice] = React.useState<Choice | ''>('');
   const [error, setError] = React.useState<string | undefined>();
   const create = useLegalDocumentMutation((c: Choice) => {
-    const [kind, audience] = c.split(':') as ['terms' | 'privacy', 'members' | 'self_registered'];
+    const [kind, audience] = c.split(':') as [
+      'terms' | 'privacy' | 'cookies',
+      'members' | 'self_registered',
+    ];
     return createLegalDocument({
       kind,
       audience,

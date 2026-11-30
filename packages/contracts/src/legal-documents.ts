@@ -15,11 +15,14 @@ export const LegalLocaleSchema = z
 export type LegalLocale = z.infer<typeof LegalLocaleSchema>;
 export const LEGAL_LOCALES = LegalLocaleSchema.options;
 
-export const LegalDocumentKindSchema = z.enum(['terms', 'privacy', 'dpa']).meta({
+export const LegalDocumentKindSchema = z.enum(['terms', 'privacy', 'dpa', 'cookies']).meta({
   id: 'LegalDocumentKind',
   description:
-    '`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use).',
+    '`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use), `cookies` is the platform\'s cookie policy (platform and `members` audience only; informational: never accepted or acknowledged).',
 });
+
+/** Kinds a user accepts (`terms`) or acknowledges as received (`privacy`). */
+export const ACKNOWLEDGED_LEGAL_KINDS = ['terms', 'privacy'] as const;
 export type LegalDocumentKind = z.infer<typeof LegalDocumentKindSchema>;
 
 export const LegalAudienceSchema = z.enum(['members', 'self_registered', 'organisations']).meta({
@@ -114,7 +117,7 @@ export type ListLegalDocumentsQuery = z.infer<typeof ListLegalDocumentsQuerySche
 
 export const CreateLegalDocumentSchema = z
   .object({
-    kind: z.enum(['terms', 'privacy']),
+    kind: z.enum(['terms', 'privacy', 'cookies']),
     organisationId: z.uuid().nullable(),
     audience: z.enum(['members', 'self_registered']),
   })

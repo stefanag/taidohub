@@ -899,7 +899,8 @@
     "kind": {
       "terms": "Terms of use",
       "privacy": "Privacy notice",
-      "dpa": "Data processing agreement"
+      "dpa": "Data processing agreement",
+      "cookies": "Cookie policy"
     },
     "audience": {
       "members": "Members",
