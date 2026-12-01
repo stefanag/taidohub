@@ -28,7 +28,7 @@ export const legalDocuments = pgTable(
   'legal_document',
   {
     id: uuid('id').defaultRandom().primaryKey(),
-    kind: text('kind', { enum: ['terms', 'privacy', 'dpa'] }).notNull(),
+    kind: text('kind', { enum: ['terms', 'privacy', 'dpa', 'cookies'] }).notNull(),
     organisationId: uuid('organisation_id').references(() => organisations.id, {
       onDelete: 'restrict',
     }),

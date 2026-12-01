@@ -5306,9 +5306,10 @@
                 "enum": [
                   "terms",
                   "privacy",
-                  "dpa"
+                  "dpa",
+                  "cookies"
                 ],
-                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use)."
+                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use), `cookies` is the platform's cookie policy (platform and `members` audience only; informational: never accepted or acknowledged)."
               },
               "LegalAudience": {
                 "type": "string",
@@ -5348,9 +5349,10 @@
                 "enum": [
                   "terms",
                   "privacy",
-                  "dpa"
+                  "dpa",
+                  "cookies"
                 ],
-                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use)."
+                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use), `cookies` is the platform's cookie policy (platform and `members` audience only; informational: never accepted or acknowledged)."
               },
               "LegalAudience": {
                 "type": "string",
@@ -5388,9 +5390,10 @@
                 "enum": [
                   "terms",
                   "privacy",
-                  "dpa"
+                  "dpa",
+                  "cookies"
                 ],
-                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use)."
+                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use), `cookies` is the platform's cookie policy (platform and `members` audience only; informational: never accepted or acknowledged)."
               },
               "LegalAudience": {
                 "type": "string",
@@ -5429,9 +5432,10 @@
                 "enum": [
                   "terms",
                   "privacy",
-                  "dpa"
+                  "dpa",
+                  "cookies"
                 ],
-                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use)."
+                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use), `cookies` is the platform's cookie policy (platform and `members` audience only; informational: never accepted or acknowledged)."
               },
               "LegalAudience": {
                 "type": "string",
@@ -26356,9 +26360,10 @@
                 "enum": [
                   "terms",
                   "privacy",
-                  "dpa"
+                  "dpa",
+                  "cookies"
                 ],
-                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use)."
+                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use), `cookies` is the platform's cookie policy (platform and `members` audience only; informational: never accepted or acknowledged)."
               },
               "LegalAudience": {
                 "type": "string",
@@ -26537,9 +26542,10 @@
                 "enum": [
                   "terms",
                   "privacy",
-                  "dpa"
+                  "dpa",
+                  "cookies"
                 ],
-                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use)."
+                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use), `cookies` is the platform's cookie policy (platform and `members` audience only; informational: never accepted or acknowledged)."
               },
               "LegalAudience": {
                 "type": "string",
@@ -26726,9 +26732,10 @@
                 "enum": [
                   "terms",
                   "privacy",
-                  "dpa"
+                  "dpa",
+                  "cookies"
                 ],
-                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use)."
+                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use), `cookies` is the platform's cookie policy (platform and `members` audience only; informational: never accepted or acknowledged)."
               },
               "LegalAudience": {
                 "type": "string",
@@ -26907,9 +26914,10 @@
                 "enum": [
                   "terms",
                   "privacy",
-                  "dpa"
+                  "dpa",
+                  "cookies"
                 ],
-                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use)."
+                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use), `cookies` is the platform's cookie policy (platform and `members` audience only; informational: never accepted or acknowledged)."
               },
               "LegalAudience": {
                 "type": "string",
@@ -27088,9 +27096,10 @@
                 "enum": [
                   "terms",
                   "privacy",
-                  "dpa"
+                  "dpa",
+                  "cookies"
                 ],
-                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use)."
+                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use), `cookies` is the platform's cookie policy (platform and `members` audience only; informational: never accepted or acknowledged)."
               },
               "LegalAudience": {
                 "type": "string",
@@ -27275,9 +27284,10 @@
                 "enum": [
                   "terms",
                   "privacy",
-                  "dpa"
+                  "dpa",
+                  "cookies"
                 ],
-                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use)."
+                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use), `cookies` is the platform's cookie policy (platform and `members` audience only; informational: never accepted or acknowledged)."
               },
               "LegalAudience": {
                 "type": "string",
@@ -27462,9 +27472,10 @@
                 "enum": [
                   "terms",
                   "privacy",
-                  "dpa"
+                  "dpa",
+                  "cookies"
                 ],
-                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use)."
+                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use), `cookies` is the platform's cookie policy (platform and `members` audience only; informational: never accepted or acknowledged)."
               },
               "LegalAudience": {
                 "type": "string",
@@ -27649,7 +27660,8 @@
             "type": "string",
             "enum": [
               "terms",
-              "privacy"
+              "privacy",
+              "cookies"
             ],
             "x-nestjs_zod-uses-3-point-1-syntax": true,
             "x-nestjs_zod-parent-id": "CreateLegalDocumentInput",
@@ -27890,9 +27902,10 @@
                 "enum": [
                   "terms",
                   "privacy",
-                  "dpa"
+                  "dpa",
+                  "cookies"
                 ],
-                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use)."
+                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use), `cookies` is the platform's cookie policy (platform and `members` audience only; informational: never accepted or acknowledged)."
               },
               "LegalAudience": {
                 "type": "string",
@@ -27970,9 +27983,10 @@
                 "enum": [
                   "terms",
                   "privacy",
-                  "dpa"
+                  "dpa",
+                  "cookies"
                 ],
-                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use)."
+                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use), `cookies` is the platform's cookie policy (platform and `members` audience only; informational: never accepted or acknowledged)."
               },
               "LegalAudience": {
                 "type": "string",
@@ -28050,9 +28064,10 @@
                 "enum": [
                   "terms",
                   "privacy",
-                  "dpa"
+                  "dpa",
+                  "cookies"
                 ],
-                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use)."
+                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use), `cookies` is the platform's cookie policy (platform and `members` audience only; informational: never accepted or acknowledged)."
               },
               "LegalAudience": {
                 "type": "string",
@@ -28138,9 +28153,10 @@
                 "enum": [
                   "terms",
                   "privacy",
-                  "dpa"
+                  "dpa",
+                  "cookies"
                 ],
-                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use)."
+                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use), `cookies` is the platform's cookie policy (platform and `members` audience only; informational: never accepted or acknowledged)."
               },
               "LegalAudience": {
                 "type": "string",
@@ -28218,9 +28234,10 @@
                 "enum": [
                   "terms",
                   "privacy",
-                  "dpa"
+                  "dpa",
+                  "cookies"
                 ],
-                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use)."
+                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use), `cookies` is the platform's cookie policy (platform and `members` audience only; informational: never accepted or acknowledged)."
               },
               "LegalAudience": {
                 "type": "string",
@@ -28298,9 +28315,10 @@
                 "enum": [
                   "terms",
                   "privacy",
-                  "dpa"
+                  "dpa",
+                  "cookies"
                 ],
-                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use)."
+                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use), `cookies` is the platform's cookie policy (platform and `members` audience only; informational: never accepted or acknowledged)."
               },
               "LegalAudience": {
                 "type": "string",
@@ -28378,9 +28396,10 @@
                 "enum": [
                   "terms",
                   "privacy",
-                  "dpa"
+                  "dpa",
+                  "cookies"
                 ],
-                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use)."
+                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use), `cookies` is the platform's cookie policy (platform and `members` audience only; informational: never accepted or acknowledged)."
               },
               "LegalAudience": {
                 "type": "string",
@@ -28458,9 +28477,10 @@
                 "enum": [
                   "terms",
                   "privacy",
-                  "dpa"
+                  "dpa",
+                  "cookies"
                 ],
-                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use)."
+                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use), `cookies` is the platform's cookie policy (platform and `members` audience only; informational: never accepted or acknowledged)."
               },
               "LegalAudience": {
                 "type": "string",
@@ -28539,9 +28559,10 @@
                 "enum": [
                   "terms",
                   "privacy",
-                  "dpa"
+                  "dpa",
+                  "cookies"
                 ],
-                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use)."
+                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use), `cookies` is the platform's cookie policy (platform and `members` audience only; informational: never accepted or acknowledged)."
               },
               "LegalAudience": {
                 "type": "string",
@@ -28640,9 +28661,10 @@
                 "enum": [
                   "terms",
                   "privacy",
-                  "dpa"
+                  "dpa",
+                  "cookies"
                 ],
-                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use)."
+                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use), `cookies` is the platform's cookie policy (platform and `members` audience only; informational: never accepted or acknowledged)."
               },
               "LegalAudience": {
                 "type": "string",
@@ -28718,9 +28740,10 @@
                 "enum": [
                   "terms",
                   "privacy",
-                  "dpa"
+                  "dpa",
+                  "cookies"
                 ],
-                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use)."
+                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use), `cookies` is the platform's cookie policy (platform and `members` audience only; informational: never accepted or acknowledged)."
               },
               "LegalAudience": {
                 "type": "string",
@@ -28937,9 +28960,10 @@
                 "enum": [
                   "terms",
                   "privacy",
-                  "dpa"
+                  "dpa",
+                  "cookies"
                 ],
-                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use)."
+                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use), `cookies` is the platform's cookie policy (platform and `members` audience only; informational: never accepted or acknowledged)."
               },
               "LegalAudience": {
                 "type": "string",
@@ -29755,9 +29779,10 @@
                 "enum": [
                   "terms",
                   "privacy",
-                  "dpa"
+                  "dpa",
+                  "cookies"
                 ],
-                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use)."
+                "description": "`terms` are accepted, `privacy` notices are acknowledged as received, `dpa` is a data processing agreement (platform only, not yet in use), `cookies` is the platform's cookie policy (platform and `members` audience only; informational: never accepted or acknowledged)."
               },
               "LegalAudience": {
                 "type": "string",

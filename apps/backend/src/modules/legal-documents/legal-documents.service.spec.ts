@@ -183,6 +183,17 @@ describe('LegalDocumentsService', () => {
       ).rejects.toThrow(BadRequestException);
     });
 
+    it('keeps the cookie policy a single platform text for members', async () => {
+      for (const input of [
+        { kind: 'cookies' as const, organisationId: CLUB, audience: 'members' as const },
+        { kind: 'cookies' as const, organisationId: null, audience: 'self_registered' as const },
+      ]) {
+        await expect(ctx.service.createDocument(input, sysadmin)).rejects.toThrow(
+          BadRequestException,
+        );
+      }
+    });
+
     it('refuses a second document of the same kind for the same owner', async () => {
       ctx.repo.findDocumentByKey.mockResolvedValue(doc());
       await expect(
@@ -342,10 +353,26 @@ describe('LegalDocumentsService', () => {
       expect(result.isFallback).toBe(true);
       expect(result.availableLocales).toEqual(['sv']);
     });
+
+    it('serves the one platform cookie policy whatever owner or audience is asked for', async () => {
+      await ctx.service
+        .getPublished({
+          kind: 'cookies',
+          audience: 'self_registered',
+          organisationId: CLUB,
+          locale: 'en',
+        })
+        .catch(() => undefined);
+      expect(ctx.repo.findDocumentByKey).toHaveBeenCalledWith('cookies', null, 'members');
+    });
   });
 
   describe('which texts apply to a member', () => {
-    const published = (orgId: string | null, kind: 'terms' | 'privacy', id: string) => ({
+    const published = (
+      orgId: string | null,
+      kind: 'terms' | 'privacy' | 'cookies',
+      id: string,
+    ) => ({
       document: doc({ id: `d-${id}`, organisationId: orgId, kind }),
       version: version({ id, documentId: `d-${id}`, status: 'published', publishedAt: new Date() }),
     });
@@ -356,6 +383,7 @@ describe('LegalDocumentsService', () => {
         published(FED, 'terms', 'fed-terms'),
         published(CLUB, 'terms', 'club-terms'),
         published(FED, 'privacy', 'fed-privacy'),
+        published(null, 'cookies', 'platform-cookies'),
       ]);
       ctx.repo.latestTranslations.mockImplementation(async (ids: string[]) =>
         ids.map((id) => translation({ versionId: id, locale: 'sv' })),
@@ -366,6 +394,14 @@ describe('LegalDocumentsService', () => {
         'club-terms',
         'fed-privacy',
       ]);
+    });
+
+    it('never asks anyone to accept or acknowledge the cookie policy', async () => {
+      ctx.repo.listPublishedFor.mockResolvedValue([published(null, 'cookies', 'platform-cookies')]);
+      await expect(ctx.service.applicableForMember('u-1')).resolves.toEqual({ documents: [] });
+      await expect(ctx.service.applicableForSelfRegistration()).resolves.toEqual({
+        documents: [],
+      });
     });
 
     it('returns nothing when nothing is published', async () => {

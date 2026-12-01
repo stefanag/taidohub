@@ -6,6 +6,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { ErrorCodes } from '@repo/contracts/errors';
+import { ACKNOWLEDGED_LEGAL_KINDS } from '@repo/contracts/legal-documents';
 
 import { AbilityFactory } from '../../infrastructure/ability/ability.factory.js';
 import { type AuthenticatedUser } from '../../infrastructure/auth/auth.types.js';
@@ -41,7 +42,15 @@ import type {
 export type AcknowledgementContext = 'registration' | 'invitation' | 'club_join' | 'new_version';
 
 /** The kinds a member must see from their organisations. */
-const MEMBER_KINDS = ['terms', 'privacy'] as const;
+const MEMBER_KINDS = ACKNOWLEDGED_LEGAL_KINDS;
+
+/**
+ * Only terms and privacy notices are accepted or acknowledged. The cookie
+ * policy is informational and never appears in what a user must agree to.
+ */
+function isAcknowledged(p: { document: { kind: string } }): boolean {
+  return (ACKNOWLEDGED_LEGAL_KINDS as readonly string[]).includes(p.document.kind);
+}
 
 function conflict(code: string, message: string): ConflictException {
   return new ConflictException({ error: { code, message } });
@@ -124,6 +133,17 @@ export class LegalDocumentsService {
     input: CreateLegalDocumentInput,
     user: AuthenticatedUser,
   ): Promise<LegalDocument> {
+    if (
+      input.kind === 'cookies' &&
+      (input.organisationId !== null || input.audience !== 'members')
+    ) {
+      throw new BadRequestException({
+        error: {
+          code: ErrorCodes.VALIDATION_FAILED,
+          message: 'The cookie policy is a single platform text for everyone.',
+        },
+      });
+    }
     if (input.organisationId !== null && input.audience !== 'members') {
       throw new BadRequestException({
         error: {
@@ -348,10 +368,11 @@ export class LegalDocumentsService {
   // ── Public read ────────────────────────────────────────────────────────
 
   async getPublished(query: GetPublishedLegalDocumentQuery): Promise<PublishedLegalDocument> {
+    // The cookie policy is one platform text for everyone, whatever the audience asked for.
     const doc = await this.repo.findDocumentByKey(
       query.kind,
-      query.organisationId ?? null,
-      query.audience,
+      query.kind === 'cookies' ? null : (query.organisationId ?? null),
+      query.kind === 'cookies' ? 'members' : query.audience,
     );
     const version = doc ? await this.repo.findVersionByStatus(doc.id, 'published') : null;
     if (!doc || !version) throw notFound('No published text');
@@ -370,7 +391,7 @@ export class LegalDocumentsService {
     const orgIds = await this.memberships.listOrganisationIdsForUser(userId);
     const chains = await Promise.all(orgIds.map((id) => this.organisations.getAncestorIds(id)));
     const owners = [null, ...new Set(chains.flat())];
-    const published = await this.repo.listPublishedFor(owners, 'members');
+    const published = (await this.repo.listPublishedFor(owners, 'members')).filter(isAcknowledged);
 
     const chosen = new Map<string, (typeof published)[number]>();
     for (const p of published.filter((x) => x.document.organisationId === null)) {
@@ -401,7 +422,9 @@ export class LegalDocumentsService {
 
   /** The platform's texts for people who register themselves. */
   async applicableForSelfRegistration(locale?: LegalLocale): Promise<ApplicableLegalTexts> {
-    const published = await this.repo.listPublishedFor([null], 'self_registered');
+    const published = (await this.repo.listPublishedFor([null], 'self_registered')).filter(
+      isAcknowledged,
+    );
     const translations = await this.repo.latestTranslations(published.map((p) => p.version.id));
     return {
       documents: published

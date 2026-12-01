@@ -118,7 +118,7 @@ describe.skipIf(!hasDatabase())('Legal documents (integration)', () => {
   /** Creates a text, writes the given languages and publishes it. */
   async function publishText(
     organisationId: string | null,
-    kind: 'terms' | 'privacy',
+    kind: 'terms' | 'privacy' | 'cookies',
     texts: Partial<Record<'sv' | 'en' | 'fi', string>>,
   ) {
     const created = await admin
@@ -158,6 +158,21 @@ describe.skipIf(!hasDatabase())('Legal documents (integration)', () => {
       en: 'Platform terms',
     });
     clubPrivacy = await publishText(clubId, 'privacy', { sv: 'Klubbens integritetstext' });
+    await publishText(null, 'cookies', { sv: 'Cookiepolicy', en: 'Cookie policy' });
+  });
+
+  it('keeps the cookie policy a platform text and serves it publicly', async () => {
+    const forClub = await admin
+      .post('/api/legal-documents')
+      .set('Origin', ORIGIN)
+      .send({ kind: 'cookies', organisationId: clubId, audience: 'members' });
+    expect(forClub.status).toBe(400);
+
+    const read = await request(app.getHttpServer()).get(
+      '/api/legal/published?kind=cookies&audience=self_registered&locale=en',
+    );
+    expect(read.status).toBe(200);
+    expect(read.body.translation.title).toBe('cookies en');
   });
 
   it('refuses to publish without the legally binding language', async () => {

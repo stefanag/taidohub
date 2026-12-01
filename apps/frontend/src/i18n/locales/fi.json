@@ -882,7 +882,8 @@
     "kind": {
       "terms": "Käyttöehdot",
       "privacy": "Tietosuojaseloste",
-      "dpa": "Henkilötietojen käsittelysopimus"
+      "dpa": "Henkilötietojen käsittelysopimus",
+      "cookies": "Evästekäytäntö"
     },
     "audience": {
       "members": "Jäsenet",
