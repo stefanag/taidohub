@@ -6,7 +6,6 @@ import { AuthUserCache } from './auth-user.cache.js';
 import { AuthGuard } from './auth.guard.js';
 import { type AuthenticatedUser } from './auth.types.js';
 import { type Auth } from './better-auth.js';
-import { UserContextService } from './user-context.service.js';
 
 import type { DrizzleDb } from '../database/client.js';
 import type { ExecutionContext } from '@nestjs/common';
@@ -91,7 +90,6 @@ describe('AuthGuard', () => {
       reflector as unknown as Reflector,
       auth,
       db,
-      new UserContextService(),
       new AuthUserCache(),
     );
     const req: Req = { headers: {} };
@@ -126,7 +124,6 @@ describe('AuthGuard', () => {
       reflector as unknown as Reflector,
       auth,
       db,
-      new UserContextService(),
       new AuthUserCache(),
     );
     const req: Req = { headers: {} };

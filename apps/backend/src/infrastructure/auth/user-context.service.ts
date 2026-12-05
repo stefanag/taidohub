@@ -49,11 +49,12 @@ interface UserContextBag {
  *
  * # Lifecycle
  *
- * The AuthGuard calls {@link enter} once after it has hydrated
- * `req.user`. The store binds to the current async continuation so
- * the rest of the request lifecycle (interceptors, pipes, the
- * handler, any service it calls into) sees the same bag. Concurrent
- * requests get separate stores by virtue of separate async chains.
+ * The AuthGuard hydrates `req.user`; `UserContextInterceptor` then
+ * runs the handler inside {@link run}, so the handler and every
+ * service it calls into see the same bag. Concurrent requests get
+ * separate stores by virtue of separate async chains. (Binding with
+ * `enterWith` inside the guard does not work: it only reaches the
+ * guard's own async continuation, not the handler Nest calls next.)
  */
 @Injectable()
 export class UserContextService {
@@ -76,20 +77,9 @@ export class UserContextService {
   private testFallback: UserContextBag | null = null;
 
   /**
-   * Bind a context bag to the rest of the current async chain.
-   * Called from {@link AuthGuard.canActivate} after `req.user` is
-   * known. `enterWith` is the right primitive here (rather than
-   * `run`) because the guard is itself the entry point — there's no
-   * outer callback to wrap.
-   */
-  enter(user: AuthenticatedUser): void {
-    this.storage.enterWith({ user, ability: null });
-  }
-
-  /**
-   * Synchronous run-block variant — for tests and for the rare
-   * non-guard-driven call site (e.g. a cron-style script that
-   * impersonates a user). Production request paths use {@link enter}.
+   * Run `fn` (and everything it awaits) with this user bound. HTTP
+   * requests are bound by `UserContextInterceptor`; the MCP handler,
+   * scripts and tests call this directly.
    */
   run<T>(user: AuthenticatedUser, fn: () => T): T {
     return this.storage.run({ user, ability: null }, fn);
@@ -106,7 +96,7 @@ export class UserContextService {
     if (bag === null) {
       throw new Error(
         '[UserContextService] No request context bound. ' +
-          'Either the AuthGuard did not run, or this code path is being invoked ' +
+          'Either the AuthGuard or UserContextInterceptor did not run, or this code path is being invoked ' +
           'outside an HTTP request lifecycle. For non-HTTP scripts, wrap the ' +
           'call site in `userContext.run(actor, () => ...)`.',
       );

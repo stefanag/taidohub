@@ -1,6 +1,6 @@
 import { Global, Module, type Provider } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { APP_GUARD } from '@nestjs/core';
+import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 
 import { type Env } from '../../config/env.schema.js';
 import { DRIZZLE, type DrizzleDb } from '../database/client.js';
@@ -10,6 +10,7 @@ import { AuthUserCache } from './auth-user.cache.js';
 import { AuthHooksRegistry } from './auth-hooks.registry.js';
 import { AuthGuard } from './auth.guard.js';
 import { BETTER_AUTH, buildBetterAuth } from './better-auth.js';
+import { UserContextInterceptor } from './user-context.interceptor.js';
 import { UserContextService } from './user-context.service.js';
 import { VerificationTokenService } from './verification-token.service.js';
 
@@ -60,6 +61,8 @@ const betterAuthProvider: Provider = {
  *      `BETTER_AUTH` DI token.
  *   2. Registering `AuthGuard` as a global guard so every non-`@Public()`
  *      route requires a valid session cookie.
+ *   3. Registering `UserContextInterceptor` globally so each handler runs
+ *      inside the signed-in user's request context.
  */
 @Global()
 @Module({
@@ -71,6 +74,7 @@ const betterAuthProvider: Provider = {
     UserContextService,
     VerificationTokenService,
     { provide: APP_GUARD, useClass: AuthGuard },
+    { provide: APP_INTERCEPTOR, useClass: UserContextInterceptor },
   ],
   exports: [
     AuthHooksRegistry,
