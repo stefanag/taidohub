@@ -1,6 +1,6 @@
 # Playwright end-to-end tests for the web interface: proposal
 
-Status: **decided 2026-12-05; phase 0 implemented** (see "Decisions" and "Phase 0 as built").
+Status: **decided 2026-12-05; phases 0 and 1 implemented** (see "Decisions", "Phase 0 as built" and "Phase 1 as built").
 
 ## Why
 
@@ -75,6 +75,22 @@ Differences from the sections below, decided while building:
 - The age-group test creates its own requirement sets through the API and deletes them afterwards,
   so it never edits the seeded sets. Mon ranks exist only in an organisation's own ladder, so the
   mon case uses a set for that organisation.
+
+## Phase 1 as built
+
+- One PR for all seven remaining specs instead of one per two or three: they share the setup and
+  fixtures, and PRs are not stacked.
+- Tests 2 and 6 are one spec (`self-registration-and-join`): the registrant is the person who then
+  asks to join. Tests 3 and 4 are one spec (`invitation-and-legal`).
+- Test 4 as planned ("asked to accept on the next visit") describes a gate that doesn't exist yet;
+  legal texts are accepted on the set-password and registration pages. The spec checks the
+  set-password page: the published platform terms are listed and must be accepted. A re-acceptance
+  test follows when that gate is built.
+- Setup uses the seeded clubs Test Club (TESTCL) and Strömstad Sensu Dojo (SENSU) instead of
+  creating a club: creating an organisation over HTTP answered 500 (fixed in #128). Setup can create
+  its own club once that is merged.
+- Users that tests share are all created in setup, and creating one accepts whatever platform texts
+  are published, so a test publishing new terms never breaks another test's sign-in.
 
 ## Layout
 

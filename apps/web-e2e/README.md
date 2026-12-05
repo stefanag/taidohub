@@ -25,8 +25,8 @@ SYSADMIN_EMAIL=e2e-sysadmin@example.com SYSADMIN_PASSWORD=e2e-sysadmin-password 
   SEED_CLUB_MEMBERS=false node apps/backend/dist/src/infrastructure/database/seed.js
 
 # 2. Backend on :3001, with BETTER_AUTH_URL / WEB_ORIGIN / WEB_APP_URL = http://localhost:8080
-#    and NODE_ENV=test (plain-HTTP cookies).
-node apps/backend/dist/src/main.js
+#    and NODE_ENV=test (plain-HTTP cookies). No mail provider: e-mails go to the log.
+node apps/backend/dist/src/main.js > backend.log 2>&1
 
 # 3. Frontend through Caddy on :8080 (Docker).
 VITE_API_URL=http://localhost:8080 pnpm --filter frontend build
@@ -39,20 +39,21 @@ docker run --rm --network host --add-host app:127.0.0.1 \
 pnpm --filter web-e2e exec playwright install chromium   # once
 E2E_BASE_URL=http://localhost:8080 E2E_API_URL=http://localhost:8080 E2E_BEHIND_CADDY=true \
 E2E_SYSADMIN_EMAIL=e2e-sysadmin@example.com E2E_SYSADMIN_PASSWORD=e2e-sysadmin-password \
-  pnpm --filter web-e2e test:web
+E2E_BACKEND_LOG="$PWD/backend.log" pnpm --filter web-e2e test:web
 ```
 
 Against `pnpm dev` instead, leave `E2E_BASE_URL` (`:5173`) and `E2E_API_URL`
 (`:3001`) at their defaults and drop `E2E_BEHIND_CADDY`. The security-header
 tests are then skipped.
 
-| Variable                                      | Default                 | Meaning                                                  |
-| --------------------------------------------- | ----------------------- | -------------------------------------------------------- |
-| `E2E_BASE_URL`                                | `http://localhost:5173` | Where the SPA is served                                  |
-| `E2E_API_URL`                                 | `http://localhost:3001` | Where the API answers (same as the SPA behind Caddy)     |
-| `E2E_BEHIND_CADDY`                            | unset                   | `true` runs the security-header checks                   |
-| `E2E_SYSADMIN_EMAIL`, `E2E_SYSADMIN_PASSWORD` | none                    | The sysadmin the seed created                            |
-| `E2E_CHROMIUM_PATH`                           | unset                   | Use an installed Chrome/Chromium instead of Playwright's |
+| Variable                                      | Default                 | Meaning                                                          |
+| --------------------------------------------- | ----------------------- | ---------------------------------------------------------------- |
+| `E2E_BASE_URL`                                | `http://localhost:5173` | Where the SPA is served                                          |
+| `E2E_API_URL`                                 | `http://localhost:3001` | Where the API answers (same as the SPA behind Caddy)             |
+| `E2E_BEHIND_CADDY`                            | unset                   | `true` runs the security-header checks                           |
+| `E2E_SYSADMIN_EMAIL`, `E2E_SYSADMIN_PASSWORD` | none                    | The sysadmin the seed created                                    |
+| `E2E_BACKEND_LOG`                             | none                    | File the backend's output goes to; e-mail links are read from it |
+| `E2E_CHROMIUM_PATH`                           | unset                   | Use an installed Chrome/Chromium instead of Playwright's         |
 
 `pnpm --filter web-e2e test:web:ui` opens Playwright's UI mode;
 `pnpm --filter web-e2e report` opens the last HTML report.
@@ -67,7 +68,15 @@ tests are then skipped.
 - Create the data a test needs through `fixtures/api.ts` (typed with
   `@repo/contracts`), give it a unique name, and delete it afterwards. Never
   depend on data another test created.
-- Signed-in tests use `test.use({ storageState: storageState.<role> })`; the
-  `setup` project signs each role in once.
+- Signed-in tests use `test.use({ storageState: storageState.<role> })`. The
+  `setup` project creates this run's users (`fixtures/world.ts`: orgadmin,
+  instructor and student in the seeded Test Club, a student in another club,
+  and a user for the language test) and saves their sessions. Create every
+  user that tests share in setup, before any test publishes a legal text, so
+  setting a password never races a publish.
+- Links from e-mails (verification, invitation, password reset) come from
+  `emailLink()` in `fixtures/email.ts`.
+- Registration allows five attempts per IP address an hour; restart the
+  backend to reset it when rerunning locally.
 - Use web-first assertions (`await expect(locator).toBeVisible()`), never
   fixed waits.

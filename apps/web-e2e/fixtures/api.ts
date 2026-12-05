@@ -1,19 +1,39 @@
 import { request, type APIRequestContext, type APIResponse } from '@playwright/test';
+import { ClubJoinRequestSchema, type ClubJoinRequest } from '@repo/contracts/club-join-requests';
+import { FeatureFlagSchema, type FeatureFlagCode } from '@repo/contracts/feature-flags';
 import {
   GradingRequirementsSchema,
   RequirementSetSchema,
   type GradingRequirements,
   type RequirementSet,
 } from '@repo/contracts/grading-requirements';
+import { ApplicableLegalTextsSchema, LegalDocumentSchema } from '@repo/contracts/legal-documents';
+import {
+  OrganisationMembershipSchema,
+  type MembershipRole,
+  type OrganisationMembership,
+} from '@repo/contracts/memberships';
+import { OrganisationSchema, type Organisation } from '@repo/contracts/organisations';
 import { BeltRankSchema, type BeltRank } from '@repo/contracts/ranks';
 import {
+  AccountRoutes,
+  BeltRanksRoutes,
+  ClubJoinRequestRoutes,
+  LegalRoutes,
+  MembershipsRoutes,
+  OrganisationsRoutes,
   RankRequirementsRoutes,
   RequirementSetsRoutes,
-  BeltRanksRoutes,
+  UsersRoutes,
 } from '@repo/contracts/routes';
+import { AddUserResponseSchema, type User } from '@repo/contracts/users';
 import { z } from 'zod';
 
 import { API_URL, BASE_URL } from './env.js';
+
+const ORIGIN = new URL(BASE_URL).origin;
+
+type StorageState = Awaited<ReturnType<APIRequestContext['storageState']>>;
 
 /**
  * A typed client for arranging test data through the real API, signed in with
@@ -28,7 +48,7 @@ export class Api {
       baseURL: API_URL,
       storageState: storageStatePath,
       // better-auth and the CSRF check only accept requests from the app's origin.
-      extraHTTPHeaders: { Origin: new URL(BASE_URL).origin },
+      extraHTTPHeaders: { Origin: ORIGIN },
     });
     return new Api(ctx);
   }
@@ -36,6 +56,8 @@ export class Api {
   async dispose(): Promise<void> {
     await this.ctx.dispose();
   }
+
+  // ── Belt catalogue and requirements ──────────────────────────────────────
 
   async ranks(): Promise<BeltRank[]> {
     return z.array(BeltRankSchema).parse(await ok(this.ctx.get(BeltRanksRoutes.base)));
@@ -76,6 +98,137 @@ export class Api {
       await ok(this.ctx.put(RankRequirementsRoutes.byRankId(rankId), { data: { setId } })),
     );
   }
+
+  // ── Organisations, users and memberships ─────────────────────────────────
+
+  async organisations(): Promise<Organisation[]> {
+    return z
+      .object({ data: z.array(OrganisationSchema) })
+      .parse(await ok(this.ctx.get(OrganisationsRoutes.base, { params: { limit: 100 } }))).data;
+  }
+
+  async organisationByShortCode(shortCode: string): Promise<Organisation> {
+    const org = (await this.organisations()).find((o) => o.shortCode === shortCode);
+    if (!org) throw new Error(`No organisation ${shortCode}`);
+    return org;
+  }
+
+  async organisationById(id: string): Promise<Organisation> {
+    const org = (await this.organisations()).find((o) => o.id === id);
+    if (!org) throw new Error(`No organisation ${id}`);
+    return org;
+  }
+
+  /**
+   * Creates a user and sets their password through the one-time link the API
+   * returns, the same path an invitation takes. Returns the user and the
+   * signed-in state the set-password call issued.
+   */
+  async createUserWithPassword(
+    email: string,
+    name: string,
+    password: string,
+  ): Promise<{ user: User; storageState: StorageState }> {
+    const added = AddUserResponseSchema.parse(
+      await ok(this.ctx.post(UsersRoutes.add, { data: { email, name, role: 'user' } })),
+    );
+    const anon = await request.newContext({
+      baseURL: API_URL,
+      extraHTTPHeaders: { Origin: ORIGIN },
+    });
+    try {
+      const token = tokenFrom(added.setPasswordUrl);
+      // Accept whatever platform texts are published, as the set-password page requires.
+      const texts = ApplicableLegalTextsSchema.parse(
+        await ok(anon.get(LegalRoutes.invitation, { params: { token, locale: 'en' } })),
+      );
+      const acknowledgements = texts.documents.map((d) => ({
+        versionId: d.versionId,
+        locale: d.translation.locale,
+      }));
+      await ok(
+        anon.post(AccountRoutes.setPassword, { data: { token, password, acknowledgements } }),
+      );
+      return { user: added.user, storageState: await anon.storageState() };
+    } finally {
+      await anon.dispose();
+    }
+  }
+
+  async addMembership(
+    userId: string,
+    organisationId: string,
+    role: MembershipRole,
+  ): Promise<OrganisationMembership> {
+    return OrganisationMembershipSchema.parse(
+      await ok(this.ctx.post(MembershipsRoutes.base, { data: { userId, organisationId, role } })),
+    );
+  }
+
+  async setFeatureFlag(code: FeatureFlagCode, enabled: boolean): Promise<void> {
+    FeatureFlagSchema.parse(
+      await ok(this.ctx.patch(`/api/admin/feature-flags/${code}`, { data: { enabled } })),
+    );
+  }
+
+  // ── Legal texts ───────────────────────────────────────────────────────────
+
+  /**
+   * Publishes a new version of an organisation's (or the platform's) members'
+   * text, creating the document the first time. Safe to repeat against the
+   * same database: each call publishes the next version.
+   */
+  async publishLegalText(
+    organisationId: string | null,
+    kind: 'terms' | 'privacy',
+    title: string,
+    text: string,
+  ): Promise<void> {
+    const owner = organisationId ?? 'platform';
+    const existing = z
+      .array(LegalDocumentSchema)
+      .parse(await ok(this.ctx.get(LegalRoutes.documents, { params: { owner } })))
+      .find((d) => d.kind === kind && d.audience === 'members');
+    const document =
+      existing ??
+      LegalDocumentSchema.parse(
+        await ok(
+          this.ctx.post(LegalRoutes.documents, {
+            data: { kind, organisationId, audience: 'members' },
+          }),
+        ),
+      );
+    const draft =
+      document.draft ??
+      LegalDocumentSchema.parse(
+        await ok(
+          this.ctx.post(LegalRoutes.versions(document.id), {
+            data: { authoritativeLocale: 'en', copyFromPublished: false },
+          }),
+        ),
+      ).draft;
+    if (!draft) throw new Error('No draft after creating a version');
+    const body = { ops: [{ insert: `${text}\n` }] };
+    for (const locale of ['en', 'sv', 'fi'] as const) {
+      await ok(this.ctx.put(LegalRoutes.translation(draft.id, locale), { data: { title, body } }));
+    }
+    await ok(this.ctx.post(LegalRoutes.publish(draft.id)));
+  }
+
+  // ── Club join requests ────────────────────────────────────────────────────
+
+  async pendingJoinRequests(): Promise<ClubJoinRequest[]> {
+    return z
+      .array(ClubJoinRequestSchema)
+      .parse(await ok(this.ctx.get(ClubJoinRequestRoutes.pending)));
+  }
+}
+
+/** The one-time token in a set-password or verification link. */
+export function tokenFrom(url: string): string {
+  const token = new URL(url, BASE_URL).searchParams.get('token');
+  if (!token) throw new Error(`No token in ${url}`);
+  return token;
 }
 
 async function ok(pending: Promise<APIResponse>): Promise<unknown> {
@@ -83,5 +236,6 @@ async function ok(pending: Promise<APIResponse>): Promise<unknown> {
   if (!res.ok()) {
     throw new Error(`${res.url()} → ${res.status()}: ${await res.text()}`);
   }
-  return res.status() === 204 ? null : res.json();
+  const text = await res.text();
+  return text ? (JSON.parse(text) as unknown) : null;
 }
