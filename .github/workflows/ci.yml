@@ -107,6 +107,8 @@ jobs:
       E2E_BEHIND_CADDY: 'true'
       E2E_SYSADMIN_EMAIL: e2e-sysadmin@example.com
       E2E_SYSADMIN_PASSWORD: e2e-sysadmin-password
+      # The backend's console e-mail service prints links here (see fixtures/email.ts).
+      E2E_BACKEND_LOG: ${{ github.workspace }}/backend.log
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6

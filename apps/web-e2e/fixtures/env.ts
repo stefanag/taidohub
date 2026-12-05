@@ -31,4 +31,11 @@ export const sysadmin = {
 /** Saved signed-in browser state per role, written by the setup project. */
 export const storageState = {
   sysadmin: '.auth/sysadmin.json',
+  orgadmin: '.auth/orgadmin.json',
+  instructor: '.auth/instructor.json',
+  student: '.auth/student.json',
+  outsider: '.auth/outsider.json',
+  linguist: '.auth/linguist.json',
 } as const;
+
+export type Role = keyof typeof storageState;
