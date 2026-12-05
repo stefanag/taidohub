@@ -19,7 +19,6 @@ import { AuthUserCache, type CachedAuthUser } from './auth-user.cache.js';
 import { type AuthenticatedUser } from './auth.types.js';
 import { type Auth, BETTER_AUTH } from './better-auth.js';
 import { IS_PUBLIC_KEY } from './public.decorator.js';
-import { UserContextService } from './user-context.service.js';
 
 import type { MembershipRole } from '@repo/contracts/memberships';
 import type { Role } from '@repo/contracts/users';
@@ -47,7 +46,6 @@ export class AuthGuard implements CanActivate {
     private readonly reflector: Reflector,
     @Inject(BETTER_AUTH) private readonly auth: Auth,
     @Inject(DRIZZLE) private readonly db: DrizzleDb,
-    private readonly userContext: UserContextService,
     private readonly userCache: AuthUserCache,
   ) {}
 
@@ -155,11 +153,9 @@ export class AuthGuard implements CanActivate {
       ...(impersonatedBy !== undefined ? { impersonatedBy } : {}),
     };
 
-    // Bind the user (and a placeholder ability slot) to the rest of
-    // this request's async chain so downstream services can call
-    // `AbilityFactory.forCurrentRequest()` without rebuilding the
-    // 14-rule tree on every check.
-    this.userContext.enter(req.user);
+    // `UserContextInterceptor` binds `req.user` around the handler, so
+    // services can call `AbilityFactory.forCurrentRequest()`. Binding it
+    // here with `enterWith` would not reach the handler (see there).
 
     return true;
   }

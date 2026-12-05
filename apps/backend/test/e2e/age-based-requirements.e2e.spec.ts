@@ -4,16 +4,13 @@
  * basis, age groups and variants on a kyu rank, the refusal on a mon rank,
  * per-student resolution, and the snapshot on a verified grading.
  */
-import { BadRequestException, ForbiddenException } from '@nestjs/common';
 import { type NestExpressApplication } from '@nestjs/platform-express';
 import { GradingRequirementsSchema } from '@repo/contracts/grading-requirements';
 import { eq, inArray } from 'drizzle-orm';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { type AuthenticatedUser } from '../../src/infrastructure/auth/auth.types.js';
 import { BETTER_AUTH, type Auth } from '../../src/infrastructure/auth/better-auth.js';
-import { UserContextService } from '../../src/infrastructure/auth/user-context.service.js';
 import { DRIZZLE, type DrizzleDb } from '../../src/infrastructure/database/client.js';
 import {
   beltRanks,
@@ -26,7 +23,6 @@ import {
   userProfile,
   user as userTable,
 } from '../../src/infrastructure/database/schema/index.js';
-import { OrganisationsService } from '../../src/modules/organisations/organisations.service.js';
 import { buildTestApp, hasDatabase } from '../helpers/app-factory.js';
 
 const PASSWORD = 'age-req-e2e-password-1';
@@ -175,41 +171,22 @@ describe.skipIf(!hasDatabase())('Age-based grading requirements (integration)', 
   });
 
   /**
-   * Through the service inside a bound user context: the organisations HTTP
-   * routes read the request-scoped ability, which this test harness does not
-   * bind (no organisations e2e exists for the same reason).
+   * Over HTTP: the organisations routes check the request-scoped ability,
+   * which `UserContextInterceptor` binds around the handler. Before it
+   * existed these routes answered 500 for every signed-in caller.
    */
   it("lets the federation's orgadmin choose the age basis, not a club's", async () => {
-    const orgs = app.get(OrganisationsService);
-    const ctx = app.get(UserContextService);
-    const actor = (id: string, organisationId: string): AuthenticatedUser => ({
-      id,
-      email: `${id}@example.com`,
-      emailVerified: true,
-      name: null,
-      image: null,
-      role: 'user',
-      locale: 'en',
-      deactivatedAt: null,
-      memberships: [{ organisationId, role: 'orgadmin' }],
-    });
-    const clubAdmin = actor(ids.clubAdmin, clubId);
-    const fedAdmin = actor(ids.fedAdmin, federationId);
+    const patch = (who: 'clubAdmin' | 'fedAdmin', id: string) =>
+      agents[who]
+        .patch(`/api/admin/organisations/${id}`)
+        .set('Origin', ORIGIN)
+        .send({ gradingAgeBasis: 'age_reached_in_grading_year' });
 
-    await expect(
-      ctx.run(clubAdmin, () =>
-        orgs.update(federationId, { gradingAgeBasis: 'age_reached_in_grading_year' }, clubAdmin),
-      ),
-    ).rejects.toBeInstanceOf(ForbiddenException);
-    await expect(
-      ctx.run(clubAdmin, () =>
-        orgs.update(clubId, { gradingAgeBasis: 'age_reached_in_grading_year' }, clubAdmin),
-      ),
-    ).rejects.toBeInstanceOf(BadRequestException);
-    const updated = await ctx.run(fedAdmin, () =>
-      orgs.update(federationId, { gradingAgeBasis: 'age_reached_in_grading_year' }, fedAdmin),
-    );
-    expect(updated.gradingAgeBasis).toBe('age_reached_in_grading_year');
+    expect((await patch('clubAdmin', federationId)).status).toBe(403);
+    expect((await patch('clubAdmin', clubId)).status).toBe(400);
+    const updated = await patch('fedAdmin', federationId);
+    expect(updated.status).toBe(200);
+    expect(updated.body.gradingAgeBasis).toBe('age_reached_in_grading_year');
   });
 
   it('needs a base requirement, refuses mon ranks and overlapping groups', async () => {
