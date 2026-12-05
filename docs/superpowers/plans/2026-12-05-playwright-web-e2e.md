@@ -6,11 +6,11 @@ Status: **proposal, awaiting decisions** (see "Decisions" below). No dependency 
 
 Today the web interface is tested in three layers, and none of them sees the whole system:
 
-| Layer | Tool | What it misses |
-|---|---|---|
+| Layer           | Tool                                          | What it misses                                        |
+| --------------- | --------------------------------------------- | ----------------------------------------------------- |
 | Component tests | Vitest + Testing Library, API mocked with MSW | Real backend, real routing, real cookies, the browser |
-| Backend e2e | Vitest + supertest against Postgres | The SPA entirely |
-| Storybook | Visual review, built in CI | Data, navigation, authorization |
+| Backend e2e     | Vitest + supertest against Postgres           | The SPA entirely                                      |
+| Storybook       | Visual review, built in CI                    | Data, navigation, authorization                       |
 
 Recent problems that a browser test against the real stack would have caught, or proved absent:
 
@@ -95,7 +95,7 @@ from `apps/frontend/src` or `apps/backend/src`.
 web-e2e:
   runs-on: ubuntu-latest
   services:
-    postgres: { image: postgres:18-alpine, ... }   # same as backend-e2e
+    postgres: { image: postgres:18-alpine, ... } # same as backend-e2e
   env:
     DATABASE_URL / DIRECT_URL: postgresql://postgres:postgres@localhost:5432/app_test
     BETTER_AUTH_URL: http://localhost:8080
@@ -109,11 +109,11 @@ web-e2e:
     - pnpm --filter backend build && pnpm --filter backend db:migrate
     - VITE_API_URL=http://localhost:8080 pnpm --filter frontend build
     - pnpm --filter web-e2e exec playwright install --with-deps chromium
-    - node apps/backend/dist/src/main.js > backend.log &        # port 3001
+    - node apps/backend/dist/src/main.js > backend.log & # port 3001
     - docker run -d --network host --add-host app:127.0.0.1 \
-        -e SITE_DOMAIN=:8080 \
-        -v $PWD/deploy/hetzner/Caddyfile:/etc/caddy/Caddyfile:ro \
-        -v $PWD/apps/frontend/dist:/srv:ro caddy:2
+      -e SITE_DOMAIN=:8080 \
+      -v $PWD/deploy/hetzner/Caddyfile:/etc/caddy/Caddyfile:ro \
+      -v $PWD/apps/frontend/dist:/srv:ro caddy:2
     - pnpm --filter web-e2e test
     - upload playwright-report/ and traces (on failure)
 ```
@@ -171,18 +171,18 @@ guard is skipped when the response has no CSP header, so dev mode still works.
 
 ## Phase 1 test catalogue
 
-| # | Spec | Flow |
-|---|---|---|
-| 1 | `auth` | Password sign-in → dashboard; sign out; wrong password shows an error; signed-out deep link redirects to login and back |
-| 2 | `self-registration` | Register → verification email link → sign in → legal acceptance → dashboard |
-| 3 | `invitation` | Orgadmin invites → link from the email log → set password → legal acceptance → member of the club |
-| 4 | `legal` | Sysadmin publishes a new terms version → member is asked to accept on next visit; public `/legal/platform/cookies` renders without sign-in |
-| 5 | `rank-requirements-age-groups` | Pick set and 1st Kyu → "Requirements by age" panel visible → add group 13–15 → tab appears → change a requirement → save → reload shows it; panel absent for a mon rank |
-| 6 | `club-join-requests` | User without a club requests to join → instructor sees the request → approves → user is a member |
-| 7 | `training-log` | Student adds an entry → listed → edits → deletes |
-| 8 | `public-pages` | Login, register and legal pages: no CSP violations, security headers present (`X-Frame-Options`, `X-Content-Type-Options`, CSP with `frame-ancestors 'none'`) |
-| 9 | `authorization` | Student cannot reach `/admin/*` (redirect or "not allowed"); instructor sees only their club |
-| 10 | `i18n` | Switching to Svenska and Suomi changes the navigation labels and persists on reload |
+| #   | Spec                           | Flow                                                                                                                                                                    |
+| --- | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | `auth`                         | Password sign-in → dashboard; sign out; wrong password shows an error; signed-out deep link redirects to login and back                                                 |
+| 2   | `self-registration`            | Register → verification email link → sign in → legal acceptance → dashboard                                                                                             |
+| 3   | `invitation`                   | Orgadmin invites → link from the email log → set password → legal acceptance → member of the club                                                                       |
+| 4   | `legal`                        | Sysadmin publishes a new terms version → member is asked to accept on next visit; public `/legal/platform/cookies` renders without sign-in                              |
+| 5   | `rank-requirements-age-groups` | Pick set and 1st Kyu → "Requirements by age" panel visible → add group 13–15 → tab appears → change a requirement → save → reload shows it; panel absent for a mon rank |
+| 6   | `club-join-requests`           | User without a club requests to join → instructor sees the request → approves → user is a member                                                                        |
+| 7   | `training-log`                 | Student adds an entry → listed → edits → deletes                                                                                                                        |
+| 8   | `public-pages`                 | Login, register and legal pages: no CSP violations, security headers present (`X-Frame-Options`, `X-Content-Type-Options`, CSP with `frame-ancestors 'none'`)           |
+| 9   | `authorization`                | Student cannot reach `/admin/*` (redirect or "not allowed"); instructor sees only their club                                                                            |
+| 10  | `i18n`                         | Switching to Svenska and Suomi changes the navigation labels and persists on reload                                                                                     |
 
 Each new feature then adds its own happy-path spec, as `.spec.ts` and `.e2e.spec.ts` are added today.
 
