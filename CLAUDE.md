@@ -84,7 +84,9 @@ General prohibitions:
 A change is done when all of these hold:
 
 1. `pnpm lint`, `pnpm typecheck`, and `pnpm arch` are clean.
-2. `pnpm test` passes for every touched workspace; `pnpm test:e2e` passes if `apps/backend` changed.
+2. `pnpm test` passes for every touched workspace; `pnpm test:e2e` passes if `apps/backend` changed;
+   `pnpm --filter web-e2e test:web` passes if `apps/frontend`, `apps/web-e2e` or
+   `deploy/hetzner/Caddyfile` changed.
 3. New backend logic has a `.spec.ts` (service/repository unit tests, mocking the Drizzle client) and,
    for a new module, an `*.e2e.spec.ts` under `apps/backend/test/e2e/`.
 4. New frontend logic with non-trivial conditional rendering has a `.test.tsx`; new API hooks have an
@@ -110,6 +112,7 @@ pnpm typecheck                           # tsc --noEmit, every workspace
 pnpm arch                                # Steiger FSD layer/import checks (frontend)
 pnpm test                                # Vitest unit tests, all workspaces
 pnpm test:e2e                            # Vitest e2e via supertest (backend)
+pnpm --filter web-e2e test:web           # Playwright browser tests (see apps/web-e2e/README.md)
 pnpm --filter backend db:generate        # produce migration SQL from schema changes
 pnpm --filter backend db:migrate         # apply migrations via DIRECT_URL
 pnpm --filter backend openapi:generate   # regenerate packages/contracts/openapi/*
@@ -159,6 +162,7 @@ pnpm format                              # prettier --write
   seeds, migrate script), `email/`
 - `apps/frontend/src/{entities,features,pages,widgets,shared,app}`: FSD layers, top to bottom
 - `packages/contracts/src/*`: one file per domain area, Zod schemas + `.meta()` metadata
+- `apps/web-e2e/`: Playwright browser tests for the web interface
 - `deploy/hetzner/`: Dockerfile, Compose, Caddy and the deploy, backup, restore and seed scripts
 - `docs/superpowers/{plans,specs}/`: dated plan/spec pairs for shipped features — check before
   re-deriving a design decision that's already recorded there
@@ -170,6 +174,9 @@ Nest app against an ephemeral `postgres:18-alpine` container (see `.github/workf
 the Docker Compose files and Hetzner all run PostgreSQL 18; a native local install may be older
 (17), so upgrade it if a query behaves differently locally than in CI. Frontend: component tests with
 `@testing-library/react`, API hook tests against MSW handlers typed from `@repo/contracts`.
+Web: Playwright in `apps/web-e2e/` drives the built SPA, served through the production `Caddyfile`,
+against the built backend and a seeded database (CI job `web-e2e`); tests import `test` from
+`fixtures/test.ts`, which fails on CSP violations, page errors, `console.error` and API 5xx.
 `pnpm --filter backend db:studio` opens a Drizzle DB explorer for local debugging.
 
 ## Detail Loads On Demand

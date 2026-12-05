@@ -1,6 +1,6 @@
 # Playwright end-to-end tests for the web interface: proposal
 
-Status: **proposal, awaiting decisions** (see "Decisions" below). No dependency has been added.
+Status: **decided 2026-12-05; phase 0 implemented** (see "Decisions" and "Phase 0 as built").
 
 ## Why
 
@@ -53,6 +53,28 @@ Proposed defaults are marked **(proposed)**.
    writes, no real accounts. Proposed for phase 2, not now.
 6. **Accessibility.** Run axe on each page visited in the smoke suite and fail on serious/critical
    violations (needs `@axe-core/playwright`). Proposed for phase 2.
+
+### Recorded answers (2026-12-05)
+
+1. `@playwright/test` and the `caddy:2` image are approved. `@axe-core/playwright` is not, until phase 2.
+2. Runs on every PR, as a required check.
+3. Chromium only.
+4. Real Caddy with the production `Caddyfile`.
+5. Phase 2 (staging smoke, axe) waits until phases 0–1 are done.
+
+## Phase 0 as built
+
+Differences from the sections below, decided while building:
+
+- Seeding is a CI step (`node apps/backend/dist/src/infrastructure/database/seed.js`), not
+  Playwright global setup, so the test runner never needs database credentials.
+- The script is `test:web` (not part of `pnpm test`, which needs no database or Docker); there is no
+  turbo task for it.
+- Phase 0 needs only the sysadmin role; the other roles are added to `setup/auth.setup.ts` with the
+  first test that needs them. Feature flags are likewise enabled when a test first needs one.
+- The age-group test creates its own requirement sets through the API and deletes them afterwards,
+  so it never edits the seeded sets. Mon ranks exist only in an organisation's own ladder, so the
+  mon case uses a set for that organisation.
 
 ## Layout
 

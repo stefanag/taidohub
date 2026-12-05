@@ -1,0 +1,73 @@
+# web-e2e: browser tests for the web interface
+
+Playwright tests that drive the real SPA against the real backend and
+database. The plan and the reasoning behind it are in
+`docs/superpowers/plans/2026-12-05-playwright-web-e2e.md`.
+
+## How CI runs them
+
+The `web-e2e` job in `.github/workflows/ci.yml` builds the backend and the
+frontend, migrates and seeds a Postgres 18 service container, starts the
+backend on :3001 and serves the frontend build through the **production
+`deploy/hetzner/Caddyfile`** in the `caddy:2` image on :8080. A Caddyfile
+that fails to load, or a missing security header, fails the PR.
+
+## Running locally
+
+You need a seeded database, the backend and something serving the frontend.
+The closest match to CI is the built stack behind Caddy:
+
+```bash
+# 1. Database: migrate and seed a scratch database (never SEED_CLUB_MEMBERS=true here).
+pnpm --filter @repo/contracts build && pnpm --filter backend build
+pnpm --filter backend db:migrate
+SYSADMIN_EMAIL=e2e-sysadmin@example.com SYSADMIN_PASSWORD=e2e-sysadmin-password \
+  SEED_CLUB_MEMBERS=false node apps/backend/dist/src/infrastructure/database/seed.js
+
+# 2. Backend on :3001, with BETTER_AUTH_URL / WEB_ORIGIN / WEB_APP_URL = http://localhost:8080
+#    and NODE_ENV=test (plain-HTTP cookies).
+node apps/backend/dist/src/main.js
+
+# 3. Frontend through Caddy on :8080 (Docker).
+VITE_API_URL=http://localhost:8080 pnpm --filter frontend build
+docker run --rm --network host --add-host app:127.0.0.1 \
+  -e SITE_DOMAIN=:8080 -e ACME_EMAIL=e2e@example.com \
+  -v "$PWD/deploy/hetzner/Caddyfile:/etc/caddy/Caddyfile:ro" \
+  -v "$PWD/apps/frontend/dist:/srv:ro" caddy:2
+
+# 4. Tests.
+pnpm --filter web-e2e exec playwright install chromium   # once
+E2E_BASE_URL=http://localhost:8080 E2E_API_URL=http://localhost:8080 E2E_BEHIND_CADDY=true \
+E2E_SYSADMIN_EMAIL=e2e-sysadmin@example.com E2E_SYSADMIN_PASSWORD=e2e-sysadmin-password \
+  pnpm --filter web-e2e test:web
+```
+
+Against `pnpm dev` instead, leave `E2E_BASE_URL` (`:5173`) and `E2E_API_URL`
+(`:3001`) at their defaults and drop `E2E_BEHIND_CADDY`. The security-header
+tests are then skipped.
+
+| Variable                                      | Default                 | Meaning                                                  |
+| --------------------------------------------- | ----------------------- | -------------------------------------------------------- |
+| `E2E_BASE_URL`                                | `http://localhost:5173` | Where the SPA is served                                  |
+| `E2E_API_URL`                                 | `http://localhost:3001` | Where the API answers (same as the SPA behind Caddy)     |
+| `E2E_BEHIND_CADDY`                            | unset                   | `true` runs the security-header checks                   |
+| `E2E_SYSADMIN_EMAIL`, `E2E_SYSADMIN_PASSWORD` | none                    | The sysadmin the seed created                            |
+| `E2E_CHROMIUM_PATH`                           | unset                   | Use an installed Chrome/Chromium instead of Playwright's |
+
+`pnpm --filter web-e2e test:web:ui` opens Playwright's UI mode;
+`pnpm --filter web-e2e report` opens the last HTML report.
+
+## Writing tests
+
+- Import `test` and `expect` from `fixtures/test.ts`, never from
+  `@playwright/test` directly: the fixture fails a test on any CSP violation,
+  page error, `console.error` or API 5xx, and sets the UI language to English.
+- Find elements by role and accessible name (`getByRole`, `getByLabel`) and
+  assert English text from `en.json`. Avoid CSS selectors and `data-testid`.
+- Create the data a test needs through `fixtures/api.ts` (typed with
+  `@repo/contracts`), give it a unique name, and delete it afterwards. Never
+  depend on data another test created.
+- Signed-in tests use `test.use({ storageState: storageState.<role> })`; the
+  `setup` project signs each role in once.
+- Use web-first assertions (`await expect(locator).toBeVisible()`), never
+  fixed waits.

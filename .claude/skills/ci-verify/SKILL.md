@@ -1,6 +1,6 @@
 ---
 name: ci-verify
-description: "The self-verification gate every change must pass locally before a PR is opened, mirroring taidohub's real .github/workflows/ci.yml jobs (build-test, backend-e2e, openapi-sync) exactly: lint, typecheck, arch, build, test, test:e2e, and the OpenAPI drift check. Use after making any change and before pushing or opening a PR. Never report a change as done based on the edit alone."
+description: "The self-verification gate every change must pass locally before a PR is opened, mirroring taidohub's real .github/workflows/ci.yml jobs (build-test, backend-e2e, web-e2e, openapi-sync) exactly: lint, typecheck, arch, build, test, test:e2e, the Playwright web tests, and the OpenAPI drift check. Use after making any change and before pushing or opening a PR. Never report a change as done based on the edit alone."
 ---
 
 # ci-verify: verification gate
@@ -22,6 +22,8 @@ step because an earlier one looked fine.
 - touched `apps/backend/drizzle/**` → confirm the migration was generated (never hand-written) and
   applies cleanly.
 - touched any user-facing string → confirm all three locale files got the same new keys.
+- touched `apps/frontend/**`, `apps/web-e2e/**` or `deploy/hetzner/Caddyfile` → the Playwright web
+  tests (step 3b).
 
 ## 1. Lint + typecheck (fast, always)
 
@@ -48,6 +50,16 @@ pnpm --filter backend test:e2e           # if a backend module's public surface 
 
 Run the full `pnpm test` before opening the PR even if you targeted a subset while iterating — a
 touched shared type or schema can break a workspace you didn't directly edit.
+
+## 3b. Web tests (frontend, web-e2e or Caddyfile changes)
+
+```bash
+pnpm --filter web-e2e test:web
+```
+
+Against the built stack behind Caddy, as the `web-e2e` CI job runs it; `apps/web-e2e/README.md` has
+the setup. Without Docker, run them against `pnpm dev` (the security-header tests are skipped) and say
+in the PR that the Caddy run is left to CI.
 
 ## 4. Build
 
