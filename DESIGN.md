@@ -47,6 +47,7 @@ Navy-tinted neutrals — never raw grays.
 |---|---|---|
 | `primary` | `#2D5FA2` | Brand color — nav, headings, CTA buttons, accents |
 | `primary-container` | `#1b3a6b` | Dark card backgrounds (GradeCard) — high-contrast moments |
+| `primary-strong` | `#26508c` | Primary darkened so gold text on it meets WCAG AA — the sidebar's active item (`--sidebar-accent`) |
 | `primary-foreground` | `#f5f8fa` | shadcn-style foreground pair for `bg-primary` |
 | `on-primary` | `#ffffff` | Text/icons on primary bg |
 | `on-primary-container` | `#a8c8ff` | Muted text on dark navy card |
@@ -540,6 +541,12 @@ border-l-2 border-primary/20
 
 - The warm secondary palette has limited contrast against light backgrounds; use `secondary` for text only against `secondary-container`, not against `surface`.
 - The error palette (`error` `#ba1a1a` on `error-container` `#ffdad6`) meets WCAG AA for body text.
+- Gold (`secondary`) text on `primary` is 4.2:1, below AA; where gold text sits on a blue highlight (the sidebar's active item) the highlight is `primary-strong` (5.2:1).
+- `destructive` is the `error` red (`#ba1a1a`, 6.2:1 behind light text); shadcn's default red is too light.
+- A field's name comes from its `<Label htmlFor>`; don't also give the control an `aria-label` that differs from its visible text (a date picker showing "Jan 15, 2000" labelled only "Date of birth" fails WCAG 2.5.3, label in name).
+- `muted-foreground` is `hsl(215.4 16.3% 42%)`, at least 4.5:1 on `surface` and `surface-container-low`; don't lighten it.
+- The `LocaleSwitcher` `onDark` variant (gold text) is only for dark panels; on a light surface use the default variant.
+- `apps/web-e2e/tests/accessibility.spec.ts` runs axe (WCAG 2.1 A/AA) on the main pages in CI and fails on serious or critical findings.
 - Focus rings use the primary color and must remain visible at all zoom levels.
 - The "ghost border" `outline-variant` at low opacity is the accessibility fallback when a real border is needed (e.g., to disambiguate stacked cards on the same surface tone).
 - Japanese passages set `lang="ja"` on the wrapping element so screen readers and font fallbacks behave correctly.

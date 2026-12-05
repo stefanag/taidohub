@@ -102,7 +102,7 @@ export function LoginPage(): React.ReactElement {
             ) : null}
           </CardContent>
         </Card>
-        <LocaleSwitcher variant="onDark" className="self-start" />
+        <LocaleSwitcher className="self-start" />
       </div>
     </main>
   );

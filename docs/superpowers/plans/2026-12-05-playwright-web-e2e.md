@@ -1,6 +1,6 @@
 # Playwright end-to-end tests for the web interface: proposal
 
-Status: **decided 2026-12-05; phases 0 and 1 implemented** (see "Decisions", "Phase 0 as built" and "Phase 1 as built").
+Status: **decided 2026-12-05; phases 0, 1 and 2 implemented** (see "Decisions" and the "as built" sections).
 
 ## Why
 
@@ -91,6 +91,27 @@ Differences from the sections below, decided while building:
   its own club once that is merged.
 - Users that tests share are all created in setup, and creating one accepts whatever platform texts
   are published, so a test publishing new terms never breaks another test's sign-in.
+
+## Phase 2 as built
+
+Decided 2026-12-05: `@axe-core/playwright` approved; serious and critical violations fail.
+
+- `fixtures/a11y.ts` runs axe (WCAG 2.1 A/AA) and fails on serious/critical findings; the full
+  result is attached to the report. `tests/accessibility.spec.ts` checks the main page of each area
+  as each role sees it (19 pages).
+- The first run found only colour contrast and label problems, fixed in the same PR:
+  - the sidebar's active item (gold on `primary`, 4.2:1) now sits on a new `primary-strong`
+    (`#26508c`, 5.2:1);
+  - `muted-foreground` darkened from 46.9% to 42% lightness (4.4:1 → 5.3:1 on `surface`);
+  - `destructive` uses the `error` red (`#ba1a1a`) instead of shadcn's `#ef4444` (3.6:1);
+  - the login page's language switcher used the gold `onDark` variant on a light panel (1.4:1);
+  - the profile form's date pickers had an `aria-label` that didn't contain their visible text
+    (WCAG 2.5.3); the `<Label htmlFor>` already names them.
+- Staging smoke: the signed-out, read-only tests are tagged `@smoke` (public pages, security
+  headers, the signed-out accessibility checks). The `smoke` job in `deploy.yml` runs them against
+  `SITE_URL` after every staging deploy, with `--no-deps`, so nothing signs in or writes.
+- Setup now creates the run's two clubs itself (under the seeded Test National Federation), now that
+  #128 fixed organisation writes over HTTP.
 
 ## Layout
 
