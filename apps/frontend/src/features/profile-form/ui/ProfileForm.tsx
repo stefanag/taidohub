@@ -174,7 +174,6 @@ export function ProfileForm({ profile, onSaved }: ProfileFormProps): React.React
           id="profile-dob"
           value={dateOfBirth}
           onChange={setDateOfBirth}
-          aria-label={t('profile.fields.dateOfBirth')}
         />
       </FormField>
 
@@ -184,7 +183,6 @@ export function ProfileForm({ profile, onSaved }: ProfileFormProps): React.React
           id="profile-taido-start"
           value={taidoStartDate}
           onChange={setTaidoStartDate}
-          aria-label={t('profile.fields.taidoStartDate')}
         />
       </FormField>
 

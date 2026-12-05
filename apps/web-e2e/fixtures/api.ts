@@ -113,10 +113,25 @@ export class Api {
     return org;
   }
 
-  async organisationById(id: string): Promise<Organisation> {
-    const org = (await this.organisations()).find((o) => o.id === id);
-    if (!org) throw new Error(`No organisation ${id}`);
-    return org;
+  async createClub(parent: Organisation, shortCode: string, name: string): Promise<Organisation> {
+    const body = {
+      parentId: parent.id,
+      type: 'club',
+      shortCode,
+      slug: shortCode.toLowerCase(),
+      country: parent.country,
+      nameEn: name,
+      nameSv: name,
+      nameFi: name,
+      nameJa: null,
+      logoUrl: null,
+      address: null,
+      contactEmail: null,
+      headInstructorId: null,
+    };
+    return OrganisationSchema.parse(
+      await ok(this.ctx.post(OrganisationsRoutes.base, { data: body })),
+    );
   }
 
   /**

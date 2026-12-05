@@ -2,8 +2,8 @@ import { readFileSync } from 'node:fs';
 
 /**
  * The club and users the setup project creates for this run:
- * - orgadmin, instructor and student in the test club;
- * - outsider: a student in another club (SENSU), for scoping checks;
+ * - orgadmin, instructor and student in the run's club;
+ * - outsider: a student in the run's other club, for scoping checks;
  * - linguist: a user of their own for the language test, which changes the
  *   user's saved language.
  * Each run gets

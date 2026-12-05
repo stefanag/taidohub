@@ -53,6 +53,8 @@
   /* ── Primary: "The Authority" — Deep navy ───────────────────────────────── */
   --color-primary: #2D5FA2;
   --color-primary-container: #1b3a6b;
+  /* Primary darkened just enough for gold (secondary) text on it to meet WCAG AA (5.2:1). */
+  --color-primary-strong: #26508c;
   --color-primary-foreground: #f5f8fa;
   --color-on-primary: #ffffff;
   --color-on-primary-container: #a8c8ff;
@@ -144,11 +146,13 @@
      primitives (`text-foreground` in badge/sheet/tabs) that consume it. */
   --color-foreground: hsl(222.2 84% 4.9%);
 
-  --color-destructive: hsl(0 84.2% 60.2%);
+  /* The error red: shadcn's default (#ef4444) is 3.6:1 behind light text, below WCAG AA. */
+  --color-destructive: var(--color-error);
   --color-destructive-foreground: hsl(210 40% 98%);
 
   --color-muted: hsl(210 40% 96.1%);
-  --color-muted-foreground: hsl(215.4 16.3% 46.9%);
+  /* 42% lightness: ≥ 4.5:1 on surface and surface-container-low (WCAG AA). */
+  --color-muted-foreground: hsl(215.4 16.3% 42%);
 
   --color-accent: hsl(210 40% 96.1%);
   --color-accent-foreground: hsl(222.2 47.4% 11.2%);
@@ -233,7 +237,7 @@
   --sidebar-foreground: var(--color-on-primary);
   --sidebar-primary: var(--color-secondary);
   --sidebar-primary-foreground: var(--color-on-secondary);
-  --sidebar-accent: var(--color-primary);
+  --sidebar-accent: var(--color-primary-strong);
   --sidebar-accent-foreground: var(--color-secondary);
   --sidebar-border: var(--color-primary-container);
   --sidebar-ring: var(--color-secondary);
