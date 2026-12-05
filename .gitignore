@@ -18,6 +18,8 @@ coverage/
 
 # Testing
 test-results/
+# Saved Playwright sign-ins (session cookies) from apps/web-e2e's setup project.
+apps/web-e2e/.auth/
 playwright-report/
 
 # Storybook
