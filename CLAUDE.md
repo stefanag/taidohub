@@ -94,7 +94,8 @@ A change is done when all of these hold:
 5. If a `@repo/contracts` schema changed: `pnpm --filter @repo/contracts build && pnpm --filter backend
    openapi:generate`, and the resulting diff under `packages/contracts/openapi/` is committed.
 6. New UI strings exist in **all three** `apps/frontend/src/i18n/locales/*.json` files with matching
-   keys.
+   keys. `src/i18n/keys.test.ts` fails if a literal `t('…')` key is missing from any of them, so don't
+   lean on `defaultValue` to cover a missing key.
 7. If the change touched `apps/backend/drizzle/**`: the migration was generated with `db:generate`
    (never hand-written), and applied locally with `db:migrate` against `DIRECT_URL` before commit.
 8. Run the `ci-verify` skill's checklist before opening the PR; it mirrors `.github/workflows/ci.yml`

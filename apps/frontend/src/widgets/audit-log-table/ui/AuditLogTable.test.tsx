@@ -138,15 +138,15 @@ describe('<AuditLogTable>', () => {
       expect(screen.getByText(/organisation:org-1/i)).toBeInTheDocument();
     });
 
-    // Initially collapsed — before/after labels shouldn't be in the doc.
-    expect(screen.queryByText('before')).not.toBeInTheDocument();
+    // Initially collapsed — before/after headings shouldn't be in the doc.
+    expect(screen.queryByRole('heading', { name: 'Before' })).not.toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /expand/i }));
 
-    expect(screen.getByText('before')).toBeInTheDocument();
-    expect(screen.getByText('after')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Before' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'After' })).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /collapse/i }));
-    expect(screen.queryByText('before')).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Before' })).not.toBeInTheDocument();
   });
 });

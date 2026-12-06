@@ -140,7 +140,7 @@ function RowAndDetail({ row, expanded, onToggle, locale, t }: RowProps): React.R
         <td>
           <button
             type="button"
-            aria-label={expanded ? 'Collapse' : 'Expand'}
+            aria-label={expanded ? t('common.collapse') : t('common.expand')}
             onClick={onToggle}
             className="px-1"
           >
@@ -171,15 +171,15 @@ function RowAndDetail({ row, expanded, onToggle, locale, t }: RowProps): React.R
           <td colSpan={5} className="px-2 py-3">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <h4 className="text-xs font-semibold mb-1">before</h4>
+                <h4 className="text-xs font-semibold mb-1">{t('admin.auditLog.before')}</h4>
                 <pre className="overflow-auto rounded bg-surface-container-lowest p-2 text-xs">
-                  {row.before === null ? '(null)' : JSON.stringify(row.before, null, 2)}
+                  {row.before === null ? t('admin.auditLog.nullValue') : JSON.stringify(row.before, null, 2)}
                 </pre>
               </div>
               <div>
-                <h4 className="text-xs font-semibold mb-1">after</h4>
+                <h4 className="text-xs font-semibold mb-1">{t('admin.auditLog.after')}</h4>
                 <pre className="overflow-auto rounded bg-surface-container-lowest p-2 text-xs">
-                  {row.after === null ? '(null)' : JSON.stringify(row.after, null, 2)}
+                  {row.after === null ? t('admin.auditLog.nullValue') : JSON.stringify(row.after, null, 2)}
                 </pre>
               </div>
             </div>

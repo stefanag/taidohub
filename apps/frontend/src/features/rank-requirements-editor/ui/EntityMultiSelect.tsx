@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { Badge, Button, Label } from '@/shared/ui';
 
@@ -52,9 +53,10 @@ export function EntityMultiSelect({
   onTestedChange,
   label,
   emptyLabel,
-  testedLabel = 'Tested',
+  testedLabel,
   className,
 }: EntityMultiSelectProps): React.ReactElement {
+  const { t } = useTranslation();
   const showTested = testedIds !== undefined && onTestedChange !== undefined;
   const selectedSet = React.useMemo(() => new Set(selectedIds), [selectedIds]);
   const testedSet = React.useMemo(() => new Set(testedIds ?? []), [testedIds]);
@@ -113,14 +115,14 @@ export function EntityMultiSelect({
                     aria-pressed={tested}
                     onClick={() => toggleTested(opt.id)}
                   >
-                    {testedLabel}
+                    {testedLabel ?? t('admin.rankRequirements.tested')}
                   </Button>
                 ) : null}
                 <Button
                   type="button"
                   size="sm"
                   variant="ghost"
-                  aria-label={`Remove ${opt.label}`}
+                  aria-label={t('admin.rankRequirements.removeItem', { name: opt.label })}
                   onClick={() => toggleSelected(opt.id)}
                 >
                   ×

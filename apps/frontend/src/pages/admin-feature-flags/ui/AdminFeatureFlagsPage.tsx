@@ -5,6 +5,7 @@ import {
   useAdminFeatureFlagsQuery,
   useUpdateFeatureFlagMutation,
 } from '@/entities/feature-flag';
+import { formatDate } from '@/i18n/formatters';
 import { Button } from '@/shared/ui';
 
 /**
@@ -68,7 +69,7 @@ export function AdminFeatureFlagsPage(): React.ReactElement {
               </td>
               <td className="py-3 text-sm text-on-surface-variant">
                 {row.updatedBy
-                  ? `${row.updatedBy.name ?? row.updatedBy.email} · ${new Date(row.updatedAt).toLocaleString()}`
+                  ? `${row.updatedBy.name ?? row.updatedBy.email} · ${formatDate(row.updatedAt, { dateStyle: 'medium', timeStyle: 'short' })}`
                   : '—'}
               </td>
             </tr>

@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import type { StatsTrendPoint } from '@repo/contracts/statistics';
 
@@ -38,8 +39,9 @@ export function TrendSparkline({
   width = DEFAULT_WIDTH,
   height = DEFAULT_HEIGHT,
 }: TrendSparklineProps): React.ReactElement {
+  const { t } = useTranslation();
   if (points.length === 0) {
-    return <p className="text-sm text-on-surface-variant">No trend data available.</p>;
+    return <p className="text-sm text-on-surface-variant">{t('statistics.trend.empty')}</p>;
   }
 
   return (
@@ -48,7 +50,7 @@ export function TrendSparkline({
       height={height}
       viewBox={`0 0 ${width} ${height}`}
       role="img"
-      aria-label="Trend over time"
+      aria-label={t('statistics.trend.label')}
     >
       <polyline
         points={toPolylinePoints(points, width, height)}

@@ -53,6 +53,12 @@
     }
   },
   "common": {
+    "yes": "Yes",
+    "no": "No",
+    "close": "Close",
+    "expand": "Expand",
+    "collapse": "Collapse",
+    "actions": "Actions",
     "loading": "Loading…",
     "unknownError": "unknown error",
     "create": "Create",
@@ -151,6 +157,7 @@
   },
   "labels": {
     "filter": {
+      "select": "— select —",
       "tag": "Filter by tag",
       "category": "Filter by category"
     },
@@ -227,6 +234,7 @@
   "progress": {
     "title": "Progress",
     "status": {
+      "label": "Status",
       "notStarted": "Not started",
       "learning": "Learning",
       "competent": "Competent",
@@ -338,6 +346,12 @@
     }
   },
   "admin": {
+    "audit": {
+      "createdAt": "Created",
+      "updatedAt": "Last updated",
+      "parent": "Parent organisation",
+      "createdByOrg": "Owning organisation"
+    },
     "title": "Admin",
     "labels": {
       "title": "System-wide labels",
@@ -365,6 +379,9 @@
       "rebuiltIn": "Rebuilt in {{durationMs}}ms"
     },
     "patterns": {
+      "notFound": "Pattern not found.",
+      "backToList": "Back to list",
+      "organisationGlobal": "Global",
       "title": "Manage patterns",
       "description": "Create, edit and remove patterns. Org admins manage their own org's entries; sysadmins manage globals.",
       "newPattern": "New pattern",
@@ -372,6 +389,9 @@
       "deleteConfirm": "Delete this pattern? This cannot be undone."
     },
     "techniques": {
+      "notFound": "Technique not found.",
+      "backToList": "Back to list",
+      "organisationGlobal": "Global",
       "title": "Manage techniques",
       "description": "Create, edit and remove techniques. Org admins manage their own org's entries; sysadmins manage globals.",
       "newTechnique": "New technique",
@@ -401,6 +421,8 @@
       "empty": "No requirement sets yet."
     },
     "rankRequirements": {
+      "tested": "Tested",
+      "removeItem": "Remove {{name}}",
       "ageGroups": {
         "title": "Requirements by age",
         "manage": "Manage age groups",
@@ -463,9 +485,12 @@
       }
     },
     "organisations": {
+      "notFound": "Organisation not found.",
+      "backToList": "Back to list",
       "title": "Organisations",
       "newOrganisation": "New organisation",
       "actions": {
+        "members": "Members…",
         "edit": "Edit",
         "move": "Move…",
         "delete": "Delete"
@@ -715,6 +740,9 @@
       }
     },
     "auditLog": {
+      "before": "Before",
+      "after": "After",
+      "nullValue": "(none)",
       "title": "Audit log",
       "empty": "No audit entries yet.",
       "actions": {
@@ -776,6 +804,7 @@
     "fallback": "Invalid value."
   },
   "feedback": {
+    "viewStudent": "View student",
     "title": "Feedback",
     "newThread": "Start conversation",
     "reply": "Reply",
@@ -1211,5 +1240,16 @@
       "age_reached_in_grading_year": "A student who turns 12 at any time in a year counts as 12 for the whole year."
     },
     "saved": "Saved."
+  },
+  "statistics": {
+    "trend": {
+      "empty": "No trend data available.",
+      "label": "Trend over time"
+    }
+  },
+  "sidebar": {
+    "title": "Sidebar",
+    "mobileDescription": "Shows the navigation menu.",
+    "toggle": "Show or hide the menu"
   }
 }
