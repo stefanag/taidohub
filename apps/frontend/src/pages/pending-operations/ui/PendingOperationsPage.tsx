@@ -10,6 +10,7 @@ import {
   type PendingOperation,
   type PendingOperationStatus,
 } from '@/entities/pending-operation';
+import { formatDate } from '@/i18n/formatters';
 import { rankLabel } from '@/shared/lib/rank-label';
 import {
   Badge,
@@ -154,7 +155,7 @@ function OperationCard({
           </Badge>
         </div>
         <CardDescription>
-          {t('pendingOperations.proposedAt', { date: new Date(operation.createdAt).toLocaleString() })}
+          {t('pendingOperations.proposedAt', { date: formatDate(operation.createdAt, { dateStyle: 'medium', timeStyle: 'short' }) })}
         </CardDescription>
       </CardHeader>
       <CardContent>

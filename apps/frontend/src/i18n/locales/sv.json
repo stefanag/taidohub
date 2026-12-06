@@ -53,6 +53,12 @@
     }
   },
   "common": {
+    "yes": "Ja",
+    "no": "Nej",
+    "close": "Stäng",
+    "expand": "Visa mer",
+    "collapse": "Visa mindre",
+    "actions": "Åtgärder",
     "loading": "Laddar…",
     "unknownError": "okänt fel",
     "create": "Skapa",
@@ -151,6 +157,7 @@
   },
   "labels": {
     "filter": {
+      "select": "— välj —",
       "tag": "Filtrera på tagg",
       "category": "Filtrera på kategori"
     },
@@ -227,6 +234,7 @@
   "progress": {
     "title": "Framsteg",
     "status": {
+      "label": "Status",
       "notStarted": "Ej påbörjat",
       "learning": "Lär mig",
       "competent": "Behärskar",
@@ -338,6 +346,12 @@
     }
   },
   "admin": {
+    "audit": {
+      "createdAt": "Skapad",
+      "updatedAt": "Senast ändrad",
+      "parent": "Överordnad organisation",
+      "createdByOrg": "Ägande organisation"
+    },
     "title": "Administration",
     "labels": {
       "title": "Globala etiketter",
@@ -365,6 +379,9 @@
       "rebuiltIn": "Ombyggd på {{durationMs}} ms"
     },
     "patterns": {
+      "notFound": "Mönstret hittades inte.",
+      "backToList": "Tillbaka till listan",
+      "organisationGlobal": "Global",
       "title": "Hantera mönster",
       "description": "Skapa, redigera och ta bort mönster. Org-admins hanterar sin organisations poster; sysadmins hanterar globala.",
       "newPattern": "Nytt mönster",
@@ -372,6 +389,9 @@
       "deleteConfirm": "Ta bort detta mönster? Detta kan inte ångras."
     },
     "techniques": {
+      "notFound": "Tekniken hittades inte.",
+      "backToList": "Tillbaka till listan",
+      "organisationGlobal": "Global",
       "title": "Hantera tekniker",
       "description": "Skapa, redigera och ta bort tekniker. Org-admins hanterar sin organisations poster; sysadmins hanterar globala.",
       "newTechnique": "Ny teknik",
@@ -401,6 +421,8 @@
       "empty": "Inga kravuppsättningar än."
     },
     "rankRequirements": {
+      "tested": "Testas",
+      "removeItem": "Ta bort {{name}}",
       "ageGroups": {
         "title": "Krav efter ålder",
         "manage": "Hantera åldersgrupper",
@@ -463,9 +485,12 @@
       }
     },
     "organisations": {
+      "notFound": "Organisationen hittades inte.",
+      "backToList": "Tillbaka till listan",
       "title": "Organisationer",
       "newOrganisation": "Ny organisation",
       "actions": {
+        "members": "Medlemmar…",
         "edit": "Redigera",
         "move": "Flytta…",
         "delete": "Ta bort"
@@ -698,6 +723,9 @@
       }
     },
     "auditLog": {
+      "before": "Före",
+      "after": "Efter",
+      "nullValue": "(inget)",
       "title": "Granskningslogg",
       "empty": "Inga granskningsposter än.",
       "actions": {
@@ -759,6 +787,7 @@
     "fallback": "Ogiltigt värde."
   },
   "feedback": {
+    "viewStudent": "Visa elev",
     "title": "Återkoppling",
     "newThread": "Starta konversation",
     "reply": "Svara",
@@ -1194,5 +1223,16 @@
       "age_reached_in_grading_year": "En elev som fyller 12 någon gång under året räknas som 12 hela året."
     },
     "saved": "Sparat."
+  },
+  "statistics": {
+    "trend": {
+      "empty": "Det finns inga trenddata.",
+      "label": "Utveckling över tid"
+    }
+  },
+  "sidebar": {
+    "title": "Sidomeny",
+    "mobileDescription": "Visar navigeringsmenyn.",
+    "toggle": "Visa eller dölj menyn"
   }
 }

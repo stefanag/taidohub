@@ -366,7 +366,7 @@ export function OrganisationForm({
           </TabsList>
           <TabsContent value="en">
             <Input
-              aria-label="nameEn"
+              aria-label={t('admin.organisations.fields.nameEn')}
               value={String(form.values.nameEn ?? '')}
               onChange={form.onChange('nameEn')}
             />
@@ -374,7 +374,7 @@ export function OrganisationForm({
           </TabsContent>
           <TabsContent value="sv">
             <Input
-              aria-label="nameSv"
+              aria-label={t('admin.organisations.fields.nameSv')}
               value={String(form.values.nameSv ?? '')}
               onChange={form.onChange('nameSv')}
             />
@@ -382,7 +382,7 @@ export function OrganisationForm({
           </TabsContent>
           <TabsContent value="fi">
             <Input
-              aria-label="nameFi"
+              aria-label={t('admin.organisations.fields.nameFi')}
               value={String(form.values.nameFi ?? '')}
               onChange={form.onChange('nameFi')}
             />
@@ -390,7 +390,7 @@ export function OrganisationForm({
           </TabsContent>
           <TabsContent value="ja">
             <Input
-              aria-label="nameJa"
+              aria-label={t('admin.organisations.fields.nameJa')}
               value={String(form.values.nameJa ?? '')}
               onChange={(e) => form.setField('nameJa', e.target.value || null)}
             />

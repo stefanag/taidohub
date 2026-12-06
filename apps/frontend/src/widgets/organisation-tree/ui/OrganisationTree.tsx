@@ -100,7 +100,7 @@ function TreeRow({ node, depth, onEdit, onMove, onDelete, onManageMembers, onSel
         {hasChildren ? (
           <button
             type="button"
-            aria-label={expanded ? 'Collapse' : 'Expand'}
+            aria-label={expanded ? t('common.collapse') : t('common.expand')}
             onClick={() => setExpanded((v) => !v)}
             className="flex size-5 items-center justify-center rounded text-on-surface-variant hover:text-on-surface"
           >
@@ -153,7 +153,7 @@ function TreeRow({ node, depth, onEdit, onMove, onDelete, onManageMembers, onSel
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon" className="size-7" aria-label="Actions">
+            <Button variant="ghost" size="icon" className="size-7" aria-label={t('common.actions')}>
               <MoreHorizontal className="size-4" />
             </Button>
           </DropdownMenuTrigger>

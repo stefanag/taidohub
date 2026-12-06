@@ -55,7 +55,7 @@ export function LabelsFilterBar({
         aria-label={t('labels.filter.tag')}
         className="rounded-md border px-2 py-1 text-sm"
       >
-        <option value="">— select —</option>
+        <option value="">{t('labels.filter.select')}</option>
         {tags.map((tag) => (
           <option key={tag.id} value={tag.id}>
             {tag.name}
@@ -72,7 +72,7 @@ export function LabelsFilterBar({
         aria-label={t('labels.filter.category')}
         className="rounded-md border px-2 py-1 text-sm"
       >
-        <option value="">— select —</option>
+        <option value="">{t('labels.filter.select')}</option>
         {cats.map((cat) => (
           <option key={cat.id} value={cat.id}>
             {cat.parentId

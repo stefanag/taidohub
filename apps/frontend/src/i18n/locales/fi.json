@@ -53,6 +53,12 @@
     }
   },
   "common": {
+    "yes": "Kyllä",
+    "no": "Ei",
+    "close": "Sulje",
+    "expand": "Laajenna",
+    "collapse": "Pienennä",
+    "actions": "Toiminnot",
     "loading": "Ladataan…",
     "unknownError": "tuntematon virhe",
     "create": "Luo",
@@ -151,6 +157,7 @@
   },
   "labels": {
     "filter": {
+      "select": "— valitse —",
       "tag": "Suodata tagilla",
       "category": "Suodata kategorialla"
     },
@@ -292,6 +299,7 @@
   "progress": {
     "title": "Edistyminen",
     "status": {
+      "label": "Tila",
       "notStarted": "Ei aloitettu",
       "learning": "Opiskelen",
       "competent": "Hallitsen",
@@ -338,6 +346,12 @@
     "tagline": "Feature-Sliced Design -pohja Vite + React + TypeScript -sovellukselle, joka on kytketty NestJS-taustaan typitetyn `@repo/contracts`-HTTP-rajapinnan kautta."
   },
   "admin": {
+    "audit": {
+      "createdAt": "Luotu",
+      "updatedAt": "Viimeksi muokattu",
+      "parent": "Yläorganisaatio",
+      "createdByOrg": "Omistava organisaatio"
+    },
     "title": "Hallinta",
     "labels": {
       "title": "Järjestelmänlaajuiset tunnisteet",
@@ -365,6 +379,9 @@
       "rebuiltIn": "Rakennettiin {{durationMs}} ms:ssa"
     },
     "patterns": {
+      "notFound": "Kuviota ei löytynyt.",
+      "backToList": "Takaisin luetteloon",
+      "organisationGlobal": "Yleinen",
       "title": "Hallitse kuvioita",
       "description": "Luo, muokkaa ja poista kuvioita. Organisaation ylläpitäjät hallinnoivat oman organisaationsa kohteita; sysadminit hallinnoivat globaaleja.",
       "newPattern": "Uusi kuvio",
@@ -372,6 +389,9 @@
       "deleteConfirm": "Poistetaanko tämä kuvio? Tätä ei voi peruuttaa."
     },
     "techniques": {
+      "notFound": "Tekniikkaa ei löytynyt.",
+      "backToList": "Takaisin luetteloon",
+      "organisationGlobal": "Yleinen",
       "title": "Hallitse tekniikoita",
       "description": "Luo, muokkaa ja poista tekniikoita. Organisaation ylläpitäjät hallinnoivat oman organisaationsa kohteita; sysadminit hallinnoivat globaaleja.",
       "newTechnique": "Uusi tekniikka",
@@ -401,6 +421,8 @@
       "empty": "Ei vielä vaatimuskokoelmia."
     },
     "rankRequirements": {
+      "tested": "Testataan",
+      "removeItem": "Poista {{name}}",
       "ageGroups": {
         "title": "Vaatimukset iän mukaan",
         "manage": "Hallitse ikäryhmiä",
@@ -463,9 +485,12 @@
       }
     },
     "organisations": {
+      "notFound": "Organisaatiota ei löytynyt.",
+      "backToList": "Takaisin luetteloon",
       "title": "Organisaatiot",
       "newOrganisation": "Uusi organisaatio",
       "actions": {
+        "members": "Jäsenet…",
         "edit": "Muokkaa",
         "move": "Siirrä…",
         "delete": "Poista"
@@ -698,6 +723,9 @@
       }
     },
     "auditLog": {
+      "before": "Ennen",
+      "after": "Jälkeen",
+      "nullValue": "(ei mitään)",
       "title": "Auditointiloki",
       "empty": "Ei vielä auditointimerkintöjä.",
       "actions": {
@@ -759,6 +787,7 @@
     "fallback": "Virheellinen arvo."
   },
   "feedback": {
+    "viewStudent": "Näytä oppilas",
     "title": "Palaute",
     "newThread": "Aloita keskustelu",
     "reply": "Vastaa",
@@ -1194,5 +1223,16 @@
       "age_reached_in_grading_year": "Oppilas, joka täyttää 12 vuotta jonakin päivänä vuoden aikana, lasketaan 12-vuotiaaksi koko vuoden."
     },
     "saved": "Tallennettu."
+  },
+  "statistics": {
+    "trend": {
+      "empty": "Kehitystietoja ei ole saatavilla.",
+      "label": "Kehitys ajan myötä"
+    }
+  },
+  "sidebar": {
+    "title": "Sivupalkki",
+    "mobileDescription": "Näyttää navigointivalikon.",
+    "toggle": "Näytä tai piilota valikko"
   }
 }
