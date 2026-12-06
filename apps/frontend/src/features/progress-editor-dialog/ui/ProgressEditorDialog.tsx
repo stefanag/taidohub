@@ -226,9 +226,6 @@ export function ProgressEditorDialog({
               id="progress-last-practiced"
               value={lastPracticedAt}
               onChange={(next) => setLastPracticedAt(next)}
-              aria-label={t('progress.lastPracticed', {
-                defaultValue: 'Last practiced',
-              })}
             />
           </FormField>
 

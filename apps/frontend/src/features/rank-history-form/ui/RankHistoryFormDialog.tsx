@@ -304,7 +304,6 @@ export function RankHistoryFormDialog({
               id="rh-date"
               value={form.watch('date')}
               onChange={(next) => form.setValue('date', next, { shouldDirty: true, shouldValidate: true })}
-              aria-label={t('gradingHistory.form.date', { defaultValue: 'Date' })}
             />
             <FormMessage message={form.formState.errors.date?.message} />
           </FormField>
