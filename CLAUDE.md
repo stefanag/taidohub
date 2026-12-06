@@ -176,7 +176,9 @@ the Docker Compose files and Hetzner all run PostgreSQL 18; a native local insta
 `@testing-library/react`, API hook tests against MSW handlers typed from `@repo/contracts`.
 Web: Playwright in `apps/web-e2e/` drives the built SPA, served through the production `Caddyfile`,
 against the built backend and a seeded database (CI job `web-e2e`); tests import `test` from
-`fixtures/test.ts`, which fails on CSP violations, page errors, `console.error` and API 5xx.
+`fixtures/test.ts`, which fails on CSP violations, page errors, `console.error` and API 5xx. axe
+checks (WCAG 2.1 A/AA, serious and critical fail) cover the main pages; tests tagged `@smoke` also run
+read-only against staging after each deploy.
 `pnpm --filter backend db:studio` opens a Drizzle DB explorer for local debugging.
 
 ## Detail Loads On Demand

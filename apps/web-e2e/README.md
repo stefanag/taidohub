@@ -70,7 +70,8 @@ tests are then skipped.
   depend on data another test created.
 - Signed-in tests use `test.use({ storageState: storageState.<role> })`. The
   `setup` project creates this run's users (`fixtures/world.ts`: orgadmin,
-  instructor and student in the seeded Test Club, a student in another club,
+  instructor and student in a club created for the run, a student in a second
+  run club,
   and a user for the language test) and saves their sessions. Create every
   user that tests share in setup, before any test publishes a legal text, so
   setting a password never races a publish.
@@ -78,5 +79,11 @@ tests are then skipped.
   `emailLink()` in `fixtures/email.ts`.
 - Registration allows five attempts per IP address an hour; restart the
   backend to reset it when rerunning locally.
+- `expectAccessible(page, testInfo, label)` from `fixtures/a11y.ts` runs axe
+  (WCAG 2.1 A/AA) and fails on serious or critical findings. Add a page to
+  `tests/accessibility.spec.ts` when you add a new area.
+- Tag a test `{ tag: '@smoke' }` only if it is signed out and read-only: the
+  `smoke` job in `.github/workflows/deploy.yml` runs those against staging
+  after each deploy (`--project=chromium --no-deps --grep @smoke`).
 - Use web-first assertions (`await expect(locator).toBeVisible()`), never
   fixed waits.

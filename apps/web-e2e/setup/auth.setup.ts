@@ -22,8 +22,8 @@ setup('sign in as sysadmin', async ({ request }) => {
 });
 
 /**
- * Creates this run's users (see `World`) in the seeded "Test Club" (TESTCL)
- * and "Strömstad Sensu Dojo" (SENSU), and turns on the feature flags the
+ * Creates this run's two clubs under the seeded "Test National Federation"
+ * (TESTNF) and its users (see `World`), and turns on the feature flags the
  * tests exercise. Each user's signed-in state is saved for `test.use`. The
  * users are new on every run, so runs against the same database don't
  * collide. All users are created here, before any test publishes a legal
@@ -37,12 +37,11 @@ setup('create the test club and its members', async () => {
     }
 
     const runId = unique();
-    const club = await api.organisationByShortCode('TESTCL');
-    if (!club.parentId) throw new Error('TESTCL has no parent federation');
-    const federation = await api.organisationById(club.parentId);
+    const federation = await api.organisationByShortCode('TESTNF');
+    const club = await api.createClub(federation, `E2E${runId}`, `E2E Club ${runId}`);
+    const otherClub = await api.createClub(federation, `E2O${runId}`, `E2E Other club ${runId}`);
     const password = `e2e-${runId}-password`;
 
-    const otherClub = await api.organisationByShortCode('SENSU');
     const members = [
       { key: 'orgadmin', organisationId: club.id, role: 'orgadmin' },
       { key: 'instructor', organisationId: club.id, role: 'instructor' },
