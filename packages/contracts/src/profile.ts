@@ -1,4 +1,5 @@
 import { ISO_3166_ALPHA3_CODES } from './iso-3166-alpha3.js';
+import { VALIDATION_MESSAGES } from './validation-messages.js';
 import { z } from './zod-openapi.js';
 
 /**
@@ -9,7 +10,7 @@ import { z } from './zod-openapi.js';
 export const CountryCodeSchema = z
   .string()
   .refine((c) => (ISO_3166_ALPHA3_CODES as readonly string[]).includes(c), {
-    message: 'Unknown country code.',
+    message: VALIDATION_MESSAGES.countryUnknown,
   });
 
 /**
@@ -89,7 +90,7 @@ export const UpdateUserProfileSchema = z
       .nullable()
       .refine(
         (d) => d === null || JSON.stringify(d).length <= 50_000,
-        { message: 'aboutMe exceeds 50 KB.' },
+        { message: VALIDATION_MESSAGES.aboutMeTooLong },
       )
       .optional(),
     /** Must be a national federation; null clears it. */

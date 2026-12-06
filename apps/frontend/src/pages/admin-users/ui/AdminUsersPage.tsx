@@ -25,6 +25,7 @@ import {
 } from '@/shared/ui';
 import { UsersFilters } from '@/widgets/users-filters';
 import { UsersTable } from '@/widgets/users-table';
+import { errorMessage } from '@/shared/api';
 
 const INITIAL_QUERY: ListUsersQuery = { deactivated: 'false', page: 1, perPage: 25 };
 
@@ -82,9 +83,7 @@ export function AdminUsersPage(): React.ReactElement {
         </p>
       ) : isError ? (
         <p className="text-error">
-          {error instanceof Error
-            ? error.message
-            : t('common.unknownError', { defaultValue: 'Unknown error' })}
+          {errorMessage(t, error)}
         </p>
       ) : (
         <>

@@ -234,7 +234,7 @@ describe('ProfileService — updateOwn', () => {
       organisations.isNationalFederation.mockResolvedValueOnce(false);
       await expect(
         service.updateOwn(caller, { referenceFederationId: '22222222-2222-4222-8222-222222222222' }),
-      ).rejects.toMatchObject({ response: { error: { code: 'VALIDATION_FAILED' } } });
+      ).rejects.toMatchObject({ response: { error: { code: 'FEDERATION_REQUIRED' } } });
       expect(repo.upsert).not.toHaveBeenCalled();
     });
 

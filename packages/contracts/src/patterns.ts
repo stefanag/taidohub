@@ -4,6 +4,7 @@ import {
   ClassificationCategorySchema,
   RootCodeSchema,
 } from './classification-category.js';
+import { VALIDATION_MESSAGES } from './validation-messages.js';
 
 /** Allowed taxonomy roots a Pattern can link against. */
 export const PATTERN_ALLOWED_ROOTS = ['pattern_type', 'hokei_subtype'] as const;
@@ -65,7 +66,7 @@ export const CreatePatternSchema = z
   .object({
     classificationIds: z
       .array(z.string().uuid())
-      .min(1, 'at least one classification required'),
+      .min(1, VALIDATION_MESSAGES.classificationRequired),
     organisationId: z.string().uuid().nullable().optional(),
     officialBodyOrgId: z.string().uuid().nullable().optional(),
     isActive: z.boolean().default(true),

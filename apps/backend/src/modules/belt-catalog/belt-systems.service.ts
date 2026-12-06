@@ -112,6 +112,7 @@ export class BeltSystemsService extends LookupTableService<
         error: {
           code: 'SYSTEM_IN_USE',
           message: `Cannot delete: ${inUse} rank(s) still reference this system.`,
+          params: { ranks: inUse },
         },
       });
     }

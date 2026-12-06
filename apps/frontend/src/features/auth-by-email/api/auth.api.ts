@@ -4,7 +4,7 @@ import { createAuthClient } from 'better-auth/react';
 import { SignInProvidersSchema, type Session, type SignInProviders, type SignInWithEmailInput } from '@repo/contracts/auth';
 import { AccountRoutes } from '@repo/contracts/routes';
 
-import { httpClient } from '@/shared/api';
+import { AuthApiError, httpClient } from '@/shared/api';
 
 import { env } from '@/shared/lib/env';
 
@@ -49,7 +49,7 @@ export async function signInWithEmail(input: SignInWithEmailInput): Promise<stri
   });
   if (result.error) {
     if (result.error.code === 'EMAIL_NOT_VERIFIED') throw new EmailNotVerifiedError();
-    throw new Error(result.error.message ?? 'Sign in failed.');
+    throw new AuthApiError(result.error);
   }
   return redirectTarget(result.data);
 }
@@ -81,10 +81,10 @@ export async function respondToOAuthConsent(accept: boolean): Promise<string> {
   });
   if (result.error) {
     if (result.error.status === 403) throw new OAuthConsentNotAllowedError();
-    throw new Error(result.error.message ?? 'Consent failed.');
+    throw new AuthApiError(result.error);
   }
   const url = redirectTarget(result.data);
-  if (!url) throw new Error('Consent failed.');
+  if (!url) throw new AuthApiError({});
   return url;
 }
 
@@ -104,7 +104,7 @@ export async function signInWithGoogle(errorPath = '/login'): Promise<void> {
     callbackURL: `${origin}/dashboard`,
     errorCallbackURL: `${origin}${errorPath}`,
   });
-  if (result.error) throw new Error(result.error.message ?? 'Google sign-in failed.');
+  if (result.error) throw new AuthApiError(result.error);
 }
 
 /**
@@ -122,7 +122,7 @@ export async function registerWithGoogle(intent: string): Promise<void> {
     newUserCallbackURL: `${origin}/dashboard`,
     errorCallbackURL: `${origin}/register`,
   });
-  if (result.error) throw new Error(result.error.message ?? 'Google sign-up failed.');
+  if (result.error) throw new AuthApiError(result.error);
 }
 
 /** One way to sign in to the account: `credential` (password) or `google`. */
@@ -134,7 +134,7 @@ export interface SignInAccount {
 /** The signed-in user's ways to sign in. */
 export async function listSignInAccounts(): Promise<SignInAccount[]> {
   const result = await authClient.listAccounts();
-  if (result.error) throw new Error(result.error.message ?? 'Could not list sign-in methods.');
+  if (result.error) throw new AuthApiError(result.error);
   return (result.data ?? []).map((a) => ({ id: a.id, providerId: a.providerId }));
 }
 
@@ -153,7 +153,7 @@ export async function linkGoogle(): Promise<void> {
     callbackURL: `${origin}${PROFILE_PATH}?linked=google`,
     errorCallbackURL: `${origin}${PROFILE_PATH}`,
   });
-  if (result.error) throw new Error(result.error.message ?? 'Could not connect Google.');
+  if (result.error) throw new AuthApiError(result.error);
 }
 
 /** The session is too old for a sensitive change; sign in again first. */
@@ -169,7 +169,7 @@ export async function unlinkSignInAccount(accountId: string): Promise<void> {
   const result = await authClient.unlinkAccount({ accountId });
   if (result.error) {
     if (result.error.code === 'SESSION_NOT_FRESH') throw new SessionNotFreshError();
-    throw new Error(result.error.message ?? 'Could not remove the sign-in method.');
+    throw new AuthApiError(result.error);
   }
 }
 
@@ -185,7 +185,7 @@ export async function resendVerificationEmail(email: string): Promise<void> {
     email,
     callbackURL: `${window.location.origin}${VERIFY_EMAIL_PATH}`,
   });
-  if (result.error) throw new Error(result.error.message ?? 'Could not send the link.');
+  if (result.error) throw new AuthApiError(result.error);
 }
 
 export async function signOut(): Promise<void> {
@@ -209,7 +209,7 @@ export async function requestPasswordReset(email: string): Promise<void> {
     redirectTo: `${window.location.origin}${RESET_PASSWORD_PATH}`,
   });
   if (result.error) {
-    throw new Error(result.error.message ?? 'Could not request a password reset.');
+    throw new AuthApiError(result.error);
   }
 }
 
@@ -226,6 +226,6 @@ export async function resetPassword(token: string, newPassword: string): Promise
   const result = await authClient.resetPassword({ token, newPassword });
   if (result.error) {
     if (result.error.code === 'INVALID_TOKEN') throw new InvalidResetTokenError();
-    throw new Error(result.error.message ?? 'Could not reset the password.');
+    throw new AuthApiError(result.error);
   }
 }

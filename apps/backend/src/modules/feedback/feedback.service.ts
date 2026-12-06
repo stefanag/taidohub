@@ -288,14 +288,14 @@ export class FeedbackService {
   ): void {
     if (comment.authorId !== actor.id) {
       throw new ForbiddenException({
-        error: { code: 'FORBIDDEN', message: 'Only the author can edit or delete.' },
+        error: { code: 'NOT_AUTHOR', message: 'Only the author can edit or delete.' },
       });
     }
     const ageMs = Date.now() - comment.createdAt.getTime();
     if (ageMs > EDIT_WINDOW_MS) {
       throw new ForbiddenException({
         error: {
-          code: 'FORBIDDEN',
+          code: 'COMMENT_LOCKED',
           message: 'Comments are read-only after 24 hours.',
         },
       });

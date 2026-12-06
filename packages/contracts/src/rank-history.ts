@@ -1,4 +1,5 @@
 import { GradingAgeBasisSchema } from './grading-age.js';
+import { VALIDATION_MESSAGES } from './validation-messages.js';
 import { z } from './zod-openapi.js';
 
 const UUID_EXAMPLE = '7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5';
@@ -6,7 +7,7 @@ const ISO_DATETIME_EXAMPLE = '2026-05-24T08:00:00.000Z';
 
 export const DateStringSchema = z
   .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/, 'Date must be in YYYY-MM-DD form.')
+  .regex(/^\d{4}-\d{2}-\d{2}$/, VALIDATION_MESSAGES.dateFormat)
   .refine((s) => !Number.isNaN(Date.parse(s)), 'Date is not a real calendar date.');
 
 export const RankHistoryResultSchema = z.enum(['pass', 'fail']).meta({

@@ -101,7 +101,11 @@ function readCode(err: Error): string | undefined {
  * Global exception filter. Every error leaving a controller is normalised to
  * the contracts-defined error envelope:
  *
- *   { error: { code, message, details? } }
+ *   { error: { code, message, params?, details? } }
+ *
+ * Clients translate `code` (with `params`) for users; `message` is English
+ * for logs and API users. A thrower that needs a specific code passes the
+ * envelope itself; otherwise the code comes from the HTTP status.
  *
  * For 5xx errors the server-side log includes the full `cause` chain
  * (see {@link formatCauseChain}) so a wrapped DrizzleQueryError's

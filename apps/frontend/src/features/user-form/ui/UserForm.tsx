@@ -29,7 +29,7 @@ import { listShogoTitlesQueryOptions, type ShogoTitle } from '@/entities/shogo-t
 import { GradingTimeline } from '@/features/grading-timeline';
 import { RankHistoryFormDialog } from '@/features/rank-history-form';
 import { ImpersonateActionButton } from '@/features/user-impersonation';
-import { HttpError } from '@/shared/api';
+import { HttpError, errorMessage } from '@/shared/api';
 import { FeatureFlag, useFeatureFlag } from '@/shared/lib/feature-flags';
 import { Button, FormField, FormMessage, Input, Label, QuillViewer, isEmpty, type Delta } from '@/shared/ui';
 import {
@@ -136,12 +136,10 @@ export function UserForm({
               defaultValue: 'That user no longer exists.',
             });
           default:
-            return err.message;
+            return errorMessage(t, err);
         }
       }
-      return err instanceof Error
-        ? err.message
-        : t('common.unknownError', { defaultValue: 'Unknown error' });
+      return errorMessage(t, err);
     },
     [t],
   );
@@ -482,9 +480,7 @@ export function UserForm({
           <p className="text-on-surface-variant">{t('common.loading')}</p>
         ) : profileQuery.isError ? (
           <p role="alert" className="text-sm text-destructive">
-            {profileQuery.error instanceof Error
-              ? profileQuery.error.message
-              : t('common.unknownError', { defaultValue: 'Unknown error' })}
+            {errorMessage(t, profileQuery.error)}
           </p>
         ) : profileIsEmpty ? (
           <p className="text-on-surface-variant">{t('profile.empty')}</p>
@@ -552,9 +548,7 @@ export function UserForm({
           <p className="text-on-surface-variant">{t('common.loading')}</p>
         ) : historyQuery.isError ? (
           <p role="alert" className="text-sm text-destructive">
-            {historyQuery.error instanceof Error
-              ? historyQuery.error.message
-              : t('common.unknownError')}
+            {errorMessage(t, historyQuery.error)}
           </p>
         ) : (
           <GradingTimeline

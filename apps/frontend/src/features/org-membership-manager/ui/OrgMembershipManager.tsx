@@ -12,7 +12,7 @@ import {
   type MembershipRole,
   type OrganisationMembership,
 } from '@/entities/membership';
-import { HttpError } from '@/shared/api';
+import { HttpError, errorMessage } from '@/shared/api';
 import { AbilityContext } from '@/shared/lib/casl';
 import { Button } from '@/shared/ui';
 
@@ -96,7 +96,7 @@ export function OrgMembershipManager({
         setLastOrgadminConfirm({ membershipId });
         return;
       }
-      setActionError(err instanceof Error ? err.message : String(err));
+      setActionError(errorMessage(t, err));
     }
   };
 

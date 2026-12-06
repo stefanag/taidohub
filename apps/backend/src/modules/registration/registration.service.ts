@@ -134,6 +134,7 @@ export class RegistrationService implements OnModuleInit, SocialSignUpHandler {
         error: {
           code: 'TOO_YOUNG',
           message: `You must be at least ${SELF_REGISTRATION_MIN_AGE} to register yourself. Ask your club to invite you.`,
+          params: { minAge: SELF_REGISTRATION_MIN_AGE },
         },
       });
     }

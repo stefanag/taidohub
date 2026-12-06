@@ -2,7 +2,7 @@ import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useAddUser, useInviteUser, type AddUserResponse, type Role, type User } from '@/entities/user';
-import { HttpError } from '@/shared/api';
+import { HttpError, errorMessage } from '@/shared/api';
 import {
   Button,
   Dialog,
@@ -68,12 +68,10 @@ export function InviteUserDialog({
                 'A deactivated user already has this email. Reactivate them instead.',
             });
           default:
-            return err.message;
+            return errorMessage(t, err);
         }
       }
-      return err instanceof Error
-        ? err.message
-        : t('common.unknownError', { defaultValue: 'Unknown error' });
+      return errorMessage(t, err);
     },
     [t],
   );

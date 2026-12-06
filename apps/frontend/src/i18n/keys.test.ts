@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 
+import { ERROR_CODE_LIST } from '@repo/contracts/errors';
 import { describe, expect, it } from 'vitest';
 
 import en from './locales/en.json';
@@ -81,5 +82,11 @@ describe('translation keys', () => {
       )
       .sort();
     expect(gaps).toEqual([]);
+  });
+
+  it('every API error code has a text (errors.api.<CODE>)', () => {
+    // The error helper (shared/api/errorMessage.ts) builds these keys at run time.
+    const missing = ERROR_CODE_LIST.filter((code) => !exists('en', `errors.api.${code}`));
+    expect(missing).toEqual([]);
   });
 });

@@ -132,8 +132,12 @@ pnpm format                              # prettier --write
 - **Auth**: better-auth mounted at `/api/auth/*` via `app.use(...)`, decorated `@Public()`. HTTP-only
   session cookie; the frontend has no Supabase client, anon key, or service key — the cookie is the
   only credential that reaches the browser.
-- **Error envelope**: every error response is `{ error: { code, message, details? } }`, built by
-  `AllExceptionsFilter`, shaped once as `ErrorEnvelopeDto` in `@repo/contracts/errors`.
+- **Error envelope**: every error response is `{ error: { code, message, params?, details? } }`, built
+  by `AllExceptionsFilter`, shaped once as `ErrorEnvelopeDto` in `@repo/contracts/errors`. The web app
+  never shows `message` (English): it translates `code` with `params` via `errorMessage()` in
+  `shared/api`. A new code goes in `ErrorCodes` (a backend test fails otherwise) and gets
+  `errors.api.<CODE>` in all three locale files (a frontend test fails otherwise). A schema's own
+  validation message goes in `VALIDATION_MESSAGES` with a `validation.<key>` translation.
 - **Requirement resolution**: a student's applicable requirement set resolves down their
   organisation's ancestor chain (`OrganisationsRepository.getAncestorIds()`, a recursive CTE); `setId
   = null` means a global (federation-wide) row. See the `taido-domain` skill before touching this.

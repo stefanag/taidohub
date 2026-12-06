@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import type { MembershipRole } from '@/entities/membership';
 
 import { listUsersQueryOptions } from '@/entities/user';
+import { errorMessage } from '@/shared/api';
 import {
   Button,
   Dialog,
@@ -91,7 +92,7 @@ export function OrgMembershipEditor({
     try {
       await onConfirm(userId, effectiveRole);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed');
+      setError(errorMessage(t, err));
     }
   };
 

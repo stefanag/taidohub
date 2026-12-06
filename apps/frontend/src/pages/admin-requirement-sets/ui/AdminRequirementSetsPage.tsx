@@ -19,7 +19,7 @@ import {
   useUpdateRequirementSetMutation,
 } from '@/entities/requirement-set';
 import { useSession } from '@/features/auth-by-email';
-import { HttpError } from '@/shared/api';
+import { HttpError, errorMessage } from '@/shared/api';
 import { AbilityContext } from '@/shared/lib/casl';
 import {
   Badge,
@@ -136,7 +136,7 @@ export function AdminRequirementSetsPage(): React.ReactElement {
       setCreateOpen(false);
     } catch (err) {
       setCreateError(
-        err instanceof HttpError ? err.message : t('common.unknownError'),
+        errorMessage(t, err),
       );
     }
   });
@@ -323,7 +323,7 @@ export function AdminRequirementSetsPage(): React.ReactElement {
                   setMode({ kind: 'idle' });
                 } catch (err) {
                   setEditError(
-                    err instanceof HttpError ? err.message : t('common.unknownError'),
+                    errorMessage(t, err),
                   );
                 }
               }}

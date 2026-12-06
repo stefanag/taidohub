@@ -95,9 +95,9 @@ export class LabelsService {
     const organisationId = this.resolveOwningOrg(user, input.global ?? false, activeOrganisationId);
     if (input.parentId) {
       const parent = await this.repo.findCategoryById(input.parentId);
-      if (!parent) throw new BadRequestException('Parent category does not exist.');
+      if (!parent) throw new BadRequestException({ error: { code: 'PARENT_CATEGORY_NOT_FOUND', message: 'Parent category does not exist.' } });
       if (parent.parentId !== null) {
-        throw new BadRequestException('Categories may not nest deeper than one level.');
+        throw new BadRequestException({ error: { code: 'CATEGORY_TOO_DEEP', message: 'Categories may not nest deeper than one level.' } });
       }
       // Parent must be visible to the caller — either a sysadmin-owned global
       // or scoped to one of the caller's organisations.
@@ -270,10 +270,10 @@ export class LabelsService {
   ) {
     if (user.role === 'sysadmin') return;
     if (row.organisationId === null) {
-      throw new ForbiddenException('Sysadmin-owned labels are read-only.');
+      throw new ForbiddenException({ error: { code: 'LABEL_READ_ONLY', message: 'Sysadmin-owned labels are read-only.' } });
     }
     if (row.createdByUserId !== user.id) {
-      throw new ForbiddenException('You can only modify labels you authored.');
+      throw new ForbiddenException({ error: { code: 'NOT_LABEL_AUTHOR', message: 'You can only modify labels you authored.' } });
     }
     const userOrgs = new Set(user.memberships.map((m) => m.organisationId));
     if (!userOrgs.has(row.organisationId)) {

@@ -15,7 +15,7 @@ import {
   type LegalLocale,
   type PublishedLegalDocument,
 } from '@/entities/legal-document';
-import { HttpError } from '@/shared/api';
+import { errorMessage, HttpError } from '@/shared/api';
 import { Button, FormField, FormMessage, Input, Label } from '@/shared/ui';
 
 function currentLocale(language: string): LegalLocale {
@@ -100,7 +100,7 @@ export function RegisterForm({ onRegisterWithGoogle }: RegisterFormProps = {}): 
         ? t('register.rateLimited')
         : code === 'LEGAL_ACKNOWLEDGEMENT_REQUIRED'
           ? t('register.textsChanged')
-          : t('register.failed');
+          : errorMessage(t, err, 'register.failed');
   };
 
   const onGoogle = async (): Promise<void> => {

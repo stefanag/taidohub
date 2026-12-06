@@ -12,7 +12,7 @@ import {
   listOrganisationsQueryOptions,
 } from '@/entities/organisation';
 import { useUpdateMyProfile } from '@/entities/profile';
-import { HttpError } from '@/shared/api';
+import { HttpError, errorMessage } from '@/shared/api';
 import {
   Button,
   DatePicker,
@@ -105,9 +105,7 @@ export function ProfileForm({ profile, onSaved }: ProfileFormProps): React.React
     onError: (err) => {
       setSaved(false);
       setSubmitError(
-        err instanceof HttpError
-          ? err.message
-          : t('common.unknownError', { defaultValue: 'Unknown error' }),
+        errorMessage(t, err),
       );
     },
   });

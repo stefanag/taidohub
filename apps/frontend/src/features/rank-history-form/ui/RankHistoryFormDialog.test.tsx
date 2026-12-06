@@ -274,6 +274,7 @@ describe('<RankHistoryFormDialog>', () => {
     await user.clear(notes);
     await user.type(notes, 'fixed');
     await user.click(screen.getByRole('button', { name: /^save$/i }));
-    expect(await screen.findByText(/boom/i)).toBeInTheDocument();
+    // A plain Error never shows its (English) message; the generic text does.
+    expect(await screen.findByText('Something went wrong. Try again.')).toBeInTheDocument();
   });
 });

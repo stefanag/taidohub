@@ -16,7 +16,7 @@ import {
   type GradingHistoryRow,
 } from '@/entities/rank-history';
 import { listShogoTitlesQueryOptions } from '@/entities/shogo-title';
-import { HttpError } from '@/shared/api';
+import { HttpError, errorMessage } from '@/shared/api';
 import { rankLabel, type Lang } from '@/shared/lib/rank-label';
 import {
   Button,
@@ -149,14 +149,14 @@ export function RankHistoryFormDialog({
       setSubmitError(undefined);
       onOpenChange(false);
     },
-    onError: (err) => setSubmitError(err instanceof Error ? err.message : String(err)),
+    onError: (err) => setSubmitError(errorMessage(t, err)),
   });
   const updateMutation = useUpdateRankHistory({
     onSuccess: () => {
       setSubmitError(undefined);
       onOpenChange(false);
     },
-    onError: (err) => setSubmitError(err instanceof Error ? err.message : String(err)),
+    onError: (err) => setSubmitError(errorMessage(t, err)),
   });
 
   // Sort ranks for the Select (global sortOrder ASC).
@@ -191,13 +191,7 @@ export function RankHistoryFormDialog({
         await updateMutation.mutateAsync({ id: entry.id, subjectUserId, input });
       }
     } catch (err) {
-      if (err instanceof HttpError) {
-        setSubmitError(err.payload.message || err.message);
-      } else if (err instanceof Error) {
-        setSubmitError(err.message);
-      } else {
-        setSubmitError(t('common.unknownError'));
-      }
+      setSubmitError(errorMessage(t, err));
     }
   });
 

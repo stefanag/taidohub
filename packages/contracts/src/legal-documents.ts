@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { VALIDATION_MESSAGES } from './validation-messages.js';
+
 /**
  * Terms of use and privacy notices owned by the platform, a federation or a
  * club. See docs/superpowers/plans/2026-11-26-legal-documents.md.
@@ -40,7 +42,7 @@ export type LegalVersionStatus = z.infer<typeof LegalVersionStatusSchema>;
 /** Quill Delta, the same format as the profile's "About me". */
 export const LegalBodySchema = z
   .object({ ops: z.array(z.unknown()) })
-  .refine((v) => JSON.stringify(v).length <= 200_000, { message: 'The text exceeds 200 KB.' })
+  .refine((v) => JSON.stringify(v).length <= 200_000, { message: VALIDATION_MESSAGES.legalTextTooLong })
   .meta({ id: 'LegalBody', description: 'A Quill Delta.' });
 
 // ── Admin shapes ─────────────────────────────────────────────────────────

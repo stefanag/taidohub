@@ -24,6 +24,7 @@ import {
   SheetTitle,
 } from '@/shared/ui/sheet.js';
 import { OrganisationTree } from '@/widgets/organisation-tree';
+import { errorMessage } from '@/shared/api';
 
 /**
  * Admin organisations list page. Tree-based (vs flat list) because the
@@ -141,9 +142,7 @@ export function AdminOrganisationsListPage(): React.ReactElement {
         </p>
       ) : isError ? (
         <p className="text-error">
-          {error instanceof Error
-            ? error.message
-            : t('common.unknownError', { defaultValue: 'Unknown error' })}
+          {errorMessage(t, error)}
         </p>
       ) : (
         <OrganisationTree

@@ -19,7 +19,7 @@ import {
 } from '@/entities/belt-rank';
 import { listBeltSystemsQueryOptions } from '@/entities/belt-system';
 import { listOrganisationsQueryOptions } from '@/entities/organisation';
-import { HttpError } from '@/shared/api';
+import { HttpError, errorMessage } from '@/shared/api';
 import { getBeltVisuals } from '@/shared/lib/belt-visuals';
 import { rankLabel } from '@/shared/lib/rank-label';
 import { Button, FormField, FormMessage, Input, Label } from '@/shared/ui';
@@ -125,9 +125,7 @@ export function BeltRankForm({
       onSaved?.();
     } catch (err) {
       setSubmitError(
-        err instanceof HttpError
-          ? err.message
-          : t('common.unknownError', { defaultValue: 'Unknown error' }),
+        errorMessage(t, err),
       );
     }
   });

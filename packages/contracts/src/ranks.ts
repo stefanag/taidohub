@@ -1,4 +1,5 @@
 import { GradingRequirementsSchema } from './grading-requirements.js';
+import { VALIDATION_MESSAGES } from './validation-messages.js';
 import { z } from './zod-openapi.js';
 
 const ISO_DATETIME_EXAMPLE = '2026-05-24T08:00:00.000Z';
@@ -57,7 +58,7 @@ export const CreateBeltRankSchema = z
     nameEn: z.string().max(100).default(''),
     nameSv: z.string().max(100).default(''),
     nameFi: z.string().max(100).default(''),
-    beltColor: z.string().regex(HEX_COLOR_REGEX, 'Must be a six-digit hex colour, e.g. #FFD700.'),
+    beltColor: z.string().regex(HEX_COLOR_REGEX, VALIDATION_MESSAGES.hexColour),
     visuals: BeltVisualsSchema.default({ gradient: 'white' }),
     imageUrl: z.string().url().nullable().optional(),
     descriptionEn: z.string().nullable().default(null),
@@ -66,7 +67,7 @@ export const CreateBeltRankSchema = z
     publiclyVisible: z.boolean().default(false),
     slug: z
       .string()
-      .regex(SLUG_REGEX, 'Slug must be lowercase letters, digits, and hyphens only.')
+      .regex(SLUG_REGEX, VALIDATION_MESSAGES.slugFormat)
       .nullable()
       .optional(),
     minAge: z.number().int().min(0).nullable().optional(),
@@ -93,7 +94,7 @@ export const UpdateBeltRankSchema = z
     nameFi: z.string().max(100).optional(),
     beltColor: z
       .string()
-      .regex(HEX_COLOR_REGEX, 'Must be a six-digit hex colour, e.g. #FFD700.')
+      .regex(HEX_COLOR_REGEX, VALIDATION_MESSAGES.hexColour)
       .optional(),
     visuals: BeltVisualsSchema.optional(),
     imageUrl: z.string().url().nullable().optional(),
@@ -103,7 +104,7 @@ export const UpdateBeltRankSchema = z
     publiclyVisible: z.boolean().optional(),
     slug: z
       .string()
-      .regex(SLUG_REGEX, 'Slug must be lowercase letters, digits, and hyphens only.')
+      .regex(SLUG_REGEX, VALIDATION_MESSAGES.slugFormat)
       .nullable()
       .optional(),
     minAge: z.number().int().min(0).nullable().optional(),

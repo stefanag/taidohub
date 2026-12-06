@@ -82,6 +82,7 @@ export async function validateCategoryLinks(
       error: {
         code: 'MISSING_REQUIRED_CATEGORY',
         message: `At least one '${required}' classification is required.`,
+        params: { category: required },
         details: { requiredRoot: required },
       },
     });
