@@ -74,7 +74,7 @@ describe('<UserDeleteDialog>', () => {
     const { user, onOpenChange } = renderDialog({ onConfirm });
     await user.type(screen.getByLabelText(/type the email/i), TARGET.email);
     await user.click(screen.getByRole('button', { name: /delete user/i }));
-    await screen.findByText(/delete failed/i);
+    await screen.findByText('Something went wrong. Try again.');
     expect(onOpenChange).not.toHaveBeenCalledWith(false);
   });
 });

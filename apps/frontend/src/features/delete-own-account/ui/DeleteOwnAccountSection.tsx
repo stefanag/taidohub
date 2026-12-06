@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { deleteOwnAccount } from '../api/delete-own-account.api.js';
 
-import { HttpError } from '@/shared/api';
+import { errorMessage, HttpError } from '@/shared/api';
 import {
   Button,
   Dialog,
@@ -42,7 +42,7 @@ export function DeleteOwnAccountSection(): React.ReactElement {
           ? t('deleteAccount.wrongPassword')
           : code === 'ACCOUNT_IN_USE' || code === 'LAST_SYSADMIN'
             ? t('deleteAccount.inUse')
-            : t('common.unknownError'),
+            : errorMessage(t, err),
       );
       setSubmitting(false);
     }

@@ -8229,7 +8229,20 @@
                   },
                   "message": {
                     "type": "string",
-                    "description": "Human-readable error message safe to surface to end users."
+                    "description": "English description for logs and API users. Clients show a text of their own for `code`, in the user's language, not this."
+                  },
+                  "params": {
+                    "description": "Values a client needs to word the error, e.g. `{ level: 3 }` for `LEVEL_TAKEN`.",
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "type": [
+                        "string",
+                        "number"
+                      ]
+                    }
                   },
                   "details": {
                     "description": "Optional structured context — e.g. per-field validation errors."

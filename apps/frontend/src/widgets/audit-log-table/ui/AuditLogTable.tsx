@@ -9,6 +9,7 @@ import {
   type AuditLogEntry,
   type ListAuditLogQuery,
 } from '@/entities/audit-log';
+import { errorMessage } from '@/shared/api';
 
 export interface AuditLogTableProps {
   query: ListAuditLogQuery;
@@ -66,9 +67,7 @@ export function AuditLogTable({ query }: AuditLogTableProps): React.ReactElement
   if (isError) {
     return (
       <p className="text-error">
-        {error instanceof Error
-          ? error.message
-          : t('common.unknownError', { defaultValue: 'unknown error' })}
+        {errorMessage(t, error)}
       </p>
     );
   }

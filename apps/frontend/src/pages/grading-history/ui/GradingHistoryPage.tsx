@@ -18,6 +18,7 @@ import { RankHistoryFormDialog } from '@/features/rank-history-form';
 import { FeatureFlag, useFeatureFlag } from '@/shared/lib/feature-flags';
 import { Button } from '@/shared/ui';
 import { ClubCard } from '@/widgets/club-card';
+import { errorMessage } from '@/shared/api';
 
 
 /**
@@ -99,9 +100,7 @@ export function GradingHistoryPage(): React.ReactElement {
             <p className="text-on-surface-variant">{t('common.loading')}</p>
           ) : historyQuery.isError ? (
             <p role="alert" className="text-sm text-destructive">
-              {historyQuery.error instanceof Error
-                ? historyQuery.error.message
-                : t('common.unknownError')}
+              {errorMessage(t, historyQuery.error)}
             </p>
           ) : (
             <GradingTimeline

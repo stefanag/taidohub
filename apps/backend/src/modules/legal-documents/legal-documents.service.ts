@@ -139,7 +139,7 @@ export class LegalDocumentsService {
     ) {
       throw new BadRequestException({
         error: {
-          code: ErrorCodes.VALIDATION_FAILED,
+          code: ErrorCodes.COOKIES_PLATFORM_ONLY,
           message: 'The cookie policy is a single platform text for everyone.',
         },
       });
@@ -147,7 +147,7 @@ export class LegalDocumentsService {
     if (input.organisationId !== null && input.audience !== 'members') {
       throw new BadRequestException({
         error: {
-          code: ErrorCodes.VALIDATION_FAILED,
+          code: ErrorCodes.ORGANISATION_MEMBERS_ONLY,
           message: 'Organisations can only publish texts for their members.',
         },
       });

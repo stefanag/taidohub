@@ -1,4 +1,6 @@
+import { VALIDATION_MESSAGES } from '@repo/contracts/errors';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import type { ZodTypeAny } from 'zod';
 
@@ -67,9 +69,17 @@ export interface FormMessageProps extends React.HTMLAttributes<HTMLParagraphElem
   message?: string | undefined;
 }
 
+/** Contract validation messages (English) → their key under `validation.` in the locale files. */
+const VALIDATION_KEYS = new Map<string, string>(
+  Object.entries(VALIDATION_MESSAGES).map(([key, text]) => [text, key]),
+);
+
 export const FormMessage = React.forwardRef<HTMLParagraphElement, FormMessageProps>(
   ({ className, message, children, ...props }, ref) => {
-    const body = message ?? children;
+    const { t } = useTranslation();
+    // A schema's own message arrives in English; show the user's language instead.
+    const key = message ? VALIDATION_KEYS.get(message) : undefined;
+    const body = (key ? t(`validation.${key}`) : message) ?? children;
     if (!body) return null;
     return (
       <p

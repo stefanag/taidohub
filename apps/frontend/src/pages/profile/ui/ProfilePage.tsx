@@ -12,6 +12,7 @@ import { ExportOwnDataSection } from '@/features/export-own-data';
 import { ProfileForm } from '@/features/profile-form';
 import { TrendSparkline } from '@/features/trend-sparkline';
 import { rankLabel } from '@/shared/lib/rank-label';
+import { errorMessage } from '@/shared/api';
 import {
   Card,
   CardContent,
@@ -86,9 +87,7 @@ export function ProfilePage(): React.ReactElement {
             <p className="text-on-surface-variant">{t('common.loading')}</p>
           ) : profileQuery.isError ? (
             <p role="alert" className="text-sm text-destructive">
-              {profileQuery.error instanceof Error
-                ? profileQuery.error.message
-                : t('common.unknownError')}
+              {errorMessage(t, profileQuery.error)}
             </p>
           ) : (
             <ProfileForm

@@ -12,8 +12,10 @@ import i18n from './index.js';
  * Note (Zod 4 adaptation): the error map signature is `(issue) => ...`
  * (no `ctx` argument), and the `invalid_string` code from Zod 3 has been
  * replaced with `invalid_format` (using `issue.format` instead of
- * `issue.validation`). For codes we don't translate, returning `undefined`
- * makes Zod fall back to its default English messages.
+ * `issue.validation`). Codes without a text of their own get the generic
+ * `zod.fallback`, never Zod's English default. A schema's own message
+ * (`VALIDATION_MESSAGES` in the contracts) takes precedence over this map;
+ * `FormMessage` translates those when it shows them.
  */
 export const i18nZodErrorMap: z.ZodErrorMap = (issue) => {
   switch (issue.code) {
@@ -29,6 +31,6 @@ export const i18nZodErrorMap: z.ZodErrorMap = (issue) => {
       }
       return { message: i18n.t('zod.invalidString') };
     default:
-      return undefined;
+      return { message: i18n.t('zod.fallback') };
   }
 };

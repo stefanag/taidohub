@@ -1,6 +1,7 @@
 import { GradingAgeBasisSchema } from './grading-age.js';
 import { isIsoAlpha3 } from './iso-3166-alpha3.js';
 import { LabelFilterSchema } from './labels.js';
+import { VALIDATION_MESSAGES } from './validation-messages.js';
 import { z } from './zod-openapi.js';
 
 const UUID_EXAMPLE = '7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5';
@@ -14,8 +15,8 @@ export type OrganisationType = z.infer<typeof OrganisationTypeSchema>;
 
 const CountrySchema = z
   .string()
-  .regex(/^[A-Z]{3}$/, 'Country must be ISO 3166-1 alpha-3.')
-  .refine(isIsoAlpha3, { message: 'Unknown country code.' });
+  .regex(/^[A-Z]{3}$/, VALIDATION_MESSAGES.countryFormat)
+  .refine(isIsoAlpha3, { message: VALIDATION_MESSAGES.countryUnknown });
 
 const OptionalEmail = z.string().email().nullable().optional();
 
@@ -59,14 +60,14 @@ function enforceCountryByType(
     ctx.addIssue({
       code: 'custom',
       path: ['country'],
-      message: 'International federations must not have a country.',
+      message: VALIDATION_MESSAGES.countryNotAllowed,
     });
   }
   if (data.type !== 'international_federation' && data.country === null) {
     ctx.addIssue({
       code: 'custom',
       path: ['country'],
-      message: 'Country is required for national federations and clubs.',
+      message: VALIDATION_MESSAGES.countryRequired,
     });
   }
 }

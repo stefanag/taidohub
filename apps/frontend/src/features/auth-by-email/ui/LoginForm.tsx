@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import { EmailNotVerifiedError, resendVerificationEmail, signInWithEmail } from '../api/auth.api.js';
 
+import { errorMessage } from '@/shared/api';
 import {
   Button,
   FormField,
@@ -52,7 +53,7 @@ export function LoginForm({ onSuccess }: LoginFormProps): React.ReactElement {
         setUnverified(true);
         return;
       }
-      setSubmitError(err instanceof Error ? err.message : t('auth.login.failed'));
+      setSubmitError(errorMessage(t, err, 'auth.login.failed'));
     } finally {
       setSubmitting(false);
     }

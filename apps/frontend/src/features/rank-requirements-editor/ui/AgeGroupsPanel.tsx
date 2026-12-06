@@ -6,7 +6,7 @@ import {
   useRequirementsForSetQuery,
   useSetAgeGroupsMutation,
 } from '@/entities/rank-requirement';
-import { HttpError } from '@/shared/api';
+import { errorMessage, HttpError } from '@/shared/api';
 import { Button, Input, Label } from '@/shared/ui';
 
 export interface AgeGroupsPanelProps {
@@ -88,7 +88,8 @@ export function AgeGroupsPanel({
       if (selected && !result.ageGroups.some((g) => g.id === selected)) onSelect(null);
     } catch (err) {
       const code = err instanceof HttpError ? err.payload.code : undefined;
-      setError(t(SERVER_ERRORS[code ?? ''] ?? 'common.unknownError'));
+      const known = SERVER_ERRORS[code ?? ''];
+      setError(known ? t(known) : errorMessage(t, err));
     }
   };
 

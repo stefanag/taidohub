@@ -2,6 +2,7 @@ import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { User } from '@/entities/user';
+import { errorMessage } from '@/shared/api';
 
 import {
   Button,
@@ -57,9 +58,7 @@ export function UserDeleteDialog({
       onOpenChange(false);
     } catch (err) {
       setSubmitError(
-        err instanceof Error
-          ? err.message
-          : t('common.unknownError', { defaultValue: 'Unknown error' }),
+        errorMessage(t, err),
       );
     } finally {
       setSubmitting(false);

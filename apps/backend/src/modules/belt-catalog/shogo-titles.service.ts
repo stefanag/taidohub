@@ -115,6 +115,7 @@ export class ShogoTitlesService extends LookupTableService<
         error: {
           code: 'SHOGO_IN_USE',
           message: `Cannot delete: ${history} history row(s), ${profiles} user profile(s) still reference this shogo.`,
+          params: { history, profiles },
         },
       });
     }

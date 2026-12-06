@@ -22,7 +22,7 @@ import { GradingTimeline } from '@/features/grading-timeline';
 import { NextRankCard, useNextRank } from '@/features/next-rank-card';
 import { RankRequirementsDisplay } from '@/features/rank-requirements-display';
 import { StudentProgressEditorDialog } from '@/features/student-progress-editor-dialog';
-import { HttpError } from '@/shared/api';
+import { errorMessage, HttpError } from '@/shared/api';
 import { FeatureFlag } from '@/shared/lib/feature-flags';
 import { ProgressPill } from '@/shared/ui';
 
@@ -283,9 +283,7 @@ export function StudentDetailPage(): React.ReactElement {
           <p className="mt-2">{t('common.loading')}</p>
         ) : gradingHistoryQ.isError ? (
           <p role="alert" className="mt-2 text-sm text-destructive">
-            {gradingHistoryQ.error instanceof Error
-              ? gradingHistoryQ.error.message
-              : t('common.unknownError')}
+            {errorMessage(t, gradingHistoryQ.error)}
           </p>
         ) : (
           <div className="mt-4">

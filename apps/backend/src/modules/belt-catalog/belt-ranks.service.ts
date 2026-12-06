@@ -85,7 +85,7 @@ export class BeltRanksService extends LookupTableService<
     // check here so a misconfigured caller still gets a 400).
     if (input.publiclyVisible && (!input.slug || input.slug.length === 0)) {
       throw new BadRequestException({
-        error: { code: 'VALIDATION_ERROR', message: 'Slug is required when publicly visible.' },
+        error: { code: 'SLUG_REQUIRED', message: 'Slug is required when publicly visible.' },
       });
     }
     const orgId = input.organisationId ?? null;
@@ -95,6 +95,7 @@ export class BeltRanksService extends LookupTableService<
         error: {
           code: 'LEVEL_TAKEN',
           message: `Level ${input.level} is already used in this system.`,
+          params: { level: input.level },
         },
       });
     }
@@ -116,7 +117,7 @@ export class BeltRanksService extends LookupTableService<
     if ('nextRankId' in input && input.nextRankId === id) {
       throw new BadRequestException({
         error: {
-          code: 'VALIDATION_ERROR',
+          code: 'RANK_SELF_REFERENCE',
           message: 'A rank cannot point to itself as nextRankId.',
         },
       });
@@ -128,7 +129,7 @@ export class BeltRanksService extends LookupTableService<
     const effectiveSlug = 'slug' in input ? input.slug : existing.slug;
     if (effectivePublic && (!effectiveSlug || effectiveSlug.length === 0)) {
       throw new BadRequestException({
-        error: { code: 'VALIDATION_ERROR', message: 'Slug is required when publicly visible.' },
+        error: { code: 'SLUG_REQUIRED', message: 'Slug is required when publicly visible.' },
       });
     }
 
@@ -140,7 +141,11 @@ export class BeltRanksService extends LookupTableService<
       const collision = await this.repo.findBySystemAndLevel(orgId, sysId, lvl);
       if (collision && collision.id !== id) {
         throw new ConflictException({
-          error: { code: 'LEVEL_TAKEN', message: `Level ${lvl} is already used in this system.` },
+          error: {
+            code: 'LEVEL_TAKEN',
+            message: `Level ${lvl} is already used in this system.`,
+            params: { level: lvl },
+          },
         });
       }
     }
@@ -297,6 +302,7 @@ export class BeltRanksService extends LookupTableService<
         error: {
           code: 'RANK_IN_USE',
           message: `Cannot delete: ${history} history row(s), ${pointers} next-rank pointer(s), ${shogos} shogo title(s) still reference this rank.`,
+          params: { history, pointers, shogos },
         },
       });
     }

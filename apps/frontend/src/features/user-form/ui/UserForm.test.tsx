@@ -284,7 +284,7 @@ describe('<UserForm>', () => {
     const { user } = renderForm({ currentUserId: 'some-other-admin', onDeactivate });
     await user.click(screen.getByRole('button', { name: /^deactivate$/i }));
     const alert = await screen.findByRole('alert');
-    expect(alert).toHaveTextContent(/boom/i);
+    expect(alert).toHaveTextContent('Something went wrong. Try again.');
   });
 
   it('renders the fetched profile read-only in the Profile tab', async () => {

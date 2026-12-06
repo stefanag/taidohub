@@ -5,6 +5,7 @@ import { usePlatformStatsQuery, useRebuildStatsMutation } from '@/entities/stati
 import { RankBreakdown } from '@/features/rank-breakdown';
 import { StatTile } from '@/features/stat-tile';
 import { Button } from '@/shared/ui';
+import { errorMessage } from '@/shared/api';
 
 /**
  * Sysadmin-only platform statistics overview.
@@ -36,9 +37,7 @@ export function AdminStatisticsPage(): React.ReactElement {
         </p>
       ) : isError ? (
         <p className="mt-6 text-error">
-          {error instanceof Error
-            ? error.message
-            : t('common.unknownError', { defaultValue: 'Unknown error' })}
+          {errorMessage(t, error)}
         </p>
       ) : data ? (
         <>
@@ -92,9 +91,7 @@ export function AdminStatisticsPage(): React.ReactElement {
             ) : null}
             {rebuildMut.isError ? (
               <span className="text-sm text-error">
-                {rebuildMut.error instanceof Error
-                  ? rebuildMut.error.message
-                  : t('common.unknownError', { defaultValue: 'Unknown error' })}
+                {errorMessage(t, rebuildMut.error)}
               </span>
             ) : null}
           </div>

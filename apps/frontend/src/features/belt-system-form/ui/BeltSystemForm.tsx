@@ -10,7 +10,7 @@ import { useTranslation } from 'react-i18next';
 import type { z } from 'zod';
 
 import { useCreateBeltSystem, useUpdateBeltSystem } from '@/entities/belt-system';
-import { HttpError } from '@/shared/api';
+import { HttpError, errorMessage } from '@/shared/api';
 import { Button, FormField, FormMessage, Input, Label } from '@/shared/ui';
 
 /** Use the schema's input type so RHF sees optional/defaulted fields correctly. */
@@ -61,9 +61,7 @@ export function BeltSystemForm({
       onSaved?.();
     } catch (err) {
       setSubmitError(
-        err instanceof HttpError
-          ? err.message
-          : t('common.unknownError', { defaultValue: 'Unknown error' }),
+        errorMessage(t, err),
       );
     }
   });

@@ -12,7 +12,7 @@ import { useOrganisationStatsQuery, useOrganisationTrendsQuery } from '@/entitie
 import { RankBreakdown } from '@/features/rank-breakdown';
 import { StatTile } from '@/features/stat-tile';
 import { TrendSparkline } from '@/features/trend-sparkline';
-import { HttpError } from '@/shared/api';
+import { errorMessage, HttpError } from '@/shared/api';
 
 /**
  * Renders the ancestor chain (root -> ... -> immediate parent) for the
@@ -139,9 +139,7 @@ export function OrganisationStatisticsPage(): React.ReactElement {
         </p>
       ) : statsQuery.isError ? (
         <p role="alert" className="mt-6 text-sm text-destructive">
-          {statsQuery.error instanceof Error
-            ? statsQuery.error.message
-            : t('common.unknownError', { defaultValue: 'Unknown error' })}
+          {errorMessage(t, statsQuery.error)}
         </p>
       ) : statsQuery.data ? (
         <>

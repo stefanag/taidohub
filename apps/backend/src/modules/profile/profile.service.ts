@@ -89,7 +89,7 @@ export class ProfileService {
   async updateOwn(user: AuthenticatedUser, input: UpdateUserProfileInput): Promise<UserProfile> {
     if (input.referenceFederationId && !(await this.organisations.isNationalFederation(input.referenceFederationId))) {
       throw new BadRequestException({
-        error: { code: 'VALIDATION_FAILED', message: 'Choose a national federation.' },
+        error: { code: 'FEDERATION_REQUIRED', message: 'Choose a national federation.' },
       });
     }
     return this.db.transaction(async (tx) => {

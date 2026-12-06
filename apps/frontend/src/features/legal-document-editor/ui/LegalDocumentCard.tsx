@@ -15,7 +15,7 @@ import {
   type LegalDocumentVersion,
   type LegalLocale,
 } from '@/entities/legal-document';
-import { HttpError } from '@/shared/api';
+import { HttpError, errorMessage } from '@/shared/api';
 import {
   Badge,
   Button,
@@ -78,7 +78,7 @@ export function LegalDocumentCard({ document: doc }: LegalDocumentCardProps): Re
   );
   const draft = doc.draft;
   const fail = (err: unknown) =>
-    setError(err instanceof HttpError ? err.payload.message : t('common.unknownError'));
+    setError(errorMessage(t, err));
 
   const createDraft = useLegalDocumentMutation(() =>
     createLegalDocumentVersion(doc.id, {

@@ -1,9 +1,10 @@
 import { GradingAgeBasisSchema } from './grading-age.js';
+import { VALIDATION_MESSAGES } from './validation-messages.js';
 import { z } from './zod-openapi.js';
 
 const ISO_DATE_SCHEMA = z
   .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/, 'Date must be in YYYY-MM-DD form.')
+  .regex(/^\d{4}-\d{2}-\d{2}$/, VALIDATION_MESSAGES.dateFormat)
   .refine((s) => !Number.isNaN(Date.parse(s)), 'Date is not a real calendar date.');
 
 export const HokeiGroupInputSchema = z
@@ -51,9 +52,9 @@ export const AgeGroupInputSchema = z
     ageFrom: AgeBound,
     ageTo: AgeBound,
   })
-  .refine((g) => g.ageFrom !== null || g.ageTo !== null, { message: 'An age group needs at least one bound.' })
+  .refine((g) => g.ageFrom !== null || g.ageTo !== null, { message: VALIDATION_MESSAGES.ageGroupBound })
   .refine((g) => g.ageFrom === null || g.ageTo === null || g.ageFrom <= g.ageTo, {
-    message: 'ageFrom must not be above ageTo.',
+    message: VALIDATION_MESSAGES.ageGroupOrder,
   })
   .meta({ id: 'RequirementAgeGroupInput' });
 export type AgeGroupInput = z.infer<typeof AgeGroupInputSchema>;

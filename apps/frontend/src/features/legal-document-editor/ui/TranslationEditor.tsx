@@ -9,7 +9,7 @@ import {
   type LegalDocumentVersion,
   type LegalLocale,
 } from '@/entities/legal-document';
-import { HttpError } from '@/shared/api';
+import { HttpError, errorMessage } from '@/shared/api';
 import {
   Badge,
   Button,
@@ -49,7 +49,7 @@ export function TranslationEditor({ version, locale }: TranslationEditorProps): 
   const remove = useLegalDocumentMutation(() => deleteLegalTranslation(version.id, locale));
 
   const fail = (err: unknown) =>
-    setError(err instanceof HttpError ? err.payload.message : t('common.unknownError'));
+    setError(errorMessage(t, err));
 
   const onSave = () => {
     setError(undefined);

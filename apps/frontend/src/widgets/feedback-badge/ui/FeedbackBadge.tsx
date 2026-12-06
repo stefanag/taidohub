@@ -12,6 +12,7 @@ import { useSession } from '@/features/auth-by-email';
 import { FeedbackThread } from '@/features/feedback-thread';
 import { FeatureFlag } from '@/shared/lib/feature-flags';
 import { Button } from '@/shared/ui';
+import { errorMessage } from '@/shared/api';
 import {
   Sheet,
   SheetContent,
@@ -136,9 +137,7 @@ function FeedbackBadgeContent(): React.ReactElement {
                   </p>
                 ) : inboxQ.isError ? (
                   <p role="alert" className="text-sm text-destructive">
-                    {inboxQ.error instanceof Error
-                      ? inboxQ.error.message
-                      : t('common.unknownError')}
+                    {errorMessage(t, inboxQ.error)}
                   </p>
                 ) : items.length === 0 ? (
                   <div className="flex flex-col items-center gap-2 py-6 text-on-surface-variant">

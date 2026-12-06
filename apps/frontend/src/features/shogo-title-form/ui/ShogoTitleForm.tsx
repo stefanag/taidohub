@@ -13,7 +13,7 @@ import type { z } from 'zod';
 
 import { listBeltRanksQueryOptions } from '@/entities/belt-rank';
 import { useCreateShogoTitle, useUpdateShogoTitle } from '@/entities/shogo-title';
-import { HttpError } from '@/shared/api';
+import { HttpError, errorMessage } from '@/shared/api';
 import { rankLabel } from '@/shared/lib/rank-label';
 import { Button, FormField, FormMessage, Input, Label } from '@/shared/ui';
 import { BeltGraphic } from '@/shared/ui/belt-graphic';
@@ -78,9 +78,7 @@ export function ShogoTitleForm({
       onSaved?.();
     } catch (err) {
       setSubmitError(
-        err instanceof HttpError
-          ? err.message
-          : t('common.unknownError', { defaultValue: 'Unknown error' }),
+        errorMessage(t, err),
       );
     }
   });

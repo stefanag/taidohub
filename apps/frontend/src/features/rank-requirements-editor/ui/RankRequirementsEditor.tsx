@@ -18,7 +18,7 @@ import {
   useSetRequirementsMutation,
 } from '@/entities/rank-requirement';
 import { useTechniquesQuery } from '@/entities/technique';
-import { HttpError } from '@/shared/api';
+import { HttpError, errorMessage } from '@/shared/api';
 import { Button, FormMessage, Input, Label } from '@/shared/ui';
 
 export interface RankRequirementsEditorProps {
@@ -217,11 +217,7 @@ export function RankRequirementsEditor({
       setSavedAt(Date.now());
     } catch (err) {
       setSubmitError(
-        err instanceof HttpError
-          ? err.message
-          : err instanceof Error
-            ? err.message
-            : t('common.unknownError', { defaultValue: 'Unknown error' }),
+        errorMessage(t, err),
       );
     }
   });

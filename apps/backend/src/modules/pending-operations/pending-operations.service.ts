@@ -195,7 +195,11 @@ export class PendingOperationsService {
     if (row.status !== 'pending') {
       throw proposalError(
         new ConflictException({
-          error: { code: 'CONFLICT', message: `Operation ${id} is already ${row.status}.` },
+          error: {
+            code: 'OPERATION_NOT_PENDING',
+            message: `Operation ${id} is already ${row.status}.`,
+            params: { status: row.status },
+          },
         }),
       );
     }

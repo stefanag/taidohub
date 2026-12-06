@@ -38,6 +38,7 @@ import {
   TabsTrigger,
 } from '@/shared/ui/tabs.js';
 import { AuditLogTable } from '@/widgets/audit-log-table';
+import { errorMessage } from '@/shared/api';
 
 const ORG_TYPES = [
   'international_federation',
@@ -200,7 +201,7 @@ export function OrganisationForm({
     try {
       await onSubmit(result.data as CreateOrganisationInput | UpdateOrganisationInput);
     } catch (err) {
-      setSubmitError(err instanceof Error ? err.message : 'Submit failed');
+      setSubmitError(errorMessage(t, err));
     }
   };
 

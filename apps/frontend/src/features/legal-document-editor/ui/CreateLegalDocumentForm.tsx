@@ -7,7 +7,7 @@ import {
   type LegalDocument,
   type LegalOwner,
 } from '@/entities/legal-document';
-import { HttpError } from '@/shared/api';
+import { HttpError, errorMessage } from '@/shared/api';
 import { Button, FormField, FormMessage, Label } from '@/shared/ui';
 
 export interface CreateLegalDocumentFormProps {
@@ -85,7 +85,7 @@ export function CreateLegalDocumentForm({
         onClick={() =>
           create.mutate(selected, {
             onError: (err) =>
-              setError(err instanceof HttpError ? err.payload.message : t('common.unknownError')),
+              setError(errorMessage(t, err)),
           })
         }
         disabled={create.isPending}

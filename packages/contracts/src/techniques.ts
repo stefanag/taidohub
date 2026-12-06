@@ -4,6 +4,7 @@ import {
   ClassificationCategorySchema,
   RootCodeSchema,
 } from './classification-category.js';
+import { VALIDATION_MESSAGES } from './validation-messages.js';
 
 /** Allowed taxonomy roots a Technique can link against. */
 export const TECHNIQUE_ALLOWED_ROOTS = [
@@ -74,7 +75,7 @@ export const CreateTechniqueSchema = z
   .object({
     classificationIds: z
       .array(z.string().uuid())
-      .min(1, 'at least one classification required'),
+      .min(1, VALIDATION_MESSAGES.classificationRequired),
     organisationId: z.string().uuid().nullable().optional(),
     isKihon: z.boolean().default(false),
     isActive: z.boolean().default(true),

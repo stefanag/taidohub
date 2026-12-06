@@ -166,7 +166,11 @@ export class OrganisationsService {
     const childCount = await this.repo.countChildren(id);
     if (childCount > 0) {
       throw new ConflictException({
-        error: { code: 'HAS_CHILDREN', message: `Organisation ${id} still has ${childCount} child(ren).` },
+        error: {
+          code: 'HAS_CHILDREN',
+          message: `Organisation ${id} still has ${childCount} child(ren).`,
+          params: { count: childCount },
+        },
       });
     }
     // Detach any tag/category attachments first. `detachAllForTarget` does
@@ -320,7 +324,7 @@ export class OrganisationsService {
     if (basis !== undefined && basis !== null && type !== 'national_federation') {
       throw new BadRequestException({
         error: {
-          code: 'VALIDATION_FAILED',
+          code: 'AGE_BASIS_FEDERATION_ONLY',
           message: 'Only a national federation sets how age is counted for grading.',
           details: { field: 'gradingAgeBasis' },
         },

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { type PublishedLegalDocument } from '@/entities/legal-document';
 import { acceptLinkWithGoogle, setInitialPassword } from '@/entities/user';
-import { HttpError } from '@/shared/api';
+import { errorMessage, HttpError } from '@/shared/api';
 import { Button, FormField, FormMessage, Input, Label } from '@/shared/ui';
 
 export interface SetPasswordFormProps {
@@ -114,10 +114,8 @@ export function SetPasswordForm({
               'This link is invalid or has expired. Ask an administrator to send a new one.',
           }),
         );
-      } else if (err instanceof Error) {
-        setError(err.message);
       } else {
-        setError(t('common.unknownError', { defaultValue: 'Unknown error' }));
+        setError(errorMessage(t, err));
       }
       setSubmitting(false);
     }

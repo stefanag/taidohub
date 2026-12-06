@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import type { MembershipRole } from '@/entities/membership';
 
 import { listOrganisationsQueryOptions } from '@/entities/organisation';
+import { errorMessage } from '@/shared/api';
 import {
   Button,
   Dialog,
@@ -74,7 +75,7 @@ export function MembershipEditor({
       setOrganisationId('');
       setRole('orgadmin');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed');
+      setError(errorMessage(t, err));
     }
   };
 
