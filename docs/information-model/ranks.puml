@@ -1,0 +1,115 @@
+@startuml ranks
+' Generated from the Drizzle schema by `pnpm --filter backend info-model:generate`.
+' Do not edit: change the schema and regenerate.
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam entity {
+  BackgroundColor #FFFFFF
+  BorderColor #26508C
+}
+skinparam entity<<external>> {
+  BackgroundColor #EEF1F5
+  BorderColor #8A94A6
+  FontColor #4A5568
+}
+title Ranks and titles
+
+entity "belt_ranks" as t_belt_ranks {
+  * **id** : uuid <<PK>>
+  --
+  organisation_id : uuid <<FK>>
+  * system_id : uuid <<FK>>
+  * level : integer
+  * sort_order : integer
+  name_ja : text
+  * name_romaji : text
+  * name_en : text
+  * name_sv : text
+  * name_fi : text
+  * belt_color : text
+  * visuals : jsonb
+  image_url : text
+  description_en : text
+  description_sv : text
+  description_fi : text
+  * publicly_visible : boolean
+  slug : text
+  min_age : integer
+  next_rank_id : uuid <<FK>>
+  * created_at : timestamp with time zone
+  * updated_at : timestamp with time zone
+}
+
+entity "belt_systems" as t_belt_systems {
+  * **id** : uuid <<PK>>
+  --
+  * code : text <<UQ>>
+  * name_en : text
+  * name_sv : text
+  * name_fi : text
+  * sort_order : integer
+  * created_at : timestamp with time zone
+  * updated_at : timestamp with time zone
+}
+
+entity "rank_history" as t_rank_history {
+  * **id** : uuid <<PK>>
+  --
+  * user_id : text <<FK>>
+  * rank_id : uuid <<FK>>
+  shogo_title : text <<FK>>
+  * date : date
+  * result : rank_history_result
+  * source : rank_history_source
+  event_id : uuid
+  * recorded_by_user_id : text <<FK>>
+  examiner_name : text
+  organisation_name : text
+  notes : text
+  * verified : boolean
+  verified_by_user_id : text <<FK>>
+  verified_at : timestamp with time zone
+  * created_at : timestamp with time zone
+  updated_at : timestamp with time zone
+  updated_by_user_id : text <<FK>>
+  judged_set_id : uuid <<FK>>
+  judged_set_name : text
+  judged_age_group_id : uuid <<FK>>
+  judged_age_from : integer
+  judged_age_to : integer
+  judged_age_basis : text
+}
+
+entity "shogo_titles" as t_shogo_titles {
+  * **code** : text <<PK>>
+  --
+  * name_en : text
+  * name_sv : text
+  * name_fi : text
+  * name_ja : text
+  min_rank_id : uuid <<FK>>
+  * sort_order : integer
+  * visuals : jsonb
+}
+
+entity "organisations" as t_organisations <<external>>
+entity "rank_requirement_age_group" as t_rank_requirement_age_group <<external>>
+entity "requirement_set" as t_requirement_set <<external>>
+entity "user" as t_user <<external>>
+hide <<external>> members
+hide <<external>> stereotype
+
+t_belt_ranks }o--o| t_belt_ranks : next_rank_id
+t_belt_ranks }o--|| t_belt_systems : system_id
+t_belt_ranks }o--o| t_organisations : organisation_id
+t_rank_history }o--|| t_belt_ranks : rank_id
+t_rank_history }o--o| t_rank_requirement_age_group : judged_age_group_id
+t_rank_history }o--o| t_requirement_set : judged_set_id
+t_rank_history }o--o| t_shogo_titles : shogo_title
+t_rank_history }o--|| t_user : recorded_by_user_id
+t_rank_history }o--o| t_user : updated_by_user_id
+t_rank_history }o--|| t_user : user_id
+t_rank_history }o--o| t_user : verified_by_user_id
+t_shogo_titles }o--o| t_belt_ranks : min_rank_id
+@enduml

@@ -74,3 +74,5 @@ tmp/
 # Note: packages/contracts/openapi/openapi.json IS committed (CI sync check).
 .superpowers/
 .gitignore
+# Rendered when the app is built; only the .puml sources are committed.
+docs/information-model/*.svg

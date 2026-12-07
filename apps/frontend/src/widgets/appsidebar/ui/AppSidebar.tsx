@@ -1,5 +1,5 @@
 import { Link, useRouterState } from '@tanstack/react-router';
-import { Award, BarChart3, BookOpen, Bot, BrainCircuit, Dumbbell, Building2, ClipboardCheck, ClipboardList, Flag, GraduationCap, History, LayoutDashboard, LibraryBig, Scale, ScrollText, Swords, Tag, TrendingUp, UserRound, Users, Wrench } from 'lucide-react';
+import { Award, BarChart3, BookOpen, Bot, BrainCircuit, Dumbbell, Building2, ClipboardCheck, ClipboardList, FileText, Flag, GraduationCap, History, LayoutDashboard, LibraryBig, Scale, ScrollText, Swords, Tag, TrendingUp, UserRound, Users, Wrench } from 'lucide-react';
 import * as React from 'react';
 import { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -289,6 +289,19 @@ export function AppSidebar(): React.ReactElement {
                       <Link to="/admin/statistics">
                         <BarChart3 />
                         <span>{t('nav.statistics')}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ) : null}
+                {ability?.can('manage', 'all') === true ? (
+                  <SidebarMenuItem>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={pathname.startsWith('/admin/system-docs')}
+                    >
+                      <Link to="/admin/system-docs">
+                        <FileText />
+                        <span>{t('nav.adminSystemDocs')}</span>
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>

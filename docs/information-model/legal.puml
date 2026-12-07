@@ -1,0 +1,88 @@
+@startuml legal
+' Generated from the Drizzle schema by `pnpm --filter backend info-model:generate`.
+' Do not edit: change the schema and regenerate.
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam entity {
+  BackgroundColor #FFFFFF
+  BorderColor #26508C
+}
+skinparam entity<<external>> {
+  BackgroundColor #EEF1F5
+  BorderColor #8A94A6
+  FontColor #4A5568
+}
+title Legal documents
+
+entity "legal_document" as t_legal_document {
+  * **id** : uuid <<PK>>
+  --
+  * kind : text
+  organisation_id : uuid <<FK>>
+  * audience : text
+  * created_at : timestamp with time zone
+  created_by_user_id : text <<FK>>
+}
+
+entity "legal_document_translation" as t_legal_document_translation {
+  * **id** : uuid <<PK>>
+  --
+  * version_id : uuid <<FK>>
+  * locale : text
+  * revision : integer
+  * title : text
+  * body : jsonb
+  * content_hash : text
+  * needs_review : boolean
+  * created_at : timestamp with time zone
+  created_by_user_id : text <<FK>>
+}
+
+entity "legal_document_version" as t_legal_document_version {
+  * **id** : uuid <<PK>>
+  --
+  * document_id : uuid <<FK>>
+  * version : integer
+  * status : text
+  * authoritative_locale : text
+  * requires_reacceptance : boolean
+  change_summary : text
+  published_at : timestamp with time zone
+  published_by_user_id : text <<FK>>
+  * created_at : timestamp with time zone
+  created_by_user_id : text <<FK>>
+}
+
+entity "user_document_acknowledgement" as t_user_document_acknowledgement {
+  * **id** : uuid <<PK>>
+  --
+  * user_id : text <<FK>>
+  * version_id : uuid <<FK>>
+  * type : text
+  * displayed_locale : text
+  * displayed_translation_revision : integer
+  * displayed_content_hash : text
+  * authoritative_locale : text
+  * authoritative_content_hash : text
+  * context : text
+  organisation_id : uuid <<FK>>
+  * acknowledged_at : timestamp with time zone
+}
+
+entity "organisations" as t_organisations <<external>>
+entity "user" as t_user <<external>>
+hide <<external>> members
+hide <<external>> stereotype
+
+t_legal_document }o--o| t_organisations : organisation_id
+t_legal_document }o--o| t_user : created_by_user_id
+t_legal_document_translation }o--|| t_legal_document_version : version_id
+t_legal_document_translation }o--o| t_user : created_by_user_id
+t_legal_document_version }o--|| t_legal_document : document_id
+t_legal_document_version }o--o| t_user : created_by_user_id
+t_legal_document_version }o--o| t_user : published_by_user_id
+t_user_document_acknowledgement }o--|| t_legal_document_version : version_id
+t_user_document_acknowledgement }o--o| t_organisations : organisation_id
+t_user_document_acknowledgement }o--|| t_user : user_id
+@enduml

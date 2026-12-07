@@ -41,6 +41,7 @@ import { Route as AppAdminPatternsRouteImport } from './routes/_app.admin.patter
 import { Route as AppAdminRankRequirementsRouteImport } from './routes/_app.admin.rank-requirements'
 import { Route as AppAdminRequirementSetsRouteImport } from './routes/_app.admin.requirement-sets'
 import { Route as AppAdminStatisticsRouteImport } from './routes/_app.admin.statistics'
+import { Route as AppAdminSystemDocsRouteImport } from './routes/_app.admin.system-docs'
 import { Route as AppAdminTechniquesRouteImport } from './routes/_app.admin.techniques'
 import { Route as AppAdminUsersRouteImport } from './routes/_app.admin.users'
 import { Route as AppSettingsIndexRouteImport } from './routes/_app.settings.index'
@@ -228,6 +229,11 @@ const AppAdminStatisticsRoute = AppAdminStatisticsRouteImport.update({
   path: '/admin/statistics',
   getParentRoute: () => AppRoute,
 } as any)
+const AppAdminSystemDocsRoute = AppAdminSystemDocsRouteImport.update({
+  id: '/admin/system-docs',
+  path: '/admin/system-docs',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppAdminTechniquesRoute = AppAdminTechniquesRouteImport.update({
   id: '/admin/techniques',
   path: '/admin/techniques',
@@ -409,6 +415,7 @@ export interface FileRoutesByFullPath {
   '/admin/rank-requirements': typeof AppAdminRankRequirementsRouteWithChildren
   '/admin/requirement-sets': typeof AppAdminRequirementSetsRouteWithChildren
   '/admin/statistics': typeof AppAdminStatisticsRoute
+  '/admin/system-docs': typeof AppAdminSystemDocsRoute
   '/admin/techniques': typeof AppAdminTechniquesRouteWithChildren
   '/admin/users': typeof AppAdminUsersRoute
   '/settings/labels': typeof AppSettingsLabelsRoute
@@ -462,6 +469,7 @@ export interface FileRoutesByTo {
   '/admin/labels': typeof AppAdminLabelsRoute
   '/admin/legal-documents': typeof AppAdminLegalDocumentsRoute
   '/admin/statistics': typeof AppAdminStatisticsRoute
+  '/admin/system-docs': typeof AppAdminSystemDocsRoute
   '/admin/users': typeof AppAdminUsersRoute
   '/settings/labels': typeof AppSettingsLabelsRoute
   '/students/$userId': typeof AppStudentsUserIdRoute
@@ -520,6 +528,7 @@ export interface FileRoutesById {
   '/_app/admin/rank-requirements': typeof AppAdminRankRequirementsRouteWithChildren
   '/_app/admin/requirement-sets': typeof AppAdminRequirementSetsRouteWithChildren
   '/_app/admin/statistics': typeof AppAdminStatisticsRoute
+  '/_app/admin/system-docs': typeof AppAdminSystemDocsRoute
   '/_app/admin/techniques': typeof AppAdminTechniquesRouteWithChildren
   '/_app/admin/users': typeof AppAdminUsersRoute
   '/_app/settings/labels': typeof AppSettingsLabelsRoute
@@ -581,6 +590,7 @@ export interface FileRouteTypes {
     | '/admin/rank-requirements'
     | '/admin/requirement-sets'
     | '/admin/statistics'
+    | '/admin/system-docs'
     | '/admin/techniques'
     | '/admin/users'
     | '/settings/labels'
@@ -634,6 +644,7 @@ export interface FileRouteTypes {
     | '/admin/labels'
     | '/admin/legal-documents'
     | '/admin/statistics'
+    | '/admin/system-docs'
     | '/admin/users'
     | '/settings/labels'
     | '/students/$userId'
@@ -691,6 +702,7 @@ export interface FileRouteTypes {
     | '/_app/admin/rank-requirements'
     | '/_app/admin/requirement-sets'
     | '/_app/admin/statistics'
+    | '/_app/admin/system-docs'
     | '/_app/admin/techniques'
     | '/_app/admin/users'
     | '/_app/settings/labels'
@@ -949,6 +961,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/statistics'
       fullPath: '/admin/statistics'
       preLoaderRoute: typeof AppAdminStatisticsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/admin/system-docs': {
+      id: '/_app/admin/system-docs'
+      path: '/admin/system-docs'
+      fullPath: '/admin/system-docs'
+      preLoaderRoute: typeof AppAdminSystemDocsRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/admin/techniques': {
@@ -1324,6 +1343,7 @@ interface AppRouteChildren {
   AppAdminRankRequirementsRoute: typeof AppAdminRankRequirementsRouteWithChildren
   AppAdminRequirementSetsRoute: typeof AppAdminRequirementSetsRouteWithChildren
   AppAdminStatisticsRoute: typeof AppAdminStatisticsRoute
+  AppAdminSystemDocsRoute: typeof AppAdminSystemDocsRoute
   AppAdminTechniquesRoute: typeof AppAdminTechniquesRouteWithChildren
   AppAdminUsersRoute: typeof AppAdminUsersRoute
   AppOrganisationIdStatisticsRoute: typeof AppOrganisationIdStatisticsRoute
@@ -1353,6 +1373,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppAdminRankRequirementsRoute: AppAdminRankRequirementsRouteWithChildren,
   AppAdminRequirementSetsRoute: AppAdminRequirementSetsRouteWithChildren,
   AppAdminStatisticsRoute: AppAdminStatisticsRoute,
+  AppAdminSystemDocsRoute: AppAdminSystemDocsRoute,
   AppAdminTechniquesRoute: AppAdminTechniquesRouteWithChildren,
   AppAdminUsersRoute: AppAdminUsersRoute,
   AppOrganisationIdStatisticsRoute: AppOrganisationIdStatisticsRoute,

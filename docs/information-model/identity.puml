@@ -1,0 +1,274 @@
+@startuml identity
+' Generated from the Drizzle schema by `pnpm --filter backend info-model:generate`.
+' Do not edit: change the schema and regenerate.
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam entity {
+  BackgroundColor #FFFFFF
+  BorderColor #26508C
+}
+skinparam entity<<external>> {
+  BackgroundColor #EEF1F5
+  BorderColor #8A94A6
+  FontColor #4A5568
+}
+title Identity and access
+
+entity "account" as t_account {
+  * **id** : text <<PK>>
+  --
+  * accountId : text
+  * providerId : text
+  * userId : text <<FK>>
+  accessToken : text
+  refreshToken : text
+  idToken : text
+  accessTokenExpiresAt : timestamp with time zone
+  refreshTokenExpiresAt : timestamp with time zone
+  scope : text
+  password : text
+  * createdAt : timestamp with time zone
+  * updatedAt : timestamp with time zone
+}
+
+entity "jwks" as t_jwks {
+  * **id** : text <<PK>>
+  --
+  * public_key : text
+  * private_key : text
+  * created_at : timestamp with time zone
+  expires_at : timestamp with time zone
+  alg : text
+  crv : text
+}
+
+entity "oauth_access_token" as t_oauth_access_token {
+  * **id** : text <<PK>>
+  --
+  * token : text <<UQ>>
+  * client_id : text <<FK>>
+  session_id : text <<FK>>
+  user_id : text <<FK>>
+  reference_id : text
+  authorization_code_id : text
+  resources : text[]
+  requested_user_info_claims : text[]
+  refresh_id : text <<FK>>
+  * expires_at : timestamp with time zone
+  * created_at : timestamp with time zone
+  revoked : timestamp with time zone
+  confirmation : jsonb
+  * scopes : text[]
+}
+
+entity "oauth_client" as t_oauth_client {
+  * **id** : text <<PK>>
+  --
+  * client_id : text <<UQ>>
+  client_secret : text
+  client_discovery_id : text
+  disabled : boolean
+  skip_consent : boolean
+  enable_end_session : boolean
+  subject_type : text
+  scopes : text[]
+  client_credentials_scopes : text[]
+  user_id : text <<FK>>
+  created_at : timestamp with time zone
+  updated_at : timestamp with time zone
+  name : text
+  uri : text
+  icon : text
+  contacts : text[]
+  tos : text
+  policy : text
+  software_id : text
+  software_version : text
+  software_statement : text
+  * redirect_uris : text[]
+  post_logout_redirect_uris : text[]
+  backchannel_logout_uri : text
+  backchannel_logout_session_required : boolean
+  token_endpoint_auth_method : text
+  application_type : text
+  jwks : text
+  jwks_uri : text
+  grant_types : text[]
+  response_types : text[]
+  require_pkce : boolean
+  dpop_bound_access_tokens : boolean
+  reference_id : text
+  metadata : jsonb
+}
+
+entity "oauth_client_assertion" as t_oauth_client_assertion {
+  * **id** : text <<PK>>
+  --
+  * expires_at : timestamp with time zone
+}
+
+entity "oauth_client_resource" as t_oauth_client_resource {
+  * **id** : text <<PK>>
+  --
+  * client_id : text <<FK>>
+  * resource_id : text <<FK>>
+  metadata : jsonb
+  created_at : timestamp with time zone
+}
+
+entity "oauth_consent" as t_oauth_consent {
+  * **id** : text <<PK>>
+  --
+  * client_id : text <<FK>>
+  user_id : text <<FK>>
+  reference_id : text
+  resources : text[]
+  requested_user_info_claims : text[]
+  * scopes : text[]
+  * created_at : timestamp with time zone
+  * updated_at : timestamp with time zone
+}
+
+entity "oauth_refresh_token" as t_oauth_refresh_token {
+  * **id** : text <<PK>>
+  --
+  * token : text <<UQ>>
+  * client_id : text <<FK>>
+  session_id : text <<FK>>
+  * user_id : text <<FK>>
+  reference_id : text
+  authorization_code_id : text
+  resources : text[]
+  requested_user_info_claims : text[]
+  * expires_at : timestamp with time zone
+  * created_at : timestamp with time zone
+  revoked : timestamp with time zone
+  rotated_at : timestamp with time zone
+  rotation_replay_response : text
+  rotation_replay_expires_at : timestamp with time zone
+  auth_time : timestamp with time zone
+  confirmation : jsonb
+  * scopes : text[]
+}
+
+entity "oauth_resource" as t_oauth_resource {
+  * **id** : text <<PK>>
+  --
+  * identifier : text <<UQ>>
+  * name : text
+  access_token_ttl : integer
+  refresh_token_ttl : integer
+  signing_algorithm : text
+  signing_key_id : text
+  allowed_scopes : text[]
+  custom_claims : jsonb
+  dpop_bound_access_tokens_required : boolean
+  disabled : boolean
+  created_at : timestamp with time zone
+  updated_at : timestamp with time zone
+  policy_version : integer
+  metadata : jsonb
+}
+
+entity "session" as t_session {
+  * **id** : text <<PK>>
+  --
+  * expiresAt : timestamp with time zone
+  * token : text <<UQ>>
+  ipAddress : text
+  userAgent : text
+  * userId : text <<FK>>
+  impersonatedBy : text <<FK>>
+  * createdAt : timestamp with time zone
+  * updatedAt : timestamp with time zone
+}
+
+entity "user" as t_user {
+  * **id** : text <<PK>>
+  --
+  * email : text <<UQ>>
+  * emailVerified : boolean
+  name : text
+  image : text
+  * role : text
+  * locale : text
+  * banned : boolean
+  banReason : text
+  banExpires : timestamp with time zone
+  deactivated_at : timestamp with time zone
+  * createdAt : timestamp with time zone
+  * updatedAt : timestamp with time zone
+}
+
+entity "user" as t_user {
+  * **id** : text <<PK>>
+  --
+  * email : text <<UQ>>
+  * emailVerified : boolean
+  name : text
+  image : text
+  * role : text
+  * locale : text
+  * banned : boolean
+  banReason : text
+  banExpires : timestamp with time zone
+  deactivated_at : timestamp with time zone
+  * createdAt : timestamp with time zone
+  * updatedAt : timestamp with time zone
+}
+
+entity "user_profile" as t_user_profile {
+  * **user_id** : text <<PK>> <<FK>>
+  --
+  first_name : text
+  last_name : text
+  date_of_birth : date
+  taido_start_date : date
+  address_street : text
+  address_postal_code : text
+  address_city : text
+  address_country : text
+  * citizenships : text[]
+  shogo_title : text <<FK>>
+  about_me : jsonb
+  reference_federation_id : uuid <<FK>>
+  self_registered_at : timestamp with time zone
+  * created_at : timestamp with time zone
+  * updated_at : timestamp with time zone
+}
+
+entity "verification" as t_verification {
+  * **id** : text <<PK>>
+  --
+  * identifier : text
+  * value : text <<UQ>>
+  * expiresAt : timestamp with time zone
+  * createdAt : timestamp with time zone
+  * updatedAt : timestamp with time zone
+}
+
+entity "organisations" as t_organisations <<external>>
+entity "shogo_titles" as t_shogo_titles <<external>>
+hide <<external>> members
+hide <<external>> stereotype
+
+t_account }o--|| t_user : userId
+t_oauth_access_token }o--|| t_oauth_client : client_id
+t_oauth_access_token }o--o| t_oauth_refresh_token : refresh_id
+t_oauth_access_token }o--o| t_session : session_id
+t_oauth_access_token }o--o| t_user : user_id
+t_oauth_client }o--o| t_user : user_id
+t_oauth_client_resource }o--|| t_oauth_client : client_id
+t_oauth_client_resource }o--|| t_oauth_resource : resource_id
+t_oauth_consent }o--|| t_oauth_client : client_id
+t_oauth_consent }o--o| t_user : user_id
+t_oauth_refresh_token }o--|| t_oauth_client : client_id
+t_oauth_refresh_token }o--o| t_session : session_id
+t_oauth_refresh_token }o--|| t_user : user_id
+t_session }o--o| t_user : impersonatedBy
+t_session }o--|| t_user : userId
+t_user_profile }o--o| t_organisations : reference_federation_id
+t_user_profile }o--o| t_shogo_titles : shogo_title
+t_user_profile ||--|| t_user : user_id
+@enduml

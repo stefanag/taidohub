@@ -98,6 +98,8 @@ A change is done when all of these hold:
    lean on `defaultValue` to cover a missing key.
 7. If the change touched `apps/backend/drizzle/**`: the migration was generated with `db:generate`
    (never hand-written), and applied locally with `db:migrate` against `DIRECT_URL` before commit.
+   If it changed the Drizzle schema, `pnpm --filter backend info-model:generate` was run and the
+   diff under `docs/information-model/` is committed (CI's `info-model:check` fails otherwise).
 8. Run the `ci-verify` skill's checklist before opening the PR; it mirrors `.github/workflows/ci.yml`
    exactly, so a green local run means CI passes.
 9. Commit messages and PR descriptions state what changed and why, matching the granularity of the
@@ -117,6 +119,7 @@ pnpm --filter web-e2e test:web           # Playwright browser tests (see apps/we
 pnpm --filter backend db:generate        # produce migration SQL from schema changes
 pnpm --filter backend db:migrate         # apply migrations via DIRECT_URL
 pnpm --filter backend openapi:generate   # regenerate packages/contracts/openapi/*
+pnpm --filter backend info-model:generate # regenerate docs/information-model/*.puml from the schema
 pnpm format                              # prettier --write
 ```
 

@@ -46,6 +46,10 @@ const PAGES: Partial<Record<Role | 'anonymous', Check[]>> = {
     { path: '/admin/rank-requirements', ready: heading('Rank requirements') },
     { path: '/admin/legal-documents', ready: heading('Terms and privacy') },
     { path: '/admin/feature-flags', ready: heading('Feature flags') },
+    {
+      path: '/admin/system-docs?doc=docs/information-model/README.md',
+      ready: heading('Information model'),
+    },
   ],
 };
 
