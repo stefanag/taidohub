@@ -1,5 +1,9 @@
 # Plan: Self-registration and use without a club
 
+> **Status today (2026-12-07):** Phases 1–3 shipped (phase 3 in PR #119), each behind its feature
+> flag. This document is history: where it disagrees with the code or
+> [`docs/architecture.md`](../../architecture.md), those win.
+
 Status: **phases 1 and 2 shipped; phase 3 built** (PR feat/club-join-export-self-test). Decisions recorded 2026-11-26 (see "Decisions").
 
 ## Goal

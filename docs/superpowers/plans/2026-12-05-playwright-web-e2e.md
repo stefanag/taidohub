@@ -1,5 +1,8 @@
 # Playwright end-to-end tests for the web interface: proposal
 
+> **Status today (2026-12-07):** Phases 0–2 shipped (PR #127, #129, #130). This document is history:
+> where it disagrees with the code or [`docs/architecture.md`](../../architecture.md), those win.
+
 Status: **decided 2026-12-05; phases 0, 1 and 2 implemented** (see "Decisions" and the "as built" sections).
 
 ## Why

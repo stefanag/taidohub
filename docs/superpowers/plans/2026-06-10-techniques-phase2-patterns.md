@@ -1,5 +1,8 @@
 # Techniques (Phase 2 — Patterns) Implementation Plan
 
+> **Status today (2026-12-07):** Done. This document is history: where it disagrees with the code or
+> [`docs/architecture.md`](../../architecture.md), those win.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:subagent-driven-development` (recommended) or `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Ship `Pattern` as a classification-driven resource that mirrors Phase 1's `Technique` shape almost exactly, plus a conditional `hokei_subtype` UI: the subtype chip picker is visible only when at least one selected `pattern_type` chip is `hokei`.

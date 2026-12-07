@@ -1,5 +1,9 @@
 # Belt-Rank + Rank-History — Followup Dependency Tracker
 
+> **Status today (2026-12-07):** A dependency tracker for the belt-rank work; not maintained after
+> that work shipped. This document is history: where it disagrees with the code or
+> [`docs/architecture.md`](../../architecture.md), those win.
+
 **Status:** companion to
 [`2026-05-24-belt-rank-and-rank-history-design.md`](./2026-05-24-belt-rank-and-rank-history-design.md).
 

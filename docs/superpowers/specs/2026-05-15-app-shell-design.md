@@ -1,5 +1,9 @@
 # App Shell — Public vs Authenticated Layouts
 
+> **Status today (2026-12-07):** Shipped; the layouts have evolved since (sidebar with an admin
+> group, impersonation banner). This document is history: where it disagrees with the code or
+> [`docs/architecture.md`](../../architecture.md), those win.
+
 **Date:** 2026-05-15
 **Goal:** Separate the frontend into two distinct layouts — a public layout for anonymous-facing routes (`/`, `/login`, future `/signup`) and an auth-gated app shell with a left sidebar + main area for authenticated routes (`/dashboard`, `/posts`). Move auth enforcement out of per-route guards into a single layout-level `beforeLoad`.
 

@@ -1,5 +1,8 @@
 # Statistics cleanup — PR3 (Cross-cutting DX)
 
+> **Status today (2026-12-07):** Done (PR #91). This document is history: where it disagrees with
+> the code or [`docs/architecture.md`](../../architecture.md), those win.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Remove the duplicated "highest-`sortOrder` rank" reducer + inline type workaround between `ProfilePage` and `StudentsPage`. Extract to a shared helper in `entities/statistic` and export the type from `@repo/contracts/statistics`.

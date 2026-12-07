@@ -1,5 +1,8 @@
 # User Management — Phase 2 (Read + Role Management UI) Implementation Plan
 
+> **Status today (2026-12-07):** Done. This document is history: where it disagrees with the code or
+> [`docs/architecture.md`](../../architecture.md), those win.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Ship the `/admin/users` page — a sysadmin can list/search/filter users, change a user's global role, and manage that user's org-scoped memberships — backed by extended `GET /users` + new `PATCH /users/:id` endpoints.

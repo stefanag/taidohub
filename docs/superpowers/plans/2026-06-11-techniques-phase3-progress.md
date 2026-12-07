@@ -1,5 +1,8 @@
 # Techniques (Phase 3 — Progress tracking) Implementation Plan
 
+> **Status today (2026-12-07):** Done. This document is history: where it disagrees with the code or
+> [`docs/architecture.md`](../../architecture.md), those win.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:subagent-driven-development` (recommended) or `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Ship per-user progress tracking against techniques + patterns. Single polymorphic `user_content_progress` table; 4-state status enum; status pill on every catalogue row clickable to open an editor dialog.

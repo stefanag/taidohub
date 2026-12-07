@@ -1,8 +1,9 @@
 # FSD recipe — mock through the barrel, not the deep path
 
-> **Status:** Pattern doc. The proof migration landed in Chunk 4.2
-> (`AppSidebar.test.tsx` → `@/features/auth-by-email`); subsequent
-> applications track in Chunk 4.3.
+> **Status:** Pattern doc, current. The proof migration landed in Chunk 4.2
+> (`AppSidebar.test.tsx` → `@/features/auth-by-email`). About 20 older test files still mock a deep
+> path, each with a `fsd/no-public-api-sidestep` override in `apps/frontend/steiger.config.js`
+> that explains why; new tests follow this recipe instead.
 >
 > **Scope:** Test-side fix for the `fsd/no-public-api-sidestep`
 > rule. The recipe is mechanical — once you've seen one migration
@@ -129,7 +130,7 @@ the hook layer above the fetcher when possible.
     override on that one file with a comment explaining
     why.
 
-## Checklist for a 4.3 PR
+## Checklist for moving a test to the barrel
 
 1. Identify the test file flagged by `pnpm --filter frontend arch`.
 2. Note which symbol is being deep-mocked (e.g. `fetchUser`).

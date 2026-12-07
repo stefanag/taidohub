@@ -1,5 +1,8 @@
 # Techniques (Phase 3.5 — Instructor view of students' progress) Design
 
+> **Status today (2026-12-07):** Shipped. This document is history: where it disagrees with the code
+> or [`docs/architecture.md`](../../architecture.md), those win.
+
 **Date:** 2026-06-12
 **Status:** Approved
 

@@ -1,5 +1,8 @@
 # Grading-History Frontend (Self-Service + Admin Tab) — Implementation Plan
 
+> **Status today (2026-12-07):** Done. This document is history: where it disagrees with the code or
+> [`docs/architecture.md`](../../architecture.md), those win.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Ship Plan C — the user-facing grading-history surface on top of the already-shipped backend (Plan A): a self-service `/grading-history` page with a vertical timeline and a single `<ClubCard>` right-rail companion, an Add/Edit form modal gated by the `grading-history` flag, Verify/Unverify actions gated by `grading-history-verification`, and a fourth "Grading history" tab on `<UserForm>` for the admin variant (followup D7 pulled forward).

@@ -2,7 +2,7 @@
 
 > Reference document for reviewing and maintaining the visual design of the Taidohub webapp.
 
-> **Status: design tokens (§2) and icon system (§7) are descriptive — they document what's actually in the codebase today. Components, routes, and page inventories elsewhere are aspirational** and describe the visual *destination*. The shipping app today renders admin/organisations, admin/audit-log, login, and a dashboard scaffold on top of the FSD layout under [`apps/frontend/src`](apps/frontend/src/). If §2 ever drifts from [`apps/frontend/src/app/styles/globals.css`](apps/frontend/src/app/styles/globals.css), reconcile by updating the doc — the CSS file is the source of truth for tokens.
+> **Status:** describes the app as built (checked 2026-12-07). [`apps/frontend/src/app/styles/globals.css`](apps/frontend/src/app/styles/globals.css) is the source of truth for tokens: if §2 drifts from it, update this file. The earlier mockup-based target designs (dashboard cards, a requirements page, a permissions page) are kept in [`docs/history/design-mockups.md`](docs/history/design-mockups.md).
 
 ---
 
@@ -46,7 +46,7 @@ Navy-tinted neutrals — never raw grays.
 | Token | Hex | Usage |
 |---|---|---|
 | `primary` | `#2D5FA2` | Brand color — nav, headings, CTA buttons, accents |
-| `primary-container` | `#1b3a6b` | Dark card backgrounds (GradeCard) — high-contrast moments |
+| `primary-container` | `#1b3a6b` | The sidebar and other dark, high-contrast surfaces |
 | `primary-strong` | `#26508c` | Primary darkened so gold text on it meets WCAG AA — the sidebar's active item (`--sidebar-accent`) |
 | `primary-foreground` | `#f5f8fa` | shadcn-style foreground pair for `bg-primary` |
 | `on-primary` | `#ffffff` | Text/icons on primary bg |
@@ -107,14 +107,12 @@ Japanese characters render in **Noto Sans JP** wherever the stack falls back to 
 ### Type scale (Tailwind classes in use)
 | Class | Usage |
 |---|---|
-| `text-5xl` / `text-6xl` + `font-extrabold tracking-tighter` | Requirements page h1 (初段) |
-| `text-2xl` / `text-3xl` + `font-light opacity-60` | Rank subtitle on Requirements |
-| `text-lg` + `font-bold tracking-tight` | Section headings (dashboard) |
-| `text-sm` + `font-bold` | Card titles, table headers |
-| `text-[10px]` + `font-bold tracking-[0.2em] uppercase` | Eyebrow labels, metadata chips |
-| `text-[9px]` + `font-bold uppercase tracking-widest` | "See all" type links |
-| `text-xs` | Small muted descriptions |
-| `italic font-serif` | Japanese quote blocks |
+| `text-2xl font-semibold tracking-tight` | Page title (`h1`) |
+| `text-lg font-semibold` | Section headings (`h2`) |
+| `text-sm font-semibold` | Card titles, table headers |
+| `text-sm` / `text-xs text-on-surface-variant` | Body in dense views / muted descriptions |
+| `japanese-text text-6xl font-bold` | The kanji quote on the login page |
+| `font-headline text-5xl` | Rank name on the public rank page |
 
 ### Japanese text utility
 ```css
@@ -147,19 +145,19 @@ The design deliberately avoids large rounded corners. Default is Level 1 (Tailwi
 
 ### Spacing & layout
 
-- **Page width.** Content pages wrapped in `max-w-4xl mx-auto` for a consistent column.
+- **Page width.** Pages are `<main className="container py-8">`; forms and reading pages narrow it with `max-w-3xl` (or `max-w-2xl`). Sign-in style pages centre a card on the screen.
 - **Vertical rhythm.** `space-y-5` for stacked sections; `gap-4` / `gap-8` for grid gaps.
-- **Asymmetric hero rows.** When the page has a feature row, prefer ratios like `grid-cols-5` split as `col-span-3` + `col-span-2`, or 8+4 — not uniform 6+6. Repeating content cards (StatTile, HokeiCard) use uniform grids; that's fine.
-- **Sidebar.** Built on shadcn's `<SidebarProvider>` + `<Sidebar>` primitives ([`shared/ui/sidebar.tsx`](apps/frontend/src/shared/ui/sidebar.tsx), composed in [`widgets/appsidebar/`](apps/frontend/src/widgets/appsidebar/)). Width is driven by the `--sidebar-width` CSS variable (currently 48 rem expanded, 3 rem icon-rail). The provider lays itself out beside the main content via CSS grid — no manual `ml-*` offset on the content area.
+- **Asymmetric hero rows.** When the page has a feature row, prefer ratios like `grid-cols-5` split as `col-span-3` + `col-span-2`, or 8+4 — not uniform 6+6. Repeating content cards (stat tiles) use uniform grids; that's fine.
+- **Sidebar.** Built on shadcn's `<SidebarProvider>` + `<Sidebar>` primitives ([`shared/ui/sidebar.tsx`](apps/frontend/src/shared/ui/sidebar.tsx), composed in [`widgets/appsidebar/`](apps/frontend/src/widgets/appsidebar/)). Width is driven by the `--sidebar-width` CSS variable (22 rem expanded, 3 rem icon rail). The provider lays itself out beside the main content via CSS grid — no manual `ml-*` offset on the content area.
 - **"Ma" rule.** When a section feels crowded, prioritise whitespace over dividers.
 
 ### Sidebar specifics
 
 - **Width.** `SIDEBAR_WIDTH` in [`shared/ui/sidebar.tsx`](apps/frontend/src/shared/ui/sidebar.tsx) is the single source of truth; mobile (`SIDEBAR_WIDTH_MOBILE`) and the collapsed rail (`SIDEBAR_WIDTH_ICON`) are tuned independently.
-- **Logo.** `<SidebarHeader>` carries the `taidohub` wordmark in `font-headline text-xl font-extrabold tracking-tight`.
+- **Logo.** `<SidebarHeader>` carries the `Logo` wordmark (`shared/ui/brand`), and `LogoMark` in the collapsed rail.
 - **Nav.** Items render via shadcn's `<SidebarMenuButton>` with `isActive` driven from the current route. Active/inactive styling comes from the primitive — don't reach in with bespoke classes for these states.
-- **Admin group.** Wrapped in a CASL `ability.can('manage', 'Organisation')` gate. Admin-only entries (`/admin/organisations`, `/admin/audit-log`) are grouped under a `<SidebarGroupLabel>`.
-- **Footer.** `<SidebarFooter>` shows the signed-in user's email, the `LocaleSwitcher`, and a `Sign out` button (`variant="outline"`, `size="sm"`, leading `LogOut` icon).
+- **Admin group.** Shown when `ability.can('manage', 'Organisation')` or the user can manage requirement sets; each entry has its own ability check (§11).
+- **Footer.** `<SidebarFooter>` holds `NavUser`: the signed-in user's name or email, opening a menu with settings, language and sign out.
 - **Rail.** `<SidebarRail>` is included so the collapse/expand affordance is always reachable.
 
 ---
@@ -172,15 +170,15 @@ Depth is achieved through **tonal layering** rather than drop shadows. Treat the
 
 1. **Base layer:** `surface` / `background` for the page itself.
 2. **Elevated content:** `surface-container-low` and friends — separation through tonal lift, not shadow.
-3. **Sunken content:** Sidebar (`bg-slate-300`) and search-bar-style utilities use deeper neutral tints.
-4. **Dark accent surfaces:** `primary-container` (deep navy, GradeCard) and `tertiary` (slate, JissenCard) for high-contrast moments. `tertiary-container` is the *light* pastel blue — use it for chips and illustration backgrounds, not for dark accent.
+3. **Sunken content:** search-bar-style utilities use deeper neutral tints.
+4. **Dark accent surfaces:** `primary-container` (deep navy, the sidebar's `--sidebar`) and `tertiary` (slate) for high-contrast moments. `tertiary-container` is the *light* pastel blue — use it for chips and illustration backgrounds, not for dark accent.
 
 ### Borders & dividers — when, when not
 
 The hard rule "no 1 px borders ever" was rejected during reconciliation because the codebase does use accent borders (`border-l-2 border-primary` on hover, `border-b` between list rows) and they read as ornament, not section division. Working rules:
 
 - **For section boundaries:** prefer background-color shifts (tonal lift between containers) and whitespace. Don't reach for `border` first.
-- **For accents and ornament:** thin borders are permitted — `border-l-2 border-primary/20` (SenseiNote), `border-l-2 border-primary` (HokeiCard hover), per-row `border-b` for list dividers.
+- **For accents and ornament:** thin borders are permitted — a `border-l-2` accent, per-row `border-b` for list dividers, `border-outline-variant` on tables.
 - **Accessibility fallback:** if a real border is needed for clarity, use `outline-variant` at low opacity as a "ghost border".
 - **Never:** an opaque 1 px outline drawn around a card to "hold it together". That kills the editorial feel.
 
@@ -214,7 +212,7 @@ Maintains the "Motion" feel without losing legibility. Currently unused; would b
 
 ### Kinetic imagery
 
-When using photographic imagery (athletic action, etc.), images don't have to be perfectly rectangular — image masks and subjects "breaking" the container can add depth. The current Requirements page uses a simple gradient overlay on a karate photo; this rule allows future hero treatments to be more sculpted. Don't retroactively force this on every existing image.
+When using photographic imagery (athletic action, etc.), images don't have to be perfectly rectangular — image masks and subjects "breaking" the container can add depth.
 
 ---
 
@@ -229,185 +227,78 @@ import { LayoutDashboard } from 'lucide-react';
 
 Pair Lucide with the surrounding text colour (`text-on-surface`, `text-primary`, etc.) rather than fixed greys. For decorative icons set `aria-hidden`; for icon-only buttons provide an `aria-label`.
 
-### Target icon set (component → Lucide name)
+### Icons in the navigation
 
-Where a martial-art-specific Material Symbol had no direct Lucide analogue, the table picks the closest neutral equivalent so the abstraction stays readable.
-
-| Location | Lucide component |
+| Sidebar entry | Lucide component |
 |---|---|
-| Sidebar nav — Dashboard | `LayoutDashboard` |
-| Sidebar nav — Historik | `History` |
-| Sidebar nav — Krav (Requirements) | `Award` |
-| Sidebar nav — Profil | `User` |
-| Sidebar nav — Behörigheter | `ShieldCheck` |
-| Sidebar nav — Tekniker / Kihon section | `Dumbbell` |
-| Hokei section + general session type | `Activity` |
-| Jissen section + session type | `Swords` |
-| Kobo section | `Swords` |
-| Teknik section | `Accessibility` |
-| Unsoku section | `Footprints` |
-| Progress card | `TrendingUp` |
-| GradeCard background decoration | `Trophy` |
-| ExamCountdownCard — date | `CalendarDays` |
-| ExamCountdownCard — dojo | `MapPin` |
-| ExamCountdownCard — time | `Clock` |
-| RecentWorkouts empty state | `Activity` |
-| SleepCard | `Moon` (sleeping), `Bed` (logged session) |
-| Sleep quality scale | `Frown` → `Meh` → `Smile` |
-| HokeiCard | `PlayCircle` |
-| TechniqueRow completion | `CheckSquare` (done) / `Square` (todo) |
-| LoadingSpinner (animated) | `Loader2` with `animate-spin` |
+| Dashboard | `LayoutDashboard` |
+| Profile | `UserRound` |
+| Progression | `TrendingUp` |
+| Grading history | `ScrollText` |
+| Techniques | `Swords` |
+| Patterns | `BookOpen` |
+| Training log | `Dumbbell` |
+| Self-test | `BrainCircuit` |
+| Students | `GraduationCap` |
+| Pending operations | `Bot` |
+| My organisation, Admin → Organisations | `Building2` |
+| Admin → Users | `Users` |
+| Admin → Terms and privacy | `Scale` |
+| Admin → Audit log | `History` |
+| Admin → Belt catalog | `Award` |
+| Admin → Labels | `Tag` |
+| Admin → Techniques | `Wrench` |
+| Admin → Patterns | `LibraryBig` |
+| Admin → Feature flags | `Flag` |
+| Admin → Statistics | `BarChart3` |
+| Admin → System documentation | `FileText` |
+| Admin → Requirement sets | `ClipboardList` |
+| Admin → Rank requirements | `ClipboardCheck` |
+
+Loading spinners use `Loader2` with `animate-spin`.
 
 ---
 
 ## 8. Components
 
-The frontend follows Feature-Sliced Design ([`apps/frontend/src/`](apps/frontend/src/) — `entities/`, `features/`, `widgets/`, `pages/`, `shared/`). Paths below are target slot locations; the existing `AppSidebar` widget at [`apps/frontend/src/widgets/appsidebar/`](apps/frontend/src/widgets/appsidebar/) is the closest implemented analogue of the `Sidebar` row.
+The frontend follows Feature-Sliced Design (see [`docs/architecture.md`](docs/architecture.md) §5). Visual building blocks:
 
-### Layout
-| Component | Target slot |
+| Where | What |
 |---|---|
-| `Sidebar` | `apps/frontend/src/widgets/sidebar/` |
-
-### Shared
-| Component | Target slot | Props | Description |
-|---|---|---|---|
-| `LoadingSpinner` | `apps/frontend/src/shared/ui/` | — | Centered animated `Loader2` (Lucide) with `animate-spin` |
-| `ProtectedRoute` | `apps/frontend/src/shared/ui/` | `children`, `requiredPermission?` | Auth guard, redirects to `/login` or `/dashboard` |
-
-### Dashboard (target slot: `apps/frontend/src/widgets/dashboard-*/`)
-| Component | Key Props |
-|---|---|
-| `GreetingHeader` | `greeting`, `dateLabel`, `rank` |
-| `GradeCard` | `rank`, `daysAtGrade`, `certifiedAt` |
-| `ExamCountdownCard` | `examDate`, `countdown`, `dojo`, `timeStart`, `timeEnd` |
-| `StatTile` | `label`, `value`, `sub?` |
-| `ActivityChart` | `days` (ISO strings[]), `minutes` (number[]) |
-| `SleepCard` | `sleep` (object or null) |
-| `RecentWorkouts` | `sessions` (array) |
-| `SessionRow` | `icon`, `title`, `instructor`, `duration`, `date`, `status`, `statusMuted` |
-| `SenseiNote` | `note` (object or null) |
-
-### Requirements cards (target slot: `apps/frontend/src/widgets/requirements-*/`)
-| Component | Key Props |
-|---|---|
-| `ProgressCard` | `percent`, `mastered`, `total` |
-| `RequirementSection` | `number`, `title`, `subtitle`, `icon`, `children` |
-| `TechniqueRow` | `japanese`, `romaji`, `completed` |
-| `HokeiCard` | `japanese`, `romaji`, `description`, `completed` |
-| `JissenCard` | `japanese`, `romaji`, `description`, `tag`, `maxProficiency`, `proficiencyLevel` |
+| [`shared/ui/`](apps/frontend/src/shared/ui/) | shadcn/ui primitives restyled with the tokens: `button`, `input`, `label`, `select`, `dialog`, `sheet`, `popover`, `dropdown-menu`, `tabs`, `tooltip`, `card`, `badge`, `avatar`, `separator`, `skeleton`, `progress`, `calendar` and `date-picker`, `form` (react-hook-form + Zod), `sidebar` |
+| `shared/ui/` (TaidoHub-specific) | `belt-badge` and `belt-graphic` (rank visuals from the belt tokens, §10), `rich-text` (Quill editor and viewer), `progress-pill`, `classification-multi-select`, `resource-admin` (the admin list shell), `brand` (`Logo`, `LogoMark`) |
+| [`widgets/`](apps/frontend/src/widgets/) | `appsidebar`, `header`, `impersonation-banner`, `organisation-tree`, `club-card`, `feedback-badge`, the audit-log and users tables and their filters |
+| [`features/`](apps/frontend/src/features/) | forms and dialogs per resource, editors (progress, rank requirements, legal documents), `stat-tile`, `rank-breakdown`, `trend-sparkline`, `coverage-meter`, `next-rank-card`, `grading-timeline`, `locale-switcher` |
 
 ### Component patterns
 
-**Buttons.**
-- *Primary:* solid `bg-primary text-white rounded-sm` (Level 1, 2 px). Used for "Logga in", "Lägg till teknik", main CTAs.
-- *Secondary:* warm chip on `secondary-container` for status-style chips, never primary actions.
-- *Tertiary / ghost:* primary text with hover underline; no fill, no border. Used for "Se alla" links.
+**Buttons.** shadcn `Button` variants: `default` (solid `bg-primary`, the main action), `outline` and `secondary` for secondary actions, `ghost` and `link` for low-emphasis actions, `destructive` (the `error` red) for deleting.
 
-**Cards & containers.** Tonal surface variations with Level 1 (2 px) radius. Section separation via vertical gaps and weight-driven typographic hierarchy, not outlines.
+**Cards & containers.** Tonal surface variations with small radii (§4). Section separation via vertical gaps and weight-driven typographic hierarchy, not outlines.
 
-**Input fields.** `bg-surface-variant rounded-sm` background, focus ring in primary color. Underline-only style is also acceptable for in-flow form fields — pick one shape per page.
+**Forms.** shadcn `Form` with react-hook-form and the `@repo/contracts` Zod schema; field errors come from `FormMessage`, translated (`validation.*`). One `<Label htmlFor>` per control (§15).
 
 ---
 
 ## 9. Page Inventory
 
-### 9.1 Login (`/login`)
+Routes live in `apps/frontend/src/app/router/routes/`; each mounts one page slice from `pages/`.
 
-**Layout:** Split two-column full-viewport.
+| Audience | Pages |
+|---|---|
+| Signed out | `/` (start), `/login`, `/register`, `/forgot-password`, `/reset-password`, `/set-password` (from an invitation), `/verify-email`, `/legal/$owner/$kind` (published terms), `/ranks/$slug` (public rank page), `/oauth/consent` (AI-client consent) |
+| Every signed-in user | `/dashboard`, `/profile`, `/progression`, `/grading-history`, `/techniques`, `/patterns`, `/training`, `/self-test`, `/settings` (and `/settings/labels`), `/my-data` |
+| Instructors | `/students`, `/students/$userId` |
+| Organisation admins | `/my-organisation`, `/organisation/$id/statistics`, `/pending-operations` |
+| Sysadmins (Admin group) | `/admin/users`, `/admin/organisations` (list, new, view, edit), `/admin/legal-documents`, `/admin/audit-log`, `/admin/belt-catalog`, `/admin/labels`, `/admin/techniques` and `/admin/patterns` (list, new, view, edit), `/admin/feature-flags`, `/admin/statistics`, `/admin/system-docs`, `/admin/requirement-sets`, `/admin/rank-requirements` |
 
-- **Left panel (1/2 width):** Dark hero, `bg-primary`. Contains:
-  - White logo text top-left
-  - Centered Japanese quote in italic serif (`精神一到何事か成らざらん`) with English translation
-  - Attribution text in small uppercase tracking — "Gichin Funakoshi"
-  - Decorative horizontal rule above quote
-- **Right panel (1/2 width):** White form area, vertically centered:
-  - Heading "Välkommen tillbaka" + subtext
-  - Email input + Password input — `bg-surface-variant rounded-sm`, focus ring in primary
-  - "Logga in" primary button — full width, `bg-primary text-white`
-  - Error text in `text-error`
-  - Loading state disables button
-
-### 9.2 Dashboard (`/dashboard`)
-
-**Layout:** `max-w-4xl mx-auto space-y-5`.
-
-1. **GreetingHeader.** Left: time-based greeting in large bold headline + Swedish date label. Right: belt color dot (per rank) + rank level text in `text-[10px] uppercase`.
-2. **Grade + Exam row** — `grid grid-cols-1 sm:grid-cols-5 gap-4` (asymmetric 3 + 2):
-   - **GradeCard** (`col-span-3`): Dark `bg-primary-container text-white`. Japanese rank name large, days at grade, certification date. Faint `award_star` icon as background decoration.
-   - **ExamCountdownCard** (`col-span-2`): Lighter card. Countdown number + "dagar" label, exam date, dojo city, time range. Empty state if no exam booked.
-3. **Stat tiles row** — `grid grid-cols-3 gap-3` (uniform). Three **StatTile** components: "Pass totalt", "Denna månad", "Denna vecka". Each: large `text-primary font-headline` number, small muted label below, optional `sub` line.
-4. **Activity + Sleep row** — `grid grid-cols-1 sm:grid-cols-2 gap-4`:
-   - **ActivityChart:** 7 vertical bars (last 7 days), today's bar in `bg-primary`, others in `bg-surface-container-high`. Day labels below in `text-[10px]`. Title "Aktivitet den senaste veckan".
-   - **SleepCard:** hours (large number + "tim"), quality badge (icon + label), log date. Empty state with `bedtime` icon.
-5. **RecentWorkouts.** Section heading + "Se alla" link. List of **SessionRow** (icon avatar, title, instructor, duration, date, status badge). Empty state with `sports_martial_arts` icon.
-6. **SenseiNote.** Separator line above. Author avatar + name + date. Quote block in `bg-surface-container-lowest italic border-l-2 border-primary/20` with curly quote marks.
-
-### 9.3 Requirements (`/requirements`)
-
-**Layout:** `max-w-4xl mx-auto`.
-
-**Hero section** (`mb-16`, flex row on `md+`):
-- Left: Eyebrow chip ("Mastery Level SHODAN") in `bg-primary text-white text-[10px]`; large Japanese heading 初段 with smaller subtitle "Svart bälte"; descriptive paragraph in muted text.
-- Right: **ProgressCard** — completion percentage, mastered/total count.
-
-**Sections grid** (`grid grid-cols-1 md:grid-cols-12`):
-
-| Section | Grid | Background | Content |
-|---|---|---|---|
-| 01 Kihon | col-span-8 | `bg-surface-container-low` | Two-column list of **TechniqueRow** |
-| Quote image | col-span-4 | Background photo (karate) | Overlay gradient from primary; Japanese quote; attribution |
-| 02 Hokei | col-span-12 | `bg-surface-container-low` | 3-col grid of **HokeiCard** |
-| 03 Jissen | col-span-12 | `bg-surface-container-low` | 2-col grid of **JissenCard** |
-| 04 Kobo | col-span-12 | `bg-surface-container-low` | 2-col grid of **JissenCard** |
-| 05 Teknik | col-span-12 | `bg-surface-container-low` | Two-column **TechniqueRow** list |
-| 06 Unsoku | col-span-12 | `bg-surface-container-low` | Two-column **TechniqueRow** list |
-
-**`RequirementSection` header pattern.** Large decorative section number (`text-6xl font-extrabold opacity-5`); Japanese title + romaji subtitle side by side; Material icon on right.
-
-**`TechniqueRow`.** Checkbox icon (filled if completed, outline if not); Japanese name (`font-medium`) + romaji below (`text-xs text-on-surface-variant`); bottom border divider.
-
-**`HokeiCard`.** `play_circle` icon top-right; Japanese name bold; romaji in muted small text; description paragraph; left border accent on hover (`border-l-2 border-primary`); slightly different opacity treatment when completed.
-
-**`JissenCard` (used for Jissen + Kobo).** Slate background (`bg-tertiary`); white text; tag badge top-right (`text-[9px] uppercase tracking-widest border border-white/20 px-2 py-0.5`); Japanese name bold; description in smaller muted text; three-dot proficiency indicator at bottom (filled dots up to `proficiency_level`).
-
-### 9.4 Admin — Permissions (`/admin/permissions`)
-
-**Layout:** standard page width.
-
-- Page heading + subtitle.
-- **Stats grid** (4 tiles): counts per permission level.
-- **User list** grouped by permission level:
-  - Section heading with permission label + user count badge.
-  - Each row: avatar circle (initials), name + email, permission select dropdown, save indicator.
-  - Current user row has self-change protection.
-- Permission dropdown options: Standard User → Administrator (5 levels).
-- Save indicators: checkmark (saved), spinner (saving), nothing (unchanged).
-
-### 9.5 Admin — Techniques (`/admin/techniques`)
-
-**Layout:** standard page width.
-
-- Page heading + "Lägg till teknik" button (primary).
-- **Filter tabs** (horizontal scroll): All, Kihon, Hokei, Jissen, Kobo, Teknik, Unsoku — each with count badge.
-- **Technique list:**
-  - Each row: Name (Japanese + romaji + Swedish), Type badge, Rank level, Tai category, Attack type.
-  - Type badge color-coded by type.
-  - Edit link per row → `/admin/techniques/:id/edit`.
-
-### 9.6 Admin — Technique Form (`/admin/techniques/new` and `/:id/edit`)
-
-- Form fields: Type selector, Rank level, Japanese name, Romaji, Swedish name, English description, Swedish description.
-- Conditional fields (only if type = kihon or technique):
-  - **Tai (Sotai)** select: Sentai, Untai, Hentai, Nentai, Tentai.
-  - **Attack type:** kick, punch, block, takedown.
-- Save / Cancel buttons.
+Some pages sit behind feature flags (training log, self-test, grading history and others; README §14), and some admin pages are open to organisation admins for their own organisations (terms and privacy, requirement sets, rank requirements). Admin CRUD pages follow [`docs/admin-page-pattern.md`](docs/admin-page-pattern.md).
 
 ---
 
 ## 10. Belt Color Mapping
 
-Belt swatches are identity colours: they represent ranks, not brand voice, and intentionally sit outside the three-voice palette in §2. Defined as tokens in [`globals.css`](apps/frontend/src/app/styles/globals.css) so consumers reference them by name (`bg-belt-yellow`, `text-belt-blue`, …) rather than re-typing the hex. Used by `GreetingHeader` for the rank-dot indicator and any future belt-aware UI.
+Belt swatches are identity colours: they represent ranks, not brand voice, and intentionally sit outside the three-voice palette in §2. Defined as tokens in [`globals.css`](apps/frontend/src/app/styles/globals.css) so consumers reference them by name (`bg-belt-yellow`, `text-belt-blue`, …) rather than re-typing the hex. Note that `BeltGraphic` (`shared/ui/belt-graphic/`), which draws ranks in the app, still carries its own hex gradients, and some differ from these tokens (green `#209920`, brown `#AF6F09`, black `#333333 → #111111`). Moving it onto the tokens is open work.
 
 **Do not** reuse these tokens for general accents — gold for "highlight," brown for "warmth", etc. — that's what `secondary` and friends are for.
 
@@ -445,28 +336,12 @@ Each gradient exposes its stops as `--color-gradient-{name}-start` and `--color-
 
 ## 11. Navigation Structure
 
-```
-/login               — Public, redirects to /dashboard if authed
-/dashboard           — All authenticated users
-/history             — (stub)
-/requirements        — All authenticated users
-/profile             — (stub)
-/admin/permissions   — All authenticated users (visible in sidebar)
-/admin/techniques    — All authenticated users (visible in sidebar)
-/admin/techniques/new
-/admin/techniques/:id/edit
-```
+The sidebar ([`widgets/appsidebar/`](apps/frontend/src/widgets/appsidebar/)) has two groups:
 
-Sidebar nav order:
+1. **Main**, for everyone: Dashboard, Profile, Progression, Grading history, Techniques, Patterns; then Training log and Self-test when their flags are on; Students for instructors; Pending operations and My organisation for organisation admins.
+2. **Admin** (`admin.title`), shown when the user can manage organisations or requirement sets; each entry is shown only to those whose CASL ability allows it (§7 lists them).
 
-1. Dashboard (`LayoutDashboard`)
-2. Historik (`History`)
-3. Krav (`Award`)
-4. Profil (`User`)
-5. Behörigheter (`ShieldCheck`)
-6. Tekniker (`Dumbbell`)
-
-Bottom of sidebar: Settings, Support (smaller, muted).
+The footer holds the user menu (`NavUser`: name or email, settings, language, sign out). `/login` redirects signed-in users to `/dashboard`; admin routes redirect everyone else there too.
 
 ---
 
@@ -474,48 +349,15 @@ Bottom of sidebar: Settings, Support (smaller, muted).
 
 - **Hover states.** Most interactive elements use `hover:opacity-70` or `hover:bg-surface-container`. Cards with accent borders use `hover:border-l-2 border-primary` to add a kinetic edge cue.
 - **Focus states.** Inputs show a primary-color ring on focus.
-- **Image zoom.** The kanji quote image on Requirements uses `group-hover:scale-105 transition-transform duration-700` — slow, deliberate, not snappy.
-- **Loading.** Full-page `LoadingSpinner` during data fetch; inline save indicators on Permissions rows.
-- **Error state.** `<p className="text-error p-8">` message replaces page content on fetch failure.
-- **Empty states.** Illustrated with a relevant Material icon + muted description (e.g., workouts, sleep). Match the icon to the entity, not a generic "no data".
+- **Loading.** A one-line muted `Loading…` text (`common.loading`) while data loads; never an empty form.
+- **Error state.** A `text-error` message, worded from the API's error code (`errorMessage()`), replaces the content on fetch failure.
+- **Empty states.** A muted description, optionally with a Lucide icon that matches the entity, not a generic "no data".
 
 ---
 
-## 13. Key Visual Patterns (snippets)
+## 13. Key Visual Patterns
 
-### Eyebrow chip
-```
-text-[10px] font-bold tracking-[0.2em] uppercase
-bg-primary text-white
-px-3 py-1 rounded-sm
-```
-
-### Section card
-```
-bg-surface-container-low p-6 lg:p-10 rounded-sm
-```
-
-### Dark primary card (GradeCard)
-```
-bg-primary-container text-white rounded-sm p-6
-```
-
-### Slate tertiary card (JissenCard)
-```
-bg-tertiary text-white rounded-sm p-5
-```
-
-### Decorative large number
-```
-text-6xl font-extrabold opacity-5 select-none
-```
-
-### Quote block (SenseiNote)
-```
-bg-surface-container-lowest p-5
-italic text-sm text-on-surface leading-relaxed
-border-l-2 border-primary/20
-```
+The class snippets from the mockups (eyebrow chip, section card, dark primary card, slate tertiary card, decorative large number, quote block) are in [`docs/history/design-mockups.md`](docs/history/design-mockups.md); no component uses them as a whole today. Reuse the primitives in §8 instead.
 
 ---
 

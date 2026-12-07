@@ -3,9 +3,10 @@ import { defineConfig } from 'drizzle-kit';
 /**
  * Drizzle Kit configuration.
  *
- * Migrations run against `DIRECT_URL` (the direct, non-pooled Supabase
- * connection) because the transactional pooler does not support the
- * advisory-lock semantics drizzle-kit needs.
+ * Migrations run against `DIRECT_URL`, a direct, non-pooled connection,
+ * because a transaction-mode pooler would not support the advisory-lock
+ * semantics drizzle-kit needs. Today it points at the same database as
+ * `DATABASE_URL`; keeping them apart lets a pooler be added later.
  */
 export default defineConfig({
   dialect: 'postgresql',

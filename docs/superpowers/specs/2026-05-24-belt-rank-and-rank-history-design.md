@@ -1,5 +1,9 @@
 # Belt-Rank Catalog + Verified Grading History — Design
 
+> **Status today (2026-12-07):** Shipped: belt catalogue, rank history and grading history with
+> verification (the last two behind feature flags). This document is history: where it disagrees
+> with the code or [`docs/architecture.md`](../../architecture.md), those win.
+
 **Status:** proposed design — not yet approved.
 
 **Date:** 2026-05-24

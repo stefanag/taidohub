@@ -1,5 +1,9 @@
 # Sysadmin Login — Design
 
+> **Status today (2026-12-07):** Shipped. Sign-in has since grown invitations, self-registration and
+> Google. This document is history: where it disagrees with the code or
+> [`docs/architecture.md`](../../architecture.md), those win.
+
 **Date:** 2026-05-14
 **Goal:** Make the existing `/login` page usable by adding the missing pieces — a `role` field on the user record, a seeded sysadmin account, and the better-auth glue that connects them.
 
@@ -177,7 +181,7 @@ Test fixture spins up the schema with `pnpm --filter backend run db:migrate` (or
 
 ### Verify gate
 
-Once these tests pass, **`pnpm test` rejoins the per-commit verify gate** for both backend and frontend (currently frontend test is excluded due to pre-existing failures). Update [docs/superpowers/plans/2026-05-13-bump-deps-to-latest.md](docs/superpowers/plans/2026-05-13-bump-deps-to-latest.md) "Verify Gate" note accordingly — or note in this spec that the historical exclusion is now lifted.
+Once these tests pass, **`pnpm test` rejoins the per-commit verify gate** for both backend and frontend (currently frontend test is excluded due to pre-existing failures). Update [docs/superpowers/plans/2026-05-13-bump-deps-to-latest.md](../plans/2026-05-13-bump-deps-to-latest.md) "Verify Gate" note accordingly — or note in this spec that the historical exclusion is now lifted.
 
 ### Manual smoke
 

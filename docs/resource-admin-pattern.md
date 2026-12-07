@@ -1,8 +1,8 @@
 # Resource Admin Pattern
 
-> Introduced in Chunk 2.3 of the architecture refactor (`docs/architecture-refactor-plan.md`).
+> Introduced in Chunk 2.3 of the architecture refactor ([`history/architecture-refactor-plan.md`](./history/architecture-refactor-plan.md)).
 
-The frontend admin pages for catalogued resources (techniques, patterns) share a common shape:
+The frontend admin list pages for catalogued resources share a common shape; techniques, patterns and requirement sets use it today:
 
 - Page header (title + description + "New X" CTA)
 - A row of filter controls above the list

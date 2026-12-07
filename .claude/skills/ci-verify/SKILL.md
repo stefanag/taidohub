@@ -84,7 +84,7 @@ now rather than letting CI catch it.
 
 Confirm the SQL file was produced by `pnpm --filter backend db:generate`, not hand-written, and that
 `pnpm --filter backend db:migrate` (against `DIRECT_URL`) applies it cleanly against a fresh local DB —
-see `docs/local-database.md` for the docker-compose setup if you don't have a Supabase project handy.
+see `docs/local-database.md` for setting up a local database.
 
 ## 7. i18n check (if any UI string changed)
 

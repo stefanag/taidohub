@@ -28,8 +28,8 @@ const MCP_GRANT_PATHS = new Set(['/oauth2/authorize', '/oauth2/consent']);
  * The Drizzle client is injected from the outside (`DatabaseModule`'s
  * `DRIZZLE` provider) rather than constructed here. That keeps the
  * postgres-js connection pool single-source — every authenticated request
- * uses the same pool the rest of the app does, and we don't double up
- * against Supabase's session-mode pooler cap.
+ * uses the same pool the rest of the app does, and the process never holds
+ * two pools against the same database.
  *
  * Kept as a factory (rather than a top-level singleton) so the auth module
  * can wire it against the same `ConfigService`-validated env that the rest of

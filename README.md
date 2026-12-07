@@ -45,8 +45,10 @@ taidohub/
 │   ├── tsconfig/                  # base + react-vite/nest/node-lib presets
 │   └── eslint-config/             # flat config: ./base ./react ./node
 ├── deploy/hetzner/                # Dockerfile, Compose, Caddyfile, deploy/backup/restore/seed scripts
-├── docs/                          # architecture notes; superpowers/{plans,specs} per shipped feature
-│   └── information-model/         # PlantUML diagrams generated from the schema (committed)
+├── docs/                          # architecture.md, guides, information model, history
+│   ├── information-model/         # PlantUML diagrams generated from the schema (committed)
+│   ├── history/                   # finished architecture plans and old design mockups
+│   └── superpowers/               # dated spec/plan pairs, one per shipped feature (history)
 ├── .github/workflows/
 │   ├── ci.yml                     # lint • typecheck • arch • build • test • e2e • web e2e • openapi-sync
 │   └── deploy.yml                 # staging after CI on main (+ smoke tests), production on approval
@@ -378,7 +380,9 @@ No external secrets are needed; the e2e jobs use throwaway values for their ephe
 ### `deploy.yml`: staging and production
 
 - **Staging** deploys when CI passes on `main` (the repository variable `STAGING_AUTO_DEPLOY` can
-  pause this). The `smoke` job then runs the `@smoke` browser tests against staging.
+  pause this). The `smoke` job then runs the `@smoke` browser tests against staging. There is no
+  staging server at the moment: it became production, and staging deploys stay paused
+  (`STAGING_AUTO_DEPLOY=false`) until a new one is set up.
 - **Production** is a manual run of the same workflow and needs a reviewer's approval.
 
 Each deploy builds the `app` and `web` images, pushes them to GHCR, takes a backup and runs

@@ -1,5 +1,8 @@
 # Techniques (Phase 3.5 — Instructor view) Implementation Plan
 
+> **Status today (2026-12-07):** Done. This document is history: where it disagrees with the code or
+> [`docs/architecture.md`](../../architecture.md), those win.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:subagent-driven-development` (recommended) or `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Let instructors browse the students in their organisations and write progress on their behalf, with split student/instructor notes and full audit attribution.

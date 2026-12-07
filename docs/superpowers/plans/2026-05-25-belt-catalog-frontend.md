@@ -1,5 +1,8 @@
 # Belt-Catalog Frontend + Feature-Flag Infrastructure + Public Rank Page — Implementation Plan
 
+> **Status today (2026-12-07):** Done. This document is history: where it disagrees with the code or
+> [`docs/architecture.md`](../../architecture.md), those win.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Ship Plan B — the frontend admin surface for the belt-catalog (Systems / Ranks / Shogo titles) on top of the already-shipped backend (Plan A), plus a small env-driven feature-flag system pulled forward from followup D5, plus a minimal public `/ranks/:slug` page backed by a new public-read endpoint.

@@ -1,5 +1,10 @@
 # Plan: Terms and privacy texts per platform, federation and club
 
+> **Status today (2026-12-07):** Phase 1 shipped (PR #112), with a cookie policy added later (PR
+> #124). Phases 2 (change handling, re-acceptance) and 3 (operator and DPA) are not built. This
+> document is history: where it disagrees with the code or
+> [`docs/architecture.md`](../../architecture.md), those win.
+
 Status: **phase 1 in progress** (PR feat/legal-documents). Requested 2026-11-26.
 
 ## Goal

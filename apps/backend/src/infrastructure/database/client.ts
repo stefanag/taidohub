@@ -6,8 +6,9 @@ import * as schema from './schema/index.js';
 /**
  * Build a Drizzle client over a postgres-js connection.
  *
- * `prepare: false` keeps us compatible with Supabase's transaction-mode pooler
- * (PgBouncer) which doesn't support server-side prepared statements.
+ * `prepare: false` keeps us compatible with a transaction-mode pooler
+ * (PgBouncer), which doesn't support server-side prepared statements. The
+ * servers connect directly today, but the option keeps a pooler a config change.
  *
  * `fetch_types: false` skips postgres-js's startup `SELECT FROM pg_type`
  * introspection. Under PgBouncer transaction mode that introspection runs in
@@ -20,7 +21,8 @@ import * as schema from './schema/index.js';
  *
  * The server used to instantiate TWO clients against the same DATABASE_URL
  * — `DatabaseModule` created one and `buildBetterAuth` constructed another.
- * Each pool sized `max: 10`, sharing a 15-connection Supabase pooler cap.
+ * Each pool sized `max: 10`, sharing the 15-connection cap of the Supabase
+ * pooler the app ran on then.
  * Under load both pools saturated their quotas, the pooler refused the
  * overflow with `EMAXCONNSESSION`, and every authenticated request 500'd
  * because the AuthGuard couldn't reach the DB. The DI fix shipped (better-
@@ -58,7 +60,7 @@ export function createDrizzleClient(
   if (live > 0 && options.allowMultiple !== true) {
     throw new Error(
       `[drizzle] A client for this DATABASE_URL is already active in this process.\n` +
-        `  Sharing a postgres-js pool is required to stay under Supabase's session-mode pooler cap;\n` +
+        `  One shared postgres-js pool per process keeps the connection count predictable;\n` +
         `  see apps/backend/src/infrastructure/database/client.ts for context.\n` +
         `  If this call site is genuinely a short-lived secondary client, pass { allowMultiple: true }.`,
     );

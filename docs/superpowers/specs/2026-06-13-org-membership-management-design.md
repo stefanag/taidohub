@@ -1,5 +1,8 @@
 # Org membership management — Design
 
+> **Status today (2026-12-07):** Shipped. This document is history: where it disagrees with the code
+> or [`docs/architecture.md`](../../architecture.md), those win.
+
 > Sysadmin can manage all org memberships from the existing admin pages;
 > orgadmin can manage `instructor` memberships in their own org(s) via a new
 > `/my-organisation` page. Both surfaces mount the same

@@ -39,9 +39,10 @@ const diagramSourceLoaders = byRepoPath(diagramSources);
 
 export const DEFAULT_DOC = 'README.md';
 export const INFO_MODEL_DOC = 'docs/information-model/README.md';
+export const ARCHITECTURE_DOC = 'docs/architecture.md';
 
 export type DocSectionId =
-  'overview' | 'informationModel' | 'operations' | 'architecture' | 'specs' | 'plans';
+  'overview' | 'architecture' | 'informationModel' | 'operations' | 'history' | 'specs' | 'plans';
 
 export interface DocEntry {
   /** Repo-relative path, e.g. `docs/local-database.md`. Also the `?doc=` value. */
@@ -59,17 +60,26 @@ export interface DocSection {
 
 const SECTION_ORDER: DocSectionId[] = [
   'overview',
+  'architecture',
   'informationModel',
   'operations',
-  'architecture',
+  'history',
   'specs',
   'plans',
 ];
+
+/**
+ * Sections that record how the solution got here rather than how it is. The
+ * navigation shows them folded unless the open document is in one of them.
+ */
+export const HISTORY_SECTIONS: ReadonlySet<DocSectionId> = new Set(['history', 'specs', 'plans']);
 
 const LABELS: Record<string, string> = {
   'README.md': 'README',
   'DESIGN.md': 'Design system',
   [INFO_MODEL_DOC]: 'Information model',
+  [ARCHITECTURE_DOC]: 'Architecture',
+  'docs/history/design-mockups.md': 'Design mockups (2026-05)',
   'deploy/hetzner/README.md': 'Hetzner: staging and production',
   'deploy/hetzner/PROMOTE-STAGING-TO-PRODUCTION.md': 'Promote staging to production',
 };
@@ -79,6 +89,7 @@ export function sectionOf(path: string): DocSectionId {
   if (path.startsWith('deploy/')) return 'operations';
   if (path.startsWith('docs/superpowers/specs/')) return 'specs';
   if (path.startsWith('docs/superpowers/plans/')) return 'plans';
+  if (path.startsWith('docs/history/')) return 'history';
   if (path.startsWith('docs/')) return 'architecture';
   return 'overview';
 }
@@ -102,15 +113,15 @@ export function buildCatalog(paths: Iterable<string>): DocSection[] {
   }
   return SECTION_ORDER.filter((id) => sections.has(id)).map((id) => ({
     id,
-    docs: sections
-      .get(id)!
-      .sort((a, b) =>
-        a.date && b.date
-          ? b.date.localeCompare(a.date) || a.label.localeCompare(b.label)
-          : id === 'overview'
-            ? a.path.localeCompare(b.path)
-            : a.label.localeCompare(b.label),
-      ),
+    docs: sections.get(id)!.sort((a, b) =>
+      a.date && b.date
+        ? b.date.localeCompare(a.date) || a.label.localeCompare(b.label)
+        : id === 'overview'
+          ? a.path.localeCompare(b.path)
+          : // The architecture description leads its section; the guides follow by name.
+            Number(b.path === ARCHITECTURE_DOC) - Number(a.path === ARCHITECTURE_DOC) ||
+            a.label.localeCompare(b.label),
+    ),
   }));
 }
 

@@ -1,5 +1,8 @@
 # Org Membership Management Implementation Plan
 
+> **Status today (2026-12-07):** Done. This document is history: where it disagrees with the code or
+> [`docs/architecture.md`](../../architecture.md), those win.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:subagent-driven-development` (recommended) or `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Let sysadmins manage all org memberships (already wired for user-scope; add org-scope) and let orgadmins manage `instructor` memberships in their own org(s) via a new `/my-organisation` page.

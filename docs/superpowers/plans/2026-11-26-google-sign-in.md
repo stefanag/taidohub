@@ -1,5 +1,9 @@
 # Plan: Sign in with Google
 
+> **Status today (2026-12-07):** Phases 1 and 2 shipped (PR #115, #117, #120). This document is
+> history: where it disagrees with the code or [`docs/architecture.md`](../../architecture.md),
+> those win.
+
 Status: **phase 1 in progress** (PR feat/google-sign-in).
 
 ## Goal

@@ -1,5 +1,19 @@
 # Architecture Review — taidohub
 
+> **Where things stand (checked against the code on 2026-12-07).** This review is history: the
+> current architecture is described in [`architecture.md`](../architecture.md). The P0–P2 points
+> were handled by the [refactor plan](./architecture-refactor-plan.md) and its follow-ups:
+>
+> | Point | Outcome |
+> |---|---|
+> | P0.1 AuthGuard queries | Fixed (chunk 3.2, PR #38): user and memberships cached per user for 30 s, invalidated on change. |
+> | P0.2 1+N hydration | Fixed (1.5/1.6, PR #21/#22): one query for all classifications of a list. |
+> | P0.3 INSERT per classification | Fixed (1.4, PR #20): one DELETE and one bulk upsert. |
+> | P0.4 ability rebuilt per check | Partly (1.7, PR #23): `forCurrentRequest()` caches per request but most services still call `createForUser()`. Measured at about 15 µs per build, so not a problem. |
+> | P1.1–P1.7 | Fixed (2.1, 2.2, 2.3, 2.6, 2.7, 2.8, 3.5/5.2), except organisations, which kept their own admin pages on purpose (5.3). |
+> | P2.1–P2.4 | Fixed (1.1, 3.3, 3.4, 1.2). |
+> | P2.5 pools against Supabase's cap | Moot: the app now uses its own PostgreSQL on Hetzner, with one pool of 10. |
+
 > **Status:** Historical. Authored 2026-05 as the senior-engineer
 > onboarding audit. Every problem flagged here has either been
 > addressed by the companion implementation plan or documented as

@@ -5,7 +5,7 @@ Two servers in Helsinki, one per environment. Each runs the same three container
 | Container | What | Exposed |
 | --- | --- | --- |
 | `web` | Caddy: TLS, the SPA, and a reverse proxy to `app` | Ports 80 and 443 |
-| `app` | NestJS backend, including better-auth and, later, MCP | No, internal only |
+| `app` | NestJS backend, including better-auth and the MCP server | No, internal only |
 | `db` | PostgreSQL 18 | Only on the server's `127.0.0.1` (reach it through an SSH tunnel) |
 
 Each environment is a single origin: `https://www.taidohub.se` and `https://staging.taidohub.se`.
@@ -20,8 +20,10 @@ Box with restic. Hetzner Backup also takes a daily snapshot of the whole product
 Registry (GHCR) and runs `deploy.sh` on the server over SSH. Staging deploys automatically when CI
 passes on `main`; production is a manual run that needs a reviewer's approval.
 
-Starting with one server and turning staging into production later? See
-[PROMOTE-STAGING-TO-PRODUCTION.md](PROMOTE-STAGING-TO-PRODUCTION.md).
+**Today (2026-12-07) only production runs.** The staging server was turned into production with
+[PROMOTE-STAGING-TO-PRODUCTION.md](PROMOTE-STAGING-TO-PRODUCTION.md), and automatic staging deploys
+are paused with `STAGING_AUTO_DEPLOY=false` (step 1 of that runbook). The last section of that runbook sets up a new staging
+server.
 
 ## Cost
 
@@ -170,7 +172,7 @@ echo "<token>" | docker login ghcr.io -u stefanag --password-stdin
 
 1. Order a Storage Box BX11 in Hetzner Console, preferably in Finland, and enable SSH access in its
    settings.
-2. On **each** server, as root (`sudo -i`):
+2. On **each** server, as root (see [Root access](#root-access)):
 
    ```bash
    ssh-keygen -t ed25519 -f /root/.ssh/storagebox -N ''
@@ -193,7 +195,7 @@ echo "<token>" | docker login ghcr.io -u stefanag --password-stdin
    Storage Box documentation; it is the one step here that has not been verified.
 3. Copy `/root/.restic-password` from both servers into the password manager.
 4. **Practise a restore on staging** before real data exists:
-   `sudo /opt/taidohub/restore.sh --latest-offsite`.
+   `/opt/taidohub/restore.sh --latest-offsite`, as root.
 
 Retention is 14 daily, 8 weekly and 12 monthly snapshots. At worst one day of data is lost (RPO 24
 hours). If that is not good enough later, add WAL archiving (for example WAL-G); it is not needed to
@@ -268,12 +270,22 @@ redirect URI is used.
 ./deploy.sh --rollback                                    # back to the previous tag (migrations are not reverted)
 docker compose --env-file .env --env-file .image.env logs -f app
 docker compose --env-file .env --env-file .image.env exec db psql -U taidohub
-sudo ./restore.sh /var/backups/taidohub/taidohub-<timestamp>.dump
+
+# as root (see Root access below)
+/opt/taidohub/restore.sh /var/backups/taidohub/taidohub-<timestamp>.dump
 
 # from your machine: Postgres through an SSH tunnel, e.g. for Drizzle Studio or TablePlus
 ssh -N -L 5433:127.0.0.1:5432 deploy@<ip>
 # then connect to postgres://taidohub:<POSTGRES_PASSWORD>@localhost:5433/taidohub
 ```
+
+### Root access
+
+Root cannot log in over SSH, and `deploy` has no `sudo`. For the root tasks above (Storage Box
+setup, restores, fail2ban), open the server in Hetzner Console, start its web console (`>_`) and log
+in as `root`. Servers created with an SSH key have no root password; set one with
+`hcloud server reset-password <server>` (shown once), then change it with `passwd` and keep it in
+the password manager.
 
 ## Before real member data goes in
 
@@ -283,7 +295,7 @@ ssh -N -L 5433:127.0.0.1:5432 deploy@<ip>
 - [ ] A restore from the Storage Box has been tested on staging.
 - [ ] External monitoring of `https://www.taidohub.se/api/health` (for example Better Stack or
       UptimeRobot, free tier).
-- [ ] `sudo fail2ban-client status sshd` shows the SSH jail running on both servers.
+- [ ] `fail2ban-client status sshd`, run as root, shows the SSH jail running on both servers.
 - [ ] Note: a new major PostgreSQL version later needs a dump and restore, not just a new image tag.
 
 ## What has been verified
