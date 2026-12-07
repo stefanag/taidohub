@@ -1,0 +1,195 @@
+@startuml overview
+' Generated from the Drizzle schema by `pnpm --filter backend info-model:generate`.
+' Do not edit: change the schema and regenerate.
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam entity {
+  BackgroundColor #FFFFFF
+  BorderColor #26508C
+}
+skinparam entity<<external>> {
+  BackgroundColor #EEF1F5
+  BorderColor #8A94A6
+  FontColor #4A5568
+}
+hide members
+left to right direction
+title TaidoHub information model: overview
+
+package "Identity and access" {
+  entity "account" as t_account
+  entity "jwks" as t_jwks
+  entity "oauth_access_token" as t_oauth_access_token
+  entity "oauth_client" as t_oauth_client
+  entity "oauth_client_assertion" as t_oauth_client_assertion
+  entity "oauth_client_resource" as t_oauth_client_resource
+  entity "oauth_consent" as t_oauth_consent
+  entity "oauth_refresh_token" as t_oauth_refresh_token
+  entity "oauth_resource" as t_oauth_resource
+  entity "session" as t_session
+  entity "user" as t_user
+  entity "user" as t_user
+  entity "user_profile" as t_user_profile
+  entity "verification" as t_verification
+}
+
+package "Organisations and memberships" {
+  entity "club_join_request" as t_club_join_request
+  entity "organisation_membership" as t_organisation_membership
+  entity "organisations" as t_organisations
+}
+
+package "Ranks and titles" {
+  entity "belt_ranks" as t_belt_ranks
+  entity "belt_systems" as t_belt_systems
+  entity "rank_history" as t_rank_history
+  entity "shogo_titles" as t_shogo_titles
+}
+
+package "Techniques, patterns and labels" {
+  entity "category" as t_category
+  entity "category_attachment" as t_category_attachment
+  entity "classification_category" as t_classification_category
+  entity "pattern" as t_pattern
+  entity "pattern_classification" as t_pattern_classification
+  entity "tag" as t_tag
+  entity "tag_attachment" as t_tag_attachment
+  entity "technique" as t_technique
+  entity "technique_classification" as t_technique_classification
+}
+
+package "Grading requirements" {
+  entity "rank_grading_requirement" as t_rank_grading_requirement
+  entity "rank_requirement_age_group" as t_rank_requirement_age_group
+  entity "rank_requirement_hokei_group" as t_rank_requirement_hokei_group
+  entity "rank_requirement_hokei_group_pattern" as t_rank_requirement_hokei_group_pattern
+  entity "rank_requirement_pattern" as t_rank_requirement_pattern
+  entity "rank_requirement_technique" as t_rank_requirement_technique
+  entity "requirement_set" as t_requirement_set
+}
+
+package "Progress and training" {
+  entity "feedback_comment" as t_feedback_comment
+  entity "feedback_reaction" as t_feedback_reaction
+  entity "feedback_read_status" as t_feedback_read_status
+  entity "feedback_thread" as t_feedback_thread
+  entity "pending_operation" as t_pending_operation
+  entity "training_goal" as t_training_goal
+  entity "training_session" as t_training_session
+  entity "training_session_item" as t_training_session_item
+  entity "user_content_progress" as t_user_content_progress
+}
+
+package "Legal documents" {
+  entity "legal_document" as t_legal_document
+  entity "legal_document_translation" as t_legal_document_translation
+  entity "legal_document_version" as t_legal_document_version
+  entity "user_document_acknowledgement" as t_user_document_acknowledgement
+}
+
+package "Platform" {
+  entity "audit_log" as t_audit_log
+  entity "feature_flag" as t_feature_flag
+  entity "stat_current" as t_stat_current
+  entity "stat_snapshot_monthly" as t_stat_snapshot_monthly
+}
+
+t_account }o--|| t_user
+t_audit_log }o--o| t_user
+t_belt_ranks }o--o| t_belt_ranks
+t_belt_ranks }o--|| t_belt_systems
+t_belt_ranks }o--o| t_organisations
+t_category }o--o| t_category
+t_category }o--o| t_organisations
+t_category }o--o| t_user
+t_category_attachment }o--|| t_category
+t_category_attachment }o--o| t_user
+t_classification_category }o--o| t_classification_category
+t_club_join_request }o--|| t_organisations
+t_club_join_request }o--|| t_user
+t_feature_flag }o--o| t_user
+t_feedback_comment }o--o| t_feedback_comment
+t_feedback_comment }o--|| t_feedback_thread
+t_feedback_reaction }o--|| t_feedback_comment
+t_feedback_reaction }o--|| t_user
+t_feedback_read_status }o--|| t_feedback_thread
+t_feedback_read_status }o--|| t_user
+t_feedback_thread }o--|| t_user
+t_legal_document }o--o| t_organisations
+t_legal_document }o--o| t_user
+t_legal_document_translation }o--|| t_legal_document_version
+t_legal_document_translation }o--o| t_user
+t_legal_document_version }o--|| t_legal_document
+t_legal_document_version }o--o| t_user
+t_oauth_access_token }o--|| t_oauth_client
+t_oauth_access_token }o--o| t_oauth_refresh_token
+t_oauth_access_token }o--o| t_session
+t_oauth_access_token }o--o| t_user
+t_oauth_client }o--o| t_user
+t_oauth_client_resource }o--|| t_oauth_client
+t_oauth_client_resource }o--|| t_oauth_resource
+t_oauth_consent }o--|| t_oauth_client
+t_oauth_consent }o--o| t_user
+t_oauth_refresh_token }o--|| t_oauth_client
+t_oauth_refresh_token }o--o| t_session
+t_oauth_refresh_token }o--|| t_user
+t_organisation_membership }o--|| t_organisations
+t_organisation_membership }o--|| t_user
+t_organisations }o--o| t_organisations
+t_organisations }o--o| t_user
+t_pattern }o--o| t_belt_ranks
+t_pattern }o--o| t_organisations
+t_pattern }o--o| t_user
+t_pattern_classification }o--|| t_classification_category
+t_pattern_classification }o--|| t_pattern
+t_pending_operation }o--|| t_user
+t_rank_grading_requirement }o--|| t_belt_ranks
+t_rank_grading_requirement }o--o| t_rank_requirement_age_group
+t_rank_grading_requirement }o--o| t_requirement_set
+t_rank_history }o--|| t_belt_ranks
+t_rank_history }o--o| t_rank_requirement_age_group
+t_rank_history }o--o| t_requirement_set
+t_rank_history }o--o| t_shogo_titles
+t_rank_history }o--|| t_user
+t_rank_requirement_age_group }o--|| t_belt_ranks
+t_rank_requirement_age_group }o--o| t_requirement_set
+t_rank_requirement_hokei_group }o--|| t_belt_ranks
+t_rank_requirement_hokei_group }o--o| t_rank_requirement_age_group
+t_rank_requirement_hokei_group }o--o| t_requirement_set
+t_rank_requirement_hokei_group_pattern }o--|| t_pattern
+t_rank_requirement_hokei_group_pattern }o--|| t_rank_requirement_hokei_group
+t_rank_requirement_pattern }o--|| t_belt_ranks
+t_rank_requirement_pattern }o--|| t_pattern
+t_rank_requirement_pattern }o--o| t_rank_requirement_age_group
+t_rank_requirement_pattern }o--o| t_requirement_set
+t_rank_requirement_technique }o--|| t_belt_ranks
+t_rank_requirement_technique }o--o| t_rank_requirement_age_group
+t_rank_requirement_technique }o--o| t_requirement_set
+t_rank_requirement_technique }o--|| t_technique
+t_requirement_set }o--o| t_organisations
+t_session }o--|| t_user
+t_shogo_titles }o--o| t_belt_ranks
+t_tag }o--o| t_organisations
+t_tag }o--o| t_user
+t_tag_attachment }o--|| t_tag
+t_tag_attachment }o--o| t_user
+t_technique }o--o| t_belt_ranks
+t_technique }o--o| t_organisations
+t_technique }o--o| t_user
+t_technique_classification }o--|| t_classification_category
+t_technique_classification }o--|| t_technique
+t_training_goal }o--o| t_belt_ranks
+t_training_goal ||--|| t_user
+t_training_session }o--|| t_user
+t_training_session_item }o--|| t_training_session
+t_user_content_progress }o--o| t_pattern
+t_user_content_progress }o--o| t_technique
+t_user_content_progress }o--|| t_user
+t_user_document_acknowledgement }o--|| t_legal_document_version
+t_user_document_acknowledgement }o--o| t_organisations
+t_user_document_acknowledgement }o--|| t_user
+t_user_profile }o--o| t_organisations
+t_user_profile }o--o| t_shogo_titles
+t_user_profile ||--|| t_user
+@enduml

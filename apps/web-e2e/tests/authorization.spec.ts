@@ -8,7 +8,12 @@ test.describe('a student', () => {
 
   test('is sent back to the dashboard from admin pages', async ({ page }) => {
     // The routes that guard themselves; other admin pages show only what the API allows.
-    for (const path of ['/admin/users', '/admin/organisations', '/admin/feature-flags']) {
+    for (const path of [
+      '/admin/users',
+      '/admin/organisations',
+      '/admin/feature-flags',
+      '/admin/system-docs',
+    ]) {
       await page.goto(path);
       await expect(page).toHaveURL(/\/dashboard$/);
     }

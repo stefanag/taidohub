@@ -28,6 +28,8 @@ jobs:
           key: turbo-${{ runner.os }}-${{ github.sha }}
           restore-keys: turbo-${{ runner.os }}-
       - run: pnpm turbo run lint typecheck arch build test
+      - name: Information model matches the schema
+        run: pnpm --filter backend info-model:check
       - name: Build Storybook
         run: pnpm --filter frontend build-storybook
       - uses: actions/upload-artifact@v7
@@ -127,6 +129,10 @@ jobs:
           SYSADMIN_EMAIL: ${{ env.E2E_SYSADMIN_EMAIL }}
           SYSADMIN_PASSWORD: ${{ env.E2E_SYSADMIN_PASSWORD }}
           SEED_CLUB_MEMBERS: 'false'
+      # As in deploy/hetzner/Dockerfile, so the browser tests see the diagrams
+      # and a PlantUML error fails the PR rather than the deploy.
+      - name: Render the information-model diagrams
+        run: pnpm --filter backend info-model:render
       - run: pnpm --filter frontend build
         env:
           VITE_API_URL: http://localhost:8080

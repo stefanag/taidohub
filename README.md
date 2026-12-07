@@ -46,6 +46,7 @@ taidohub/
 │   └── eslint-config/             # flat config: ./base ./react ./node
 ├── deploy/hetzner/                # Dockerfile, Compose, Caddyfile, deploy/backup/restore/seed scripts
 ├── docs/                          # architecture notes; superpowers/{plans,specs} per shipped feature
+│   └── information-model/         # PlantUML diagrams generated from the schema (committed)
 ├── .github/workflows/
 │   ├── ci.yml                     # lint • typecheck • arch • build • test • e2e • web e2e • openapi-sync
 │   └── deploy.yml                 # staging after CI on main (+ smoke tests), production on approval
@@ -213,6 +214,13 @@ differ in keys, or if an API error code has no text. Dates and numbers are forma
   `SEED_DEMO_DATA=true` adds a fictional demo club. The club roster (`SEED_CLUB_MEMBERS`) holds real
   names and a shared password: local development only, never on a server reachable from the
   internet. Deployed environments are seeded only with `deploy/hetzner/seed.sh`.
+- **Information model**: `docs/information-model/` holds one PlantUML entity-relationship diagram
+  per area of the schema, plus an overview, generated from the Drizzle tables. After a schema
+  change, run `pnpm --filter backend info-model:generate` and commit the result; CI fails
+  otherwise. A new schema file needs a place in `info-model/areas.ts` first. Only the `.puml`
+  files are committed: the SVGs are rendered with the pinned `plantuml/plantuml` image when the
+  app is built. `pnpm --filter backend info-model:render` renders them locally (Docker, or a
+  `plantuml.jar` of the same version in `PLANTUML_JAR`).
 
 ---
 
@@ -243,6 +251,14 @@ Swagger UI is at `/api/docs` whenever `NODE_ENV !== 'production'`, or with `ENAB
 Sign in through the frontend in the same browser and the session cookie is sent along; otherwise call
 `POST /api/auth/sign-in/email` from _Try it out_. `pnpm --filter backend openapi:generate` writes the
 static spec without a database.
+
+### System documentation in the app
+
+Sysadmins find this README, `DESIGN.md`, the operations documents in `deploy/hetzner/`, everything
+under `docs/` (including the specs and plans) and the information model under
+_Admin → System documentation_ (`/admin/system-docs`). The documents are bundled into the
+frontend at build time and rendered from Markdown; links between them stay in the app, and links
+to other files go to GitHub. A new Markdown file in those places appears there by itself.
 
 ---
 
@@ -344,12 +360,13 @@ Before a PR, run the `ci-verify` checklist (`.claude/skills/ci-verify/`); it mir
 
 ### `ci.yml`: on pull requests and pushes to `main`
 
-1. **lint • typecheck • arch • build • test**: the Turbo tasks, then Storybook, uploaded as an
-   artefact.
+1. **lint • typecheck • arch • build • test**: the Turbo tasks, a check that
+   `docs/information-model/` matches the schema, then Storybook, uploaded as an artefact.
 2. **backend e2e**: a `postgres:18-alpine` service container, migrations, then
    `pnpm --filter backend test:e2e`.
 3. **web e2e (Playwright)**:
-   - builds and seeds (never the club roster), then starts the backend;
+   - builds and seeds (never the club roster), renders the information-model diagrams, then starts
+     the backend;
    - serves the frontend with the `caddy:2` image and `deploy/hetzner/Caddyfile`, so a Caddyfile
      that doesn't load fails the PR;
    - runs the Playwright suite and uploads the report and traces.

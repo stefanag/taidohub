@@ -30,7 +30,10 @@
     "db:dev:reset": "docker compose -f docker-compose.dev.yml down -v && pnpm run db:dev:up && pnpm run db:dev:migrate && pnpm run db:dev:seed",
     "db:native:up": "powershell -NoProfile -Command \"Start-Service postgresql-x64-17\"",
     "db:native:down": "powershell -NoProfile -Command \"Stop-Service postgresql-x64-17\"",
-    "openapi:generate": "nest build && node --env-file=./openapi-stub.env --env-file-if-exists=../../.env dist/src/openapi/generate.js"
+    "openapi:generate": "nest build && node --env-file=./openapi-stub.env --env-file-if-exists=../../.env dist/src/openapi/generate.js",
+    "info-model:generate": "tsx src/infrastructure/database/info-model/info-model.cli.ts",
+    "info-model:check": "tsx src/infrastructure/database/info-model/info-model.cli.ts --check",
+    "info-model:render": "tsx src/infrastructure/database/info-model/info-model.cli.ts --render"
   },
   "dependencies": {
     "@anatine/zod-openapi": "^2.2.8",

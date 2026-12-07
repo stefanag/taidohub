@@ -74,6 +74,7 @@
     "signOut": "Kirjaudu ulos"
   },
   "nav": {
+    "adminSystemDocs": "Järjestelmädokumentaatio",
     "selfTest": "Itsetesti",
     "training": "Harjoituspäiväkirja",
     "adminLegalDocuments": "Ehdot ja tietosuoja",
@@ -346,6 +347,22 @@
     "tagline": "Feature-Sliced Design -pohja Vite + React + TypeScript -sovellukselle, joka on kytketty NestJS-taustaan typitetyn `@repo/contracts`-HTTP-rajapinnan kautta."
   },
   "admin": {
+    "systemDocs": {
+      "title": "Järjestelmädokumentaatio",
+      "intro": "Miten TaidoHub on rakennettu ja miten sitä ylläpidetään, koodivarastosta: yleiskatsaus, tietomalli, ylläpito, arkkitehtuuri, määrittelyt ja suunnitelmat. Dokumentit ovat englanniksi.",
+      "navLabel": "Dokumentit",
+      "notFound": "Dokumenttia {{path}} ei ole.",
+      "loadFailed": "Dokumentin lataaminen epäonnistui.",
+      "diagramNotRendered": "Kaaviota ”{{name}}” ei ole renderöity tähän versioon. Sen PlantUML-lähde:",
+      "sections": {
+        "overview": "Yleiskatsaus",
+        "informationModel": "Tietomalli",
+        "operations": "Ylläpito",
+        "architecture": "Arkkitehtuuri",
+        "specs": "Määrittelyt",
+        "plans": "Suunnitelmat"
+      }
+    },
     "audit": {
       "createdAt": "Luotu",
       "updatedAt": "Viimeksi muokattu",

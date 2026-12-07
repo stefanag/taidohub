@@ -14,6 +14,15 @@
 
 ARG NODE_VERSION=24
 
+# The information-model diagrams. Only the PlantUML sources are committed
+# (generated from the schema by `pnpm --filter backend info-model:generate`);
+# the SVGs the system documentation shows are rendered here. Keep the version
+# in step with PLANTUML_IMAGE in apps/backend/.../info-model/info-model.cli.ts.
+FROM plantuml/plantuml:1.2026.8 AS diagrams
+WORKDIR /data
+COPY docs/information-model/*.puml ./
+RUN java -jar /opt/plantuml.jar -tsvg -charset UTF-8 -failfast2 *.puml
+
 FROM node:${NODE_VERSION}-slim AS build
 ENV CI=true
 RUN npm install -g pnpm@11.1.2
@@ -22,6 +31,7 @@ COPY . .
 RUN pnpm install --frozen-lockfile
 RUN pnpm --filter @repo/contracts build \
  && pnpm --filter backend build
+COPY --from=diagrams /data/*.svg docs/information-model/
 ARG VITE_API_URL
 RUN if [ -n "$VITE_API_URL" ]; then VITE_API_URL="$VITE_API_URL" pnpm --filter frontend build; fi
 # Self-contained backend: dist, drizzle migrations, production node_modules.

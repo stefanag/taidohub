@@ -1,0 +1,135 @@
+@startuml progress
+' Generated from the Drizzle schema by `pnpm --filter backend info-model:generate`.
+' Do not edit: change the schema and regenerate.
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam entity {
+  BackgroundColor #FFFFFF
+  BorderColor #26508C
+}
+skinparam entity<<external>> {
+  BackgroundColor #EEF1F5
+  BorderColor #8A94A6
+  FontColor #4A5568
+}
+title Progress and training
+
+entity "feedback_comment" as t_feedback_comment {
+  * **id** : uuid <<PK>>
+  --
+  * thread_id : uuid <<FK>>
+  * author_id : text
+  parent_id : uuid <<FK>>
+  * body : text
+  * instructor_only : boolean
+  * created_at : timestamp with time zone
+  * updated_at : timestamp with time zone
+}
+
+entity "feedback_reaction" as t_feedback_reaction {
+  * **comment_id** : uuid <<PK>> <<FK>>
+  * **user_id** : text <<PK>> <<FK>>
+  --
+  * reaction : feedback_reaction_type
+  * created_at : timestamp with time zone
+}
+
+entity "feedback_read_status" as t_feedback_read_status {
+  * **thread_id** : uuid <<PK>> <<FK>>
+  * **user_id** : text <<PK>> <<FK>>
+  --
+  * last_read_at : timestamp with time zone
+}
+
+entity "feedback_thread" as t_feedback_thread {
+  * **id** : uuid <<PK>>
+  --
+  * entity_type : feedback_entity_type
+  * entity_id : text
+  * student_id : text <<FK>>
+  created_by_user_id : text <<FK>>
+  * created_at : timestamp with time zone
+}
+
+entity "pending_operation" as t_pending_operation {
+  * **id** : uuid <<PK>>
+  --
+  * type : text
+  * status : text
+  * params : jsonb
+  * preview : jsonb
+  * created_by_user_id : text <<FK>>
+  * created_via : text
+  result_entity_id : uuid
+  error : text
+  * created_at : timestamp with time zone
+  decided_at : timestamp with time zone
+}
+
+entity "training_goal" as t_training_goal {
+  * **user_id** : text <<PK>> <<FK>>
+  --
+  target_rank_id : uuid <<FK>>
+  target_date : date
+  sessions_per_week : integer
+  * updated_at : timestamp with time zone
+}
+
+entity "training_session" as t_training_session {
+  * **id** : uuid <<PK>>
+  --
+  * user_id : text <<FK>>
+  * date : date
+  duration_minutes : integer
+  * kind : text
+  notes : text
+  * created_at : timestamp with time zone
+  * updated_at : timestamp with time zone
+}
+
+entity "training_session_item" as t_training_session_item {
+  * **session_id** : uuid <<PK>> <<FK>>
+  * **content_type** : text <<PK>>
+  * **content_id** : uuid <<PK>>
+}
+
+entity "user_content_progress" as t_user_content_progress {
+  * **id** : uuid <<PK>>
+  --
+  * user_id : text <<FK>>
+  * content_type : text
+  technique_id : uuid <<FK>>
+  pattern_id : uuid <<FK>>
+  * status : text
+  * student_notes : text
+  * instructor_notes : text
+  last_practiced_at : date
+  * created_at : timestamp with time zone
+  * updated_at : timestamp with time zone
+}
+
+entity "belt_ranks" as t_belt_ranks <<external>>
+entity "pattern" as t_pattern <<external>>
+entity "technique" as t_technique <<external>>
+entity "user" as t_user <<external>>
+hide <<external>> members
+hide <<external>> stereotype
+
+t_feedback_comment }o--o| t_feedback_comment : parent_id
+t_feedback_comment }o--|| t_feedback_thread : thread_id
+t_feedback_reaction }o--|| t_feedback_comment : comment_id
+t_feedback_reaction }o--|| t_user : user_id
+t_feedback_read_status }o--|| t_feedback_thread : thread_id
+t_feedback_read_status }o--|| t_user : user_id
+t_feedback_thread }o--o| t_user : created_by_user_id
+t_feedback_thread }o--|| t_user : student_id
+t_pending_operation }o--|| t_user : created_by_user_id
+t_training_goal }o--o| t_belt_ranks : target_rank_id
+t_training_goal ||--|| t_user : user_id
+t_training_session }o--|| t_user : user_id
+t_training_session_item }o--|| t_training_session : session_id
+t_user_content_progress }o--o| t_pattern : pattern_id
+t_user_content_progress }o--o| t_technique : technique_id
+t_user_content_progress }o--|| t_user : user_id
+@enduml

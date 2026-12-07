@@ -1,0 +1,70 @@
+@startuml platform
+' Generated from the Drizzle schema by `pnpm --filter backend info-model:generate`.
+' Do not edit: change the schema and regenerate.
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam entity {
+  BackgroundColor #FFFFFF
+  BorderColor #26508C
+}
+skinparam entity<<external>> {
+  BackgroundColor #EEF1F5
+  BorderColor #8A94A6
+  FontColor #4A5568
+}
+title Platform
+
+entity "audit_log" as t_audit_log {
+  * **id** : uuid <<PK>>
+  --
+  * entity_type : text
+  * entity_id : text
+  * action : text
+  user_id : text <<FK>>
+  impersonated_by_id : text <<FK>>
+  acting_user_id : text <<FK>>
+  before : jsonb
+  after : jsonb
+  * origin : text
+  * created_at : timestamp with time zone
+}
+
+entity "feature_flag" as t_feature_flag {
+  * **code** : text <<PK>>
+  --
+  * enabled : boolean
+  * updated_at : timestamp with time zone
+  updated_by_id : text <<FK>>
+}
+
+entity "stat_current" as t_stat_current {
+  * **scope_type** : text <<PK>>
+  * **scope_id** : text <<PK>>
+  * **metric** : text <<PK>>
+  * **dimension_key** : text <<PK>>
+  --
+  * value : numeric
+  * updated_at : timestamp with time zone
+}
+
+entity "stat_snapshot_monthly" as t_stat_snapshot_monthly {
+  * **scope_type** : text <<PK>>
+  * **scope_id** : text <<PK>>
+  * **metric** : text <<PK>>
+  * **dimension_key** : text <<PK>>
+  * **year** : smallint <<PK>>
+  * **month** : smallint <<PK>>
+  --
+  * value : numeric
+}
+
+entity "user" as t_user <<external>>
+hide <<external>> members
+hide <<external>> stereotype
+
+t_audit_log }o--o| t_user : acting_user_id
+t_audit_log }o--o| t_user : impersonated_by_id
+t_audit_log }o--o| t_user : user_id
+t_feature_flag }o--o| t_user : updated_by_id
+@enduml

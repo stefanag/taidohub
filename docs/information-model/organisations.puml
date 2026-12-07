@@ -1,0 +1,72 @@
+@startuml organisations
+' Generated from the Drizzle schema by `pnpm --filter backend info-model:generate`.
+' Do not edit: change the schema and regenerate.
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam entity {
+  BackgroundColor #FFFFFF
+  BorderColor #26508C
+}
+skinparam entity<<external>> {
+  BackgroundColor #EEF1F5
+  BorderColor #8A94A6
+  FontColor #4A5568
+}
+title Organisations and memberships
+
+entity "club_join_request" as t_club_join_request {
+  * **id** : uuid <<PK>>
+  --
+  * user_id : text <<FK>>
+  * organisation_id : uuid <<FK>>
+  * status : text
+  message : text
+  decided_by_id : text <<FK>>
+  decided_at : timestamp with time zone
+  * created_at : timestamp with time zone
+}
+
+entity "organisation_membership" as t_organisation_membership {
+  * **id** : uuid <<PK>>
+  --
+  * user_id : text <<FK>>
+  * organisation_id : uuid <<FK>>
+  * role : membership_role
+  * created_at : timestamp with time zone
+  * updated_at : timestamp with time zone
+}
+
+entity "organisations" as t_organisations {
+  * **id** : uuid <<PK>>
+  --
+  parent_id : uuid <<FK>>
+  * type : text
+  * short_code : text
+  slug : text <<UQ>>
+  country : text
+  * name_en : text
+  * name_sv : text
+  * name_fi : text
+  name_ja : text
+  logo_url : text
+  address : text
+  contact_email : text
+  head_instructor_id : text <<FK>>
+  grading_age_basis : text
+  * created_at : timestamp with time zone
+  * updated_at : timestamp with time zone
+}
+
+entity "user" as t_user <<external>>
+hide <<external>> members
+hide <<external>> stereotype
+
+t_club_join_request }o--|| t_organisations : organisation_id
+t_club_join_request }o--o| t_user : decided_by_id
+t_club_join_request }o--|| t_user : user_id
+t_organisation_membership }o--|| t_organisations : organisation_id
+t_organisation_membership }o--|| t_user : user_id
+t_organisations }o--o| t_organisations : parent_id
+t_organisations }o--o| t_user : head_instructor_id
+@enduml

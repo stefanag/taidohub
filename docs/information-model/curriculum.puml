@@ -1,0 +1,159 @@
+@startuml curriculum
+' Generated from the Drizzle schema by `pnpm --filter backend info-model:generate`.
+' Do not edit: change the schema and regenerate.
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam entity {
+  BackgroundColor #FFFFFF
+  BorderColor #26508C
+}
+skinparam entity<<external>> {
+  BackgroundColor #EEF1F5
+  BorderColor #8A94A6
+  FontColor #4A5568
+}
+title Techniques, patterns and labels
+
+entity "category" as t_category {
+  * **id** : uuid <<PK>>
+  --
+  organisation_id : uuid <<FK>>
+  parent_id : uuid <<FK>>
+  * name : varchar(80)
+  created_by_user_id : text <<FK>>
+  * created_at : timestamp with time zone
+  * updated_at : timestamp with time zone
+}
+
+entity "category_attachment" as t_category_attachment {
+  * **id** : uuid <<PK>>
+  --
+  * category_id : uuid <<FK>>
+  * target_type : text
+  * target_id : text
+  attached_by_user_id : text <<FK>>
+  * attached_at : timestamp with time zone
+}
+
+entity "classification_category" as t_classification_category {
+  * **id** : uuid <<PK>>
+  --
+  parent_id : uuid <<FK>>
+  * code : text
+  * name_en : text
+  * name_sv : text
+  * name_fi : text
+  * name_ja : text
+  * sort_order : integer
+  * is_active : boolean
+  * created_at : timestamp with time zone
+  * updated_at : timestamp with time zone
+}
+
+entity "pattern" as t_pattern {
+  * **id** : uuid <<PK>>
+  --
+  created_by_organisation_id : uuid <<FK>>
+  created_by_user_id : text <<FK>>
+  official_body_org_id : uuid <<FK>>
+  * is_active : boolean
+  * sort_order : integer
+  min_rank_id : uuid <<FK>>
+  * name_ja : text
+  * name_romaji : text
+  * name_sv : text
+  * name_en : text
+  * name_fi : text
+  * description_sv : text
+  * description_en : text
+  * description_fi : text
+  * created_at : timestamp with time zone
+  * updated_at : timestamp with time zone
+}
+
+entity "pattern_classification" as t_pattern_classification {
+  * **pattern_id** : uuid <<PK>> <<FK>>
+  * **classification_category_id** : uuid <<PK>> <<FK>>
+  --
+  * sort_order : integer
+  * created_at : timestamp with time zone
+}
+
+entity "tag" as t_tag {
+  * **id** : uuid <<PK>>
+  --
+  organisation_id : uuid <<FK>>
+  * name : varchar(80)
+  created_by_user_id : text <<FK>>
+  * created_at : timestamp with time zone
+  * updated_at : timestamp with time zone
+}
+
+entity "tag_attachment" as t_tag_attachment {
+  * **id** : uuid <<PK>>
+  --
+  * tag_id : uuid <<FK>>
+  * target_type : text
+  * target_id : text
+  attached_by_user_id : text <<FK>>
+  * attached_at : timestamp with time zone
+}
+
+entity "technique" as t_technique {
+  * **id** : uuid <<PK>>
+  --
+  created_by_organisation_id : uuid <<FK>>
+  created_by_user_id : text <<FK>>
+  * is_kihon : boolean
+  * is_active : boolean
+  * sort_order : integer
+  min_rank_id : uuid <<FK>>
+  * name_ja : text
+  * name_romaji : text
+  * name_sv : text
+  * name_en : text
+  * name_fi : text
+  * description_sv : text
+  * description_en : text
+  * description_fi : text
+  * created_at : timestamp with time zone
+  * updated_at : timestamp with time zone
+}
+
+entity "technique_classification" as t_technique_classification {
+  * **technique_id** : uuid <<PK>> <<FK>>
+  * **classification_category_id** : uuid <<PK>> <<FK>>
+  --
+  * sort_order : integer
+  * created_at : timestamp with time zone
+}
+
+entity "belt_ranks" as t_belt_ranks <<external>>
+entity "organisations" as t_organisations <<external>>
+entity "user" as t_user <<external>>
+hide <<external>> members
+hide <<external>> stereotype
+
+t_category }o--o| t_category : parent_id
+t_category }o--o| t_organisations : organisation_id
+t_category }o--o| t_user : created_by_user_id
+t_category_attachment }o--|| t_category : category_id
+t_category_attachment }o--o| t_user : attached_by_user_id
+t_classification_category }o--o| t_classification_category : parent_id
+t_pattern }o--o| t_belt_ranks : min_rank_id
+t_pattern }o--o| t_organisations : created_by_organisation_id
+t_pattern }o--o| t_organisations : official_body_org_id
+t_pattern }o--o| t_user : created_by_user_id
+t_pattern_classification }o--|| t_classification_category : classification_category_id
+t_pattern_classification }o--|| t_pattern : pattern_id
+t_tag }o--o| t_organisations : organisation_id
+t_tag }o--o| t_user : created_by_user_id
+t_tag_attachment }o--|| t_tag : tag_id
+t_tag_attachment }o--o| t_user : attached_by_user_id
+t_technique }o--o| t_belt_ranks : min_rank_id
+t_technique }o--o| t_organisations : created_by_organisation_id
+t_technique }o--o| t_user : created_by_user_id
+t_technique_classification }o--|| t_classification_category : classification_category_id
+t_technique_classification }o--|| t_technique : technique_id
+@enduml
