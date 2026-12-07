@@ -10,7 +10,7 @@
 #   DEPLOY_SSH_KEY       private key for the deploy user (a dedicated key)
 #   DEPLOY_KNOWN_HOSTS   output of: ssh-keyscan -t ed25519 <server-ip>
 # and this variable:
-#   SITE_URL             https://staging.taidohub.se or https://taidohub.se
+#   SITE_URL             https://staging.taidohub.se or https://www.taidohub.se
 # Then set the repository variable DEPLOY_ENABLED=true (Settings › Variables).
 # STAGING_AUTO_DEPLOY=false turns off the automatic staging deploy after CI
 # (manual runs still work), e.g. while there is no staging server; see

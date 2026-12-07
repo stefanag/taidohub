@@ -218,9 +218,10 @@ differ in keys, or if an API error code has no text. Dates and numbers are forma
 
 ## 10. Origins and cookies
 
-- **Deployed**: one origin per environment. `https://taidohub.se` and
+- **Deployed**: one origin per environment. `https://www.taidohub.se` and
   `https://staging.taidohub.se` serve the SPA at `/`, the API at `/api`, and the OAuth discovery
-  documents at `/.well-known/oauth-*`, all through Caddy.
+  documents at `/.well-known/oauth-*`, all through Caddy. `taidohub.se` only redirects to
+  `https://www.taidohub.se` (`SITE_REDIRECT_FROM`).
 - **Locally**: the frontend (`http://localhost:5173`) and the backend (`http://localhost:3001`) are
   different origins.
   - The backend enables CORS with `credentials: true` for the origins in `WEB_ORIGIN`.
@@ -287,10 +288,10 @@ OAuth 2.1 against better-auth (no client registration needed: clients identify t
 Client ID Metadata Document). Only **sysadmins** and **organisation admins** can connect; everyone
 else is refused at the consent screen and by the server.
 
-- **Claude Code:** `claude mcp add --transport http taidohub https://taidohub.se/api/mcp`, then run
+- **Claude Code:** `claude mcp add --transport http taidohub https://www.taidohub.se/api/mcp`, then run
   `/mcp` and choose _Authenticate_.
 - **Claude.ai / Claude desktop:** Settings → Connectors → _Add custom connector_, URL
-  `https://taidohub.se/api/mcp`, then _Connect_.
+  `https://www.taidohub.se/api/mcp`, then _Connect_.
 - **Staging:** the same with `https://staging.taidohub.se/api/mcp`.
 
 The tools read organisations, students, progress, next-rank requirements and statistics with the

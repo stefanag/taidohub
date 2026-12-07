@@ -1,11 +1,18 @@
 # One origin per environment: the SPA, the API, better-auth and (later) the
 # MCP endpoint all live on SITE_DOMAIN. Caddy obtains and renews TLS itself.
+# SITE_REDIRECT_FROM (optional) is another host, e.g. taidohub.se in front of
+# www.taidohub.se, that only redirects to SITE_DOMAIN; empty on staging and in CI.
 {
 	email {$ACME_EMAIL}
 }
 
-{$SITE_DOMAIN} {
+{$SITE_DOMAIN} {$SITE_REDIRECT_FROM} {
 	encode zstd gzip
+
+	# Everything on SITE_REDIRECT_FROM, API included, goes to the one origin.
+	# An empty SITE_REDIRECT_FROM compares the host with "" and never matches.
+	@redirect expression `{host} == "{$SITE_REDIRECT_FROM}"`
+	redir @redirect https://{$SITE_DOMAIN}{uri} permanent
 
 	header {
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"

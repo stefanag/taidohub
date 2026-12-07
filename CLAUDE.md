@@ -144,10 +144,11 @@ pnpm format                              # prettier --write
 
 ## Environments and Deployment
 
-- **One origin per environment.** `https://taidohub.se` (production) and `https://staging.taidohub.se`
-  (staging) each serve the SPA at `/`, the API under `/api` (better-auth at `/api/auth/*`) and the
-  OAuth discovery documents at `/.well-known/oauth-*`, all through Caddy. Don't introduce a separate
-  API domain or rely on cross-origin cookies.
+- **One origin per environment.** `https://www.taidohub.se` (production; `taidohub.se` only
+  redirects there) and `https://staging.taidohub.se` (staging) each serve the SPA at `/`, the API
+  under `/api` (better-auth at `/api/auth/*`) and the OAuth discovery documents at
+  `/.well-known/oauth-*`, all through Caddy. Don't introduce a separate API domain or rely on
+  cross-origin cookies.
 - **Deploys go through GitHub Actions and `deploy/hetzner/` only.** Staging deploys after CI passes on
   `main`; production is a manual, reviewer-gated run of the same workflow. Never deploy, migrate or
   edit data on a server by hand outside the scripts in `deploy/hetzner/`.
