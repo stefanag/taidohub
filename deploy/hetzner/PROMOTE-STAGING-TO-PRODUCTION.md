@@ -1,7 +1,7 @@
 # Turning the staging server into production
 
 This runbook turns the existing server `taidohub-staging` into production. Afterwards the same
-machine serves `https://taidohub.se`, and `staging.taidohub.se` is retired until a new staging
+machine serves `https://www.taidohub.se` (and redirects `taidohub.se` there), and `staging.taidohub.se` is retired until a new staging
 server is created. The main [README](README.md) describes a setup with two servers; this is the
 shortcut for starting with one.
 
@@ -11,7 +11,7 @@ Plan about an hour. The site is down for about 15 minutes, between step 6 and st
 
 | | Before | After |
 | --- | --- | --- |
-| Address | `https://staging.taidohub.se` | `https://taidohub.se` |
+| Address | `https://staging.taidohub.se` | `https://www.taidohub.se`; `taidohub.se` redirects there |
 | Hetzner server | `taidohub-staging`, no backup, no protection | `taidohub-production`, Hetzner Backup, delete and rebuild protection |
 | GitHub environment that deploys to it | `staging`, automatically after CI on `main` | `production`, manually with your approval |
 | Swagger UI at `/api/docs` | On | Off |
@@ -25,7 +25,7 @@ Three things in the app depend on the domain, which is why each step below matte
 - `BETTER_AUTH_URL`, `WEB_ORIGIN` and `WEB_APP_URL` all come from `SITE_DOMAIN` in `.env`
   (see `compose.yaml`). Everyone is signed out when the domain changes, and links already sent by
   email (invitations, password resets) stop working.
-- The seed refuses demo data when the address is `taidohub.se`.
+- The seed refuses demo data when the address is `www.taidohub.se` or `taidohub.se`.
 
 ## Decide first
 
@@ -65,7 +65,7 @@ Otherwise the next merge to `main` deploys a staging build onto production.
    - secret `DEPLOY_HOST`: the server's IPv4, the same address staging used;
    - secret `DEPLOY_SSH_KEY`: the same deploy key as staging (the contents of `taidohub-deploy`);
    - secret `DEPLOY_KNOWN_HOSTS`: the output of `ssh-keyscan -t ed25519 <ip>`;
-   - variable `SITE_URL`: `https://taidohub.se`;
+   - variable `SITE_URL`: `https://www.taidohub.se`;
    - Deployment protection rules › Required reviewers: add yourself.
 
 ## 2. Rename and protect the server in Hetzner
@@ -90,22 +90,26 @@ Hetzner Backup costs 20% of the server price. Renaming does not change the IP ad
 At the registrar, add the following records:
 
 ```
-taidohub.se    A     <IPv4 from step 2>
-taidohub.se    AAAA  <IPv6 from step 2>
+www.taidohub.se    A     <IPv4 from step 2>
+www.taidohub.se    AAAA  <IPv6 from step 2>
+taidohub.se        A     <IPv4 from step 2>
+taidohub.se        AAAA  <IPv6 from step 2>
 ```
 
 Keep the `staging.taidohub.se` records until step 10. Check from your machine:
 
 ```bash
+dig +short www.taidohub.se A
+dig +short www.taidohub.se AAAA
 dig +short taidohub.se A
 dig +short taidohub.se AAAA
 ```
 
-Do not continue until both answer with the server's addresses. Caddy can only get the
-certificate for `taidohub.se` once DNS points at the server.
+Do not continue until all four answer with the server's addresses. Caddy can only get the
+certificates for `www.taidohub.se` and `taidohub.se` once DNS points at the server.
 
-`www.taidohub.se` is not configured. Each environment has exactly one origin; add a redirect
-later if you want one.
+`www.taidohub.se` is the one origin. `taidohub.se` serves nothing itself: Caddy redirects every
+request there, API calls included, to `https://www.taidohub.se`.
 
 ## 4. Google and Brevo
 
@@ -113,7 +117,7 @@ later if you want one.
 production, type Web application, with this authorised redirect URI:
 
 ```
-https://taidohub.se/api/auth/callback/google
+https://www.taidohub.se/api/auth/callback/google
 ```
 
 Keep the staging client for the future staging server, or delete it. Check that the consent
@@ -142,7 +146,9 @@ scp deploy@<ip>:/var/backups/taidohub/<file>.dump .
 Edit `.env`:
 
 ```bash
-sed -i 's/^SITE_DOMAIN=.*/SITE_DOMAIN=taidohub.se/' .env
+sed -i 's/^SITE_DOMAIN=.*/SITE_DOMAIN=www.taidohub.se/' .env
+grep -q '^SITE_REDIRECT_FROM=' .env || echo 'SITE_REDIRECT_FROM=' >> .env
+sed -i 's/^SITE_REDIRECT_FROM=.*/SITE_REDIRECT_FROM=taidohub.se/' .env
 sed -i 's/^ENABLE_SWAGGER=.*/ENABLE_SWAGGER=false/' .env
 sed -i 's/^RESTIC_REPOSITORY=.*/RESTIC_REPOSITORY=sftp:storagebox:taidohub-production/' .env
 nano .env    # GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET (production client), SMTP_PASSWORD (new key)
@@ -186,10 +192,10 @@ For option B, skip this step.
 Actions › Deploy › Run workflow, then:
 
 1. Choose **production** and approve the run.
-2. The workflow builds the images with `https://taidohub.se`, starts a new database if step 6
+2. The workflow builds the images with `https://www.taidohub.se`, starts a new database if step 6
    removed it, runs the migrations and starts the app.
-3. The smoke test waits up to three minutes for `https://taidohub.se/api/health`. Caddy gets the
-   certificate during that time.
+3. The smoke test waits up to three minutes for `https://www.taidohub.se/api/health`. Caddy gets
+   the certificates during that time.
 
 If the smoke test fails, check `docker compose --env-file .env --env-file .image.env logs web`
 on the server. The usual cause is DNS that does not point at the server yet.
@@ -201,17 +207,19 @@ ssh deploy@<ip>
 /opt/taidohub/seed.sh admin@taidohub.se      # asks for the sysadmin password
 ```
 
-Never use `SEED_DEMO_DATA` (the app refuses it on `taidohub.se`) or `SEED_CLUB_MEMBERS`. The club
+Never use `SEED_DEMO_DATA` (the app refuses it on production) or `SEED_CLUB_MEMBERS`. The club
 roster contains real names and a shared password.
 
 ## 9. Check
 
-- [ ] `https://taidohub.se` loads, and a deep link such as `https://taidohub.se/admin/users` loads
-      directly.
+- [ ] `https://www.taidohub.se` loads, and a deep link such as
+      `https://www.taidohub.se/admin/users` loads directly.
+- [ ] `https://taidohub.se/admin/users` and `http://taidohub.se` redirect to the same path on
+      `https://www.taidohub.se`.
 - [ ] Sign-in with email and password works.
-- [ ] **Forgot password?** sends an email, and its link starts with `https://taidohub.se`.
+- [ ] **Forgot password?** sends an email, and its link starts with `https://www.taidohub.se`.
 - [ ] Sign-in with Google works, and so does **Profile → Ways to sign in → Connect Google**.
-- [ ] `https://taidohub.se/api/docs` answers 404 (Swagger is off).
+- [ ] `https://www.taidohub.se/api/docs` answers 404 (Swagger is off).
 - [ ] **Admin → Feature flags**: all flags start off on a new database. Turn on the ones you
       want, for example `self-registration` once the legal texts are published.
 - [ ] **Admin → Legal documents**: enter and publish the platform texts before turning on
@@ -219,7 +227,7 @@ roster contains real names and a shared password.
 - [ ] Hetzner Console shows Backups enabled and protection on the server.
 - [ ] As root: `/opt/taidohub/backup.sh` runs without errors, and
       `systemctl status taidohub-backup.timer` is active (if the Storage Box is set up).
-- [ ] An external monitor checks `https://taidohub.se/api/health`.
+- [ ] An external monitor checks `https://www.taidohub.se/api/health`.
 - [ ] AI clients connected over MCP on staging must be connected again: the server address has
       changed.
 

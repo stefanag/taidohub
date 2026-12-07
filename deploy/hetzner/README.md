@@ -8,8 +8,10 @@ Two servers in Helsinki, one per environment. Each runs the same three container
 | `app` | NestJS backend, including better-auth and, later, MCP | No, internal only |
 | `db` | PostgreSQL 18 | Only on the server's `127.0.0.1` (reach it through an SSH tunnel) |
 
-Each environment is a single origin: `https://taidohub.se` and `https://staging.taidohub.se`. Caddy
-sends `/api/*` and `/.well-known/oauth-*` to the backend and everything else to the SPA.
+Each environment is a single origin: `https://www.taidohub.se` and `https://staging.taidohub.se`.
+Caddy sends `/api/*` and `/.well-known/oauth-*` to the backend and everything else to the SPA. On
+production, Caddy also answers `taidohub.se` and redirects every request there to
+`https://www.taidohub.se`.
 
 **Backups:** `pg_dump` every night and before every deploy, encrypted and sent to a Hetzner Storage
 Box with restic. Hetzner Backup also takes a daily snapshot of the whole production server.
@@ -75,6 +77,8 @@ login and passwords over SSH.
 Create these records at your domain registrar:
 
 ```
+www.taidohub.se        A     <production IPv4>
+www.taidohub.se        AAAA  <production IPv6>
 taidohub.se            A     <production IPv4>
 taidohub.se            AAAA  <production IPv6>
 staging.taidohub.se    A     <staging IPv4>
@@ -82,6 +86,8 @@ staging.taidohub.se    AAAA  <staging IPv6>
 ```
 
 Caddy gets certificates from Let's Encrypt on first start, but only once DNS points at the server.
+On production it needs one for `www.taidohub.se` and one for `taidohub.se` (for the redirect), so
+both names must point at the server.
 
 ## 3. Prepare each server
 
@@ -102,7 +108,8 @@ chmod 600 .env
 
 On the production server, change:
 
-- `SITE_DOMAIN=taidohub.se`
+- `SITE_DOMAIN=www.taidohub.se`
+- `SITE_REDIRECT_FROM=taidohub.se`
 - `ENABLE_SWAGGER=false`
 - `RESTIC_REPOSITORY=sftp:storagebox:taidohub-production`
 
@@ -236,12 +243,12 @@ texts are checked.
 
 1. In Google Cloud Console, create a project (for example `taidohub`) and set up the **OAuth
    consent screen**: type External, app name TaidoHub, support email, authorised domain
-   `taidohub.se`, links to `https://taidohub.se/legal/platform/privacy?audience=self_registered`
+   `taidohub.se`, links to `https://www.taidohub.se/legal/platform/privacy?audience=self_registered`
    and the terms. Scopes: only `openid`, `email` and `profile`, which need no Google review.
 2. Under **Credentials → Create credentials → OAuth client ID**, create a **Web application**
    client per environment:
    - staging: authorised redirect URI `https://staging.taidohub.se/api/auth/callback/google`
-   - production: `https://taidohub.se/api/auth/callback/google`
+   - production: `https://www.taidohub.se/api/auth/callback/google`
 3. Put the client ID and secret in `/opt/taidohub/.env` on that server (`GOOGLE_CLIENT_ID`,
    `GOOGLE_CLIENT_SECRET`), never in the repo or a workflow. They take effect at the next deploy,
    or with `docker compose up -d app`.
@@ -274,7 +281,7 @@ ssh -N -L 5433:127.0.0.1:5432 deploy@<ip>
       have been received on both servers.
 - [ ] A data processing agreement (AVV) with Hetzner is signed in Hetzner Console.
 - [ ] A restore from the Storage Box has been tested on staging.
-- [ ] External monitoring of `https://taidohub.se/api/health` (for example Better Stack or
+- [ ] External monitoring of `https://www.taidohub.se/api/health` (for example Better Stack or
       UptimeRobot, free tier).
 - [ ] `sudo fail2ban-client status sshd` shows the SSH jail running on both servers.
 - [ ] Note: a new major PostgreSQL version later needs a dump and restore, not just a new image tag.

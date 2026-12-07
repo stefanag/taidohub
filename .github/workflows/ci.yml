@@ -136,6 +136,14 @@ jobs:
           nohup node apps/backend/dist/src/main.js > backend.log 2>&1 &
           for i in $(seq 1 60); do curl -fsS http://localhost:3001/api/health >/dev/null && exit 0; sleep 1; done
           cat backend.log; exit 1
+      - name: Check the Caddyfile with a redirect host, as on production
+        run: |
+          docker run --rm -e SITE_DOMAIN=www.example.com -e SITE_REDIRECT_FROM=example.com \
+            -e ACME_EMAIL=e2e@example.com \
+            -v "$PWD/deploy/hetzner/Caddyfile:/etc/caddy/Caddyfile:ro" \
+            caddy:2 caddy adapt --config /etc/caddy/Caddyfile --validate > caddy.json
+          grep -q '"https://www.example.com{http.request.uri}"' caddy.json
+          grep -q '"example.com"' caddy.json
       - name: Serve the frontend through the production Caddyfile
         run: |
           docker run -d --name caddy --network host --add-host app:127.0.0.1 \
