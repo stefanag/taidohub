@@ -1,5 +1,9 @@
 # Statistics — design
 
+> **Status today (2026-12-07):** Shipped, with a cleanup in PR #89–#91. How it works now:
+> [`docs/statistics.md`](../../statistics.md). This document is history: where it disagrees with the
+> code or [`docs/architecture.md`](../../architecture.md), those win.
+
 **Status:** design approved. Implementation plan to follow.
 **Author:** Claude (brainstormed with @stefanag)
 **Date:** 2026-07-31

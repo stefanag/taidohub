@@ -1,5 +1,9 @@
 # Feature-Flag Service (Backend D5)
 
+> **Status today (2026-12-07):** Shipped. The current flags are listed in the README, §14. This
+> document is history: where it disagrees with the code or
+> [`docs/architecture.md`](../../architecture.md), those win.
+
 **Status:** approved (brainstorm), pending review
 **Date:** 2026-06-08
 **Scope:** D5 from `docs/superpowers/specs/2026-05-24-belt-rank-followup-dependencies.md`.

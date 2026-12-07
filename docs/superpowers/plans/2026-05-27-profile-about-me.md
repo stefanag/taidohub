@@ -1,5 +1,8 @@
 # `aboutMe` Profile Field Implementation Plan
 
+> **Status today (2026-12-07):** Done. This document is history: where it disagrees with the code or
+> [`docs/architecture.md`](../../architecture.md), those win.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Add an optional, single-language `aboutMe` rich-text field to the

@@ -1,5 +1,8 @@
 # Turning the staging server into production
 
+> **Done for the current server on 2026-12-07.** Kept for reference, for the lessons below, and for
+> [a new staging server](#later-a-new-staging-server).
+
 This runbook turns the existing server `taidohub-staging` into production. Afterwards the same
 machine serves `https://www.taidohub.se` (and redirects `taidohub.se` there), and `staging.taidohub.se` is retired until a new staging
 server is created. The main [README](README.md) describes a setup with two servers; this is the
@@ -63,8 +66,13 @@ Otherwise the next merge to `main` deploys a staging build onto production.
    `DEPLOY_KNOWN_HOSTS`. A manual staging run can then no longer reach the server.
 3. Settings › Environments › **production** (create it if it does not exist):
    - secret `DEPLOY_HOST`: the server's IPv4, the same address staging used;
-   - secret `DEPLOY_SSH_KEY`: the same deploy key as staging (the contents of `taidohub-deploy`);
-   - secret `DEPLOY_KNOWN_HOSTS`: the output of `ssh-keyscan -t ed25519 <ip>`;
+   - secret `DEPLOY_SSH_KEY`: the same deploy key as staging (the contents of `taidohub-deploy`).
+     GitHub never shows a secret again, so take it from the key file, with
+     `gh secret set DEPLOY_SSH_KEY --env production < taidohub-deploy`;
+   - secret `DEPLOY_KNOWN_HOSTS`: the server's host keys. `ssh-keyscan -t ed25519 <ip>` works on
+     Linux and macOS; an older OpenSSH on Windows fails with `unsupported KEX method`, so take the
+     lines from your own `known_hosts` instead:
+     `ssh-keygen -F <ip> | findstr /v /b "#" | gh secret set DEPLOY_KNOWN_HOSTS --env production`;
    - variable `SITE_URL`: `https://www.taidohub.se`;
    - Deployment protection rules › Required reviewers: add yourself.
 
@@ -81,6 +89,12 @@ hcloud server enable-protection taidohub-production delete rebuild
 hcloud server ip taidohub-production        # IPv4, for DNS
 hcloud server ip -6 taidohub-production     # IPv6, for DNS
 ```
+
+`hcloud` needs a token: `export HCLOUD_TOKEN=...` in bash, `$env:HCLOUD_TOKEN = "..."` in
+PowerShell, or once with `hcloud context create taidohub`. The server's own hostname (the
+`deploy@taidohub-staging` prompt) does not follow the rename; change it as root in the web console
+(README § Root access) with `hostnamectl set-hostname taidohub-production` and the same name in
+`/etc/hosts`.
 
 You can do the same in Hetzner Console: server › Rename, Backups › Enable, and Protection.
 Hetzner Backup costs 20% of the server price. Renaming does not change the IP addresses.
@@ -155,8 +169,8 @@ nano .env    # GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET (production client), SMTP_
 ```
 
 The `RESTIC_REPOSITORY` line only matters if backups to the Storage Box are set up. If they are,
-initialise the new repository as root before the next nightly run:
-`sudo -i`, then `set -a; source /opt/taidohub/.env; set +a; restic init`.
+initialise the new repository as root (in the web console, see [README § Root access](README.md#root-access))
+before the next nightly run: `set -a; source /opt/taidohub/.env; set +a; restic init`.
 
 **Option A only:** give production its own secrets. A new database picks up the new password the
 first time it starts.
@@ -210,6 +224,10 @@ ssh deploy@<ip>
 Never use `SEED_DEMO_DATA` (the app refuses it on production) or `SEED_CLUB_MEMBERS`. The club
 roster contains real names and a shared password.
 
+The seed creates the sysadmin only when the address does not exist yet; an existing account keeps
+its password. The output says which (`created=true` or `created=false`). If the database was not
+emptied, sign in with the old password or use *Forgot password?*.
+
 ## 9. Check
 
 - [ ] `https://www.taidohub.se` loads, and a deep link such as
@@ -252,7 +270,8 @@ Keep `.env.staging-backup` and the staging dump for a few weeks, then delete the
 above, then:
 
 ```bash
-sudo /opt/taidohub/restore.sh /var/backups/taidohub/<file>.dump
+# as root, in the web console
+/opt/taidohub/restore.sh /var/backups/taidohub/<file>.dump
 ```
 
 If the dump is no longer on the server, copy it back from your machine first.

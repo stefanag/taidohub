@@ -6,9 +6,8 @@
 > matches what's around it instead of inventing its own setup.
 >
 > **Companion to** [`fsd-test-barrel-recipe.md`](./fsd-test-barrel-recipe.md)
-> (Phase 4.2 — barrel-mock pattern for tests that need to mock entity
-> APIs) and the Phase 5.4 audit table in
-> [`architecture-phase5-plan.md` § Chunk 5.4](./architecture-phase5-plan.md).
+> (barrel-mock pattern for tests that need to mock entity APIs). It came out of the
+> Phase 5.4 testing audit ([history](./history/architecture-phase5-plan.md)).
 
 ## What's already set up for you
 
@@ -266,16 +265,14 @@ Existing consumers: `FeedbackBadge.test.tsx`,
     feedback loop is fast; write-test-fail-fix-pass is cheaper
     than write-test-and-assume-it-works.
 
-## Adding a 5.4 slice
+## What the Definition of Done asks for
 
-1. Pick a target from the audit table in
-   [`architecture-phase5-plan.md` § Chunk 5.4](./architecture-phase5-plan.md).
-2. Open a branch named `refactor/p5-4-<area>-specs`.
-3. Pick the pattern that matches the area (entity hook → Pattern 1;
-   feature component → Pattern 2; etc.).
-4. Write the spec(s); keep each focused on ONE behaviour per
-   `it(...)`.
-5. Confirm: `pnpm --filter frontend exec vitest run <path>`
-   passes; `pnpm --filter frontend exec tsc --noEmit` is clean.
-6. PR; update the audit table in the Phase 5 plan to mark the
-   slice DONE when the PR merges.
+- New frontend logic with non-trivial conditional rendering gets a `.test.tsx`; new API hooks get
+  an `.api.test.ts` (CLAUDE.md, Definition of Done).
+- New UI strings exist in `en.json`, `sv.json` and `fi.json`; `src/i18n/keys.test.ts` fails
+  otherwise.
+- Behaviour that needs a real browser, the backend and the production Caddyfile (sign-in flows,
+  routing, CSP, accessibility) belongs in the Playwright tests in `apps/web-e2e/`, not here.
+
+Run one spec with `pnpm --filter frontend exec vitest run <path>`; the whole gate is the
+`ci-verify` skill.

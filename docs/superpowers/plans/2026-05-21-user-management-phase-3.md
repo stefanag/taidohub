@@ -1,5 +1,8 @@
 # User Management Phase 3 Implementation Plan
 
+> **Status today (2026-12-07):** Done. This document is history: where it disagrees with the code or
+> [`docs/architecture.md`](../../architecture.md), those win.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Ship the user lifecycle — invite by email, deactivate/reactivate, hard-delete, and password reset — backed by a console email service and a public set-password flow.

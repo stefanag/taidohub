@@ -1,16 +1,18 @@
 # Follow-ups
 
-Running list of work explicitly deferred out of a v1 feature. When picking
-the next thing to build, this is the backlog to draw from. Move an item out
-of this file (with a strikethrough or a deletion) the moment a plan is
-written for it.
+Running list of work explicitly deferred out of a v1 feature. When picking the next thing to
+build, this is the backlog to draw from. Move an item out of this file (with a strikethrough or a
+deletion) the moment a plan is written for it.
+
+Last reviewed 2026-12-07: the audit log's "Who" column, which now shows the name or email, was
+removed as done; the rest is still open as far as the code shows.
 
 ## Organisations admin
 
 Deferred from the v1 organisations admin (spec: `superpowers/specs/2026-05-15-organisations-admin-design.md`).
 
 - **Logo upload**: v1 stores `logo_url` as a plain text URL. Add object-store
-  (Supabase Storage / S3) upload with the file picker, image validation
+  (for example Hetzner Object Storage) upload with the file picker, image validation
   (max size, dimensions, mime type), and a signed-URL refresh path.
 - **Bulk import / CSV**: sysadmin uploads a CSV of organisations (e.g. seed
   a country's club list). Needs a dry-run validation step and a row-level
@@ -26,10 +28,6 @@ Deferred from the v1 organisations admin (spec: `superpowers/specs/2026-05-15-or
 
 Deferred from the v1 audit log (spec: `superpowers/specs/2026-05-17-audit-log-design.md`).
 
-- **Hydrate the "Who" column from users.** v1 shows the raw `user_id`.
-  Join in the list endpoint and display the email (with the id as a
-  tooltip). Trivial once we have a Users admin module to share the
-  lookup with.
 - **CSV export of audit rows.** "Download filtered results" button on
   the dedicated admin page. Streams CSV from the same
   `GET /admin/audit-log` endpoint with `?format=csv`.

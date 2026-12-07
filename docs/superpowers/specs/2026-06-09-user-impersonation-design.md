@@ -1,5 +1,8 @@
 # User Impersonation Design
 
+> **Status today (2026-12-07):** Shipped. This document is history: where it disagrees with the code
+> or [`docs/architecture.md`](../../architecture.md), those win.
+
 **Date:** 2026-06-09
 **Status:** Approved
 
@@ -171,7 +174,7 @@ The countdown updates every minute. The "Stop impersonating" button calls `useSt
 ### 7.3 Entry points
 
 - **UsersTable row action** (`features/users-table` already exists for the users admin page). Sysadmin-gated `Impersonate` action in the row's overflow menu. Hidden when the row's role is `sysadmin`.
-- **UserForm Details tab** ([apps/frontend/src/features/user-form/ui/UserForm.tsx](apps/frontend/src/features/user-form/ui/UserForm.tsx)). Add an "Impersonate this user" button in the action row, sysadmin-only, hidden when target is sysadmin.
+- **UserForm Details tab** ([apps/frontend/src/features/user-form/ui/UserForm.tsx](../../../apps/frontend/src/features/user-form/ui/UserForm.tsx)). Add an "Impersonate this user" button in the action row, sysadmin-only, hidden when target is sysadmin.
 
 Both entry points open `ConfirmImpersonateDialog` which shows the target user's name and email and warns: "Your session will become this user's session. All actions are logged with both your ID and theirs. Auto-ends in 1 hour."
 

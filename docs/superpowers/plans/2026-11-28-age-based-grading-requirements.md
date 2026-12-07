@@ -1,5 +1,8 @@
 # Age-based grading requirements: implementation plan
 
+> **Status today (2026-12-07):** Shipped (PR #123). This document is history: where it disagrees
+> with the code or [`docs/architecture.md`](../../architecture.md), those win.
+
 Status: **built** (PR feat/age-based-requirements). Decisions by the owner on 2026-11-28 (see "Decisions"); see "As built" at the end for where the build differs from the design.
 
 ## Goal

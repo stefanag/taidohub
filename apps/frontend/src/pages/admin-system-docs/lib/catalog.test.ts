@@ -6,6 +6,7 @@ import {
   DEFAULT_DOC,
   entryFor,
   hasDocument,
+  HISTORY_SECTIONS,
   INFO_MODEL_DOC,
   loadDiagramSource,
   loadDocument,
@@ -21,6 +22,8 @@ describe('the system documentation catalogue', () => {
     expect(sectionOf('docs/local-database.md')).toBe('architecture');
     expect(sectionOf('docs/superpowers/specs/2026-06-07-labels-design.md')).toBe('specs');
     expect(sectionOf('docs/superpowers/plans/2026-06-07-labels.md')).toBe('plans');
+    expect(sectionOf('docs/history/architecture-review.md')).toBe('history');
+    expect(sectionOf('docs/architecture.md')).toBe('architecture');
   });
 
   it('names the main documents and the rest after their file names, keeping the date apart', () => {
@@ -36,21 +39,28 @@ describe('the system documentation catalogue', () => {
     });
   });
 
-  it('orders sections for reading, dated documents newest first', () => {
+  it('orders sections for reading: the architecture first in its section, dated documents newest first', () => {
     const sections = buildCatalog([
       'docs/superpowers/plans/2026-05-01-a.md',
       'docs/superpowers/plans/2026-06-01-b.md',
+      'docs/history/architecture-review.md',
+      'docs/admin-page-pattern.md',
+      'docs/architecture.md',
       'README.md',
       'deploy/hetzner/README.md',
       INFO_MODEL_DOC,
     ]);
     expect(sections.map((s) => s.id)).toEqual([
       'overview',
+      'architecture',
       'informationModel',
       'operations',
+      'history',
       'plans',
     ]);
-    expect(sections[3]!.docs.map((d) => d.label)).toEqual(['B', 'A']);
+    expect(sections[1]!.docs.map((d) => d.label)).toEqual(['Architecture', 'Admin page pattern']);
+    expect(sections[5]!.docs.map((d) => d.label)).toEqual(['B', 'A']);
+    expect([...HISTORY_SECTIONS]).toEqual(['history', 'specs', 'plans']);
   });
 
   it('bundles the repository documents and the generated information model', async () => {
@@ -58,12 +68,15 @@ describe('the system documentation catalogue', () => {
     expect(hasDocument('DESIGN.md')).toBe(true);
     expect(hasDocument('deploy/hetzner/PROMOTE-STAGING-TO-PRODUCTION.md')).toBe(true);
     expect(hasDocument(INFO_MODEL_DOC)).toBe(true);
+    expect(hasDocument('docs/architecture.md')).toBe(true);
+    expect(hasDocument('docs/history/architecture-review.md')).toBe(true);
     expect(hasDocument('CLAUDE.md')).toBe(false);
     expect(catalog.map((s) => s.id)).toEqual([
       'overview',
+      'architecture',
       'informationModel',
       'operations',
-      'architecture',
+      'history',
       'specs',
       'plans',
     ]);

@@ -1,5 +1,9 @@
 # Labels — Tags + Categories Subsystem (Design Spec)
 
+> **Status today (2026-12-07):** Phase A shipped; Phase B (users and rank history as label targets)
+> is open, see [`docs/followups.md`](../../followups.md). This document is history: where it
+> disagrees with the code or [`docs/architecture.md`](../../architecture.md), those win.
+
 **Status:** approved (brainstorm), pending review
 **Date:** 2026-06-07
 **Phase A scope:** subsystem + Organisations integration as the demo

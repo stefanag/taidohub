@@ -1,5 +1,8 @@
 # User Profile Design
 
+> **Status today (2026-12-07):** Shipped. This document is history: where it disagrees with the code
+> or [`docs/architecture.md`](../../architecture.md), those win.
+
 **Status:** approved design — not yet implemented.
 
 **Date:** 2026-05-22

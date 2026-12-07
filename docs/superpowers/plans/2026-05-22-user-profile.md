@@ -1,5 +1,8 @@
 # User Profile Implementation Plan
 
+> **Status today (2026-12-07):** Done. This document is history: where it disagrees with the code or
+> [`docs/architecture.md`](../../architecture.md), those win.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Ship a self-service user profile — first/last name, date of birth, taido training start date, structured address, and multiple citizenships — with a `/profile` page and a read-only Profile tab in the admin user form.

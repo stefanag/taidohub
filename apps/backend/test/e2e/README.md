@@ -15,7 +15,7 @@ Env vars required (see [`.env.e2e.example`](../../.env.e2e.example)):
 
 ### CI (GitHub Actions)
 
-Already wired. The `backend-e2e` job in [`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml) provisions a `postgres:18-alpine` service, sets the env, applies migrations, and runs `pnpm --filter backend test:e2e`. Every PR runs this automatically.
+Already wired. The `backend-e2e` job in [`.github/workflows/ci.yml`](../../../../.github/workflows/ci.yml) provisions a `postgres:18-alpine` service, sets the env, applies migrations, and runs `pnpm --filter backend test:e2e`. Every PR runs this automatically.
 
 ### Local — with Docker
 

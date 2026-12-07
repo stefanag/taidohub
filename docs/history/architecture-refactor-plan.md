@@ -1,5 +1,10 @@
 # Architecture Refactor — Implementation Plan
 
+> **History (moved to `docs/history/` on 2026-12-07).** The current architecture is in
+> [`architecture.md`](../architecture.md). One loose end: chunk 1.7 moved three services to the
+> request-cached ability and left "the rest for Phase 2", which never came; most services still
+> call `createForUser()`, at about 15 µs a build.
+
 > **Status:** Complete (2026-06-27). Every chunk has either landed
 > or been documented as a deliberate non-goal. Kept for archaeology
 > — do NOT add new work here; open it in

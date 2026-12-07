@@ -1,5 +1,8 @@
 # MCP module: implementation plan
 
+> **Status today (2026-12-07):** Done (PR #101, #102). This document is history: where it disagrees
+> with the code or [`docs/architecture.md`](../../architecture.md), those win.
+
 Spec: [`docs/superpowers/specs/2026-11-24-mcp-module-design.md`](../specs/2026-11-24-mcp-module-design.md)
 
 ## Global Constraints

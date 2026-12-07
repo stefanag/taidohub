@@ -1,5 +1,8 @@
 # Bump All Dependencies to Latest — Implementation Plan
 
+> **Status today (2026-12-07):** Done. This document is history: where it disagrees with the code or
+> [`docs/architecture.md`](../../architecture.md), those win.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Move every outdated dependency in the monorepo to its latest version (as of 2026-05-13), accepting that breakage will happen and must be fixed in-place. End state: `pnpm install && pnpm typecheck && pnpm lint && pnpm build && pnpm test` is green.

@@ -349,18 +349,19 @@
   "admin": {
     "systemDocs": {
       "title": "System documentation",
-      "intro": "How TaidoHub is built and run, from the repository: overview, information model, operations, architecture, specifications and plans. The documents are in English.",
+      "intro": "How TaidoHub is built and run: an overview, the architecture, the information model and operations, followed by the history of how it got here (earlier plans, specifications and mockups). The documents are in English.",
       "navLabel": "Documents",
       "notFound": "There is no document {{path}}.",
       "loadFailed": "The document could not be loaded.",
       "diagramNotRendered": "The diagram “{{name}}” is not rendered in this build. Its PlantUML source:",
       "sections": {
+        "history": "History",
         "overview": "Overview",
         "informationModel": "Information model",
         "operations": "Operations",
         "architecture": "Architecture",
-        "specs": "Specifications",
-        "plans": "Plans"
+        "specs": "Specifications (history)",
+        "plans": "Plans (history)"
       }
     },
     "audit": {

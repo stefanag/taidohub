@@ -1,5 +1,9 @@
 # User Management Design
 
+> **Status today (2026-12-07):** Shipped (users admin, roles, invitations), whatever the status line
+> below says. This document is history: where it disagrees with the code or
+> [`docs/architecture.md`](../../architecture.md), those win.
+
 **Status:** target spec — not yet implemented. The shipping app today only exposes `GET /users`, `GET /users/me`, `GET /users/:id` and a single-tier `admin` / `user` role check. This spec replaces that with a four-role permission model (`sysadmin` / `user` global, `orgadmin` / `instructor` org-scoped), a membership table for the org-scoped roles, and a sysadmin-facing UI for the full user lifecycle.
 
 **Date:** 2026-05-18
@@ -307,7 +311,7 @@ emailAndPassword: {
 }
 ```
 
-`AuthGuard` ([`auth.guard.ts`](apps/backend/src/infrastructure/auth/auth.guard.ts)) gains a `if (user.deactivatedAt !== null) throw Unauthorized` check after session resolution. Existing sessions for a now-deactivated user still resolve to a session, but the guard rejects the request — effectively "your session lives but you can't act."
+`AuthGuard` ([`auth.guard.ts`](../../../apps/backend/src/infrastructure/auth/auth.guard.ts)) gains a `if (user.deactivatedAt !== null) throw Unauthorized` check after session resolution. Existing sessions for a now-deactivated user still resolve to a session, but the guard rejects the request — effectively "your session lives but you can't act."
 
 ### 6.5 Invitation flow (custom, bypasses better-auth signup)
 
@@ -358,7 +362,7 @@ Both already covered by the existing `EnvSchema` pattern.
 
 ## 7. Frontend
 
-FSD layout, matching the patterns already in [`apps/frontend/src/`](apps/frontend/src/).
+FSD layout, matching the patterns already in [`apps/frontend/src/`](../../../apps/frontend/src/).
 
 ### 7.1 New route
 
@@ -393,7 +397,7 @@ FSD layout, matching the patterns already in [`apps/frontend/src/`](apps/fronten
 
 ### 7.6 AppSidebar update
 
-[`widgets/appsidebar/`](apps/frontend/src/widgets/appsidebar/) admin group adds a `Users` entry:
+[`widgets/appsidebar/`](../../../apps/frontend/src/widgets/appsidebar/) admin group adds a `Users` entry:
 
 ```tsx
 <SidebarMenuItem>

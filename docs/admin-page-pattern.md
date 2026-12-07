@@ -6,8 +6,9 @@ resource has one **layout**, one **list** index, plus dedicated `new`,
 page component. Dialogs are reserved for `window.confirm`-style
 destructive confirmations.
 
-The first reference implementation is `admin-patterns`. `admin-techniques`
-has been retrofitted to the same shape.
+Organisations, patterns and techniques follow it (`pages/admin/<resource>/`). Other admin pages
+(users, belt catalogue, labels, feature flags, legal documents, requirements, statistics, system
+documentation) are single pages, because they don't fit it (see §9).
 
 ## URL structure
 
@@ -28,14 +29,19 @@ exactly the view the sender saw.
 _app.admin.<resource>.tsx              ← layout: sysadmin guard + <Outlet />
 _app.admin.<resource>.index.tsx        ← list
 _app.admin.<resource>.new.tsx          ← create
-_app.admin.<resource>.$id.tsx          ← view
-_app.admin.<resource>.$id.edit.tsx     ← edit
+_app.admin.<resource>.$<id>.tsx        ← layout: <Outlet /> only
+_app.admin.<resource>.$<id>.index.tsx  ← view
+_app.admin.<resource>.$<id>.edit.tsx   ← edit
 ```
 
-The parent `_app.admin.<resource>.tsx` carries the sysadmin `beforeLoad`
-guard **once**. Every child inherits it via the route hierarchy and
-needs no extra guard. Children's `getParentRoute` returns the layout
+`<id>` is named per resource (`$patternId`, `$techniqueId`, `$organisationId`). The parent
+`_app.admin.<resource>.tsx` carries the sysadmin `beforeLoad` guard **once**. Every child inherits
+it via the route hierarchy and needs no extra guard. Children's `getParentRoute` returns the layout
 route; their paths are relative.
+
+A route file whose path is a prefix of other route files must render `<Outlet />`, or the children
+never mount. That is why `$<id>.tsx` is an Outlet-only layout and the view lives in
+`$<id>.index.tsx`; `pnpm arch` (`scripts/check-route-mount.mjs`) fails on the mistake.
 
 ## 2. Page components (nested directories)
 
@@ -104,8 +110,7 @@ comma-joined string (`?type=hokei,kobo`). The list page resolves codes
 to UUIDs via the classification-by-root query at render time — the URL
 stays human-readable and survives classification ID changes.
 
-`zod` schemas in `@repo/contracts` provide a tiny `…ListSearchSchema`
-to validate the parsed URL on the way in.
+The list route's `validateSearch` keeps only the known keys with non-empty string values.
 
 ## 6. Navigation
 

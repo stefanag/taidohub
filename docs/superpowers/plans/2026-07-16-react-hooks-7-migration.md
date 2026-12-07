@@ -1,5 +1,8 @@
 # React Hooks 7 Migration Plan (revised)
 
+> **Status today (2026-12-07):** Done (PR #76). This document is history: where it disagrees with
+> the code or [`docs/architecture.md`](../../architecture.md), those win.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:subagent-driven-development` (recommended) or `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Bump `eslint-plugin-react-hooks` from `5.2.0` to `7.1.1` and fix the **40 new rule violations** the tightened defaults surface across 21 files. Ship as a chain of small focused PRs by rule category, since the total scope is too big for a single PR.

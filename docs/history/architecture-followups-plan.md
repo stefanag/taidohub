@@ -1,5 +1,8 @@
 # Architecture follow-ups — implementation plan
 
+> **History (moved to `docs/history/` on 2026-12-07).** Complete; the current architecture is in
+> [`architecture.md`](../architecture.md).
+
 > **Status:** Complete (2026-06-28). Every chunk has either landed
 > or been documented as a deliberate non-goal. Kept for archaeology
 > alongside its predecessor — open new follow-up work in a new doc

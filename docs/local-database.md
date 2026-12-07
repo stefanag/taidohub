@@ -1,28 +1,22 @@
 # Local database
 
-This doc covers two things:
-
-1. **Local Postgres for dev work** — run against a disposable local DB instead of the shared Supabase project.
-2. **Provider portability** — what it takes to move production off Supabase to Railway (or anything else). Not urgent; documented so it's a known-cost decision, not a research task.
-
-The codebase is Postgres-only. No `@supabase/*` imports; auth is `better-auth`; DB access is vanilla `postgres-js` + Drizzle. Supabase currently provides only the Postgres server + PGBouncer pooler.
+How to run PostgreSQL locally for development. The app needs nothing but PostgreSQL: auth is
+`better-auth` and database access is plain `postgres-js` + Drizzle. CI, the Docker Compose files and
+the Hetzner servers all run PostgreSQL 18; the deployed databases are covered in
+[deploy/hetzner/README.md](../deploy/hetzner/README.md).
 
 ---
 
 ## 1. Local Postgres for dev
 
-### Why bother
-
-- No accidental writes to the shared Supabase during feature dev
-- Faster iteration — no network round-trip, no pooler quota (`EMAXCONNSESSION`) to fight
-- Works offline
-- Reset in one command when you want a clean slate
+There is no shared development database: every developer runs their own, which can be wiped and
+re-seeded at will.
 
 ### One-time setup
 
 Pick ONE of two paths:
 
-- **Docker Desktop** — matches CI/e2e exactly, one command wipes and re-hydrates. Larger install (~1 GB, needs WSL2, admin + reboot). Works cross-platform.
+- **Docker Desktop** — PostgreSQL 18, as in CI and on the servers; one command wipes and re-hydrates. Larger install (~1 GB, needs WSL2, admin + reboot). Works cross-platform.
 - **Native Postgres on Windows via winget** — lighter install, no WSL2 needed. Windows-only. Reset is more manual.
 
 Both end at the same point: a Postgres reachable at `localhost:5432` with database `taidohub_dev`.
@@ -34,7 +28,7 @@ Both end at the same point: a Postgres reachable at `localhost:5432` with databa
    ```bash
    pnpm --filter backend db:dev:up
    ```
-3. Point `.env` at localhost. Set BOTH values (locally, we don't split runtime vs. migrations — there's no pooler):
+3. Point `.env` at localhost. Set BOTH values to the same URL (they stay two variables so a pooler can be added in front of the runtime connection without touching migrations):
    ```dotenv
    DATABASE_URL=postgres://taidohub:taidohub@localhost:5432/taidohub_dev
    DIRECT_URL=postgres://taidohub:taidohub@localhost:5432/taidohub_dev
@@ -53,7 +47,7 @@ Both end at the same point: a Postgres reachable at `localhost:5432` with databa
 
 Windows-only, no Docker. UAC prompts appear during install and (optionally) during daily start/stop.
 
-1. Install PostgreSQL 17 as a Windows service. Superuser password is set to `postgres` here — dev-only, do not reuse:
+1. Install PostgreSQL as a Windows service. The commands below use 17, which the `db:native:*` scripts expect (service `postgresql-x64-17`); 18 matches CI and the servers more closely, but then adjust the service name in `apps/backend/package.json`. Superuser password is set to `postgres` here — dev-only, do not reuse:
    ```powershell
    winget install PostgreSQL.PostgreSQL.17 `
      --accept-source-agreements --accept-package-agreements `
@@ -109,9 +103,7 @@ Data persists across restarts on both paths (Docker: named volume; native: the s
 | Full reset — wipe data, re-migrate, re-seed | `pnpm --filter backend db:dev:reset` | manual: `DROP DATABASE taidohub_dev; CREATE DATABASE taidohub_dev OWNER taidohub;` then re-migrate + re-seed |
 | Open Drizzle Studio against local DB | `pnpm --filter backend db:studio` | same |
 
-### Switching back to Supabase
-
-Just edit `.env` — set `DATABASE_URL` and `DIRECT_URL` back to the Supabase URLs. The container can keep running in the background at no cost; you're just not pointed at it.
+### After changing `.env`
 
 > **Restart `pnpm dev` after ANY `.env` change.** Vite inlines `VITE_*` vars (including `VITE_API_URL`) at dev-server startup, not per request — so the frontend bundle keeps calling the previous backend URL until you Ctrl-C and start again. Symptom: sign-in appears to hang or hits an unexpected origin even though `curl` against the correct backend works. Same applies to the backend for `DATABASE_URL` / `DIRECT_URL` — Nest reads them once on boot.
 
@@ -141,45 +133,3 @@ unset PGPASSWORD
 pnpm --filter backend db:migrate
 ```
 Setup instructions above now include this step, so it should only bite databases created before this note.
-
----
-
-## 2. Production: moving off Supabase (when / if)
-
-**Status quo — Supabase.** Postgres, PGBouncer, daily backups, PITR on Pro. We use only the DB — no Auth (better-auth), no Realtime, no Storage, no Edge Functions. Staying on Supabase is fine; the migration path below is documented so it stays a known-cost decision, not a research project.
-
-**Alternative — Railway.** Managed Postgres, usage-based pricing, US/EU regions. No built-in pooler — either run a PgBouncer sidecar or collapse to a single URL and tune the app pool. Bare Postgres, trivial to leave.
-
-### Migration path (whenever it happens)
-
-Plan for ~2 hours of hands-on time, mostly waiting on `pg_dump`/`pg_restore`.
-
-1. **Provision** — Railway Postgres, plus a PgBouncer sidecar if you want to keep the split URL model. If not, plan to remove `DIRECT_URL` from the code below.
-2. **Dump the current DB** from Supabase Direct URL:
-   ```bash
-   pg_dump "$SUPABASE_DIRECT_URL" -Fc -f taidohub.dump
-   ```
-3. **Restore into Railway**:
-   ```bash
-   pg_restore -d "$RAILWAY_DIRECT_URL" --no-owner --no-privileges taidohub.dump
-   ```
-4. **Sanity-check** — row counts on the largest tables (`user`, `organisation`, `audit_log`, `progress`), plus one signup + one signin via the real API pointed at the new DB.
-5. **Swap env** — update `DATABASE_URL` and `DIRECT_URL` in the deployment env; redeploy backend.
-6. **Delete the misleading comment** in [`apps/backend/src/infrastructure/database/client.ts`](../apps/backend/src/infrastructure/database/client.ts) — it references "Supabase's session-mode pooler cap", which no longer applies. The single-pool guard itself stays useful.
-7. **Watch for 30 minutes** — auth writes to `session`/`account`, audit log inserts, first real read paths.
-8. **Retire Supabase** — keep the last dump for 30 days as insurance, then delete the project.
-
-### What breaks in code
-
-Nothing structural. The two URLs are the only touch points. If Railway is chosen without PgBouncer, either:
-
-- Point both `DATABASE_URL` and `DIRECT_URL` at the same URL and delete the split (simpler), or
-- Add a PgBouncer sidecar and keep both distinct (matches current shape).
-
-Either way, `postgres-js` + Drizzle are provider-agnostic and don't need config changes.
-
-### What breaks operationally
-
-- **Backups.** Configure Railway's automated backups explicitly; they're not on by default on the free tier.
-- **Region.** Move the frontend/backend hosts too if you were relying on Supabase's region for low DB latency.
-- **Point-in-time recovery.** Available on Railway's paid tiers; verify before you rely on it.

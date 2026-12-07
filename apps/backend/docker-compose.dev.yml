@@ -1,8 +1,7 @@
 # Local Postgres for backend dev work.
 #
-# Use this when you'd rather point DATABASE_URL / DIRECT_URL at localhost
-# than at a shared Supabase project — no accidental writes to the shared
-# DB, no pooler quota to fight, works offline.
+# A disposable PostgreSQL 18 on localhost for DATABASE_URL / DIRECT_URL,
+# matching CI and the servers. See docs/local-database.md.
 #
 # Usage (from repo root):
 #   pnpm --filter backend db:dev:up          # start (persists across restarts)

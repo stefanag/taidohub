@@ -36,10 +36,10 @@ export const EnvSchema = z.object({
    */
   WEB_APP_URL: z.string().url().default('http://localhost:5173'),
 
-  /** Pooled Supabase connection string used at runtime (postgres-js). */
+  /** Runtime connection string (postgres-js). */
   DATABASE_URL: z.string().min(1),
 
-  /** Direct Supabase connection string used for migrations. */
+  /** Direct, non-pooled connection string for migrations; may equal DATABASE_URL. */
   DIRECT_URL: z.string().min(1),
 
   /** Hex/base64 secret consumed by better-auth for signing cookies/tokens. */

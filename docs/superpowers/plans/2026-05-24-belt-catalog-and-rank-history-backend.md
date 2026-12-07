@@ -1,5 +1,8 @@
 # Belt-Catalog + Rank-History Backend Implementation Plan
 
+> **Status today (2026-12-07):** Done. This document is history: where it disagrees with the code or
+> [`docs/architecture.md`](../../architecture.md), those win.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Ship the backend half of the belt-catalog + rank-history surface — `belt_systems`, `belt_ranks`, `shogo_titles`, and `rank_history` tables; admin CRUD for the three catalog resources; a self-service rank-history surface with verification flow; a unified grading-history projection; and a seeder stub for the starter catalog.

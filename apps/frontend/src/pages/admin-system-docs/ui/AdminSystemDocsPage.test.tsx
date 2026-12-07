@@ -50,12 +50,16 @@ describe('AdminSystemDocsPage', () => {
     );
     expect(sections).toEqual([
       'Overview',
+      'Architecture',
       'Information model',
       'Operations',
-      'Architecture',
-      'Specifications',
-      'Plans',
+      'History',
+      'Specifications (history)',
+      'Plans (history)',
     ]);
+    // History is folded unless the open document is in it.
+    const open = [...nav.querySelectorAll('details')].map((el) => el.open);
+    expect(open).toEqual([true, true, true, true, false, false, false]);
     expect(within(nav).getByRole('link', { name: 'README' })).toHaveAttribute(
       'aria-current',
       'page',

@@ -1,5 +1,9 @@
 # Organisations Admin — Design
 
+> **Status today (2026-12-07):** Shipped. Deferred items are in
+> [`docs/followups.md`](../../followups.md). This document is history: where it disagrees with the
+> code or [`docs/architecture.md`](../../architecture.md), those win.
+
 **Status:** Approved (data model, backend, frontend sections confirmed by stakeholder on 2026-05-15)
 **Author:** Claude (brainstormed with stefanag)
 **Spec date:** 2026-05-15

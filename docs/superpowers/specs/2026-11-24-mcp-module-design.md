@@ -1,5 +1,9 @@
 # MCP module: design
 
+> **Status today (2026-12-07):** Shipped (PR #101, #102); still the reference for new MCP tools.
+> This document is history: where it disagrees with the code or
+> [`docs/architecture.md`](../../architecture.md), those win.
+
 **Status:** approved for implementation, 2026-11-24.
 **Builds on:** PR #101 (better-auth 1.7.27 as the OAuth 2.1 authorization server for MCP clients).
 

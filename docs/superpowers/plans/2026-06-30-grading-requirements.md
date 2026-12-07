@@ -1,5 +1,9 @@
 # Grading Requirements Implementation Plan
 
+> **Status today (2026-12-07):** Done. Age groups were added later ([2026-11-28
+> plan](./2026-11-28-age-based-grading-requirements.md)). This document is history: where it
+> disagrees with the code or [`docs/architecture.md`](../../architecture.md), those win.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:subagent-driven-development` (recommended) or `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Ship a **grading-requirements** feature: per-rank requirement rows (techniques, patterns, hokei pick-N groups, jissen / time-in-grade / theory / essay scalars) owned by versioned `requirement_sets`, resolved down a student's organisation ancestor chain, and surfaced in admin editors, the student progression page, dashboard/history "next rank" cards, instructor student views, and the public rank page.

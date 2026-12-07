@@ -1,5 +1,8 @@
 # Statistics cleanup — PR2 (Frontend polish + i18n backfill)
 
+> **Status today (2026-12-07):** Done (PR #89). This document is history: where it disagrees with
+> the code or [`docs/architecture.md`](../../architecture.md), those win.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Ship the deferred frontend polish + Finnish/Swedish translations for the statistics feature landed in PR #88.

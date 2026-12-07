@@ -8,6 +8,7 @@ import {
   DEFAULT_DOC,
   entryFor,
   hasDocument,
+  HISTORY_SECTIONS,
   loadDocument,
   type DocSection,
 } from '../lib/catalog.js';
@@ -65,7 +66,7 @@ export function AdminSystemDocsPage({
           {sections.map((section) => (
             <details
               key={section.id}
-              open={section.docs.some((d) => d.path === path) || section.id !== 'plans'}
+              open={section.docs.some((d) => d.path === path) || !HISTORY_SECTIONS.has(section.id)}
               className="mb-4"
             >
               <summary className="cursor-pointer font-semibold">

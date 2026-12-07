@@ -1,5 +1,10 @@
 # Architecture investigations
 
+> **History (moved to `docs/history/` on 2026-12-07).** INV-2 is closed. INV-1 was never decided:
+> repository specs still mock the Drizzle client, while the backend e2e suite runs against a real
+> PostgreSQL 18 (a service container in CI), which covers the SQL end to end. The current
+> architecture is in [`architecture.md`](../architecture.md).
+
 > **Purpose.** Items that surfaced during the architecture refactor
 > tracks (Phases 1–5) where the right next move requires discovery
 > work — research, prototyping, or a decision the team hasn't

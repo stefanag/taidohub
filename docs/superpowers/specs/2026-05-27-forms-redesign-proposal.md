@@ -1,5 +1,9 @@
 # Forms Redesign Proposal
 
+> **Status today (2026-12-07):** Partly adopted: the shared `Form` (react-hook-form + Zod) exists
+> and some forms use it; others still keep their fields in local state. This document is history:
+> where it disagrees with the code or [`docs/architecture.md`](../../architecture.md), those win.
+
 **Status:** proposal — not yet approved.
 
 **Date:** 2026-05-27

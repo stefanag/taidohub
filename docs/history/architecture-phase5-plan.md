@@ -1,5 +1,10 @@
 # Architecture Phase 5 — implementation plan
 
+> **History (moved to `docs/history/` on 2026-12-07).** Closed: 5.1 is done (Steiger reports no
+> `fsd/forbidden-imports` errors today), 5.2 merged, 5.3 closed without migration, and 5.4's audit
+> and recipe ([frontend-test-recipe.md](../frontend-test-recipe.md)) delivered. The current
+> architecture is in [`architecture.md`](../architecture.md).
+
 > **Status:** Drafted 2026-06-28, after Phase 4 closed out
 > (`docs/architecture-followups-plan.md`).
 >
@@ -258,7 +263,7 @@ alongside the base's CRUD plumbing.
 
 > **Status:** Closed without migration (2026-06-28). The 5.3a
 > design pass (see
-> [`docs/resource-admin-pattern.md` — Tree-aware variant — design pass](./resource-admin-pattern.md#tree-aware-variant--design-pass-phase-53a))
+> [`docs/resource-admin-pattern.md` — Tree-aware variant — design pass](../resource-admin-pattern.md#tree-aware-variant--design-pass-phase-53a))
 > measured the addressable savings at ~27 of 243 lines (≈ 11 %)
 > and scored three options:
 >
@@ -426,7 +431,7 @@ The frontend has different testing axes than the backend:
 
 The 5.4a audit shipped with two artifacts:
 
-  - [`docs/frontend-test-recipe.md`](./frontend-test-recipe.md)
+  - [`docs/frontend-test-recipe.md`](../frontend-test-recipe.md)
     documenting the four test patterns (entity hook → renderHook
     + QueryClient; feature component → providers + i18n; widget
     → adds router-partial-mock + matchMedia polyfill; page →

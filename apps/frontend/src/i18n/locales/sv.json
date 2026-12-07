@@ -349,18 +349,19 @@
   "admin": {
     "systemDocs": {
       "title": "Systemdokumentation",
-      "intro": "Hur TaidoHub är byggt och drivs, hämtat från kodförrådet: översikt, informationsmodell, drift, arkitektur, specifikationer och planer. Dokumenten är på engelska.",
+      "intro": "Hur TaidoHub är byggt och drivs: översikt, arkitektur, informationsmodell och drift, följt av historiken över hur lösningen växte fram (tidigare planer, specifikationer och skisser). Dokumenten är på engelska.",
       "navLabel": "Dokument",
       "notFound": "Det finns inget dokument {{path}}.",
       "loadFailed": "Dokumentet kunde inte läsas in.",
       "diagramNotRendered": "Diagrammet ”{{name}}” är inte renderat i den här versionen. Här är dess PlantUML-källa:",
       "sections": {
+        "history": "Historik",
         "overview": "Översikt",
         "informationModel": "Informationsmodell",
         "operations": "Drift",
         "architecture": "Arkitektur",
-        "specs": "Specifikationer",
-        "plans": "Planer"
+        "specs": "Specifikationer (historik)",
+        "plans": "Planer (historik)"
       }
     },
     "audit": {

@@ -133,8 +133,8 @@ pnpm format                              # prettier --write
   parsing responses through the matching `@repo/contracts` schema), `lib/` (pure helpers), all exposed
   through one `index.ts` per slice.
 - **Auth**: better-auth mounted at `/api/auth/*` via `app.use(...)`, decorated `@Public()`. HTTP-only
-  session cookie; the frontend has no Supabase client, anon key, or service key — the cookie is the
-  only credential that reaches the browser.
+  session cookie; the frontend holds no database client and no keys — the cookie is the only
+  credential that reaches the browser.
 - **Error envelope**: every error response is `{ error: { code, message, params?, details? } }`, built
   by `AllExceptionsFilter`, shaped once as `ErrorEnvelopeDto` in `@repo/contracts/errors`. The web app
   never shows `message` (English): it translates `code` with `params` via `errorMessage()` in
@@ -163,9 +163,8 @@ pnpm format                              # prettier --write
 
 ## Repository Map
 
-- `apps/backend/src/modules/*`: one directory per domain module (organisations, users, memberships,
-  belt-catalog, grading-requirements, rank-history, technique, pattern, labels, statistics, feedback,
-  audit-log, feature-flags, user-impersonation, students, classification-category, profile, auth)
+- `apps/backend/src/modules/*`: one directory per domain module (28 today; `docs/architecture.md` §2
+  groups them by area)
 - `apps/backend/src/infrastructure/`: `ability/` (CASL factory + guard + decorators), `auth/`
   (better-auth wiring, session cache, current-user decorator), `database/` (Drizzle client, schema,
   seeds, migrate script), `email/`
@@ -173,8 +172,11 @@ pnpm format                              # prettier --write
 - `packages/contracts/src/*`: one file per domain area, Zod schemas + `.meta()` metadata
 - `apps/web-e2e/`: Playwright browser tests for the web interface
 - `deploy/hetzner/`: Dockerfile, Compose, Caddy and the deploy, backup, restore and seed scripts
+- `docs/architecture.md`: how the solution is built today; keep it current when a change alters it
 - `docs/superpowers/{plans,specs}/`: dated plan/spec pairs for shipped features — check before
-  re-deriving a design decision that's already recorded there
+  re-deriving a design decision that's already recorded there. They are history: where they
+  disagree with the code or `docs/architecture.md`, those win. `docs/history/` holds finished
+  architecture plans and the old design mockups.
 
 ## Testing
 

@@ -1,5 +1,8 @@
 # User Management — Phase 1 (Data Layer + CASL) Implementation Plan
 
+> **Status today (2026-12-07):** Done. This document is history: where it disagrees with the code or
+> [`docs/architecture.md`](../../architecture.md), those win.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Replace the implicit `admin`/`user` permission model with the four-role taxonomy (`sysadmin`/`user` global + `orgadmin`/`instructor` org-scoped via a new `organisation_membership` table) and make every existing endpoint honour it — without shipping any UI changes.

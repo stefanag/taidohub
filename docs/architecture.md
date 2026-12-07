@@ -1,0 +1,178 @@
+# Architecture
+
+How TaidoHub is built today. Setup, commands and conventions are in the [README](../README.md); the
+visual design system is in [DESIGN.md](../DESIGN.md); the tables are drawn in the
+[information model](information-model/README.md). The dated documents under `docs/history/` and
+`docs/superpowers/` record how the solution got here and why; where they disagree with this
+document or the code, they are out of date.
+
+## 1. System overview
+
+```
+browser ──HTTPS──▶ Caddy (web) ──┬── /                     SPA: static files (React build)
+                                 ├── /api/*                ┐
+                                 ├── /api/auth/*           │ NestJS backend (app) ──▶ PostgreSQL 18 (db)
+                                 ├── /api/mcp              │        │
+                                 └── /.well-known/oauth-*  ┘        └──▶ SMTP (Brevo)
+AI client (MCP) ──HTTPS + OAuth bearer token──▶ /api/mcp
+```
+
+- **One origin per environment**: `https://www.taidohub.se` in production (`taidohub.se` redirects
+  there); `https://staging.taidohub.se` when a staging server exists. Caddy terminates TLS, serves
+  the SPA with its security headers and Content-Security-Policy, and proxies the rest to the
+  backend. There is no separate API domain and no cross-site cookie.
+- **Three containers per server** (Docker Compose on one Hetzner server): `web` (Caddy with the
+  built SPA), `app` (the backend) and `db` (PostgreSQL). Backups go nightly to a Storage Box. See
+  [deploy/hetzner/README.md](../deploy/hetzner/README.md).
+- **Monorepo**: `apps/backend`, `apps/frontend`, `apps/web-e2e` (browser tests) and
+  `packages/contracts` (the HTTP boundary), plus shared TypeScript and ESLint presets.
+
+## 2. Backend
+
+NestJS 11 on Express, in `apps/backend/src`.
+
+### Request pipeline
+
+1. **Express middleware** (`main.ts`): helmet, compression, cookie parsing, CORS for the origins in
+   `WEB_ORIGIN` (only relevant locally, where frontend and backend are different origins).
+2. **Mounted before Nest's router**: better-auth at `/api/auth/*` and the OAuth discovery documents;
+   the MCP server at `/api/mcp`, which authenticates with a bearer token, not the session cookie.
+3. **Global guards**, in order:
+   - `AuthGuard`: every route needs a session unless it is `@Public()`. It loads the user row and
+     memberships (cached per user for 30 s in `AuthUserCache`, invalidated when roles,
+     deactivation or memberships change) and sets `req.user`.
+   - `AbilityGuard`: the `@CheckAbility(action, subject)` gate on the handler.
+   - `FeatureFlagGuard`: a route marked `@RequireFeatureFlag(code)` answers 404 while the flag is
+     off.
+4. **Interceptors**: `UserContextInterceptor` runs the handler inside the user's
+   `AsyncLocalStorage` context (so `AbilityFactory.forCurrentRequest()` works anywhere below);
+   `LoggingInterceptor` logs method, URL, status and duration.
+5. **Validation**: `ZodValidationPipe` against the `@repo/contracts` schema of each DTO.
+6. **Errors**: `AllExceptionsFilter` turns every error into
+   `{ error: { code, message, params?, details? } }`. Codes are listed in `ErrorCodes`
+   (`@repo/contracts/errors`); the web app translates them, never `message`.
+
+### Modules
+
+Each module in `src/modules/` follows schema → repository → service → controller → abilities →
+module (README §8). REST paths are under `/api`.
+
+| Area                  | Modules                                                                            | Main routes                                                                                           |
+| --------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Identity              | `auth`, `registration`, `profile`, `users`, `user-impersonation`, `account-export` | `/auth`, `/registration`, `/account`, `/users`, `/admin/impersonate-user`                             |
+| Organisations         | `organisations`, `memberships`, `club-join-requests`                               | `/admin/organisations`, `/memberships`, `/club-join-requests`                                         |
+| Ranks                 | `belt-catalog`, `rank-history`, `grading-history-projection`                       | `/belt-systems`, `/ranks`, `/shogo-titles`, `/public/ranks`, `/rank-history`, `/grading-events`       |
+| Curriculum            | `technique`, `pattern`, `classification-category`, `labels`                        | `/techniques`, `/patterns`, `/classification-categories`, `/labels`                                   |
+| Requirements          | `grading-requirements`                                                             | `/requirement-sets`, `/requirements`                                                                  |
+| Students and training | `progress`, `students`, `feedback`, `training-log`, `pending-operations`           | `/progress`, `/students`, `/feedback`, `/training-sessions`, `/training-goals`, `/pending-operations` |
+| Legal                 | `legal-documents`                                                                  | `/legal`, `/legal-documents`                                                                          |
+| Platform              | `audit-log`, `feature-flags`, `statistics`, `health`, `mcp`                        | `/admin/audit-log`, `/feature-flags`, `/statistics`, `/health`                                        |
+
+Swagger at `/api/docs` (README §11) lists every endpoint; `packages/contracts/openapi/` holds the
+same spec as committed files.
+
+### Infrastructure (`src/infrastructure/`)
+
+- `database/`: the Drizzle client (`postgres-js`, pool of 10), the schema (one file per area), the
+  migrate and seed scripts, seed fixtures, and the information-model generator.
+- `auth/`: better-auth (email and password, Google, email verification, password reset, invitations
+  through verification tokens, the admin plugin for impersonation, and the JWT and MCP plugins
+  that make it the OAuth server for AI clients), `AuthGuard`, `AuthUserCache`, `UserContextService` and its interceptor.
+- `ability/`: `AbilityFactory`, `AbilityGuard`, `@CheckAbility`, `@AbilityContributor`.
+- `email/`: SMTP (`SMTP_HOST` set) or console output (unset), with templates for invitations,
+  verification, password resets and admin-initiated resets, in the recipient's language.
+
+### Authorization
+
+CASL is the only authorization layer. Each module contributes its rules with an
+`@AbilityContributor()` class (20 today); `AbilityFactory` discovers them at startup and builds a
+user's ability from all of them. Two layers apply to anything with per-record rules: the controller
+gate, and a check on the concrete row inside the service (ownership, organisation scope, status).
+Roles: `sysadmin` (platform-wide `manage all`) and per-organisation memberships as `orgadmin`,
+`instructor` or `student`.
+
+### Background work
+
+- **Statistics**: database triggers keep structural counts current; a cron job at 03:00 UTC
+  (`@nestjs/schedule`) refreshes activity metrics and monthly snapshots
+  ([statistics.md](statistics.md)).
+- **Audit log**: services record create/update/delete of administered data, including actions taken
+  while impersonating, through `AuditLogService`.
+
+### MCP server
+
+`/api/mcp` serves the Model Context Protocol to AI clients. They sign in with OAuth 2.1 against
+better-auth; only sysadmins and organisation admins may connect. Tools read with the user's own
+permissions (organisations, students, progress, next-rank requirements, statistics); writes are only
+proposed (`pending-operations`) and saved when the user approves them in the web app. Design:
+[MCP module design](superpowers/specs/2026-11-24-mcp-module-design.md).
+
+### Known deviations from the conventions
+
+The rules in CLAUDE.md describe the target. The code has these older exceptions; new code should
+not add to them:
+
+- Services open transactions with the Drizzle client and pass `tx` to repositories, which is
+  accepted. A few services also query directly: `auth`, `progress` and `rank-history`.
+- Some modules inject another module's repository instead of its service: `statistics`
+  (memberships, organisations, users), `grading-requirements` and `rank-history` (memberships,
+  organisations), `memberships` (organisations), `profile` (users), `students` (progress) and the
+  `labels` controller (organisations).
+- Row-level checks build the CASL ability with `createForUser()` in most services; only some use
+  the request-cached `forCurrentRequest()`. Building takes about 15 µs, so this costs nothing
+  noticeable.
+
+## 3. Data
+
+PostgreSQL 18, 54 tables. The [information model](information-model/README.md) is generated from
+the Drizzle schema and drawn per area; CI fails if it drifts. Migrations come from `drizzle-kit
+generate` and run through `db:migrate` (`DIRECT_URL`); on the servers only from `deploy.sh`.
+Statistics triggers are SQL in the migrations. The better-auth tables (`user`, `session`, `account`,
+`verification`, the OAuth tables) are ordinary Drizzle tables in the same database.
+
+Domain rules that the table names don't show (requirement-set resolution up the organisation tree,
+kobo classification, `setId = null` meaning global) are in the `taido-domain` skill
+(`.claude/skills/taido-domain/`).
+
+## 4. `@repo/contracts`
+
+Zod schemas with `.meta({ id, description, example })`, one file per area, built with tsup to ESM
+and CJS. They are the DTOs for the backend's validation and Swagger, the parsers for the frontend's
+API responses, the source of the OpenAPI spec, and the shared types. Also here: `ErrorCodes` and
+`VALIDATION_MESSAGES`, the CASL subject and action names, route constants and the feature-flag codes.
+
+## 5. Frontend
+
+React 19 + Vite, TanStack Router (file routes in `app/router/routes/`) and TanStack Query, Tailwind
+and shadcn/ui, in `apps/frontend/src`, organised by Feature-Sliced Design:
+
+| Layer       | What is there                                                                                                     |
+| ----------- | ----------------------------------------------------------------------------------------------------------------- |
+| `app/`      | providers (Query, Router, Auth, Ability, feature flags), routes, global styles, Zod config                        |
+| `pages/`    | one slice per route, e.g. `admin-users`, `students`, `training`, `admin-system-docs`                              |
+| `widgets/`  | composed sections: sidebar, header, impersonation banner, organisation tree, tables                               |
+| `features/` | user actions: forms, dialogs, editors, sign-in, joining a club, exporting own data                                |
+| `entities/` | one slice per domain noun: `api/` (fetchers parsing through contracts) and `lib/hooks.ts` (queries)               |
+| `shared/`   | `ui/` (shadcn primitives), `api/` (HTTP client, query client, error texts), `lib/` (CASL, feature flags, helpers) |
+
+- **Session**: the better-auth client reads the session through the API; the HTTP-only cookie is
+  the browser's only credential. `AbilityProvider` builds a CASL ability from the session user
+  (`shared/lib/casl`, same subjects and actions as the backend) to hide what the user can't do; the
+  backend always enforces.
+- **Languages**: i18next with `en`, `sv` and `fi`. Signed in, the language is the user's saved
+  `locale`; before that, the last choice in this browser, then the browser's language.
+  `keys.test.ts` keeps the three files in step.
+- **Feature flags**: `FeatureFlagsProvider` loads the enabled flags; `<FeatureFlag code="…">` and
+  `useFeatureFlag()` hide what is off.
+- **System documentation**: sysadmins read this document and the rest under
+  _Admin → System documentation_.
+
+## 6. Quality gates and delivery
+
+- **CI** (`.github/workflows/ci.yml`): lint, typecheck, FSD rules (Steiger), build, unit tests and
+  the information-model check; backend e2e tests against Postgres 18; Playwright browser tests with
+  axe against the built app behind the production Caddyfile; and the OpenAPI drift check.
+- **Deploy** (`.github/workflows/deploy.yml`): builds the `app` and `web` images, pushes them to
+  GHCR, backs up the database and runs `deploy/hetzner/deploy.sh`, which migrates before starting
+  the new app. Production is a manual, approved run; staging, when it exists, deploys after CI on
+  `main` and then runs the `@smoke` tests.
