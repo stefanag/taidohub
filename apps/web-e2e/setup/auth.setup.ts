@@ -32,7 +32,12 @@ setup('sign in as sysadmin', async ({ request }) => {
 setup('create the test club and its members', async () => {
   const api = await Api.as(storageState.sysadmin);
   try {
-    for (const flag of ['self-registration', 'club-join-requests', 'training-log'] as const) {
+    for (const flag of [
+      'self-registration',
+      'club-join-requests',
+      'training-log',
+      'grading-history',
+    ] as const) {
       await api.setFeatureFlag(flag, true);
     }
 

@@ -3,6 +3,7 @@ import type { Page } from '@playwright/test';
 import { expectAccessible } from '../fixtures/a11y.js';
 import { storageState, type Role } from '../fixtures/env.js';
 import { expect, test } from '../fixtures/test.js';
+import { world } from '../fixtures/world.js';
 
 /**
  * WCAG 2.1 A/AA checks with axe on the main page of each area, as each role
@@ -63,3 +64,50 @@ for (const [role, checks] of Object.entries(PAGES)) {
     }
   });
 }
+
+/**
+ * Dialogs with form fields, checked open. Their date pickers once carried an
+ * aria-label that didn't contain the visible date (WCAG 2.5.3).
+ */
+test.describe('dialogs', () => {
+  test.describe('as student', () => {
+    test.use({ storageState: storageState.student });
+
+    test('the progress editor has no serious accessibility violations', async ({
+      page,
+    }, testInfo) => {
+      await page.goto('/techniques');
+      await page
+        .getByRole('button', { name: /^Progress:/ })
+        .first()
+        .click();
+      await expect(page.getByRole('dialog')).toBeVisible();
+      await expectAccessible(page, testInfo, 'progress editor');
+    });
+
+    test('the past-grading form has no serious accessibility violations', async ({
+      page,
+    }, testInfo) => {
+      await page.goto('/grading-history');
+      await page.getByRole('button', { name: 'Add past grading' }).click();
+      await expect(page.getByRole('dialog')).toBeVisible();
+      await expectAccessible(page, testInfo, 'past-grading form');
+    });
+  });
+
+  test.describe('as instructor', () => {
+    test.use({ storageState: storageState.instructor });
+
+    test("a student's progress editor has no serious accessibility violations", async ({
+      page,
+    }, testInfo) => {
+      await page.goto(`/students/${world().users.student.id}`);
+      await page
+        .getByRole('button', { name: /^Progress:/ })
+        .first()
+        .click();
+      await expect(page.getByRole('dialog')).toBeVisible();
+      await expectAccessible(page, testInfo, "student's progress editor");
+    });
+  });
+});
