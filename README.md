@@ -1,17 +1,33 @@
-# taidohub
+# TaidoHub
 
-A full-stack TypeScript monorepo: a **Feature-Sliced Design** React frontend and a **NestJS** REST backend, sharing a single Zod-schema **contracts** package as the HTTP boundary. Built on **pnpm workspaces + Turborepo**. Backed by **Supabase Postgres** (database only — no Supabase Auth) with **Drizzle ORM**, identity via **better-auth**, authorization via **CASL**, and a Swagger UI generated from the same Zod schemas that validate at runtime.
+A digital training companion for a taido federation: belt ranks, techniques and patterns, grading
+requirements, students' progress and grading history, training logs and the organisation hierarchy
+from international federation down to club. The interface is in English, Swedish and Finnish.
+
+A TypeScript monorepo on **pnpm workspaces + Turborepo**: a **React** frontend organised by
+**Feature-Sliced Design**, a **NestJS** REST backend over **PostgreSQL 18** with **Drizzle ORM**,
+identity through **better-auth**, authorization through **CASL**, and one Zod **contracts** package
+as the HTTP boundary. Staging and production run on **Hetzner**, deployed by GitHub Actions.
+
+Working rules for contributors (and for Claude) are in [CLAUDE.md](CLAUDE.md); the visual design
+system is in [DESIGN.md](DESIGN.md).
 
 ---
 
 ## 1. What is this
 
-- **Monorepo** — pnpm workspaces + Turborepo, two apps and three shared packages.
-- **Frontend** — Vite + React 19 + TanStack Router/Query + Tailwind + shadcn/ui, organised by **Feature-Sliced Design v2.1**.
-- **Backend** — NestJS on Express, Drizzle over Supabase Postgres, better-auth for sessions, CASL for ability checks, REST under `/api/*`.
-- **`@repo/contracts`** — Zod schemas with `.openapi(...)` metadata are the **single source of truth** for DTOs, runtime validation, generated OpenAPI spec, and shared TS types/route constants.
-- **Auth + AuthZ** — better-auth issues HTTP-only cookies on the API origin; cross-origin requests carry them via `credentials: 'include'`. CASL is authoritative; Supabase RLS is defence-in-depth.
-- **Docs** — Swagger UI at `/api/docs`, plus a committed `openapi.json`/`openapi.yaml` artifact that CI guards against drift.
+- **Frontend**: Vite + React 19 + TanStack Router/Query + Tailwind + shadcn/ui, organised by
+  **Feature-Sliced Design v2.1**, translated with i18next (`en`, `sv`, `fi`).
+- **Backend**: NestJS 11 on Express, Drizzle over PostgreSQL, better-auth for sessions (email and
+  password, Google), CASL for authorization, REST under `/api`, an MCP server for AI clients at
+  `/api/mcp`.
+- **`@repo/contracts`**: Zod schemas with `.meta()` metadata are the **single source of truth** for
+  DTOs, runtime validation, the generated OpenAPI spec, shared TS types and route constants.
+- **Docs**: Swagger UI at `/api/docs`, plus a committed `openapi.json`/`openapi.yaml` that CI guards
+  against drift.
+- **Tests**: Vitest unit tests in every workspace, backend e2e tests against a real Postgres, and
+  Playwright browser tests (with axe accessibility checks) against the built app behind the
+  production Caddyfile.
 
 ---
 
@@ -21,40 +37,33 @@ A full-stack TypeScript monorepo: a **Feature-Sliced Design** React frontend and
 taidohub/
 ├── apps/
 │   ├── frontend/                  # Vite + React 19 + FSD
-│   └── backend/                   # NestJS + Drizzle + better-auth + CASL
+│   ├── backend/                   # NestJS + Drizzle + better-auth + CASL (+ MCP server)
+│   └── web-e2e/                   # Playwright browser tests (see its README)
 ├── packages/
 │   ├── contracts/                 # Zod schemas + OpenAPI metadata (HTTP boundary)
 │   │   └── openapi/               # generated openapi.json/.yaml (committed)
 │   ├── tsconfig/                  # base + react-vite/nest/node-lib presets
 │   └── eslint-config/             # flat config: ./base ./react ./node
+├── deploy/hetzner/                # Dockerfile, Compose, Caddyfile, deploy/backup/restore/seed scripts
+├── docs/                          # architecture notes; superpowers/{plans,specs} per shipped feature
 ├── .github/workflows/
-│   └── ci.yml                     # lint • typecheck • arch • build • test • e2e • openapi-sync
-├── turbo.json                     # task graph
+│   ├── ci.yml                     # lint • typecheck • arch • build • test • e2e • web e2e • openapi-sync
+│   └── deploy.yml                 # staging after CI on main (+ smoke tests), production on approval
+├── turbo.json
 ├── pnpm-workspace.yaml
-└── .env.example
+└── .env.example                   # local development settings
 ```
 
 ---
 
 ## 3. Prerequisites
 
-| Tool | Version | Notes |
-|---|---|---|
-| Node.js | `>=20` | Tested on Node 24. |
-| pnpm | `11.1.1` | `corepack enable && corepack prepare pnpm@11.1.1 --activate` |
-| Supabase project | free tier ok | Used as Postgres only — no Auth/Storage/Realtime. |
-
-Required environment values (copy `.env.example` → `.env`):
-
-- `DATABASE_URL` — Supabase **pooler** URL (`...:6543/postgres?pgbouncer=true`). Runtime traffic.
-- `DIRECT_URL` — Supabase **direct** URL (`...:5432/postgres`). Migrations only.
-- `BETTER_AUTH_SECRET` — 32-byte hex. Generate with:
-  ```bash
-  openssl rand -hex 32
-  ```
-- `WEB_ORIGIN` — comma-separated allowed frontend origins for CORS.
-- `BETTER_AUTH_URL` — public URL of the backend (`http://localhost:3001` in dev).
-- `VITE_API_URL` — backend URL baked into the frontend bundle at build time.
+| Tool       | Version   | Notes                                                                                                                                                       |
+| ---------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Node.js    | `>=22.14` | CI uses Node 24.                                                                                                                                            |
+| pnpm       | `11.1.2`  | `corepack enable && corepack prepare pnpm@11.1.2 --activate`                                                                                                |
+| PostgreSQL | 18        | Native install, or Docker (`pnpm --filter backend db:dev:up`). An older local version (17) mostly works; upgrade if a query behaves differently than in CI. |
+| Docker     | optional  | Local Postgres via Compose, and serving the frontend through Caddy for the browser tests.                                                                   |
 
 ---
 
@@ -62,62 +71,65 @@ Required environment values (copy `.env.example` → `.env`):
 
 ```bash
 cp .env.example .env
-# Edit .env: set DATABASE_URL, DIRECT_URL, BETTER_AUTH_SECRET
+# Edit .env: DATABASE_URL, DIRECT_URL, BETTER_AUTH_SECRET (openssl rand -hex 32), SYSADMIN_*
 
 pnpm install
 pnpm --filter @repo/contracts build      # contracts must be built once before backend/frontend
-pnpm --filter backend db:generate        # creates apps/backend/drizzle/*.sql
-pnpm --filter backend db:migrate         # applies migrations via DIRECT_URL
-pnpm dev                                 # runs frontend + backend + contracts watcher concurrently
+pnpm --filter backend db:dev:up          # optional: Postgres 18 in Docker on localhost:5432
+pnpm --filter backend db:migrate         # applies apps/backend/drizzle/*.sql via DIRECT_URL
+pnpm --filter backend db:seed            # sysadmin, belt catalogue, organisations, reference data
+pnpm dev                                 # frontend + backend + contracts watcher
 ```
 
-> **Prefer a local Postgres instead of a shared Supabase project?** See
-> [`docs/local-database.md`](docs/local-database.md) — one docker-compose file,
-> `pnpm --filter backend db:dev:up`, point `.env` at `localhost:5432`, done.
-> No pooler quota to fight, no accidental writes to shared data, works offline.
+Sign in at the frontend with `SYSADMIN_EMAIL` / `SYSADMIN_PASSWORD`. Without `SMTP_HOST`, e-mails
+(invitations, address confirmations, password resets) are printed to the backend console, links
+included. Several features sit behind feature flags (§14) that a sysadmin turns on under
+_Administration → Feature flags_.
 
-URLs that come up:
+More on the local database, including a native Windows install: [`docs/local-database.md`](docs/local-database.md).
 
-| Service | URL |
-|---|---|
-| Frontend | http://localhost:5173 |
-| Backend | http://localhost:3001 |
-| Swagger UI | http://localhost:3001/api/docs |
-| Health | http://localhost:3001/api/health |
+| Service    | URL                              |
+| ---------- | -------------------------------- |
+| Frontend   | http://localhost:5173            |
+| Backend    | http://localhost:3001            |
+| Swagger UI | http://localhost:3001/api/docs   |
+| Health     | http://localhost:3001/api/health |
 
 ---
 
 ## 5. Turbo pipelines
 
-| Task | What it does | Where it runs |
-|---|---|---|
-| `dev` | Long-running dev servers, contracts watch. | every workspace |
-| `build` | Compile output (`dist/`, `.next/`, `build/`). Depends on `^build`. | every workspace |
-| `lint` | ESLint flat config. | every workspace |
-| `typecheck` | `tsc --noEmit` / `tsc -b --noEmit`. | every workspace |
-| `test` | Vitest unit tests. | apps + contracts |
-| `test:e2e` | Vitest e2e via supertest. | `backend` |
-| `arch` | `steiger ./src` — FSD layer/import rules. | `frontend` |
-| `storybook` | Storybook dev server. | `frontend` |
-| `build-storybook` | Static Storybook to `storybook-static/`. | `frontend` |
-| `db:generate` | Drizzle Kit — produce migration SQL. | `backend` |
-| `db:migrate` | Apply migrations via `DIRECT_URL`. | `backend` |
-| `openapi:generate` | Boot Nest, write `openapi.json`/`.yaml` to `packages/contracts/openapi/`. | `backend` |
-| `clean` | Remove build artefacts. | every workspace |
+| Task                            | What it does                                                                         | Where it runs    |
+| ------------------------------- | ------------------------------------------------------------------------------------ | ---------------- |
+| `dev`                           | Dev servers and the contracts watcher.                                               | every workspace  |
+| `build`                         | Compile output. Depends on `^build`.                                                 | every workspace  |
+| `lint`                          | ESLint flat config.                                                                  | every workspace  |
+| `typecheck`                     | `tsc --noEmit`.                                                                      | every workspace  |
+| `test`                          | Vitest unit tests.                                                                   | apps + contracts |
+| `test:e2e`                      | Vitest e2e via supertest.                                                            | `backend`        |
+| `arch`                          | Steiger FSD layer/import rules, plus a route-mount check.                            | `frontend`       |
+| `storybook` / `build-storybook` | Storybook.                                                                           | `frontend`       |
+| `db:generate` / `db:migrate`    | Drizzle Kit migration SQL / apply it via `DIRECT_URL`.                               | `backend`        |
+| `openapi:generate`              | Build the backend and write `openapi.json`/`.yaml` to `packages/contracts/openapi/`. | `backend`        |
+| `clean`                         | Remove build artefacts.                                                              | every workspace  |
 
-Both `dev` and `openapi:generate` depend on `@repo/contracts#build` so contracts always builds first.
+The Playwright tests are not a Turbo task: they need a running stack (`pnpm --filter web-e2e
+test:web`, §15).
 
 ---
 
-## 6. `@repo/contracts` — the boundary
+## 6. `@repo/contracts`: the boundary
 
-Every HTTP DTO is a Zod schema declared in `packages/contracts/src/*` and decorated with `.openapi({ title, description, example })`. Subpaths exported: `posts`, `users`, `auth`, `errors`, `casl`, `routes`, `openapi`.
+Every HTTP DTO is a Zod schema in `packages/contracts/src/*`, described with
+`.meta({ id, description, example })` and turned into OpenAPI with `zod-openapi`. One subpath per
+domain area (`@repo/contracts/organisations`, `/ranks`, `/grading-requirements`, `/legal-documents`,
+`/errors`, `/routes`, …; the full list is in `packages/contracts/package.json`).
 
-- **Backend** wraps schemas with `nestjs-zod`'s `createZodDto` for body/query/param validation and Swagger generation in one step.
-- **Frontend** parses every response through the same Zod schemas and types MSW handlers from them.
-- **OpenAPI** is generated from those schemas via `@anatine/zod-openapi`. The OpenAPI artifact, runtime validators, and TS types **cannot drift** — they're literally the same objects.
-
-When you change a schema, regenerate the spec and commit the diff:
+- **Backend** wraps schemas with `nestjs-zod`'s `createZodDto` for validation and Swagger in one step.
+- **Frontend** parses every response through the same schemas and types its MSW handlers from them.
+- **OpenAPI** comes from the same schema objects, so the spec, the validators and the TS types can't
+  drift. When a schema changes, regenerate and commit the spec; CI's `openapi-sync` job fails
+  otherwise:
 
 ```bash
 pnpm --filter @repo/contracts build
@@ -125,143 +137,148 @@ pnpm --filter backend openapi:generate
 git add packages/contracts/openapi/
 ```
 
-The CI `openapi-sync` job fails the build if you forget.
+`@repo/contracts/errors` also holds `ErrorCodes` (every error code the API sends) and
+`VALIDATION_MESSAGES` (the schemas' own validation messages); see §8.
 
 ---
 
-## 7. FSD frontend rules
+## 7. Frontend rules (FSD and i18n)
 
-Layers, top to bottom — imports may only flow **downward**:
+Layers, top to bottom; imports may only flow **downward**:
 
 ```
 app  →  pages  →  widgets  →  features  →  entities  →  shared
 ```
 
 - `app/` and `shared/` have **segments** only (no slices).
-- `pages/`, `widgets/`, `features/`, `entities/` have **slices** (`features/auth-by-email/`, `entities/post/`, …) which contain **segments** (`ui/`, `model/`, `api/`, `lib/`).
-- **Same-layer slices cannot import each other.** Cross-slice composition happens one layer up.
-- Every slice exposes a **Public API** via `index.ts` (tests/stories exempt). Imports must hit the slice's `index.ts`, never its internals.
+- `pages/`, `widgets/`, `features/`, `entities/` have **slices** (`features/auth-by-email/`,
+  `entities/label/`, …) with **segments** (`ui/`, `model/`, `api/`, `lib/`).
+- **Same-layer slices never import each other.** Compose one layer up.
+- Every slice exposes a **public API** through `index.ts`; import the slice, never its internals.
 
-Library placement is non-negotiable:
+| Concern                                         | Lives in                                                          |
+| ----------------------------------------------- | ----------------------------------------------------------------- |
+| shadcn primitives                               | `shared/ui/`                                                      |
+| `cn(...)` helper                                | `shared/lib/utils.ts`                                             |
+| `fetch` wrapper, error texts (`errorMessage()`) | `shared/api/`                                                     |
+| `QueryClient`                                   | `shared/api/queryClient.ts`                                       |
+| All routing                                     | `app/router/` (TanStack Router; `routeTree.gen.ts` is generated)  |
+| Providers (Query, Router, Auth, Ability)        | `app/providers/`                                                  |
+| CASL `defineAbilityFor`                         | `shared/lib/casl/` (subjects/actions from `@repo/contracts/casl`) |
+| Translations                                    | `src/i18n/locales/{en,sv,fi}.json`                                |
 
-| Concern | Lives in |
-|---|---|
-| shadcn primitives | `shared/ui/` |
-| `cn(...)` helper | `shared/lib/utils.ts` |
-| `fetch` wrapper | `shared/api/httpClient.ts` |
-| `QueryClient` | `shared/api/queryClient.ts` |
-| All routing | `app/router/` (TanStack Router) |
-| Providers (Query, Router, Auth, Ability) | `app/providers/` |
-| CASL `defineAbilityFor` | `shared/lib/casl/` (subjects/actions from `@repo/contracts/casl`) |
+`pnpm arch` runs Steiger over `apps/frontend/src/` in CI.
 
-`pnpm arch` runs Steiger over `apps/frontend/src/` to enforce these rules in CI.
-
----
-
-## 8. Backend module rules
-
-- **REST conventions.** Plural-noun resources (`/api/posts`, `/api/users`). Standard verbs (`GET`/`POST`/`PATCH`/`DELETE`). JSON only.
-- **Uniform error envelope.** Every error response is `{ error: { code, message, details? } }`. Built by `AllExceptionsFilter`. The shape is defined once in `@repo/contracts/errors` (`ErrorEnvelopeDto`) and referenced from every `@ApiBadRequestResponse({ type: ErrorEnvelopeDto })` etc.
-- **Module isolation.** Repositories are the **only** files that import `drizzle-orm` / touch the DB client. Services consume only their own module's repository. Cross-module access goes through the owning module's exported **service**, never its repository.
-- **Validation.** Controllers consume Zod DTOs from `@repo/contracts` via `nestjs-zod`'s `createZodDto`. The global `ZodValidationPipe` handles parsing.
-- **CASL.** Rules are contributed per module in `<module>.abilities.ts`. The `AbilityFactory` composes them.
-- **All paths under `/api`** (set by `app.setGlobalPrefix('api')`). `better-auth` handlers are mounted at `/api/auth/*` from `AuthModule` via `app.use(...)`.
+**Every user-facing string goes through `useTranslation()` and exists in all three locale files.**
+`src/i18n/keys.test.ts` fails if a literal `t('…')` key is missing from any of them, if the files
+differ in keys, or if an API error code has no text. Dates and numbers are formatted with
+`i18n/formatters.ts`, which follows the language chosen in the app.
 
 ---
 
-## 9. Database decision: Supabase = Postgres only
+## 8. Backend rules
 
-We chose Supabase because it ships managed Postgres with sensible defaults, generous free tier, branching, point-in-time recovery, and good DX. We did **not** want to inherit GoTrue or its JWT model.
-
-Therefore:
-
-- Backend talks to Supabase Postgres via `postgres-js` (`drizzle-orm/postgres-js`) using `DATABASE_URL` (pooler).
-- Migrations run via `DIRECT_URL` (direct, bypasses pgbouncer — pooled connections can't run DDL reliably).
-- **better-auth** tables (`user`, `session`, `account`, `verification`) live in the same Postgres, with their schema defined as Drizzle tables under `apps/backend/src/infrastructure/database/schema/` and migrated by the same `drizzle-kit` pipeline.
-- The frontend has **no `@supabase/supabase-js`**, no anon key, no service key. The only credential that ever reaches the browser is the better-auth session cookie set by our backend.
-- **RLS** can be enabled on Supabase tables as defence-in-depth, but authoritative authorization is CASL in the API layer.
-
----
-
-## 10. CORS + cookies on separate origins
-
-The frontend (`http://localhost:5173` in dev) and the backend (`http://localhost:3001`) run on **different origins**. Cookies cross origin only when both ends opt in.
-
-Backend (`main.ts`):
-
-```ts
-app.enableCors({
-  origin: env.WEB_ORIGIN.split(','),
-  credentials: true,
-  methods: ['GET','POST','PATCH','PUT','DELETE','OPTIONS'],
-  allowedHeaders: ['Content-Type','Authorization'],
-});
-```
-
-Frontend `shared/api/httpClient.ts` sets `credentials: 'include'` on every `fetch`.
-
-Cookie matrix (set by better-auth):
-
-| Environment | `sameSite` | `secure` | Example frontend URL |
-|---|---|---|---|
-| development | `lax` | `false` | `http://localhost:5173` |
-| production | `none` | `true` | `https://app.example.com` (HTTPS required) |
-
-Without `credentials: true` on both ends, the preflight succeeds but the session cookie is silently dropped. Without `secure: true` + `sameSite: 'none'` in prod, browsers refuse to send the cookie cross-site.
+- **Module shape**: `schema/<n>.ts` → `<n>.repository.ts` (the only file touching Drizzle) →
+  `<n>.service.ts` → `<n>.controller.ts` → `<n>.abilities.ts` → `<n>.module.ts`. Cross-module access
+  goes through the owning module's exported **service**, never its repository.
+- **REST**: plural-noun resources, standard verbs, JSON. Everything under `/api`
+  (`app.setGlobalPrefix('api')`); better-auth is mounted at `/api/auth/*` with `app.use(...)`.
+- **Validation**: controllers take Zod DTOs from `@repo/contracts` via `createZodDto`.
+- **Error envelope**: every error response is `{ error: { code, message, params?, details? } }`,
+  built by `AllExceptionsFilter` and defined once in `@repo/contracts/errors`.
+  - `code` is the error's stable identity. Every code is listed in `ErrorCodes`; a backend test fails
+    on an unlisted one.
+  - `params` carries values a client needs to word the error, e.g. `{ level: 3 }` for `LEVEL_TAKEN`.
+  - `message` is English for logs and API users. **The web app never shows it**: it translates
+    `code` with `params` (`errors.api.<CODE>`), better-auth errors by their own codes
+    (`errors.auth.<CODE>`), and the schemas' `VALIDATION_MESSAGES` (`validation.<key>`).
+- **Request context**: `UserContextInterceptor` runs each handler inside the signed-in user's
+  context, so services can use `AbilityFactory.forCurrentRequest()`.
 
 ---
 
-## 11. Swagger usage
+## 9. Database
 
-**Viewing.** Swagger UI is mounted at `/api/docs` whenever `NODE_ENV !== 'production'` **or** `ENABLE_SWAGGER=true`. In production it is off by default.
+- **PostgreSQL 18** everywhere: CI, the Docker Compose files and the Hetzner servers. The backend
+  talks to it with `postgres-js` + Drizzle.
+- **`DATABASE_URL`** is the runtime connection, **`DIRECT_URL`** the migration connection. Locally
+  and on the servers they point at the same database; they stay separate so a pooler can be added
+  without touching the migration path.
+- **Migrations** are generated with `pnpm --filter backend db:generate` (never hand-written, never
+  edited after they ship) and applied with `db:migrate`. On the servers they run only from
+  `deploy/hetzner/deploy.sh`, before the new app starts.
+- **better-auth tables** (`user`, `session`, `account`, `verification`, …) are Drizzle tables in the
+  same database, migrated by the same pipeline.
+- **Seeding**: `pnpm --filter backend db:seed` creates the sysadmin and the reference data.
+  `SEED_DEMO_DATA=true` adds a fictional demo club. The club roster (`SEED_CLUB_MEMBERS`) holds real
+  names and a shared password: local development only, never on a server reachable from the
+  internet. Deployed environments are seeded only with `deploy/hetzner/seed.sh`.
 
-**Authorizing.**
+---
 
-- Easiest: open `/api/docs` in the same browser session you used to sign in via the frontend — the session cookie auto-sends because Swagger UI is configured with `withCredentials: true` and `persistAuthorization: true`.
-- Otherwise: hit `POST /api/auth/sign-in/email` from the UI's *Try it out*. The response `Set-Cookie` is captured by the browser, and every subsequent request from the same Swagger tab carries it.
-- Click **Authorize** to paste a session token value (`session` cookie scheme) or a bearer token (`bearer` scheme) for non-browser clients.
+## 10. Origins and cookies
 
-**Regenerating the static spec.**
+- **Deployed**: one origin per environment. `https://taidohub.se` and
+  `https://staging.taidohub.se` serve the SPA at `/`, the API at `/api`, and the OAuth discovery
+  documents at `/.well-known/oauth-*`, all through Caddy.
+- **Locally**: the frontend (`http://localhost:5173`) and the backend (`http://localhost:3001`) are
+  different origins.
+  - The backend enables CORS with `credentials: true` for the origins in `WEB_ORIGIN`.
+  - The frontend's `shared/api/httpClient.ts` sends `credentials: 'include'`.
+  - The frontend reaches the API at `VITE_API_URL`, which is baked in at build time.
+- **Session cookie** (better-auth, HTTP-only): `sameSite: 'lax'` without `secure` in development;
+  `sameSite: 'none'` and `secure` in production, which needs HTTPS.
+- **Security headers**:
+  - Caddy sends a Content-Security-Policy and the other security headers for the SPA (see the
+    `Caddyfile`).
+  - The API gets its headers from helmet.
+  - The Playwright tests check both.
 
-```bash
-pnpm --filter backend openapi:generate
-```
+---
 
-Writes `packages/contracts/openapi/openapi.json` + `openapi.yaml`. The script (`src/openapi/generate.ts`) boots a Nest application context without listening, so it runs in CI without a Postgres.
+## 11. Swagger
 
-**CI sync check.** The `openapi-sync` job runs the generator, then `git diff --exit-code packages/contracts/openapi/`. If the committed spec diverges from what the live code produces, CI fails with an actionable message. Fix it by running the generator locally and committing the diff.
-
-**Gating in production.** Easiest is to leave `ENABLE_SWAGGER` unset (and `NODE_ENV=production`) — the route never mounts. If you want it available, wrap the path in basic-auth middleware before `SwaggerModule.setup` (e.g. `app.use('/api/docs', basicAuth({ users: { admin: env.DOCS_PASSWORD } }))`).
+Swagger UI is at `/api/docs` whenever `NODE_ENV !== 'production'`, or with `ENABLE_SWAGGER=true`.
+Sign in through the frontend in the same browser and the session cookie is sent along; otherwise call
+`POST /api/auth/sign-in/email` from _Try it out_. `pnpm --filter backend openapi:generate` writes the
+static spec without a database.
 
 ---
 
 ## 12. Authentication
 
-`/api/auth/*` is owned by **better-auth** — it's mounted in `main.ts` via `app.use('/api/auth', toNodeHandler(auth))` (decorated as `@Public()` so the global `AuthGuard` lets it through).
+`/api/auth/*` belongs to **better-auth** (`app.use('/api/auth', toNodeHandler(auth))`, `@Public()`).
 
-Key endpoints:
+- **Email and password**: sign-in, password reset, and confirming the e-mail address.
+- **Google**: sign-in and registration. Users can link and unlink Google on their profile. Needs
+  `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`.
+- **Invitations**: an admin invites someone. The invitee sets a password, or continues with Google,
+  from a one-time link and accepts the applicable legal texts.
+- **Self-registration** (flag `self-registration`): adults register themselves, confirm their
+  address, and can then ask to join a club (flag `club-join-requests`).
+- **Legal texts**: terms of use, privacy notices and the cookie policy are edited and published under
+  _Administration → Terms and privacy_. They are shown at `/legal/<owner>/<kind>` and accepted at
+  invitation and registration.
+- **E-mail**: sent over SMTP (Brevo in staging and production); printed to the console when
+  `SMTP_HOST` is unset.
 
-| Method | Path | Purpose |
-|---|---|---|
-| `POST` | `/api/auth/sign-up/email` | Register with email + password |
-| `POST` | `/api/auth/sign-in/email` | Sign in (sets `better-auth.session_token` cookie) |
-| `POST` | `/api/auth/sign-out` | Clear session cookie |
-| `GET` | `/api/auth/get-session` | Inspect current session |
-
-Frontend uses `createAuthClient({ baseURL: import.meta.env.VITE_API_URL })` from `better-auth/react`. Hooks (`useSession`, `signIn`, `signOut`) call the API with `credentials: 'include'`. The session cookie is HTTP-only — JS cannot read it; the backend identifies the user from it on every request.
+The session cookie is HTTP-only. The frontend has no database client and no keys; the cookie is the
+only credential that reaches the browser.
 
 ---
 
 ## 13. Authorization
 
-Two layers, both authoritative-on-deny:
+Two layers, both required for anything with per-record rules:
 
-1. **Controller gate.** `@CheckAbility('read', 'Post')` on the handler. `AbilityGuard` reads the metadata and calls `ability.can(action, subject)` before the method runs.
-2. **Service lock.** Inside the service, `ForbiddenError.from(ability).throwUnlessCan('update', post)` on a concrete instance. This catches per-record rules (ownership, status, etc.) that the controller-level gate can't.
+1. **Controller gate**: `@CheckAbility('update', 'Organisation')` on the handler; `AbilityGuard`
+   checks the action and subject before the method runs.
+2. **Service check**: `ForbiddenError.from(ability).throwUnlessCan(...)` on the concrete record, for
+   rules the gate can't see (ownership, organisation scope, status).
 
-Every route requires a session (global `AuthGuard`) unless decorated `@Public()` (applied to `/api/health` and `/api/auth/*`).
-
-Frontend mirrors the same `Subjects` / `Actions` unions (re-exported from `@repo/contracts/casl`) and gates UI with `<Can I="create" a="Post">` from `@casl/react`. The backend still enforces — the frontend check is a UX nicety, never a security boundary.
+Every route needs a session (global `AuthGuard`) unless it is `@Public()`. Rules are contributed per
+module by `@AbilityContributor()` classes, which `AbilityFactory` discovers at startup. The frontend
+gates its UI with the same subjects and actions (`@casl/react`); the backend always enforces.
 
 ### 13.1 Connecting an AI client (MCP)
 
@@ -271,171 +288,129 @@ Client ID Metadata Document). Only **sysadmins** and **organisation admins** can
 else is refused at the consent screen and by the server.
 
 - **Claude Code:** `claude mcp add --transport http taidohub https://taidohub.se/api/mcp`, then run
-  `/mcp` and choose *Authenticate*.
-- **Claude.ai / Claude desktop:** Settings → Connectors → *Add custom connector*, URL
-  `https://taidohub.se/api/mcp`, then *Connect*.
+  `/mcp` and choose _Authenticate_.
+- **Claude.ai / Claude desktop:** Settings → Connectors → _Add custom connector_, URL
+  `https://taidohub.se/api/mcp`, then _Connect_.
 - **Staging:** the same with `https://staging.taidohub.se/api/mcp`.
 
 The tools read organisations, students, progress, next-rank requirements and statistics with the
-signed-in user's permissions. Writes are only proposed (`propose_rank_entry`): they appear under
-**Pending operations** in the web app and are saved only when the user who proposed them approves
-there. Design and conventions for new tools:
+signed-in user's permissions.
+
+Writes are only proposed (`propose_rank_entry`). They appear under **Pending operations** in the web
+app and are saved only when the user who proposed them approves there.
+
+Design and conventions for new tools:
 [`docs/superpowers/specs/2026-11-24-mcp-module-design.md`](docs/superpowers/specs/2026-11-24-mcp-module-design.md).
 
 ---
 
-## 14. Scripts cheat sheet
+## 14. Feature flags
 
-**Root** (proxy to Turbo):
+Features in progress are off until a sysadmin turns them on (_Administration → Feature flags_). The
+codes live in `FEATURE_FLAG_CODES` (`@repo/contracts/feature-flags`); each new flag also needs a
+migration that inserts it.
 
-| Script | Description |
-|---|---|
-| `pnpm dev` | Run all dev tasks in parallel (frontend, backend, contracts watch). |
-| `pnpm build` | Build every workspace respecting `^build` deps. |
-| `pnpm lint` | ESLint every workspace. |
-| `pnpm typecheck` | `tsc --noEmit` every workspace. |
-| `pnpm test` | Vitest unit tests across all workspaces. |
-| `pnpm test:e2e` | E2E suite (backend). |
-| `pnpm storybook` | Storybook dev server (frontend). |
-| `pnpm build-storybook` | Static Storybook. |
-| `pnpm arch` | Steiger FSD checks. |
-| `pnpm db:generate` | Drizzle migration SQL (backend). |
-| `pnpm db:migrate` | Apply migrations (backend). |
-| `pnpm openapi:generate` | Regenerate `openapi.json`/`.yaml`. |
-| `pnpm clean` | Remove `dist/`, `.turbo/`, etc. |
-| `pnpm format` | Prettier write. |
-| `pnpm format:check` | Prettier check (CI). |
-
-**Backend** (`pnpm --filter backend <task>`):
-
-| Script | Description |
-|---|---|
-| `dev` | `nest start --watch`. |
-| `build` | `nest build` → `dist/main.js`. |
-| `start` / `start:prod` | `node dist/main.js`. |
-| `lint` / `typecheck` | Same as root, scoped. |
-| `test` / `test:watch` | Vitest unit. |
-| `test:e2e` | Vitest e2e config — boots a real Nest + Postgres. |
-| `db:generate` | `drizzle-kit generate`. |
-| `db:migrate` | `tsx src/infrastructure/database/migrate.ts`. |
-| `db:studio` | `drizzle-kit studio` (DB explorer). |
-| `openapi:generate` | `tsx src/openapi/generate.ts`. |
-
-**Frontend** (`pnpm --filter frontend <task>`):
-
-| Script | Description |
-|---|---|
-| `dev` | Vite dev server. |
-| `build` | `tsc -b && vite build` → `dist/`. |
-| `preview` | Serve the production build locally. |
-| `lint` / `typecheck` | Same as root, scoped. |
-| `test` / `test:watch` / `test:ui` | Vitest. |
-| `test:coverage` | Vitest with V8 coverage. |
-| `storybook` | Storybook dev. |
-| `build-storybook` | Static Storybook → `storybook-static/`. |
-| `arch` | Steiger FSD enforcement. |
-
-**Contracts** (`pnpm --filter @repo/contracts <task>`):
-
-| Script | Description |
-|---|---|
-| `build` | tsup dual ESM/CJS output. |
-| `dev` | tsup watch (used by root `pnpm dev`). |
-| `lint` / `typecheck` | As above. |
+| Flag                           | Turns on                                      |
+| ------------------------------ | --------------------------------------------- |
+| `grading-history`              | Students record their past gradings           |
+| `grading-history-verification` | Instructors verify recorded gradings          |
+| `instructor-feedback`          | Instructors' feedback on students' progress   |
+| `self-registration`            | Registering without an invitation             |
+| `grading-readiness`            | How ready a student is for the next grading   |
+| `training-log`                 | The training log                              |
+| `club-join-requests`           | Asking to join a club, and approving requests |
+| `self-test`                    | Terminology self-test                         |
 
 ---
 
-## 15. GitHub Actions
+## 15. Testing
 
-### `ci.yml` — on PR and pushes to `main`
+| What          | Command                          | Notes                                                                                                                                                                                                      |
+| ------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Unit tests    | `pnpm test`                      | Vitest in every workspace. The backend mocks the Drizzle client; the frontend uses Testing Library and MSW.                                                                                                |
+| Backend e2e   | `pnpm test:e2e`                  | Boots a real Nest app against Postgres. Needs `TEST_DATABASE_URL` etc. (`apps/backend/.env.e2e.example`); `pnpm --filter backend test:e2e:all` starts a Postgres container, migrates, runs and removes it. |
+| Browser tests | `pnpm --filter web-e2e test:web` | Playwright (Chromium) against the built backend and frontend, served through the production `Caddyfile`. See [`apps/web-e2e/README.md`](apps/web-e2e/README.md).                                           |
 
-Three jobs:
+The browser tests fail on any CSP violation, page error, `console.error` or API 5xx, and run axe
+(WCAG 2.1 A/AA) on the main pages and dialogs; serious and critical findings fail. Tests tagged
+`@smoke` are signed out and read-only, and also run against staging after every deploy.
 
-1. **build-test** — `pnpm install --frozen-lockfile` → restore Turbo cache → `pnpm turbo run lint typecheck arch build test` → `build-storybook` → upload `storybook-static/` as an artifact.
-2. **backend-e2e** — Spins up a `postgres:18-alpine` service container, builds contracts, runs `db:generate` + `db:migrate`, then `pnpm --filter backend test:e2e` against the ephemeral DB.
-3. **openapi-sync** — Runs `openapi:generate` and `git diff --exit-code packages/contracts/openapi/`. Fails the build if the committed spec is stale. Uploads the generated artifacts.
-
-Concurrency keys on `workflow + ref` cancel in-progress runs when you push again.
-
-No external secrets needed for CI. Backend e2e provides its own ephemeral Postgres and a throwaway `BETTER_AUTH_SECRET` inline in the job env.
-
----
-
-## 16. Troubleshooting
-
-| Symptom | Cause | Fix |
-|---|---|---|
-| `db:migrate` hangs or errors with `prepared statement does not exist` | You pointed it at the pooler URL. | Migrations must use `DIRECT_URL` (port 5432), not `DATABASE_URL` (port 6543). |
-| Login appears to succeed but next request is 401 | CORS preflight is fine but cookie was dropped. | Backend must have `credentials: true` and `origin` must be the literal frontend URL (no wildcard). Frontend `fetch` must set `credentials: 'include'`. |
-| Cookie missing in production | Browser refuses `sameSite: 'none'` over HTTP. | Frontend **must** be served over HTTPS in production. Both `secure: true` and `sameSite: 'none'` are required for cross-site cookies. |
-| Swagger UI shows no endpoints in prod | `NODE_ENV=production` and `ENABLE_SWAGGER` unset. | Either set `ENABLE_SWAGGER=true` (and add basic-auth) or leave it disabled — that's the secure default. |
-| CI fails on `openapi-sync` | The committed spec doesn't match what the code generates. | Run `pnpm --filter backend openapi:generate` locally and commit `packages/contracts/openapi/`. |
-| `pnpm arch` complains about an import | You crossed an FSD layer or imported a slice's internals. | Import only from a slice's `index.ts`, and only from a layer below you. |
+Before a PR, run the `ci-verify` checklist (`.claude/skills/ci-verify/`); it mirrors CI.
 
 ---
 
-## 17. Deployment (Railway)
+## 16. GitHub Actions
 
-Production deploys the backend and frontend as **two services in one Railway project**, with the Postgres database staying on **Supabase**. Per-service build/start lives in `apps/<name>/railway.toml`; the dashboard only needs the env vars and the config-file path.
+### `ci.yml`: on pull requests and pushes to `main`
 
-### 18.1 Architecture
+1. **lint • typecheck • arch • build • test**: the Turbo tasks, then Storybook, uploaded as an
+   artefact.
+2. **backend e2e**: a `postgres:18-alpine` service container, migrations, then
+   `pnpm --filter backend test:e2e`.
+3. **web e2e (Playwright)**:
+   - builds and seeds (never the club roster), then starts the backend;
+   - serves the frontend with the `caddy:2` image and `deploy/hetzner/Caddyfile`, so a Caddyfile
+     that doesn't load fails the PR;
+   - runs the Playwright suite and uploads the report and traces.
+4. **openapi spec is committed**: regenerates the spec and fails if `packages/contracts/openapi/`
+   differs.
 
-| Service    | Root dir | Build (`railway.toml`)                                                     | Start                                                    |
-| ---------- | -------- | -------------------------------------------------------------------------- | -------------------------------------------------------- |
-| `backend`  | repo `/` | `pnpm install --frozen-lockfile && pnpm --filter backend build`            | `pnpm --filter backend start:prod`                       |
-| `frontend` | repo `/` | `pnpm install --frozen-lockfile && pnpm --filter frontend build`           | `pnpm dlx serve -s apps/frontend/dist -l $PORT --single` |
+No external secrets are needed; the e2e jobs use throwaway values for their ephemeral databases.
 
-Both services build from the repo root so pnpm resolves the `@repo/contracts` workspace dependency. The backend service runs `pnpm --filter backend db:migrate` as a `preDeployCommand` — every deploy applies pending migrations against `DIRECT_URL` before the new instance takes traffic.
+### `deploy.yml`: staging and production
 
-### 18.2 Backend env vars
+- **Staging** deploys when CI passes on `main` (the repository variable `STAGING_AUTO_DEPLOY` can
+  pause this). The `smoke` job then runs the `@smoke` browser tests against staging.
+- **Production** is a manual run of the same workflow and needs a reviewer's approval.
 
-Set in the Railway dashboard for the `backend` service:
+Each deploy builds the `app` and `web` images, pushes them to GHCR, takes a backup and runs
+`deploy/hetzner/deploy.sh` on the server, which migrates the database before starting the new app.
 
-| Variable                  | Value                                                                    |
-| ------------------------- | ------------------------------------------------------------------------ |
-| `DATABASE_URL`            | Supabase **pooled** connection (port `6543`, transaction mode)           |
-| `DIRECT_URL`              | Supabase **direct** connection (port `5432`) — used by `db:migrate`      |
-| `BETTER_AUTH_SECRET`      | A stable secret — rotate from local dev for prod                         |
-| `BETTER_AUTH_URL`         | The backend service's public URL (`https://<service>.up.railway.app`)    |
-| `WEB_ORIGIN`              | The frontend service's public URL (CORS allow-list)                      |
-| `WEB_APP_URL`             | Same as `WEB_ORIGIN` — used for invite-email links                       |
-| `NODE_ENV`                | `production`                                                             |
+---
 
-`PORT` is supplied by Railway and coerced by `apps/backend/src/config/env.schema.ts`.
+## 17. Deployment (Hetzner)
 
-### 18.3 Frontend env vars
+Each environment is one Hetzner server running three containers with Docker Compose:
 
-Set in the Railway dashboard for the `frontend` service. **Vite inlines these at build time** — changing them requires a redeploy.
+- **`web`**: Caddy, for TLS, the SPA and the reverse proxy.
+- **`app`**: the NestJS backend.
+- **`db`**: PostgreSQL 18.
 
-| Variable       | Value                                                                 |
-| -------------- | --------------------------------------------------------------------- |
-| `VITE_API_URL` | The backend service's public URL (`https://<service>.up.railway.app`) |
+There are nightly encrypted backups to a Storage Box, and secrets live in `/opt/taidohub/.env` on each
+server, never in the repo or a workflow. Deploying, migrating and seeding go through GitHub Actions
+and the scripts in `deploy/hetzner/` only; never by hand on a server.
 
-### 18.4 Initial deploy
+- Setup, costs, backups and restores: [`deploy/hetzner/README.md`](deploy/hetzner/README.md)
+- Turning the staging server into production:
+  [`deploy/hetzner/PROMOTE-STAGING-TO-PRODUCTION.md`](deploy/hetzner/PROMOTE-STAGING-TO-PRODUCTION.md)
 
-1. New Railway project → connect this GitHub repo.
-2. Add two services from the same repo. For each, in the dashboard:
-   - **Root Directory**: `/` (repo root)
-   - **Config File Path**: `apps/backend/railway.toml` / `apps/frontend/railway.toml`
-3. Set the env vars above. Backend first — its public URL is a build-time input for the frontend.
-4. Railway auto-deploys. Backend's `preDeployCommand` runs migrations.
-5. Once the frontend URL is known, paste it into the backend's `WEB_ORIGIN` and `WEB_APP_URL` and redeploy backend.
+---
 
-### 18.5 Known caveats
+## 18. Troubleshooting
 
-- Seeds are **not** auto-applied. Run them once via the Railway CLI against the backend service: `railway run pnpm --filter backend run db:seed` (or restore a Supabase dump).
+| Symptom                                                 | Cause                                                                   | Fix                                                                                          |
+| ------------------------------------------------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Backend exits at startup with a Zod error               | A required variable is missing from `.env`.                             | Compare with `.env.example`; the error names the variable.                                   |
+| Login seems to work locally but the next request is 401 | The session cookie isn't sent across origins.                           | `WEB_ORIGIN` must list the exact frontend URL, and `VITE_API_URL` must point at the backend. |
+| No e-mail arrives locally                               | `SMTP_HOST` is unset (on purpose).                                      | The link is in the backend console.                                                          |
+| A page is missing in the menu                           | It's behind a feature flag.                                             | Turn it on under _Administration → Feature flags_.                                           |
+| CI fails on `openapi-sync`                              | The committed spec doesn't match the code.                              | `pnpm --filter backend openapi:generate`, commit `packages/contracts/openapi/`.              |
+| `keys.test.ts` fails                                    | A translation key is missing in a locale, or an error code has no text. | Add the key to `en.json`, `sv.json` and `fi.json`.                                           |
+| `error-codes.spec.ts` fails                             | The backend sends a code that isn't in `ErrorCodes`.                    | Add it to `ErrorCodes` and give it `errors.api.<CODE>` in the three locales.                 |
+| `pnpm arch` complains about an import                   | An FSD layer was crossed or a slice's internals imported.               | Import only from a slice's `index.ts`, and only from a layer below.                          |
+| web e2e fails only on a CSP or console error            | The page did something the Caddyfile's CSP forbids, or logged an error. | The test output names the directive or message; see the trace in the uploaded report.        |
 
 ---
 
 ## 19. References
 
-- FSD methodology — https://feature-sliced.design/docs/get-started/overview
-- NestJS — https://docs.nestjs.com
-- NestJS OpenAPI — https://docs.nestjs.com/openapi/introduction
-- nestjs-zod — https://github.com/BenLorantfy/nestjs-zod
-- Drizzle ORM — https://orm.drizzle.team
-- Supabase Postgres — https://supabase.com/docs/guides/database
-- better-auth — https://www.better-auth.com
-- CASL — https://casl.js.org
-- Turborepo — https://turborepo.com/docs
-- pnpm workspaces — https://pnpm.io/workspaces
+- Feature-Sliced Design: https://feature-sliced.design/docs/get-started/overview
+- NestJS: https://docs.nestjs.com
+- nestjs-zod: https://github.com/BenLorantfy/nestjs-zod
+- zod-openapi: https://github.com/samchungy/zod-openapi
+- Drizzle ORM: https://orm.drizzle.team
+- better-auth: https://www.better-auth.com
+- CASL: https://casl.js.org
+- Playwright: https://playwright.dev
+- Turborepo: https://turborepo.com/docs
+- pnpm workspaces: https://pnpm.io/workspaces
