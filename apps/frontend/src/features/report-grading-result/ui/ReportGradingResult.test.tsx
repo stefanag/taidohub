@@ -34,6 +34,7 @@ const ENROLMENT: GradingEnrolment = {
   enrolledAt: '2027-01-01T00:00:00.000Z',
   canWithdraw: false,
   result: null,
+  score: null,
   resultAt: null,
   resultByName: null,
   canReport: true,
@@ -66,7 +67,7 @@ describe('<ReportGradingResult>', () => {
     await waitFor(() =>
       expect(report).toHaveBeenCalledWith({
         enrolmentId: ENROLMENT.id,
-        input: { result: 'pass' },
+        input: { result: 'pass', score: null },
       }),
     );
   });
@@ -96,8 +97,25 @@ describe('<ReportGradingResult>', () => {
         enrolmentId: ENROLMENT.id,
         input: {
           result: 'conditional_pass',
+          score: null,
           condition: { description: 'Redo kata 2', deadline: '2027-04-30' },
         },
+      }),
+    );
+  });
+
+  it('reports a score with the result, and refuses one outside 0–100', async () => {
+    renderIt(ENROLMENT);
+    fireEvent.click(screen.getByRole('button', { name: 'Report result' }));
+    const score = screen.getByLabelText('Score (0–100, optional)');
+    fireEvent.change(score, { target: { value: '101' } });
+    expect(screen.getByRole('button', { name: 'Passed' })).toBeDisabled();
+    fireEvent.change(score, { target: { value: '82' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Passed' }));
+    await waitFor(() =>
+      expect(report).toHaveBeenCalledWith({
+        enrolmentId: ENROLMENT.id,
+        input: { result: 'pass', score: 82 },
       }),
     );
   });

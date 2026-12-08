@@ -21,6 +21,11 @@ export const userProfile = pgTable('user_profile', {
   firstName: text('first_name'),
   lastName: text('last_name'),
   dateOfBirth: date('date_of_birth', { mode: 'string' }),
+  /**
+   * F, M or X (other or not stated), as the federations' grading reports
+   * ask for it. Optional.
+   */
+  sex: text('sex', { enum: ['F', 'M', 'X'] }),
   taidoStartDate: date('taido_start_date', { mode: 'string' }),
   addressStreet: text('address_street'),
   addressPostalCode: text('address_postal_code'),

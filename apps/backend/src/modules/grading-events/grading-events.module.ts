@@ -14,11 +14,13 @@ import { GradingEventsService } from './grading-events.service.js';
 import { GradingExaminersController } from './grading-examiners.controller.js';
 import { GradingExaminersRepository } from './grading-examiners.repository.js';
 import { GradingExaminersService } from './grading-examiners.service.js';
+import { GradingReportsController } from './grading-reports.controller.js';
+import { GradingReportsService } from './grading-reports.service.js';
 import { GradingResultsController } from './grading-results.controller.js';
 
 /**
  * Grading events, the examiner register and results (plan 2026-12-08,
- * phases 1–3). Reaches other modules through their services only: the
+ * phases 1–4). Reaches other modules through their services only: the
  * organisation tree (OrganisationsService), a taidoka's memberships
  * (MembershipsService), the rank ladders (BeltRanksService), and the grading
  * history (RankHistoryService: the latest passed grading, and registering or
@@ -38,12 +40,14 @@ import { GradingResultsController } from './grading-results.controller.js';
     GradingExaminersController,
     GradingResultsController,
     GradingConditionsController,
+    GradingReportsController,
   ],
   providers: [
     GradingEventsRepository,
     GradingExaminersRepository,
     GradingEventsService,
     GradingExaminersService,
+    GradingReportsService,
     GradingEventsAbilityRules,
   ],
 })

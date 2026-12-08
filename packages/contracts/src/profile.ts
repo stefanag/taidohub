@@ -30,12 +30,20 @@ const DeltaSchema = z.object({
  * `created_at` / `updated_at` bookkeeping columns are deliberately not
  * exposed — the profile UI has no use for them.
  */
+export const SexSchema = z.enum(['F', 'M', 'X']).meta({
+  id: 'Sex',
+  description:
+    'F (female), M (male) or X (other or not stated), as the federations’ grading reports ask for it.',
+});
+export type Sex = z.infer<typeof SexSchema>;
+
 export const UserProfileSchema = z
   .object({
     userId: z.string(),
     firstName: z.string().nullable(),
     lastName: z.string().nullable(),
     dateOfBirth: z.string().date().nullable(),
+    sex: SexSchema.nullable(),
     taidoStartDate: z.string().date().nullable(),
     addressStreet: z.string().nullable(),
     addressPostalCode: z.string().nullable(),
@@ -57,6 +65,7 @@ export const UserProfileSchema = z
       firstName: 'Ada',
       lastName: 'Lovelace',
       dateOfBirth: '1990-12-10',
+      sex: 'F',
       taidoStartDate: '2015-09-01',
       addressStreet: '12 Analytical Way',
       addressPostalCode: '11122',
@@ -80,6 +89,7 @@ export const UpdateUserProfileSchema = z
     firstName: z.string().max(200).nullable().optional(),
     lastName: z.string().max(200).nullable().optional(),
     dateOfBirth: z.string().date().nullable().optional(),
+    sex: SexSchema.nullable().optional(),
     taidoStartDate: z.string().date().nullable().optional(),
     addressStreet: z.string().max(300).nullable().optional(),
     addressPostalCode: z.string().max(20).nullable().optional(),
@@ -105,6 +115,7 @@ export const UpdateUserProfileSchema = z
 export type UpdateUserProfileInput = z.infer<typeof UpdateUserProfileSchema>;
 
 export const ProfileOpenApiRegistry = {
+  Sex: SexSchema,
   UserProfile: UserProfileSchema,
   UpdateUserProfileInput: UpdateUserProfileSchema,
 } as const;

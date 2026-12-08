@@ -23,6 +23,7 @@ export type ProfilePatch = Partial<
     | 'firstName'
     | 'lastName'
     | 'dateOfBirth'
+    | 'sex'
     | 'taidoStartDate'
     | 'addressStreet'
     | 'addressPostalCode'

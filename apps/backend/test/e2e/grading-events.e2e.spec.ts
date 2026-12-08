@@ -7,6 +7,7 @@ import {
   GradingEventExaminerCandidateSchema,
   GradingEventSchema,
   GradingExaminerAppointmentSchema,
+  GradingReportRowSchema,
   NextGradingEventResponseSchema,
 } from '@repo/contracts/grading-events';
 import { GradingHistoryResponseSchema } from '@repo/contracts/rank-history';
@@ -26,6 +27,7 @@ import {
   gradingEvents,
   gradingExaminers,
   rankHistory,
+  userProfile,
   organisationMembership,
   organisations,
   user as userTable,
@@ -33,11 +35,11 @@ import {
 import { buildTestApp, hasDatabase } from '../helpers/app-factory.js';
 
 /**
- * Grading events (plan 2026-12-08, phases 1–3) against the real app and
+ * Grading events (plan 2026-12-08, phases 1–4) against the real app and
  * database: who sees which events, who may create them, self-enrolment within
  * the scope, enrolling others, that enrolments are kept, the examiner
  * register, reporting results (a pass registered as a verified grading), and
- * conditional passes with their conditions.
+ * conditional passes with their conditions, and the federation report.
  *
  *   INT (international)
  *   ├── NF (national, own rank ladder) ── clubA, clubB
@@ -174,6 +176,7 @@ describe.skipIf(!hasDatabase())('Grading events (integration)', () => {
 
   afterAll(async () => {
     await setFlag(false);
+    await db.delete(rankHistory).where(inArray(rankHistory.userId, userIds));
     const events = await db
       .select({ id: gradingEvents.id })
       .from(gradingEvents)
@@ -668,6 +671,88 @@ describe.skipIf(!hasDatabase())('Grading events (integration)', () => {
       .expect(409);
     expect(correct.body.error.code).toBe('CONDITION_RESOLVED');
     expect(await conditions('examiner', 'responsible')).toEqual([]);
+  });
+
+  it('reports passed gradings to the federations, with score and grades', async () => {
+    const today = future(0);
+    // The grade studA held before, and the profile the report takes names from.
+    await db.insert(rankHistory).values({
+      userId: ids.studA,
+      rankId: kyu3,
+      date: '2026-01-10',
+      result: 'pass',
+      source: 'external',
+      recordedByUserId: ids.sysadmin,
+    });
+    await db
+      .insert(userProfile)
+      .values({
+        userId: ids.studA,
+        firstName: 'Aiko',
+        lastName: 'Tanaka',
+        dateOfBirth: '2010-05-17',
+        sex: 'F',
+      })
+      .onConflictDoUpdate({
+        target: userProfile.userId,
+        set: { firstName: 'Aiko', lastName: 'Tanaka', dateOfBirth: '2010-05-17', sex: 'F' },
+      });
+    // studA's pass from the results test, now with a score: the snapshot is retaken.
+    const passed = await db
+      .select({ id: gradingEnrolments.id, result: gradingEnrolments.result })
+      .from(gradingEnrolments)
+      .where(eq(gradingEnrolments.userId, ids.studA));
+    const enrolmentId = passed.find((p) => p.result === 'pass')!.id;
+    await agents.examiner
+      .put(`/api/grading-enrolments/${enrolmentId}/result`)
+      .send({ result: 'pass', score: 82 })
+      .expect(200);
+
+    const query = (organisationId: string, extra = '') =>
+      `organisationId=${organisationId}&from=${today}&to=${today}${extra}`;
+    const rows = z
+      .array(GradingReportRowSchema)
+      .parse((await agents.nfAdmin.get(`/api/grading-results?${query(org.nf)}`).expect(200)).body);
+    // The pass and the fulfilled condition; not the fail nor the unfulfilled condition.
+    expect(rows.map((r) => r.resultGrade).sort()).toEqual(['2 Kyu', '3 Kyu']);
+    expect(rows.find((r) => r.enrolmentId === enrolmentId)).toMatchObject({
+      firstName: 'Aiko',
+      lastName: 'Tanaka',
+      dateOfBirth: '2010-05-17',
+      sex: 'F',
+      appliedGrade: '3 Kyu',
+      score: 82,
+      resultGrade: '2 Kyu',
+      club: `clubA ${stamp}`,
+      date: today,
+    });
+
+    const csv = await agents.nfAdmin.get(`/api/grading-results/csv?${query(org.nf)}`).expect(200);
+    expect(csv.headers['content-type']).toContain('text/csv');
+    expect(csv.headers['content-disposition']).toContain('attachment');
+    const lines = csv.text.replace(/^\uFEFF/, '').split('\r\n');
+    expect(lines[0]).toBe(
+      'FirstName,LastName,DateOfBirth,Sex,AppliedGrade,Score,ResultGrade,Club,Location,Date',
+    );
+    expect(lines).toContain(`Aiko,Tanaka,2010-05-17,F,3 Kyu,82,2 Kyu,clubA ${stamp},,${today}`);
+
+    // Only the organisation's admins (or those above it); without the clubs below on request.
+    await agents.adminA.get(`/api/grading-results?${query(org.nf)}`).expect(403);
+    await agents.studA.get(`/api/grading-results?${query(org.nf)}`).expect(403);
+    await agents.nfAdmin.get(`/api/grading-results?${query(org.int)}`).expect(403);
+    expect(
+      (await agents.sysadmin.get(`/api/grading-results?${query(org.int)}`).expect(200)).body,
+    ).toHaveLength(2);
+    expect(
+      (
+        await agents.sysadmin
+          .get(`/api/grading-results?${query(org.int, '&includeDescendants=false')}`)
+          .expect(200)
+      ).body,
+    ).toEqual([]);
+    const options = (await agents.nfAdmin.get('/api/grading-results/organisations').expect(200))
+      .body as { id: string }[];
+    expect(options.map((o) => o.id).sort()).toEqual([org.nf, org.clubA, org.clubB].sort());
   });
 
   it('refuses results before the grading date, and revokes appointments', async () => {

@@ -247,6 +247,11 @@ function GradingEventView({ event }: { event: GradingEventDetail }): React.React
                           '—'
                         )}
                       </span>
+                      {en.score !== null ? (
+                        <span className="ml-2 text-xs text-on-surface-variant">
+                          {t('gradings.results.scoreValue', { score: en.score })}
+                        </span>
+                      ) : null}
                       {en.condition ? (
                         <div className="mt-1 space-y-1 text-xs" data-testid="grading-condition">
                           <p className="whitespace-pre-line">{en.condition.description}</p>

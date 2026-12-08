@@ -58,6 +58,7 @@ export function ProfileForm({ profile, onSaved }: ProfileFormProps): React.React
   const [firstName, setFirstName] = React.useState<string>(profile.firstName ?? '');
   const [lastName, setLastName] = React.useState<string>(profile.lastName ?? '');
   const [dateOfBirth, setDateOfBirth] = React.useState<string>(profile.dateOfBirth ?? '');
+  const [sex, setSex] = React.useState<string>(profile.sex ?? NONE);
   const [taidoStartDate, setTaidoStartDate] = React.useState<string>(
     profile.taidoStartDate ?? '',
   );
@@ -134,6 +135,7 @@ export function ProfileForm({ profile, onSaved }: ProfileFormProps): React.React
       firstName: orNull(firstName),
       lastName: orNull(lastName),
       dateOfBirth: orNull(dateOfBirth),
+      sex: sex === NONE ? null : (sex as 'F' | 'M' | 'X'),
       taidoStartDate: orNull(taidoStartDate),
       addressStreet: orNull(addressStreet),
       addressPostalCode: orNull(addressPostalCode),
@@ -173,6 +175,22 @@ export function ProfileForm({ profile, onSaved }: ProfileFormProps): React.React
           value={dateOfBirth}
           onChange={setDateOfBirth}
         />
+      </FormField>
+
+      <FormField>
+        <Label htmlFor="profile-sex">{t('profile.fields.sex')}</Label>
+        <Select value={sex} onValueChange={setSex}>
+          <SelectTrigger id="profile-sex">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value={NONE}>{t('profile.sex.none')}</SelectItem>
+            <SelectItem value="F">{t('profile.sex.F')}</SelectItem>
+            <SelectItem value="M">{t('profile.sex.M')}</SelectItem>
+            <SelectItem value="X">{t('profile.sex.X')}</SelectItem>
+          </SelectContent>
+        </Select>
+        <p className="text-xs text-on-surface-variant">{t('profile.sex.hint')}</p>
       </FormField>
 
       <FormField>

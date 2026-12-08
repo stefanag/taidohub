@@ -6,6 +6,8 @@ import {
   GradingConditionSchema,
   GradingEnrolmentSchema,
   GradingEventSchema,
+  GradingReportQuerySchema,
+  GradingReportRowSchema,
   ReportGradingResultSchema,
   SaveGradingEventSchema,
   SetGradingEventExaminersSchema,
@@ -13,7 +15,12 @@ import {
 
 describe('grading-events contracts', () => {
   it('round-trips the examples', () => {
-    for (const schema of [GradingEventSchema, GradingEnrolmentSchema, GradingConditionSchema]) {
+    for (const schema of [
+      GradingEventSchema,
+      GradingEnrolmentSchema,
+      GradingConditionSchema,
+      GradingReportRowSchema,
+    ]) {
       const example = schema.meta()?.example;
       expect(schema.parse(example)).toEqual(example);
     }
@@ -78,5 +85,14 @@ describe('grading-events contracts', () => {
         maxRankId: base.rankIds[0],
       }).success,
     ).toBe(true);
+  });
+
+  it('reads the report period and includes the clubs below by default', () => {
+    const q = { organisationId: base.organisationId, from: '2027-01-01', to: '2027-12-31' };
+    expect(GradingReportQuerySchema.parse(q).includeDescendants).toBe(true);
+    expect(
+      GradingReportQuerySchema.parse({ ...q, includeDescendants: 'false' }).includeDescendants,
+    ).toBe(false);
+    expect(GradingReportQuerySchema.safeParse({ ...q, to: '2026-12-31' }).success).toBe(false);
   });
 });

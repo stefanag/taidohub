@@ -66,11 +66,18 @@ describe('GradingEventsAbilityRules', () => {
     expect(admin.can('create', examiner('se'))).toBe(true);
     expect(admin.can('delete', examiner('se'))).toBe(true);
     expect(admin.can('create', examiner('fi'))).toBe(false);
+    const results = (organisationId: string) => ({
+      __caslSubjectType__: 'GradingResult' as const,
+      organisationId,
+    });
+    expect(admin.can('read', results('se'))).toBe(true);
+    expect(admin.can('read', results('fi'))).toBe(false);
     const instructor = abilityFor({
       ...base,
       memberships: [{ organisationId: 'se', role: 'instructor' }],
     });
     expect(instructor.can('create', examiner('se'))).toBe(false);
+    expect(instructor.can('read', 'GradingResult')).toBe(false);
     // Everyone reads their own appointments and may try to report a result.
     expect(instructor.can('read', 'GradingExaminer')).toBe(true);
     expect(instructor.can('update', 'GradingEnrolment')).toBe(true);

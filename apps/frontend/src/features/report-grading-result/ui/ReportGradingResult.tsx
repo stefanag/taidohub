@@ -48,6 +48,10 @@ export function ReportGradingResult({
   const [withConditions, setWithConditions] = React.useState(false);
   const [description, setDescription] = React.useState('');
   const [deadline, setDeadline] = React.useState('');
+  const [score, setScore] = React.useState('');
+  const scoreValue = score.trim() === '' ? null : Number(score);
+  const scoreValid =
+    scoreValue === null || (Number.isInteger(scoreValue) && scoreValue >= 0 && scoreValue <= 100);
   const rank = rankLabel(enrolment.rank, i18n.language);
   const name = enrolment.userName ?? t('gradings.deletedAccount');
 
@@ -58,12 +62,16 @@ export function ReportGradingResult({
       setWithConditions(enrolment.result === 'conditional_pass');
       setDescription(enrolment.condition?.description ?? '');
       setDeadline(enrolment.condition?.deadline ?? '');
+      setScore(enrolment.score === null ? '' : String(enrolment.score));
     }
     setOpen(next);
   };
 
   const choose = (result: 'pass' | 'fail') =>
-    report.mutate({ enrolmentId: enrolment.id, input: { result } }, { onSuccess: close });
+    report.mutate(
+      { enrolmentId: enrolment.id, input: { result, score: scoreValue } },
+      { onSuccess: close },
+    );
 
   const onSubmitConditional = (e: React.FormEvent) => {
     e.preventDefault();
@@ -71,7 +79,11 @@ export function ReportGradingResult({
     report.mutate(
       {
         enrolmentId: enrolment.id,
-        input: { result: 'conditional_pass', condition: { description, deadline } },
+        input: {
+          result: 'conditional_pass',
+          score: scoreValue,
+          condition: { description, deadline },
+        },
       },
       { onSuccess: close },
     );
@@ -90,6 +102,20 @@ export function ReportGradingResult({
               {t('gradings.results.dialogDescription', { name, rank })}
             </DialogDescription>
           </DialogHeader>
+          <div className="max-w-40 space-y-1">
+            <Label htmlFor={`result-score-${enrolment.id}`}>{t('gradings.results.score')}</Label>
+            <Input
+              id={`result-score-${enrolment.id}`}
+              type="number"
+              inputMode="numeric"
+              min={0}
+              max={100}
+              step={1}
+              value={score}
+              onChange={(e) => setScore(e.target.value)}
+              aria-invalid={!scoreValid}
+            />
+          </div>
           {withConditions ? (
             <form onSubmit={onSubmitConditional} className="space-y-4" noValidate>
               <div className="space-y-1">
@@ -127,7 +153,7 @@ export function ReportGradingResult({
                 </Button>
                 <Button
                   type="submit"
-                  disabled={report.isPending || !description.trim() || !deadline}
+                  disabled={report.isPending || !scoreValid || !description.trim() || !deadline}
                 >
                   {t('gradings.results.conditional_pass')}
                 </Button>
@@ -147,7 +173,11 @@ export function ReportGradingResult({
                 <Button
                   type="button"
                   variant="outline"
-                  disabled={report.isPending || enrolment.result === 'fail'}
+                  disabled={
+                    report.isPending ||
+                    !scoreValid ||
+                    (enrolment.result === 'fail' && enrolment.score === scoreValue)
+                  }
                   onClick={() => choose('fail')}
                 >
                   {t('gradings.results.fail')}
@@ -162,7 +192,11 @@ export function ReportGradingResult({
                 </Button>
                 <Button
                   type="button"
-                  disabled={report.isPending || enrolment.result === 'pass'}
+                  disabled={
+                    report.isPending ||
+                    !scoreValid ||
+                    (enrolment.result === 'pass' && enrolment.score === scoreValue)
+                  }
                   onClick={() => choose('pass')}
                 >
                   {t('gradings.results.pass')}

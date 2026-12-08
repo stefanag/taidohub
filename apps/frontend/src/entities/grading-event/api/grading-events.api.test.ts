@@ -12,6 +12,7 @@ import {
   getNextGradingEvent,
   listGradingEvents,
   listGradingExaminers,
+  listGradingReport,
   reportGradingResult,
   setGradingEventExaminers,
   withdrawGradingEnrolment,
@@ -101,5 +102,18 @@ describe('grading events api', () => {
       method: 'POST',
       body: input,
     });
+  });
+
+  it('reads the federation report for an organisation and period', async () => {
+    mockedHttp.mockResolvedValueOnce([]);
+    await listGradingReport({
+      organisationId: 'org-1',
+      from: '2027-01-01',
+      to: '2027-12-31',
+      includeDescendants: true,
+    });
+    expect(mockedHttp).toHaveBeenCalledWith(
+      '/api/grading-results?organisationId=org-1&from=2027-01-01&to=2027-12-31&includeDescendants=true',
+    );
   });
 });

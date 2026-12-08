@@ -1,5 +1,19 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { and, asc, count, desc, eq, gte, inArray, isNotNull, isNull, lt, sql } from 'drizzle-orm';
+import {
+  and,
+  asc,
+  count,
+  desc,
+  eq,
+  gte,
+  inArray,
+  isNotNull,
+  isNull,
+  lt,
+  lte,
+  or,
+  sql,
+} from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 
 import {
@@ -24,6 +38,8 @@ import {
   user,
   userProfile,
 } from '../../infrastructure/database/schema/index.js';
+
+import { gradeLabel } from './grading-events.rules.js';
 
 export type OrganisationType = 'international_federation' | 'national_federation' | 'club';
 
@@ -75,21 +91,34 @@ export interface ResultPatch {
   resultAt: Date | null;
   rankHistoryId: string | null;
   taidokaName: string | null;
+  taidokaFirstName: string | null;
+  taidokaLastName: string | null;
   taidokaBirthDate: string | null;
+  taidokaSex: string | null;
   clubOrganisationId: string | null;
   clubName: string | null;
   rankName: string | null;
   beltSystemName: string | null;
   examinerName: string | null;
+  appliedGrade: string | null;
+  resultGrade: string | null;
+  score: number | null;
 }
 
 /** What the result snapshot records about the taidoka and the rank. */
 export interface SnapshotSource {
   name: string | null;
+  firstName: string | null;
+  lastName: string | null;
   birthDate: string | null;
+  sex: string | null;
   club: { id: string; nameEn: string } | null;
   rankName: string;
   beltSystemName: string;
+  /** The rank graded to, as the federation reports write it ("5 Kyu"). */
+  resultGrade: string;
+  /** The rank held before, likewise; null when none. */
+  appliedGrade: string | null;
 }
 
 export interface ConditionRow extends DbGradingCondition {
@@ -109,6 +138,22 @@ export interface ConditionListRow {
 
 const responsible = alias(user, 'responsible_examiner');
 const resolver = alias(user, 'condition_resolver');
+
+export interface ReportRow {
+  enrolmentId: string;
+  eventId: string;
+  taidokaName: string | null;
+  taidokaFirstName: string | null;
+  taidokaLastName: string | null;
+  taidokaBirthDate: string | null;
+  taidokaSex: string | null;
+  appliedGrade: string | null;
+  resultGrade: string | null;
+  score: number | null;
+  clubName: string | null;
+  location: string | null;
+  date: string;
+}
 
 export interface MemberRow {
   userId: string;
@@ -537,21 +582,40 @@ export class GradingEventsRepository {
     tx: DrizzleExecutor,
     userId: string | null,
     rankId: string,
+    appliedRankId: string | null,
   ): Promise<SnapshotSource> {
-    const [rank] = await tx
-      .select({ rankName: beltRanks.nameRomaji, beltSystemName: beltSystems.nameEn })
-      .from(beltRanks)
-      .innerJoin(beltSystems, eq(beltSystems.id, beltRanks.systemId))
-      .where(eq(beltRanks.id, rankId))
-      .limit(1);
-    let person: { name: string | null; birthDate: string | null } = {
-      name: null,
-      birthDate: null,
+    const grade = async (id: string) => {
+      const [r] = await tx
+        .select({
+          rankName: beltRanks.nameRomaji,
+          level: beltRanks.level,
+          beltSystemName: beltSystems.nameEn,
+        })
+        .from(beltRanks)
+        .innerJoin(beltSystems, eq(beltSystems.id, beltRanks.systemId))
+        .where(eq(beltRanks.id, id))
+        .limit(1);
+      return r;
     };
+    const rank = await grade(rankId);
+    const applied = appliedRankId ? await grade(appliedRankId) : undefined;
+    let person: {
+      name: string | null;
+      firstName: string | null;
+      lastName: string | null;
+      birthDate: string | null;
+      sex: string | null;
+    } = { name: null, firstName: null, lastName: null, birthDate: null, sex: null };
     let club: SnapshotSource['club'] = null;
     if (userId) {
       const [p] = await tx
-        .select({ name: user.name, birthDate: userProfile.dateOfBirth })
+        .select({
+          name: user.name,
+          firstName: userProfile.firstName,
+          lastName: userProfile.lastName,
+          birthDate: userProfile.dateOfBirth,
+          sex: userProfile.sex,
+        })
         .from(user)
         .leftJoin(userProfile, eq(userProfile.userId, user.id))
         .where(eq(user.id, userId))
@@ -571,7 +635,76 @@ export class GradingEventsRepository {
       club,
       rankName: rank?.rankName ?? '',
       beltSystemName: rank?.beltSystemName ?? '',
+      resultGrade: rank ? gradeLabel(rank) : '',
+      appliedGrade: applied ? gradeLabel(applied) : null,
     };
+  }
+
+  /** The organisation and every organisation below it. */
+  async subtreeIds(rootOrganisationId: string): Promise<string[]> {
+    const rows = await this.db.execute<{ id: string }>(sql`
+      WITH RECURSIVE subtree(id) AS (
+        SELECT id FROM ${organisations} WHERE id = ${rootOrganisationId}
+        UNION
+        SELECT o.id FROM ${organisations} o JOIN subtree s ON o.parent_id = s.id
+      )
+      SELECT id FROM subtree
+    `);
+    return Array.from(rows).map((r) => r.id);
+  }
+
+  /**
+   * Passed gradings for the federation reports: a pass, or a conditional pass
+   * whose condition was fulfilled, at events of the organisations with
+   * grading dates from–to, by date and name. Withdrawn enrolments never have
+   * a result.
+   */
+  async reportRows(
+    organisationIds: readonly string[],
+    from: string,
+    to: string,
+  ): Promise<ReportRow[]> {
+    if (organisationIds.length === 0) return [];
+    return this.db
+      .select({
+        enrolmentId: gradingEnrolments.id,
+        eventId: gradingEvents.id,
+        taidokaName: gradingEnrolments.taidokaName,
+        taidokaFirstName: gradingEnrolments.taidokaFirstName,
+        taidokaLastName: gradingEnrolments.taidokaLastName,
+        taidokaBirthDate: gradingEnrolments.taidokaBirthDate,
+        taidokaSex: gradingEnrolments.taidokaSex,
+        appliedGrade: gradingEnrolments.appliedGrade,
+        resultGrade: gradingEnrolments.resultGrade,
+        score: gradingEnrolments.score,
+        clubName: gradingEnrolments.clubName,
+        location: gradingEvents.location,
+        date: gradingEvents.date,
+      })
+      .from(gradingEnrolments)
+      .innerJoin(gradingEvents, eq(gradingEvents.id, gradingEnrolments.eventId))
+      .leftJoin(gradingConditions, eq(gradingConditions.enrolmentId, gradingEnrolments.id))
+      .where(
+        and(
+          inArray(gradingEvents.organisationId, [...organisationIds]),
+          gte(gradingEvents.date, from),
+          lte(gradingEvents.date, to),
+          isNull(gradingEnrolments.withdrawnAt),
+          or(
+            eq(gradingEnrolments.result, 'pass'),
+            and(
+              eq(gradingEnrolments.result, 'conditional_pass'),
+              eq(gradingConditions.status, 'fulfilled'),
+            ),
+          ),
+        ),
+      )
+      .orderBy(
+        asc(gradingEvents.date),
+        asc(gradingEnrolments.taidokaLastName),
+        asc(gradingEnrolments.taidokaFirstName),
+        asc(gradingEnrolments.taidokaName),
+      );
   }
 
   /**

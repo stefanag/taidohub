@@ -516,7 +516,14 @@ export class GradingEventsService {
         },
       });
     }
-    if (enrolment.result === input.result && !newCondition) return this.findOne(actor, event.id);
+    const score = input.score ?? null;
+    if (enrolment.result === input.result && enrolment.score === score && !newCondition) {
+      return this.findOne(actor, event.id);
+    }
+    // The grade held before the grading, for the federation reports.
+    const appliedRankId = enrolment.userId
+      ? await this.rankHistory.passedRankBefore(enrolment.userId, event.date, event.id)
+      : null;
 
     await this.repo.transaction(async (tx) => {
       if (enrolment.rankHistoryId) {
@@ -532,7 +539,12 @@ export class GradingEventsService {
           responsibleExaminerId: actor.id,
         });
       }
-      const snap = await this.repo.snapshotSource(tx, enrolment.userId, enrolment.rankId);
+      const snap = await this.repo.snapshotSource(
+        tx,
+        enrolment.userId,
+        enrolment.rankId,
+        appliedRankId,
+      );
       const examinerName = actor.name;
       const organisationName = event.organisation.nameEn;
       const rankHistoryId =
@@ -556,12 +568,18 @@ export class GradingEventsService {
         resultAt: new Date(),
         rankHistoryId,
         taidokaName: snap.name,
+        taidokaFirstName: snap.firstName,
+        taidokaLastName: snap.lastName,
         taidokaBirthDate: snap.birthDate,
+        taidokaSex: snap.sex,
         clubOrganisationId: snap.club?.id ?? null,
         clubName: snap.club?.nameEn ?? null,
         rankName: snap.rankName,
         beltSystemName: snap.beltSystemName,
         examinerName,
+        appliedGrade: snap.appliedGrade,
+        resultGrade: snap.resultGrade,
+        score,
       });
       await this.record(
         tx,
@@ -570,7 +588,7 @@ export class GradingEventsService {
         enrolmentId,
         'update',
         { result: enrolment.result, resultByUserId: enrolment.resultByUserId, condition },
-        { result: input.result, rankHistoryId, condition: newCondition },
+        { result: input.result, score, rankHistoryId, condition: newCondition },
       );
     });
     return this.findOne(actor, event.id);
@@ -924,6 +942,7 @@ export class GradingEventsService {
       enrolledAt: e.enrolledAt.toISOString(),
       canWithdraw: event.date >= todayIso() && (await this.canWithdraw(ctx, event, e)),
       result: e.result,
+      score: e.score,
       resultAt: e.resultAt ? e.resultAt.toISOString() : null,
       resultByName: e.examinerName,
       canReport:

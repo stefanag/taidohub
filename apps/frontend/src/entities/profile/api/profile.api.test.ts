@@ -14,6 +14,7 @@ const PROFILE_RESPONSE = {
   firstName: 'Ada',
   lastName: 'Lovelace',
   dateOfBirth: '1990-12-10',
+  sex: null,
   taidoStartDate: '2015-09-01',
   addressStreet: '12 Analytical Way',
   addressPostalCode: '11122',

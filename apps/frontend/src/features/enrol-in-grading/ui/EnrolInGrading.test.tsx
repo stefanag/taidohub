@@ -96,6 +96,7 @@ describe('<EnrolInGrading>', () => {
           enrolledAt: '2027-01-01T00:00:00.000Z',
           canWithdraw: true,
           result: null,
+          score: null,
           resultAt: null,
           resultByName: null,
           canReport: false,

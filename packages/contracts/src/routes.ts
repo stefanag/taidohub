@@ -67,6 +67,12 @@ export const GradingConditionRoutes = {
   resolve: (id: string) => `/api/grading-conditions/${id}/resolve` as const,
 } as const;
 
+export const GradingResultRoutes = {
+  list: '/api/grading-results',
+  csv: '/api/grading-results/csv',
+  organisations: '/api/grading-results/organisations',
+} as const;
+
 export const GradingExaminerRoutes = {
   list: '/api/grading-examiners',
   federations: '/api/grading-examiners/federations',

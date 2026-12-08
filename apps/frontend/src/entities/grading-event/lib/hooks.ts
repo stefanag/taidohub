@@ -17,6 +17,8 @@ export const gradingEventKeys = {
     ['grading-events', 'examiners', 'candidates', organisationId] as const,
   myAppointments: ['grading-events', 'examiners', 'mine'] as const,
   conditions: (scope: 'responsible' | 'own') => ['grading-events', 'conditions', scope] as const,
+  reportOrganisations: ['grading-events', 'report', 'organisations'] as const,
+  report: (f: api.GradingReportFilter) => ['grading-events', 'report', f] as const,
 };
 
 export function useGradingEventsQuery(when: 'upcoming' | 'past', options?: { enabled?: boolean }) {
@@ -111,6 +113,25 @@ export function useGradingConditionsQuery(
     queryKey: gradingEventKeys.conditions(scope),
     queryFn: () => api.listGradingConditions(scope),
     enabled: options?.enabled ?? true,
+  });
+}
+
+export function useGradingReportOrganisationsQuery(options?: { enabled?: boolean }) {
+  return useQuery({
+    queryKey: gradingEventKeys.reportOrganisations,
+    queryFn: api.listGradingReportOrganisations,
+    enabled: options?.enabled ?? true,
+  });
+}
+
+export function useGradingReportQuery(
+  filter: api.GradingReportFilter,
+  options?: { enabled?: boolean },
+) {
+  return useQuery({
+    queryKey: gradingEventKeys.report(filter),
+    queryFn: () => api.listGradingReport(filter),
+    enabled: (options?.enabled ?? true) && filter.organisationId !== '',
   });
 }
 

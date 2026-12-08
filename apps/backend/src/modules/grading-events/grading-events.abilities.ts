@@ -11,8 +11,9 @@ import { type AuthenticatedUser } from '../../infrastructure/auth/auth.types.js'
 import { isManagerRole } from './grading-events.rules.js';
 
 /**
- * GradingEvent, GradingEnrolment, GradingExaminer and GradingCondition CASL
- * rules (docs/superpowers/plans/2026-12-08-grading-events.md, phases 1–3).
+ * GradingEvent, GradingEnrolment, GradingExaminer, GradingCondition and
+ * GradingResult CASL rules (docs/superpowers/plans/2026-12-08-grading-events.md,
+ * phases 1–4).
  *
  *  - Anonymous: nothing.
  *  - Every signed-in user: `read` GradingEvent; `create`/`delete`/`update`
@@ -28,7 +29,9 @@ import { isManagerRole } from './grading-events.rules.js';
  *    organisation (`organisationId`), whatever its type.
  *  - Orgadmins: `manage` GradingExaminer of their own organisation; the
  *    service accepts only national and international federations.
- *  - Sysadmin: `manage` all four subjects.
+ *  - Orgadmins: `read` GradingResult (the federation report) of their own
+ *    organisation; the service lets that cover the organisations below it.
+ *  - Sysadmin: `manage` all five subjects.
  */
 @AbilityContributor()
 @Injectable()
@@ -40,6 +43,7 @@ export class GradingEventsAbilityRules implements AbilityRuleContributor {
       builder.can('manage', 'GradingEnrolment');
       builder.can('manage', 'GradingExaminer');
       builder.can('manage', 'GradingCondition');
+      builder.can('manage', 'GradingResult');
       return;
     }
     builder.can('read', 'GradingEvent');
@@ -52,6 +56,7 @@ export class GradingEventsAbilityRules implements AbilityRuleContributor {
       }
       if (m.role === 'orgadmin') {
         builder.can('manage', 'GradingExaminer', { organisationId: m.organisationId });
+        builder.can('read', 'GradingResult', { organisationId: m.organisationId });
       }
     }
   }

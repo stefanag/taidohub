@@ -392,3 +392,19 @@ describe('RankHistoryService — grading-event passes', () => {
     expect(repo.delete).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('RankHistoryService — grade before a grading', () => {
+  it('takes the latest pass on or before the date, leaving out the event’s own', async () => {
+    const repo = repoStub();
+    repo.listByUser.mockResolvedValue([
+      externalRow({ id: 'a', rankId: 'r5', date: '2026-01-10' }),
+      externalRow({ id: 'b', rankId: 'r4', date: '2026-09-01' }),
+      eventRow({ id: 'c', rankId: 'r3', date: '2027-03-14', eventId: 'ev-1' }),
+      externalRow({ id: 'd', rankId: 'r2', date: '2027-05-01' }),
+      externalRow({ id: 'e', rankId: 'rx', date: '2026-10-01', result: 'fail' }),
+    ]);
+    const { service } = await makeService(repo);
+    expect(await service.passedRankBefore('u-1', '2027-03-14', 'ev-1')).toBe('r4');
+    expect(await service.passedRankBefore('u-1', '2025-01-01', 'ev-1')).toBeNull();
+  });
+});

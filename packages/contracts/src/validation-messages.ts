@@ -21,6 +21,7 @@ export const VALIDATION_MESSAGES = {
   enrolmentClosesAfterGrading: 'Enrolment must close on or before the grading date.',
   duplicateExaminer: 'An examiner can only be listed once.',
   oneHeadExaminer: 'There can be only one head examiner.',
+  periodOrder: 'The period must end on or after its start.',
   conditionRequired: 'A conditional pass needs what must be shown and a deadline.',
 } as const;
 

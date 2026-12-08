@@ -108,6 +108,7 @@ describe('ProfileService — getOwn', () => {
       firstName: null,
       lastName: null,
       dateOfBirth: null,
+      sex: null,
       taidoStartDate: null,
       addressStreet: null,
       addressPostalCode: null,

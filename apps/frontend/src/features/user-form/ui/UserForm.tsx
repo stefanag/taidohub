@@ -195,6 +195,7 @@ export function UserForm({
     profile.firstName === null &&
     profile.lastName === null &&
     profile.dateOfBirth === null &&
+    profile.sex === null &&
     profile.taidoStartDate === null &&
     profile.addressStreet === null &&
     profile.addressPostalCode === null &&
@@ -492,6 +493,8 @@ export function UserForm({
             <dd>{profile?.lastName ?? '—'}</dd>
             <dt className="text-on-surface-variant">{t('profile.fields.dateOfBirth')}</dt>
             <dd>{profile?.dateOfBirth ?? '—'}</dd>
+            <dt className="text-on-surface-variant">{t('profile.fields.sex')}</dt>
+            <dd>{profile?.sex ? t(`profile.sex.${profile.sex}`) : '—'}</dd>
             <dt className="text-on-surface-variant">{t('profile.fields.taidoStartDate')}</dt>
             <dd>{profile?.taidoStartDate ?? '—'}</dd>
             <dt className="text-on-surface-variant">{t('profile.fields.addressStreet')}</dt>

@@ -3824,9 +3824,9 @@ paths:
           description: ""
       security: *a49
       tags: *a50
-  /api/club-join-requests/clubs:
+  /api/grading-results:
     get:
-      operationId: ClubJoinRequestsController_clubs
+      operationId: GradingReportsController_rows
       parameters: []
       responses:
         "200":
@@ -3834,6 +3834,35 @@ paths:
       security: &a51
         - session: []
       tags: &a52
+        - grading-events
+  /api/grading-results/organisations:
+    get:
+      operationId: GradingReportsController_organisations
+      parameters: []
+      responses:
+        "200":
+          description: ""
+      security: *a51
+      tags: *a52
+  /api/grading-results/csv:
+    get:
+      operationId: GradingReportsController_csv
+      parameters: []
+      responses:
+        "200":
+          description: ""
+      security: *a51
+      tags: *a52
+  /api/club-join-requests/clubs:
+    get:
+      operationId: ClubJoinRequestsController_clubs
+      parameters: []
+      responses:
+        "200":
+          description: ""
+      security: &a53
+        - session: []
+      tags: &a54
         - club-join-requests
   /api/club-join-requests/mine:
     get:
@@ -3842,8 +3871,8 @@ paths:
       responses:
         "200":
           description: ""
-      security: *a51
-      tags: *a52
+      security: *a53
+      tags: *a54
   /api/club-join-requests/pending:
     get:
       operationId: ClubJoinRequestsController_pending
@@ -3851,8 +3880,8 @@ paths:
       responses:
         "200":
           description: ""
-      security: *a51
-      tags: *a52
+      security: *a53
+      tags: *a54
   /api/club-join-requests:
     post:
       operationId: ClubJoinRequestsController_create
@@ -3860,8 +3889,8 @@ paths:
       responses:
         "201":
           description: ""
-      security: *a51
-      tags: *a52
+      security: *a53
+      tags: *a54
   /api/club-join-requests/{id}:
     delete:
       operationId: ClubJoinRequestsController_cancel
@@ -3874,8 +3903,8 @@ paths:
       responses:
         "204":
           description: ""
-      security: *a51
-      tags: *a52
+      security: *a53
+      tags: *a54
   /api/club-join-requests/{id}/approve:
     post:
       operationId: ClubJoinRequestsController_approve
@@ -3888,8 +3917,8 @@ paths:
       responses:
         "200":
           description: ""
-      security: *a51
-      tags: *a52
+      security: *a53
+      tags: *a54
   /api/club-join-requests/{id}/decline:
     post:
       operationId: ClubJoinRequestsController_decline
@@ -3902,8 +3931,8 @@ paths:
       responses:
         "200":
           description: ""
-      security: *a51
-      tags: *a52
+      security: *a53
+      tags: *a54
   /api/account/export:
     get:
       operationId: AccountExportController_export
@@ -3922,9 +3951,9 @@ paths:
       responses:
         "200":
           description: ""
-      security: &a53
+      security: &a55
         - session: []
-      tags: &a54
+      tags: &a56
         - students
   /api/students:
     get:
@@ -3933,8 +3962,8 @@ paths:
       responses:
         "200":
           description: ""
-      security: *a53
-      tags: *a54
+      security: *a55
+      tags: *a56
   /api/students/{userId}/progress:
     get:
       operationId: StudentsController_getStudentProgress
@@ -3947,8 +3976,8 @@ paths:
       responses:
         "200":
           description: ""
-      security: *a53
-      tags: *a54
+      security: *a55
+      tags: *a56
   /api/students/{userId}/progress/techniques/{contentId}:
     put:
       operationId: StudentsController_upsertTechnique
@@ -3966,8 +3995,8 @@ paths:
       responses:
         "200":
           description: ""
-      security: *a53
-      tags: *a54
+      security: *a55
+      tags: *a56
     delete:
       operationId: StudentsController_deleteTechnique
       parameters:
@@ -3984,8 +4013,8 @@ paths:
       responses:
         "204":
           description: ""
-      security: *a53
-      tags: *a54
+      security: *a55
+      tags: *a56
   /api/students/{userId}/progress/patterns/{contentId}:
     put:
       operationId: StudentsController_upsertPattern
@@ -4003,8 +4032,8 @@ paths:
       responses:
         "200":
           description: ""
-      security: *a53
-      tags: *a54
+      security: *a55
+      tags: *a56
     delete:
       operationId: StudentsController_deletePattern
       parameters:
@@ -4021,8 +4050,8 @@ paths:
       responses:
         "204":
           description: ""
-      security: *a53
-      tags: *a54
+      security: *a55
+      tags: *a56
   /api/feature-flags:
     get:
       operationId: FeatureFlagsPublicController_resolveMap
@@ -4039,9 +4068,9 @@ paths:
       responses:
         "200":
           description: ""
-      security: &a55
+      security: &a57
         - session: []
-      tags: &a56
+      tags: &a58
         - feature-flags
   /api/admin/feature-flags/{code}:
     patch:
@@ -4055,8 +4084,8 @@ paths:
       responses:
         "200":
           description: ""
-      security: *a55
-      tags: *a56
+      security: *a57
+      tags: *a58
   /api/feedback/threads:
     get:
       operationId: FeedbackController_getThread
@@ -4064,9 +4093,9 @@ paths:
       responses:
         "200":
           description: ""
-      security: &a57
+      security: &a59
         - session: []
-      tags: &a58
+      tags: &a60
         - feedback
     post:
       operationId: FeedbackController_createThread
@@ -4074,8 +4103,8 @@ paths:
       responses:
         "201":
           description: ""
-      security: *a57
-      tags: *a58
+      security: *a59
+      tags: *a60
   /api/feedback/threads/student/{studentId}:
     get:
       operationId: FeedbackController_listByStudent
@@ -4088,8 +4117,8 @@ paths:
       responses:
         "200":
           description: ""
-      security: *a57
-      tags: *a58
+      security: *a59
+      tags: *a60
   /api/feedback/threads/{threadId}/comments:
     get:
       operationId: FeedbackController_listComments
@@ -4102,8 +4131,8 @@ paths:
       responses:
         "200":
           description: ""
-      security: *a57
-      tags: *a58
+      security: *a59
+      tags: *a60
     post:
       operationId: FeedbackController_createComment
       parameters:
@@ -4115,8 +4144,8 @@ paths:
       responses:
         "201":
           description: ""
-      security: *a57
-      tags: *a58
+      security: *a59
+      tags: *a60
   /api/feedback/comments/{commentId}:
     patch:
       operationId: FeedbackController_updateComment
@@ -4129,8 +4158,8 @@ paths:
       responses:
         "200":
           description: ""
-      security: *a57
-      tags: *a58
+      security: *a59
+      tags: *a60
     delete:
       operationId: FeedbackController_deleteComment
       parameters:
@@ -4142,8 +4171,8 @@ paths:
       responses:
         "200":
           description: ""
-      security: *a57
-      tags: *a58
+      security: *a59
+      tags: *a60
   /api/feedback/comments/{commentId}/reactions:
     put:
       operationId: FeedbackController_setReaction
@@ -4156,8 +4185,8 @@ paths:
       responses:
         "200":
           description: ""
-      security: *a57
-      tags: *a58
+      security: *a59
+      tags: *a60
     delete:
       operationId: FeedbackController_removeReaction
       parameters:
@@ -4169,8 +4198,8 @@ paths:
       responses:
         "200":
           description: ""
-      security: *a57
-      tags: *a58
+      security: *a59
+      tags: *a60
   /api/feedback/threads/{threadId}/read:
     post:
       operationId: FeedbackController_markRead
@@ -4183,8 +4212,8 @@ paths:
       responses:
         "201":
           description: ""
-      security: *a57
-      tags: *a58
+      security: *a59
+      tags: *a60
   /api/feedback/unread-count:
     get:
       operationId: FeedbackController_unreadCount
@@ -4192,8 +4221,8 @@ paths:
       responses:
         "200":
           description: ""
-      security: *a57
-      tags: *a58
+      security: *a59
+      tags: *a60
   /api/feedback/inbox:
     get:
       operationId: FeedbackController_inbox
@@ -4211,10 +4240,10 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorEnvelopeDto"
-      security: *a57
+      security: *a59
       summary: List unread feedback threads for the actor, ordered by `lastActivityAt`
         DESC.
-      tags: *a58
+      tags: *a60
   /api/admin/impersonate-user:
     post:
       operationId: UserImpersonationController_start
@@ -4222,7 +4251,7 @@ paths:
       responses:
         "201":
           description: ""
-      tags: &a59
+      tags: &a61
         - UserImpersonation
   /api/admin/stop-impersonating:
     post:
@@ -4231,7 +4260,7 @@ paths:
       responses:
         "201":
           description: ""
-      tags: *a59
+      tags: *a61
   /api/statistics/platform:
     get:
       operationId: StatisticsController_getPlatform
@@ -4239,9 +4268,9 @@ paths:
       responses:
         "200":
           description: ""
-      security: &a60
+      security: &a62
         - session: []
-      tags: &a61
+      tags: &a63
         - statistics
   /api/statistics/organisation/{id}:
     get:
@@ -4255,8 +4284,8 @@ paths:
       responses:
         "200":
           description: ""
-      security: *a60
-      tags: *a61
+      security: *a62
+      tags: *a63
   /api/statistics/organisation/{id}/trends:
     get:
       operationId: StatisticsController_getOrganisationTrends
@@ -4269,8 +4298,8 @@ paths:
       responses:
         "200":
           description: ""
-      security: *a60
-      tags: *a61
+      security: *a62
+      tags: *a63
   /api/statistics/user/{id}:
     get:
       operationId: StatisticsController_getUser
@@ -4283,8 +4312,8 @@ paths:
       responses:
         "200":
           description: ""
-      security: *a60
-      tags: *a61
+      security: *a62
+      tags: *a63
   /api/statistics/user/{id}/trends:
     get:
       operationId: StatisticsController_getUserTrends
@@ -4297,8 +4326,8 @@ paths:
       responses:
         "200":
           description: ""
-      security: *a60
-      tags: *a61
+      security: *a62
+      tags: *a63
   /api/admin/statistics/rebuild:
     post:
       operationId: StatisticsAdminController_rebuild
@@ -4345,10 +4374,10 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorEnvelopeDto"
-      security: &a62
+      security: &a64
         - session: []
       summary: List the caller's own proposals from AI clients, newest first.
-      tags: &a63
+      tags: &a65
         - pending-operations
   /api/pending-operations/{id}/approve:
     post:
@@ -4391,10 +4420,10 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorEnvelopeDto"
-      security: *a62
+      security: *a64
       summary: Approve one of your proposals and perform the write. Returns status
         `failed` with the reason if the write is refused.
-      tags: *a63
+      tags: *a65
   /api/pending-operations/{id}/reject:
     post:
       operationId: PendingOperationsController_reject
@@ -4430,9 +4459,9 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorEnvelopeDto"
-      security: *a62
+      security: *a64
       summary: Reject one of your proposals. Nothing is written.
-      tags: *a63
+      tags: *a65
 info:
   title: taidohub API
   description: HTTP boundary for taidohub — schemas derived from
@@ -4476,7 +4505,7 @@ components:
           x-nestjs_zod-parent-id: SignInWithEmail
           x-nestjs_zod-parent-metadata:
             description: Payload for `POST /api/auth/sign-in/email`.
-            example: &a64
+            example: &a66
               email: ada@example.com
               password: correct-horse-battery-staple
         password:
@@ -4486,7 +4515,7 @@ components:
           x-nestjs_zod-parent-id: SignInWithEmail
           x-nestjs_zod-parent-metadata:
             description: Payload for `POST /api/auth/sign-in/email`.
-            example: *a64
+            example: *a66
       required:
         - email
         - password
@@ -4498,7 +4527,7 @@ components:
           type: ""
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: &a65
+          x-nestjs_zod-$defs: &a67
             User:
               type: object
               properties:
@@ -4578,7 +4607,7 @@ components:
           x-nestjs_zod-parent-metadata:
             description: The session payload returned by `GET /api/auth/get-session` for an
               authenticated request.
-            example: &a66
+            example: &a68
               user:
                 id: 4a3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5
                 email: ada@example.com
@@ -4606,12 +4635,12 @@ components:
             - expiresAt
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-self-required: true
-          x-nestjs_zod-$defs: *a65
+          x-nestjs_zod-$defs: *a67
           x-nestjs_zod-parent-id: Session
           x-nestjs_zod-parent-metadata:
             description: The session payload returned by `GET /api/auth/get-session` for an
               authenticated request.
-            example: *a66
+            example: *a68
       required:
         - user
         - session
@@ -4622,7 +4651,7 @@ components:
           type: string
           minLength: 1
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: &a67
+          x-nestjs_zod-$defs: &a69
             LegalAcknowledgementInput:
               type: object
               properties:
@@ -4648,7 +4677,7 @@ components:
           minLength: 8
           maxLength: 200
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a67
+          x-nestjs_zod-$defs: *a69
           x-nestjs_zod-parent-id: SetInitialPasswordInput
         acknowledgements:
           maxItems: 50
@@ -4656,7 +4685,7 @@ components:
           items:
             $ref: "#/$defs/LegalAcknowledgementInput"
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a67
+          x-nestjs_zod-$defs: *a69
           x-nestjs_zod-parent-id: SetInitialPasswordInput
       required:
         - token
@@ -4668,7 +4697,7 @@ components:
           type: string
           minLength: 1
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: &a68
+          x-nestjs_zod-$defs: &a70
             LegalAcknowledgementInput:
               type: object
               properties:
@@ -4699,7 +4728,7 @@ components:
           items:
             $ref: "#/$defs/LegalAcknowledgementInput"
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a68
+          x-nestjs_zod-$defs: *a70
           x-nestjs_zod-parent-id: AcceptLinkWithGoogleInput
           x-nestjs_zod-parent-metadata:
             description: Use an invitation or reset link to confirm the email address and
@@ -4809,7 +4838,7 @@ components:
           x-nestjs_zod-parent-id: BeltSystem
           x-nestjs_zod-parent-metadata:
             description: A family of belt ranks (Kyu, Dan, Mon).
-            example: &a69
+            example: &a71
               id: 7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5
               code: kyu
               nameEn: Kyu
@@ -4825,7 +4854,7 @@ components:
           x-nestjs_zod-parent-id: BeltSystem
           x-nestjs_zod-parent-metadata:
             description: A family of belt ranks (Kyu, Dan, Mon).
-            example: *a69
+            example: *a71
         nameEn:
           type: string
           minLength: 1
@@ -4833,7 +4862,7 @@ components:
           x-nestjs_zod-parent-id: BeltSystem
           x-nestjs_zod-parent-metadata:
             description: A family of belt ranks (Kyu, Dan, Mon).
-            example: *a69
+            example: *a71
         nameSv:
           type: string
           minLength: 1
@@ -4841,7 +4870,7 @@ components:
           x-nestjs_zod-parent-id: BeltSystem
           x-nestjs_zod-parent-metadata:
             description: A family of belt ranks (Kyu, Dan, Mon).
-            example: *a69
+            example: *a71
         nameFi:
           type: string
           minLength: 1
@@ -4849,7 +4878,7 @@ components:
           x-nestjs_zod-parent-id: BeltSystem
           x-nestjs_zod-parent-metadata:
             description: A family of belt ranks (Kyu, Dan, Mon).
-            example: *a69
+            example: *a71
         sortOrder:
           type: integer
           minimum: 0
@@ -4857,7 +4886,7 @@ components:
           x-nestjs_zod-parent-id: BeltSystem
           x-nestjs_zod-parent-metadata:
             description: A family of belt ranks (Kyu, Dan, Mon).
-            example: *a69
+            example: *a71
         createdAt:
           type: string
           format: date-time
@@ -4865,7 +4894,7 @@ components:
           x-nestjs_zod-parent-id: BeltSystem
           x-nestjs_zod-parent-metadata:
             description: A family of belt ranks (Kyu, Dan, Mon).
-            example: *a69
+            example: *a71
         updatedAt:
           type: string
           format: date-time
@@ -4873,7 +4902,7 @@ components:
           x-nestjs_zod-parent-id: BeltSystem
           x-nestjs_zod-parent-metadata:
             description: A family of belt ranks (Kyu, Dan, Mon).
-            example: *a69
+            example: *a71
       required:
         - id
         - code
@@ -4930,358 +4959,6 @@ components:
           pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: &a70
-            BeltVisuals:
-              type: object
-              properties:
-                gradient:
-                  type: string
-                  enum:
-                    - yellow
-                    - magenta
-                    - green
-                    - brown
-                    - black
-                    - white
-                badge:
-                  type: boolean
-                stripe:
-                  type: string
-                  enum:
-                    - yellow
-                    - magenta
-                    - green
-                    - brown
-                    - black
-                    - white
-                midLine:
-                  type: string
-                  enum:
-                    - yellow
-                    - magenta
-                    - green
-                    - brown
-                    - black
-                    - white
-                midLineGradient:
-                  type: boolean
-                overlayTopHalf:
-                  type: string
-                  enum:
-                    - yellow
-                    - magenta
-                    - green
-                    - brown
-                    - black
-                    - white
-              required:
-                - gradient
-              description: Visual specification for a belt rank graphic.
-              example:
-                gradient: yellow
-                badge: true
-          x-nestjs_zod-parent-id: BeltRank
-          x-nestjs_zod-parent-metadata:
-            description: A specific rank inside a belt system.
-            example: &a71
-              id: 7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5
-              organisationId: null
-              systemId: 7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5
-              level: 1
-              sortOrder: 10
-              nameJa: null
-              nameRomaji: Jukyu
-              nameEn: 10th Kyu
-              nameSv: 10 Kyu
-              nameFi: 10. Kyu
-              beltColor: "#FFFFFF"
-              visuals:
-                gradient: white
-              imageUrl: null
-              descriptionEn: null
-              descriptionSv: null
-              descriptionFi: null
-              publiclyVisible: false
-              slug: null
-              minAge: null
-              nextRankId: null
-              createdAt: 2026-05-24T08:00:00.000Z
-              updatedAt: 2026-05-24T08:00:00.000Z
-        organisationId:
-          anyOf:
-            - type: string
-              format: uuid
-              pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
-            - type: "null"
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a70
-          x-nestjs_zod-parent-id: BeltRank
-          x-nestjs_zod-parent-metadata:
-            description: A specific rank inside a belt system.
-            example: *a71
-        systemId:
-          type: string
-          format: uuid
-          pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a70
-          x-nestjs_zod-parent-id: BeltRank
-          x-nestjs_zod-parent-metadata:
-            description: A specific rank inside a belt system.
-            example: *a71
-        level:
-          type: integer
-          minimum: 0
-          maximum: 9007199254740991
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a70
-          x-nestjs_zod-parent-id: BeltRank
-          x-nestjs_zod-parent-metadata:
-            description: A specific rank inside a belt system.
-            example: *a71
-        sortOrder:
-          type: integer
-          minimum: 0
-          maximum: 9007199254740991
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a70
-          x-nestjs_zod-parent-id: BeltRank
-          x-nestjs_zod-parent-metadata:
-            description: A specific rank inside a belt system.
-            example: *a71
-        nameJa:
-          type: ""
-          x-nestjs_zod-type-array:
-            - string
-            - "null"
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a70
-          x-nestjs_zod-parent-id: BeltRank
-          x-nestjs_zod-parent-metadata:
-            description: A specific rank inside a belt system.
-            example: *a71
-        nameRomaji:
-          type: string
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a70
-          x-nestjs_zod-parent-id: BeltRank
-          x-nestjs_zod-parent-metadata:
-            description: A specific rank inside a belt system.
-            example: *a71
-        nameEn:
-          type: string
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a70
-          x-nestjs_zod-parent-id: BeltRank
-          x-nestjs_zod-parent-metadata:
-            description: A specific rank inside a belt system.
-            example: *a71
-        nameSv:
-          type: string
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a70
-          x-nestjs_zod-parent-id: BeltRank
-          x-nestjs_zod-parent-metadata:
-            description: A specific rank inside a belt system.
-            example: *a71
-        nameFi:
-          type: string
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a70
-          x-nestjs_zod-parent-id: BeltRank
-          x-nestjs_zod-parent-metadata:
-            description: A specific rank inside a belt system.
-            example: *a71
-        beltColor:
-          type: string
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a70
-          x-nestjs_zod-parent-id: BeltRank
-          x-nestjs_zod-parent-metadata:
-            description: A specific rank inside a belt system.
-            example: *a71
-        visuals:
-          $ref: "#/$defs/BeltVisuals"
-          type: ""
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a70
-          x-nestjs_zod-parent-id: BeltRank
-          x-nestjs_zod-parent-metadata:
-            description: A specific rank inside a belt system.
-            example: *a71
-        imageUrl:
-          type: ""
-          x-nestjs_zod-type-array:
-            - string
-            - "null"
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a70
-          x-nestjs_zod-parent-id: BeltRank
-          x-nestjs_zod-parent-metadata:
-            description: A specific rank inside a belt system.
-            example: *a71
-        descriptionEn:
-          type: ""
-          x-nestjs_zod-type-array:
-            - string
-            - "null"
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a70
-          x-nestjs_zod-parent-id: BeltRank
-          x-nestjs_zod-parent-metadata:
-            description: A specific rank inside a belt system.
-            example: *a71
-        descriptionSv:
-          type: ""
-          x-nestjs_zod-type-array:
-            - string
-            - "null"
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a70
-          x-nestjs_zod-parent-id: BeltRank
-          x-nestjs_zod-parent-metadata:
-            description: A specific rank inside a belt system.
-            example: *a71
-        descriptionFi:
-          type: ""
-          x-nestjs_zod-type-array:
-            - string
-            - "null"
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a70
-          x-nestjs_zod-parent-id: BeltRank
-          x-nestjs_zod-parent-metadata:
-            description: A specific rank inside a belt system.
-            example: *a71
-        publiclyVisible:
-          type: boolean
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a70
-          x-nestjs_zod-parent-id: BeltRank
-          x-nestjs_zod-parent-metadata:
-            description: A specific rank inside a belt system.
-            example: *a71
-        slug:
-          type: ""
-          x-nestjs_zod-type-array:
-            - string
-            - "null"
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a70
-          x-nestjs_zod-parent-id: BeltRank
-          x-nestjs_zod-parent-metadata:
-            description: A specific rank inside a belt system.
-            example: *a71
-        minAge:
-          anyOf:
-            - type: integer
-              minimum: -9007199254740991
-              maximum: 9007199254740991
-            - type: "null"
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a70
-          x-nestjs_zod-parent-id: BeltRank
-          x-nestjs_zod-parent-metadata:
-            description: A specific rank inside a belt system.
-            example: *a71
-        nextRankId:
-          anyOf:
-            - type: string
-              format: uuid
-              pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
-            - type: "null"
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a70
-          x-nestjs_zod-parent-id: BeltRank
-          x-nestjs_zod-parent-metadata:
-            description: A specific rank inside a belt system.
-            example: *a71
-        createdAt:
-          type: string
-          format: date-time
-          pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a70
-          x-nestjs_zod-parent-id: BeltRank
-          x-nestjs_zod-parent-metadata:
-            description: A specific rank inside a belt system.
-            example: *a71
-        updatedAt:
-          type: string
-          format: date-time
-          pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a70
-          x-nestjs_zod-parent-id: BeltRank
-          x-nestjs_zod-parent-metadata:
-            description: A specific rank inside a belt system.
-            example: *a71
-      required:
-        - id
-        - organisationId
-        - systemId
-        - level
-        - sortOrder
-        - nameJa
-        - nameRomaji
-        - nameEn
-        - nameSv
-        - nameFi
-        - beltColor
-        - visuals
-        - imageUrl
-        - descriptionEn
-        - descriptionSv
-        - descriptionFi
-        - publiclyVisible
-        - slug
-        - minAge
-        - nextRankId
-        - createdAt
-        - updatedAt
-    CreateBeltRankDto:
-      type: object
-      properties:
-        organisationId:
-          anyOf:
-            - type: string
-              format: uuid
-              pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
-            - type: "null"
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-empty-type: true
           x-nestjs_zod-$defs: &a72
             BeltVisuals:
               type: object
@@ -5332,9 +5009,47 @@ components:
               example:
                 gradient: yellow
                 badge: true
-          x-nestjs_zod-parent-id: CreateBeltRankInput
+          x-nestjs_zod-parent-id: BeltRank
           x-nestjs_zod-parent-metadata:
-            description: Create-belt-rank payload.
+            description: A specific rank inside a belt system.
+            example: &a73
+              id: 7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5
+              organisationId: null
+              systemId: 7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5
+              level: 1
+              sortOrder: 10
+              nameJa: null
+              nameRomaji: Jukyu
+              nameEn: 10th Kyu
+              nameSv: 10 Kyu
+              nameFi: 10. Kyu
+              beltColor: "#FFFFFF"
+              visuals:
+                gradient: white
+              imageUrl: null
+              descriptionEn: null
+              descriptionSv: null
+              descriptionFi: null
+              publiclyVisible: false
+              slug: null
+              minAge: null
+              nextRankId: null
+              createdAt: 2026-05-24T08:00:00.000Z
+              updatedAt: 2026-05-24T08:00:00.000Z
+        organisationId:
+          anyOf:
+            - type: string
+              format: uuid
+              pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+            - type: "null"
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a72
+          x-nestjs_zod-parent-id: BeltRank
+          x-nestjs_zod-parent-metadata:
+            description: A specific rank inside a belt system.
+            example: *a73
         systemId:
           type: string
           format: uuid
@@ -5342,9 +5057,10 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-$defs: *a72
-          x-nestjs_zod-parent-id: CreateBeltRankInput
+          x-nestjs_zod-parent-id: BeltRank
           x-nestjs_zod-parent-metadata:
-            description: Create-belt-rank payload.
+            description: A specific rank inside a belt system.
+            example: *a73
         level:
           type: integer
           minimum: 0
@@ -5352,108 +5068,104 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-$defs: *a72
-          x-nestjs_zod-parent-id: CreateBeltRankInput
+          x-nestjs_zod-parent-id: BeltRank
           x-nestjs_zod-parent-metadata:
-            description: Create-belt-rank payload.
+            description: A specific rank inside a belt system.
+            example: *a73
         sortOrder:
-          default: 0
           type: integer
           minimum: 0
           maximum: 9007199254740991
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-$defs: *a72
-          x-nestjs_zod-parent-id: CreateBeltRankInput
+          x-nestjs_zod-parent-id: BeltRank
           x-nestjs_zod-parent-metadata:
-            description: Create-belt-rank payload.
+            description: A specific rank inside a belt system.
+            example: *a73
         nameJa:
-          default: null
-          anyOf:
-            - type: string
-              maxLength: 100
-            - type: "null"
+          type: ""
+          x-nestjs_zod-type-array:
+            - string
+            - "null"
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
           x-nestjs_zod-$defs: *a72
-          x-nestjs_zod-parent-id: CreateBeltRankInput
+          x-nestjs_zod-parent-id: BeltRank
           x-nestjs_zod-parent-metadata:
-            description: Create-belt-rank payload.
+            description: A specific rank inside a belt system.
+            example: *a73
         nameRomaji:
           type: string
-          minLength: 1
-          maxLength: 100
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-$defs: *a72
-          x-nestjs_zod-parent-id: CreateBeltRankInput
+          x-nestjs_zod-parent-id: BeltRank
           x-nestjs_zod-parent-metadata:
-            description: Create-belt-rank payload.
+            description: A specific rank inside a belt system.
+            example: *a73
         nameEn:
-          default: ""
           type: string
-          maxLength: 100
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-$defs: *a72
-          x-nestjs_zod-parent-id: CreateBeltRankInput
+          x-nestjs_zod-parent-id: BeltRank
           x-nestjs_zod-parent-metadata:
-            description: Create-belt-rank payload.
+            description: A specific rank inside a belt system.
+            example: *a73
         nameSv:
-          default: ""
           type: string
-          maxLength: 100
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-$defs: *a72
-          x-nestjs_zod-parent-id: CreateBeltRankInput
+          x-nestjs_zod-parent-id: BeltRank
           x-nestjs_zod-parent-metadata:
-            description: Create-belt-rank payload.
+            description: A specific rank inside a belt system.
+            example: *a73
         nameFi:
-          default: ""
           type: string
-          maxLength: 100
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-$defs: *a72
-          x-nestjs_zod-parent-id: CreateBeltRankInput
+          x-nestjs_zod-parent-id: BeltRank
           x-nestjs_zod-parent-metadata:
-            description: Create-belt-rank payload.
+            description: A specific rank inside a belt system.
+            example: *a73
         beltColor:
           type: string
-          pattern: ^#[0-9a-fA-F]{6}$
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-$defs: *a72
-          x-nestjs_zod-parent-id: CreateBeltRankInput
+          x-nestjs_zod-parent-id: BeltRank
           x-nestjs_zod-parent-metadata:
-            description: Create-belt-rank payload.
+            description: A specific rank inside a belt system.
+            example: *a73
         visuals:
-          default:
-            gradient: white
           $ref: "#/$defs/BeltVisuals"
           type: ""
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
           x-nestjs_zod-$defs: *a72
-          x-nestjs_zod-parent-id: CreateBeltRankInput
+          x-nestjs_zod-parent-id: BeltRank
           x-nestjs_zod-parent-metadata:
-            description: Create-belt-rank payload.
+            description: A specific rank inside a belt system.
+            example: *a73
         imageUrl:
-          anyOf:
-            - type: string
-              format: uri
-            - type: "null"
+          type: ""
+          x-nestjs_zod-type-array:
+            - string
+            - "null"
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
           x-nestjs_zod-$defs: *a72
-          x-nestjs_zod-parent-id: CreateBeltRankInput
+          x-nestjs_zod-parent-id: BeltRank
           x-nestjs_zod-parent-metadata:
-            description: Create-belt-rank payload.
+            description: A specific rank inside a belt system.
+            example: *a73
         descriptionEn:
-          default: null
           type: ""
           x-nestjs_zod-type-array:
             - string
@@ -5462,11 +5174,11 @@ components:
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
           x-nestjs_zod-$defs: *a72
-          x-nestjs_zod-parent-id: CreateBeltRankInput
+          x-nestjs_zod-parent-id: BeltRank
           x-nestjs_zod-parent-metadata:
-            description: Create-belt-rank payload.
+            description: A specific rank inside a belt system.
+            example: *a73
         descriptionSv:
-          default: null
           type: ""
           x-nestjs_zod-type-array:
             - string
@@ -5475,11 +5187,11 @@ components:
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
           x-nestjs_zod-$defs: *a72
-          x-nestjs_zod-parent-id: CreateBeltRankInput
+          x-nestjs_zod-parent-id: BeltRank
           x-nestjs_zod-parent-metadata:
-            description: Create-belt-rank payload.
+            description: A specific rank inside a belt system.
+            example: *a73
         descriptionFi:
-          default: null
           type: ""
           x-nestjs_zod-type-array:
             - string
@@ -5488,43 +5200,46 @@ components:
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
           x-nestjs_zod-$defs: *a72
-          x-nestjs_zod-parent-id: CreateBeltRankInput
+          x-nestjs_zod-parent-id: BeltRank
           x-nestjs_zod-parent-metadata:
-            description: Create-belt-rank payload.
+            description: A specific rank inside a belt system.
+            example: *a73
         publiclyVisible:
-          default: false
           type: boolean
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-$defs: *a72
-          x-nestjs_zod-parent-id: CreateBeltRankInput
+          x-nestjs_zod-parent-id: BeltRank
           x-nestjs_zod-parent-metadata:
-            description: Create-belt-rank payload.
+            description: A specific rank inside a belt system.
+            example: *a73
         slug:
-          anyOf:
-            - type: string
-              pattern: ^[a-z0-9-]+$
-            - type: "null"
+          type: ""
+          x-nestjs_zod-type-array:
+            - string
+            - "null"
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
           x-nestjs_zod-$defs: *a72
-          x-nestjs_zod-parent-id: CreateBeltRankInput
+          x-nestjs_zod-parent-id: BeltRank
           x-nestjs_zod-parent-metadata:
-            description: Create-belt-rank payload.
+            description: A specific rank inside a belt system.
+            example: *a73
         minAge:
           anyOf:
             - type: integer
-              minimum: 0
+              minimum: -9007199254740991
               maximum: 9007199254740991
             - type: "null"
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
           x-nestjs_zod-$defs: *a72
-          x-nestjs_zod-parent-id: CreateBeltRankInput
+          x-nestjs_zod-parent-id: BeltRank
           x-nestjs_zod-parent-metadata:
-            description: Create-belt-rank payload.
+            description: A specific rank inside a belt system.
+            example: *a73
         nextRankId:
           anyOf:
             - type: string
@@ -5535,15 +5250,56 @@ components:
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
           x-nestjs_zod-$defs: *a72
-          x-nestjs_zod-parent-id: CreateBeltRankInput
+          x-nestjs_zod-parent-id: BeltRank
           x-nestjs_zod-parent-metadata:
-            description: Create-belt-rank payload.
+            description: A specific rank inside a belt system.
+            example: *a73
+        createdAt:
+          type: string
+          format: date-time
+          pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-$defs: *a72
+          x-nestjs_zod-parent-id: BeltRank
+          x-nestjs_zod-parent-metadata:
+            description: A specific rank inside a belt system.
+            example: *a73
+        updatedAt:
+          type: string
+          format: date-time
+          pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-$defs: *a72
+          x-nestjs_zod-parent-id: BeltRank
+          x-nestjs_zod-parent-metadata:
+            description: A specific rank inside a belt system.
+            example: *a73
       required:
+        - id
+        - organisationId
         - systemId
         - level
+        - sortOrder
+        - nameJa
         - nameRomaji
+        - nameEn
+        - nameSv
+        - nameFi
         - beltColor
-    UpdateBeltRankDto:
+        - visuals
+        - imageUrl
+        - descriptionEn
+        - descriptionSv
+        - descriptionFi
+        - publiclyVisible
+        - slug
+        - minAge
+        - nextRankId
+        - createdAt
+        - updatedAt
+    CreateBeltRankDto:
       type: object
       properties:
         organisationId:
@@ -5555,260 +5311,6 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: &a73
-            BeltVisuals:
-              type: object
-              properties:
-                gradient:
-                  type: string
-                  enum:
-                    - yellow
-                    - magenta
-                    - green
-                    - brown
-                    - black
-                    - white
-                badge:
-                  type: boolean
-                stripe:
-                  type: string
-                  enum:
-                    - yellow
-                    - magenta
-                    - green
-                    - brown
-                    - black
-                    - white
-                midLine:
-                  type: string
-                  enum:
-                    - yellow
-                    - magenta
-                    - green
-                    - brown
-                    - black
-                    - white
-                midLineGradient:
-                  type: boolean
-                overlayTopHalf:
-                  type: string
-                  enum:
-                    - yellow
-                    - magenta
-                    - green
-                    - brown
-                    - black
-                    - white
-              required:
-                - gradient
-              description: Visual specification for a belt rank graphic.
-              example:
-                gradient: yellow
-                badge: true
-          x-nestjs_zod-parent-id: UpdateBeltRankInput
-          x-nestjs_zod-parent-metadata:
-            description: Update-belt-rank patch — omit a field to leave it unchanged.
-        systemId:
-          type: string
-          format: uuid
-          pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a73
-          x-nestjs_zod-parent-id: UpdateBeltRankInput
-          x-nestjs_zod-parent-metadata:
-            description: Update-belt-rank patch — omit a field to leave it unchanged.
-        level:
-          type: integer
-          minimum: 0
-          maximum: 9007199254740991
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a73
-          x-nestjs_zod-parent-id: UpdateBeltRankInput
-          x-nestjs_zod-parent-metadata:
-            description: Update-belt-rank patch — omit a field to leave it unchanged.
-        sortOrder:
-          type: integer
-          minimum: 0
-          maximum: 9007199254740991
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a73
-          x-nestjs_zod-parent-id: UpdateBeltRankInput
-          x-nestjs_zod-parent-metadata:
-            description: Update-belt-rank patch — omit a field to leave it unchanged.
-        nameJa:
-          anyOf:
-            - type: string
-              maxLength: 100
-            - type: "null"
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a73
-          x-nestjs_zod-parent-id: UpdateBeltRankInput
-          x-nestjs_zod-parent-metadata:
-            description: Update-belt-rank patch — omit a field to leave it unchanged.
-        nameRomaji:
-          type: string
-          minLength: 1
-          maxLength: 100
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a73
-          x-nestjs_zod-parent-id: UpdateBeltRankInput
-          x-nestjs_zod-parent-metadata:
-            description: Update-belt-rank patch — omit a field to leave it unchanged.
-        nameEn:
-          type: string
-          maxLength: 100
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a73
-          x-nestjs_zod-parent-id: UpdateBeltRankInput
-          x-nestjs_zod-parent-metadata:
-            description: Update-belt-rank patch — omit a field to leave it unchanged.
-        nameSv:
-          type: string
-          maxLength: 100
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a73
-          x-nestjs_zod-parent-id: UpdateBeltRankInput
-          x-nestjs_zod-parent-metadata:
-            description: Update-belt-rank patch — omit a field to leave it unchanged.
-        nameFi:
-          type: string
-          maxLength: 100
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a73
-          x-nestjs_zod-parent-id: UpdateBeltRankInput
-          x-nestjs_zod-parent-metadata:
-            description: Update-belt-rank patch — omit a field to leave it unchanged.
-        beltColor:
-          type: string
-          pattern: ^#[0-9a-fA-F]{6}$
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a73
-          x-nestjs_zod-parent-id: UpdateBeltRankInput
-          x-nestjs_zod-parent-metadata:
-            description: Update-belt-rank patch — omit a field to leave it unchanged.
-        visuals:
-          $ref: "#/$defs/BeltVisuals"
-          type: ""
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a73
-          x-nestjs_zod-parent-id: UpdateBeltRankInput
-          x-nestjs_zod-parent-metadata:
-            description: Update-belt-rank patch — omit a field to leave it unchanged.
-        imageUrl:
-          anyOf:
-            - type: string
-              format: uri
-            - type: "null"
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a73
-          x-nestjs_zod-parent-id: UpdateBeltRankInput
-          x-nestjs_zod-parent-metadata:
-            description: Update-belt-rank patch — omit a field to leave it unchanged.
-        descriptionEn:
-          type: ""
-          x-nestjs_zod-type-array:
-            - string
-            - "null"
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a73
-          x-nestjs_zod-parent-id: UpdateBeltRankInput
-          x-nestjs_zod-parent-metadata:
-            description: Update-belt-rank patch — omit a field to leave it unchanged.
-        descriptionSv:
-          type: ""
-          x-nestjs_zod-type-array:
-            - string
-            - "null"
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a73
-          x-nestjs_zod-parent-id: UpdateBeltRankInput
-          x-nestjs_zod-parent-metadata:
-            description: Update-belt-rank patch — omit a field to leave it unchanged.
-        descriptionFi:
-          type: ""
-          x-nestjs_zod-type-array:
-            - string
-            - "null"
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a73
-          x-nestjs_zod-parent-id: UpdateBeltRankInput
-          x-nestjs_zod-parent-metadata:
-            description: Update-belt-rank patch — omit a field to leave it unchanged.
-        publiclyVisible:
-          type: boolean
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a73
-          x-nestjs_zod-parent-id: UpdateBeltRankInput
-          x-nestjs_zod-parent-metadata:
-            description: Update-belt-rank patch — omit a field to leave it unchanged.
-        slug:
-          anyOf:
-            - type: string
-              pattern: ^[a-z0-9-]+$
-            - type: "null"
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a73
-          x-nestjs_zod-parent-id: UpdateBeltRankInput
-          x-nestjs_zod-parent-metadata:
-            description: Update-belt-rank patch — omit a field to leave it unchanged.
-        minAge:
-          anyOf:
-            - type: integer
-              minimum: 0
-              maximum: 9007199254740991
-            - type: "null"
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a73
-          x-nestjs_zod-parent-id: UpdateBeltRankInput
-          x-nestjs_zod-parent-metadata:
-            description: Update-belt-rank patch — omit a field to leave it unchanged.
-        nextRankId:
-          anyOf:
-            - type: string
-              format: uuid
-              pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
-            - type: "null"
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a73
-          x-nestjs_zod-parent-id: UpdateBeltRankInput
-          x-nestjs_zod-parent-metadata:
-            description: Update-belt-rank patch — omit a field to leave it unchanged.
-    CreateShogoTitleDto:
-      type: object
-      properties:
-        code:
-          type: string
-          minLength: 1
-          maxLength: 30
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-$defs: &a74
             BeltVisuals:
               type: object
@@ -5859,50 +5361,200 @@ components:
               example:
                 gradient: yellow
                 badge: true
-          x-nestjs_zod-parent-id: CreateShogoTitleInput
+          x-nestjs_zod-parent-id: CreateBeltRankInput
           x-nestjs_zod-parent-metadata:
-            description: Create-shogo-title payload.
-        nameEn:
+            description: Create-belt-rank payload.
+        systemId:
           type: string
-          minLength: 1
-          maxLength: 100
+          format: uuid
+          pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-$defs: *a74
-          x-nestjs_zod-parent-id: CreateShogoTitleInput
+          x-nestjs_zod-parent-id: CreateBeltRankInput
           x-nestjs_zod-parent-metadata:
-            description: Create-shogo-title payload.
-        nameSv:
-          type: string
-          minLength: 1
-          maxLength: 100
+            description: Create-belt-rank payload.
+        level:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-$defs: *a74
-          x-nestjs_zod-parent-id: CreateShogoTitleInput
+          x-nestjs_zod-parent-id: CreateBeltRankInput
           x-nestjs_zod-parent-metadata:
-            description: Create-shogo-title payload.
-        nameFi:
-          type: string
-          minLength: 1
-          maxLength: 100
+            description: Create-belt-rank payload.
+        sortOrder:
+          default: 0
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-$defs: *a74
-          x-nestjs_zod-parent-id: CreateShogoTitleInput
+          x-nestjs_zod-parent-id: CreateBeltRankInput
           x-nestjs_zod-parent-metadata:
-            description: Create-shogo-title payload.
+            description: Create-belt-rank payload.
         nameJa:
+          default: null
+          anyOf:
+            - type: string
+              maxLength: 100
+            - type: "null"
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a74
+          x-nestjs_zod-parent-id: CreateBeltRankInput
+          x-nestjs_zod-parent-metadata:
+            description: Create-belt-rank payload.
+        nameRomaji:
           type: string
           minLength: 1
           maxLength: 100
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-$defs: *a74
-          x-nestjs_zod-parent-id: CreateShogoTitleInput
+          x-nestjs_zod-parent-id: CreateBeltRankInput
           x-nestjs_zod-parent-metadata:
-            description: Create-shogo-title payload.
-        minRankId:
+            description: Create-belt-rank payload.
+        nameEn:
+          default: ""
+          type: string
+          maxLength: 100
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-$defs: *a74
+          x-nestjs_zod-parent-id: CreateBeltRankInput
+          x-nestjs_zod-parent-metadata:
+            description: Create-belt-rank payload.
+        nameSv:
+          default: ""
+          type: string
+          maxLength: 100
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-$defs: *a74
+          x-nestjs_zod-parent-id: CreateBeltRankInput
+          x-nestjs_zod-parent-metadata:
+            description: Create-belt-rank payload.
+        nameFi:
+          default: ""
+          type: string
+          maxLength: 100
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-$defs: *a74
+          x-nestjs_zod-parent-id: CreateBeltRankInput
+          x-nestjs_zod-parent-metadata:
+            description: Create-belt-rank payload.
+        beltColor:
+          type: string
+          pattern: ^#[0-9a-fA-F]{6}$
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-$defs: *a74
+          x-nestjs_zod-parent-id: CreateBeltRankInput
+          x-nestjs_zod-parent-metadata:
+            description: Create-belt-rank payload.
+        visuals:
+          default:
+            gradient: white
+          $ref: "#/$defs/BeltVisuals"
+          type: ""
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a74
+          x-nestjs_zod-parent-id: CreateBeltRankInput
+          x-nestjs_zod-parent-metadata:
+            description: Create-belt-rank payload.
+        imageUrl:
+          anyOf:
+            - type: string
+              format: uri
+            - type: "null"
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a74
+          x-nestjs_zod-parent-id: CreateBeltRankInput
+          x-nestjs_zod-parent-metadata:
+            description: Create-belt-rank payload.
+        descriptionEn:
+          default: null
+          type: ""
+          x-nestjs_zod-type-array:
+            - string
+            - "null"
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a74
+          x-nestjs_zod-parent-id: CreateBeltRankInput
+          x-nestjs_zod-parent-metadata:
+            description: Create-belt-rank payload.
+        descriptionSv:
+          default: null
+          type: ""
+          x-nestjs_zod-type-array:
+            - string
+            - "null"
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a74
+          x-nestjs_zod-parent-id: CreateBeltRankInput
+          x-nestjs_zod-parent-metadata:
+            description: Create-belt-rank payload.
+        descriptionFi:
+          default: null
+          type: ""
+          x-nestjs_zod-type-array:
+            - string
+            - "null"
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a74
+          x-nestjs_zod-parent-id: CreateBeltRankInput
+          x-nestjs_zod-parent-metadata:
+            description: Create-belt-rank payload.
+        publiclyVisible:
+          default: false
+          type: boolean
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-$defs: *a74
+          x-nestjs_zod-parent-id: CreateBeltRankInput
+          x-nestjs_zod-parent-metadata:
+            description: Create-belt-rank payload.
+        slug:
+          anyOf:
+            - type: string
+              pattern: ^[a-z0-9-]+$
+            - type: "null"
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a74
+          x-nestjs_zod-parent-id: CreateBeltRankInput
+          x-nestjs_zod-parent-metadata:
+            description: Create-belt-rank payload.
+        minAge:
+          anyOf:
+            - type: integer
+              minimum: 0
+              maximum: 9007199254740991
+            - type: "null"
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a74
+          x-nestjs_zod-parent-id: CreateBeltRankInput
+          x-nestjs_zod-parent-metadata:
+            description: Create-belt-rank payload.
+        nextRankId:
           anyOf:
             - type: string
               format: uuid
@@ -5912,47 +5564,26 @@ components:
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
           x-nestjs_zod-$defs: *a74
-          x-nestjs_zod-parent-id: CreateShogoTitleInput
+          x-nestjs_zod-parent-id: CreateBeltRankInput
           x-nestjs_zod-parent-metadata:
-            description: Create-shogo-title payload.
-        sortOrder:
-          default: 0
-          type: integer
-          minimum: 0
-          maximum: 9007199254740991
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a74
-          x-nestjs_zod-parent-id: CreateShogoTitleInput
-          x-nestjs_zod-parent-metadata:
-            description: Create-shogo-title payload.
-        visuals:
-          default:
-            gradient: black
-          $ref: "#/$defs/BeltVisuals"
-          type: ""
+            description: Create-belt-rank payload.
+      required:
+        - systemId
+        - level
+        - nameRomaji
+        - beltColor
+    UpdateBeltRankDto:
+      type: object
+      properties:
+        organisationId:
+          anyOf:
+            - type: string
+              format: uuid
+              pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+            - type: "null"
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a74
-          x-nestjs_zod-parent-id: CreateShogoTitleInput
-          x-nestjs_zod-parent-metadata:
-            description: Create-shogo-title payload.
-      required:
-        - code
-        - nameEn
-        - nameSv
-        - nameFi
-        - nameJa
-    ShogoTitleDto:
-      type: object
-      properties:
-        code:
-          type: string
-          minLength: 1
-          maxLength: 30
-          x-nestjs_zod-uses-3-point-1-syntax: true
-          x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-$defs: &a75
             BeltVisuals:
               type: object
@@ -6003,65 +5634,189 @@ components:
               example:
                 gradient: yellow
                 badge: true
-          x-nestjs_zod-parent-id: ShogoTitle
+          x-nestjs_zod-parent-id: UpdateBeltRankInput
           x-nestjs_zod-parent-metadata:
-            description: Honorary title (Renshi / Kyoshi / Hanshi).
-            example: &a76
-              code: renshi
-              nameEn: Renshi
-              nameSv: Renshi
-              nameFi: Renshi
-              nameJa: 錬士
-              minRankId: 7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5
-              sortOrder: 1
-              visuals:
-                gradient: black
-                overlayTopHalf: magenta
+            description: Update-belt-rank patch — omit a field to leave it unchanged.
+        systemId:
+          type: string
+          format: uuid
+          pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-$defs: *a75
+          x-nestjs_zod-parent-id: UpdateBeltRankInput
+          x-nestjs_zod-parent-metadata:
+            description: Update-belt-rank patch — omit a field to leave it unchanged.
+        level:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-$defs: *a75
+          x-nestjs_zod-parent-id: UpdateBeltRankInput
+          x-nestjs_zod-parent-metadata:
+            description: Update-belt-rank patch — omit a field to leave it unchanged.
+        sortOrder:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-$defs: *a75
+          x-nestjs_zod-parent-id: UpdateBeltRankInput
+          x-nestjs_zod-parent-metadata:
+            description: Update-belt-rank patch — omit a field to leave it unchanged.
+        nameJa:
+          anyOf:
+            - type: string
+              maxLength: 100
+            - type: "null"
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a75
+          x-nestjs_zod-parent-id: UpdateBeltRankInput
+          x-nestjs_zod-parent-metadata:
+            description: Update-belt-rank patch — omit a field to leave it unchanged.
+        nameRomaji:
+          type: string
+          minLength: 1
+          maxLength: 100
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-$defs: *a75
+          x-nestjs_zod-parent-id: UpdateBeltRankInput
+          x-nestjs_zod-parent-metadata:
+            description: Update-belt-rank patch — omit a field to leave it unchanged.
         nameEn:
           type: string
-          minLength: 1
           maxLength: 100
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-$defs: *a75
-          x-nestjs_zod-parent-id: ShogoTitle
+          x-nestjs_zod-parent-id: UpdateBeltRankInput
           x-nestjs_zod-parent-metadata:
-            description: Honorary title (Renshi / Kyoshi / Hanshi).
-            example: *a76
+            description: Update-belt-rank patch — omit a field to leave it unchanged.
         nameSv:
           type: string
-          minLength: 1
           maxLength: 100
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-$defs: *a75
-          x-nestjs_zod-parent-id: ShogoTitle
+          x-nestjs_zod-parent-id: UpdateBeltRankInput
           x-nestjs_zod-parent-metadata:
-            description: Honorary title (Renshi / Kyoshi / Hanshi).
-            example: *a76
+            description: Update-belt-rank patch — omit a field to leave it unchanged.
         nameFi:
           type: string
-          minLength: 1
           maxLength: 100
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-$defs: *a75
-          x-nestjs_zod-parent-id: ShogoTitle
+          x-nestjs_zod-parent-id: UpdateBeltRankInput
           x-nestjs_zod-parent-metadata:
-            description: Honorary title (Renshi / Kyoshi / Hanshi).
-            example: *a76
-        nameJa:
+            description: Update-belt-rank patch — omit a field to leave it unchanged.
+        beltColor:
           type: string
-          minLength: 1
-          maxLength: 100
+          pattern: ^#[0-9a-fA-F]{6}$
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-$defs: *a75
-          x-nestjs_zod-parent-id: ShogoTitle
+          x-nestjs_zod-parent-id: UpdateBeltRankInput
           x-nestjs_zod-parent-metadata:
-            description: Honorary title (Renshi / Kyoshi / Hanshi).
-            example: *a76
-        minRankId:
+            description: Update-belt-rank patch — omit a field to leave it unchanged.
+        visuals:
+          $ref: "#/$defs/BeltVisuals"
+          type: ""
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a75
+          x-nestjs_zod-parent-id: UpdateBeltRankInput
+          x-nestjs_zod-parent-metadata:
+            description: Update-belt-rank patch — omit a field to leave it unchanged.
+        imageUrl:
+          anyOf:
+            - type: string
+              format: uri
+            - type: "null"
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a75
+          x-nestjs_zod-parent-id: UpdateBeltRankInput
+          x-nestjs_zod-parent-metadata:
+            description: Update-belt-rank patch — omit a field to leave it unchanged.
+        descriptionEn:
+          type: ""
+          x-nestjs_zod-type-array:
+            - string
+            - "null"
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a75
+          x-nestjs_zod-parent-id: UpdateBeltRankInput
+          x-nestjs_zod-parent-metadata:
+            description: Update-belt-rank patch — omit a field to leave it unchanged.
+        descriptionSv:
+          type: ""
+          x-nestjs_zod-type-array:
+            - string
+            - "null"
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a75
+          x-nestjs_zod-parent-id: UpdateBeltRankInput
+          x-nestjs_zod-parent-metadata:
+            description: Update-belt-rank patch — omit a field to leave it unchanged.
+        descriptionFi:
+          type: ""
+          x-nestjs_zod-type-array:
+            - string
+            - "null"
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a75
+          x-nestjs_zod-parent-id: UpdateBeltRankInput
+          x-nestjs_zod-parent-metadata:
+            description: Update-belt-rank patch — omit a field to leave it unchanged.
+        publiclyVisible:
+          type: boolean
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-$defs: *a75
+          x-nestjs_zod-parent-id: UpdateBeltRankInput
+          x-nestjs_zod-parent-metadata:
+            description: Update-belt-rank patch — omit a field to leave it unchanged.
+        slug:
+          anyOf:
+            - type: string
+              pattern: ^[a-z0-9-]+$
+            - type: "null"
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a75
+          x-nestjs_zod-parent-id: UpdateBeltRankInput
+          x-nestjs_zod-parent-metadata:
+            description: Update-belt-rank patch — omit a field to leave it unchanged.
+        minAge:
+          anyOf:
+            - type: integer
+              minimum: 0
+              maximum: 9007199254740991
+            - type: "null"
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a75
+          x-nestjs_zod-parent-id: UpdateBeltRankInput
+          x-nestjs_zod-parent-metadata:
+            description: Update-belt-rank patch — omit a field to leave it unchanged.
+        nextRankId:
           anyOf:
             - type: string
               format: uuid
@@ -6071,48 +5826,160 @@ components:
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
           x-nestjs_zod-$defs: *a75
-          x-nestjs_zod-parent-id: ShogoTitle
+          x-nestjs_zod-parent-id: UpdateBeltRankInput
           x-nestjs_zod-parent-metadata:
-            description: Honorary title (Renshi / Kyoshi / Hanshi).
-            example: *a76
+            description: Update-belt-rank patch — omit a field to leave it unchanged.
+    CreateShogoTitleDto:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 30
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-$defs: &a76
+            BeltVisuals:
+              type: object
+              properties:
+                gradient:
+                  type: string
+                  enum:
+                    - yellow
+                    - magenta
+                    - green
+                    - brown
+                    - black
+                    - white
+                badge:
+                  type: boolean
+                stripe:
+                  type: string
+                  enum:
+                    - yellow
+                    - magenta
+                    - green
+                    - brown
+                    - black
+                    - white
+                midLine:
+                  type: string
+                  enum:
+                    - yellow
+                    - magenta
+                    - green
+                    - brown
+                    - black
+                    - white
+                midLineGradient:
+                  type: boolean
+                overlayTopHalf:
+                  type: string
+                  enum:
+                    - yellow
+                    - magenta
+                    - green
+                    - brown
+                    - black
+                    - white
+              required:
+                - gradient
+              description: Visual specification for a belt rank graphic.
+              example:
+                gradient: yellow
+                badge: true
+          x-nestjs_zod-parent-id: CreateShogoTitleInput
+          x-nestjs_zod-parent-metadata:
+            description: Create-shogo-title payload.
+        nameEn:
+          type: string
+          minLength: 1
+          maxLength: 100
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-$defs: *a76
+          x-nestjs_zod-parent-id: CreateShogoTitleInput
+          x-nestjs_zod-parent-metadata:
+            description: Create-shogo-title payload.
+        nameSv:
+          type: string
+          minLength: 1
+          maxLength: 100
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-$defs: *a76
+          x-nestjs_zod-parent-id: CreateShogoTitleInput
+          x-nestjs_zod-parent-metadata:
+            description: Create-shogo-title payload.
+        nameFi:
+          type: string
+          minLength: 1
+          maxLength: 100
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-$defs: *a76
+          x-nestjs_zod-parent-id: CreateShogoTitleInput
+          x-nestjs_zod-parent-metadata:
+            description: Create-shogo-title payload.
+        nameJa:
+          type: string
+          minLength: 1
+          maxLength: 100
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-$defs: *a76
+          x-nestjs_zod-parent-id: CreateShogoTitleInput
+          x-nestjs_zod-parent-metadata:
+            description: Create-shogo-title payload.
+        minRankId:
+          anyOf:
+            - type: string
+              format: uuid
+              pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+            - type: "null"
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a76
+          x-nestjs_zod-parent-id: CreateShogoTitleInput
+          x-nestjs_zod-parent-metadata:
+            description: Create-shogo-title payload.
         sortOrder:
+          default: 0
           type: integer
           minimum: 0
           maximum: 9007199254740991
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a75
-          x-nestjs_zod-parent-id: ShogoTitle
+          x-nestjs_zod-$defs: *a76
+          x-nestjs_zod-parent-id: CreateShogoTitleInput
           x-nestjs_zod-parent-metadata:
-            description: Honorary title (Renshi / Kyoshi / Hanshi).
-            example: *a76
+            description: Create-shogo-title payload.
         visuals:
+          default:
+            gradient: black
           $ref: "#/$defs/BeltVisuals"
           type: ""
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a75
-          x-nestjs_zod-parent-id: ShogoTitle
+          x-nestjs_zod-$defs: *a76
+          x-nestjs_zod-parent-id: CreateShogoTitleInput
           x-nestjs_zod-parent-metadata:
-            description: Honorary title (Renshi / Kyoshi / Hanshi).
-            example: *a76
+            description: Create-shogo-title payload.
       required:
         - code
         - nameEn
         - nameSv
         - nameFi
         - nameJa
-        - minRankId
-        - sortOrder
-        - visuals
-    UpdateShogoTitleDto:
+    ShogoTitleDto:
       type: object
       properties:
-        nameEn:
+        code:
           type: string
           minLength: 1
-          maxLength: 100
+          maxLength: 30
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-$defs: &a77
@@ -6165,6 +6032,168 @@ components:
               example:
                 gradient: yellow
                 badge: true
+          x-nestjs_zod-parent-id: ShogoTitle
+          x-nestjs_zod-parent-metadata:
+            description: Honorary title (Renshi / Kyoshi / Hanshi).
+            example: &a78
+              code: renshi
+              nameEn: Renshi
+              nameSv: Renshi
+              nameFi: Renshi
+              nameJa: 錬士
+              minRankId: 7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5
+              sortOrder: 1
+              visuals:
+                gradient: black
+                overlayTopHalf: magenta
+        nameEn:
+          type: string
+          minLength: 1
+          maxLength: 100
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-$defs: *a77
+          x-nestjs_zod-parent-id: ShogoTitle
+          x-nestjs_zod-parent-metadata:
+            description: Honorary title (Renshi / Kyoshi / Hanshi).
+            example: *a78
+        nameSv:
+          type: string
+          minLength: 1
+          maxLength: 100
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-$defs: *a77
+          x-nestjs_zod-parent-id: ShogoTitle
+          x-nestjs_zod-parent-metadata:
+            description: Honorary title (Renshi / Kyoshi / Hanshi).
+            example: *a78
+        nameFi:
+          type: string
+          minLength: 1
+          maxLength: 100
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-$defs: *a77
+          x-nestjs_zod-parent-id: ShogoTitle
+          x-nestjs_zod-parent-metadata:
+            description: Honorary title (Renshi / Kyoshi / Hanshi).
+            example: *a78
+        nameJa:
+          type: string
+          minLength: 1
+          maxLength: 100
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-$defs: *a77
+          x-nestjs_zod-parent-id: ShogoTitle
+          x-nestjs_zod-parent-metadata:
+            description: Honorary title (Renshi / Kyoshi / Hanshi).
+            example: *a78
+        minRankId:
+          anyOf:
+            - type: string
+              format: uuid
+              pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+            - type: "null"
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a77
+          x-nestjs_zod-parent-id: ShogoTitle
+          x-nestjs_zod-parent-metadata:
+            description: Honorary title (Renshi / Kyoshi / Hanshi).
+            example: *a78
+        sortOrder:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-$defs: *a77
+          x-nestjs_zod-parent-id: ShogoTitle
+          x-nestjs_zod-parent-metadata:
+            description: Honorary title (Renshi / Kyoshi / Hanshi).
+            example: *a78
+        visuals:
+          $ref: "#/$defs/BeltVisuals"
+          type: ""
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a77
+          x-nestjs_zod-parent-id: ShogoTitle
+          x-nestjs_zod-parent-metadata:
+            description: Honorary title (Renshi / Kyoshi / Hanshi).
+            example: *a78
+      required:
+        - code
+        - nameEn
+        - nameSv
+        - nameFi
+        - nameJa
+        - minRankId
+        - sortOrder
+        - visuals
+    UpdateShogoTitleDto:
+      type: object
+      properties:
+        nameEn:
+          type: string
+          minLength: 1
+          maxLength: 100
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-$defs: &a79
+            BeltVisuals:
+              type: object
+              properties:
+                gradient:
+                  type: string
+                  enum:
+                    - yellow
+                    - magenta
+                    - green
+                    - brown
+                    - black
+                    - white
+                badge:
+                  type: boolean
+                stripe:
+                  type: string
+                  enum:
+                    - yellow
+                    - magenta
+                    - green
+                    - brown
+                    - black
+                    - white
+                midLine:
+                  type: string
+                  enum:
+                    - yellow
+                    - magenta
+                    - green
+                    - brown
+                    - black
+                    - white
+                midLineGradient:
+                  type: boolean
+                overlayTopHalf:
+                  type: string
+                  enum:
+                    - yellow
+                    - magenta
+                    - green
+                    - brown
+                    - black
+                    - white
+              required:
+                - gradient
+              description: Visual specification for a belt rank graphic.
+              example:
+                gradient: yellow
+                badge: true
           x-nestjs_zod-parent-id: UpdateShogoTitleInput
           x-nestjs_zod-parent-metadata:
             description: Update-shogo-title patch — omit a field to leave it unchanged.
@@ -6174,7 +6203,7 @@ components:
           maxLength: 100
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a77
+          x-nestjs_zod-$defs: *a79
           x-nestjs_zod-parent-id: UpdateShogoTitleInput
           x-nestjs_zod-parent-metadata:
             description: Update-shogo-title patch — omit a field to leave it unchanged.
@@ -6184,7 +6213,7 @@ components:
           maxLength: 100
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a77
+          x-nestjs_zod-$defs: *a79
           x-nestjs_zod-parent-id: UpdateShogoTitleInput
           x-nestjs_zod-parent-metadata:
             description: Update-shogo-title patch — omit a field to leave it unchanged.
@@ -6194,7 +6223,7 @@ components:
           maxLength: 100
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a77
+          x-nestjs_zod-$defs: *a79
           x-nestjs_zod-parent-id: UpdateShogoTitleInput
           x-nestjs_zod-parent-metadata:
             description: Update-shogo-title patch — omit a field to leave it unchanged.
@@ -6207,7 +6236,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a77
+          x-nestjs_zod-$defs: *a79
           x-nestjs_zod-parent-id: UpdateShogoTitleInput
           x-nestjs_zod-parent-metadata:
             description: Update-shogo-title patch — omit a field to leave it unchanged.
@@ -6217,7 +6246,7 @@ components:
           maximum: 9007199254740991
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a77
+          x-nestjs_zod-$defs: *a79
           x-nestjs_zod-parent-id: UpdateShogoTitleInput
           x-nestjs_zod-parent-metadata:
             description: Update-shogo-title patch — omit a field to leave it unchanged.
@@ -6227,7 +6256,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a77
+          x-nestjs_zod-$defs: *a79
           x-nestjs_zod-parent-id: UpdateShogoTitleInput
           x-nestjs_zod-parent-metadata:
             description: Update-shogo-title patch — omit a field to leave it unchanged.
@@ -6240,7 +6269,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: &a78
+          x-nestjs_zod-$defs: &a80
             BeltRank:
               type: object
               properties:
@@ -6633,7 +6662,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-self-required: true
-          x-nestjs_zod-$defs: *a78
+          x-nestjs_zod-$defs: *a80
           x-nestjs_zod-parent-id: PublicRankResponse
           x-nestjs_zod-parent-metadata:
             description: A publicly-visible rank plus its system, an (optional) organisation
@@ -6665,7 +6694,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a78
+          x-nestjs_zod-$defs: *a80
           x-nestjs_zod-parent-id: PublicRankResponse
           x-nestjs_zod-parent-metadata:
             description: A publicly-visible rank plus its system, an (optional) organisation
@@ -6678,7 +6707,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a78
+          x-nestjs_zod-$defs: *a80
           x-nestjs_zod-parent-id: PublicRankResponse
           x-nestjs_zod-parent-metadata:
             description: A publicly-visible rank plus its system, an (optional) organisation
@@ -6691,7 +6720,7 @@ components:
             $ref: "#/$defs/GradingRequirements"
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a78
+          x-nestjs_zod-$defs: *a80
           x-nestjs_zod-parent-id: PublicRankResponse
           x-nestjs_zod-parent-metadata:
             description: A publicly-visible rank plus its system, an (optional) organisation
@@ -6773,7 +6802,7 @@ components:
           pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: &a79
+          x-nestjs_zod-$defs: &a81
             RankHistoryResult:
               type: string
               enum:
@@ -6841,7 +6870,7 @@ components:
           x-nestjs_zod-parent-id: RankHistory
           x-nestjs_zod-parent-metadata:
             description: A single grading record (external or event-sourced).
-            example: &a80
+            example: &a82
               id: 7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5
               userId: u-1
               rankId: 7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5
@@ -6865,22 +6894,22 @@ components:
           type: string
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a79
+          x-nestjs_zod-$defs: *a81
           x-nestjs_zod-parent-id: RankHistory
           x-nestjs_zod-parent-metadata:
             description: A single grading record (external or event-sourced).
-            example: *a80
+            example: *a82
         rankId:
           type: string
           format: uuid
           pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a79
+          x-nestjs_zod-$defs: *a81
           x-nestjs_zod-parent-id: RankHistory
           x-nestjs_zod-parent-metadata:
             description: A single grading record (external or event-sourced).
-            example: *a80
+            example: *a82
         shogoTitle:
           type: ""
           x-nestjs_zod-type-array:
@@ -6889,43 +6918,43 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a79
+          x-nestjs_zod-$defs: *a81
           x-nestjs_zod-parent-id: RankHistory
           x-nestjs_zod-parent-metadata:
             description: A single grading record (external or event-sourced).
-            example: *a80
+            example: *a82
         date:
           type: string
           pattern: ^\d{4}-\d{2}-\d{2}$
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a79
+          x-nestjs_zod-$defs: *a81
           x-nestjs_zod-parent-id: RankHistory
           x-nestjs_zod-parent-metadata:
             description: A single grading record (external or event-sourced).
-            example: *a80
+            example: *a82
         result:
           $ref: "#/$defs/RankHistoryResult"
           type: ""
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a79
+          x-nestjs_zod-$defs: *a81
           x-nestjs_zod-parent-id: RankHistory
           x-nestjs_zod-parent-metadata:
             description: A single grading record (external or event-sourced).
-            example: *a80
+            example: *a82
         source:
           $ref: "#/$defs/RankHistorySource"
           type: ""
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a79
+          x-nestjs_zod-$defs: *a81
           x-nestjs_zod-parent-id: RankHistory
           x-nestjs_zod-parent-metadata:
             description: A single grading record (external or event-sourced).
-            example: *a80
+            example: *a82
         eventId:
           anyOf:
             - type: string
@@ -6935,20 +6964,20 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a79
+          x-nestjs_zod-$defs: *a81
           x-nestjs_zod-parent-id: RankHistory
           x-nestjs_zod-parent-metadata:
             description: A single grading record (external or event-sourced).
-            example: *a80
+            example: *a82
         recordedByUserId:
           type: string
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a79
+          x-nestjs_zod-$defs: *a81
           x-nestjs_zod-parent-id: RankHistory
           x-nestjs_zod-parent-metadata:
             description: A single grading record (external or event-sourced).
-            example: *a80
+            example: *a82
         examinerName:
           type: ""
           x-nestjs_zod-type-array:
@@ -6957,11 +6986,11 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a79
+          x-nestjs_zod-$defs: *a81
           x-nestjs_zod-parent-id: RankHistory
           x-nestjs_zod-parent-metadata:
             description: A single grading record (external or event-sourced).
-            example: *a80
+            example: *a82
         organisationName:
           type: ""
           x-nestjs_zod-type-array:
@@ -6970,11 +6999,11 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a79
+          x-nestjs_zod-$defs: *a81
           x-nestjs_zod-parent-id: RankHistory
           x-nestjs_zod-parent-metadata:
             description: A single grading record (external or event-sourced).
-            example: *a80
+            example: *a82
         notes:
           type: ""
           x-nestjs_zod-type-array:
@@ -6983,20 +7012,20 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a79
+          x-nestjs_zod-$defs: *a81
           x-nestjs_zod-parent-id: RankHistory
           x-nestjs_zod-parent-metadata:
             description: A single grading record (external or event-sourced).
-            example: *a80
+            example: *a82
         verified:
           type: boolean
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a79
+          x-nestjs_zod-$defs: *a81
           x-nestjs_zod-parent-id: RankHistory
           x-nestjs_zod-parent-metadata:
             description: A single grading record (external or event-sourced).
-            example: *a80
+            example: *a82
         verifiedByUserId:
           type: ""
           x-nestjs_zod-type-array:
@@ -7005,11 +7034,11 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a79
+          x-nestjs_zod-$defs: *a81
           x-nestjs_zod-parent-id: RankHistory
           x-nestjs_zod-parent-metadata:
             description: A single grading record (external or event-sourced).
-            example: *a80
+            example: *a82
         verifiedAt:
           anyOf:
             - type: string
@@ -7019,22 +7048,22 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a79
+          x-nestjs_zod-$defs: *a81
           x-nestjs_zod-parent-id: RankHistory
           x-nestjs_zod-parent-metadata:
             description: A single grading record (external or event-sourced).
-            example: *a80
+            example: *a82
         createdAt:
           type: string
           format: date-time
           pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a79
+          x-nestjs_zod-$defs: *a81
           x-nestjs_zod-parent-id: RankHistory
           x-nestjs_zod-parent-metadata:
             description: A single grading record (external or event-sourced).
-            example: *a80
+            example: *a82
         updatedAt:
           anyOf:
             - type: string
@@ -7044,11 +7073,11 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a79
+          x-nestjs_zod-$defs: *a81
           x-nestjs_zod-parent-id: RankHistory
           x-nestjs_zod-parent-metadata:
             description: A single grading record (external or event-sourced).
-            example: *a80
+            example: *a82
         updatedByUserId:
           type: ""
           x-nestjs_zod-type-array:
@@ -7057,11 +7086,11 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a79
+          x-nestjs_zod-$defs: *a81
           x-nestjs_zod-parent-id: RankHistory
           x-nestjs_zod-parent-metadata:
             description: A single grading record (external or event-sourced).
-            example: *a80
+            example: *a82
         judgedAgainst:
           anyOf:
             - $ref: "#/$defs/GradingJudgedAgainst"
@@ -7069,11 +7098,11 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a79
+          x-nestjs_zod-$defs: *a81
           x-nestjs_zod-parent-id: RankHistory
           x-nestjs_zod-parent-metadata:
             description: A single grading record (external or event-sourced).
-            example: *a80
+            example: *a82
       required:
         - id
         - userId
@@ -7162,7 +7191,7 @@ components:
             (not necessarily a UUID).
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: &a81
+          x-nestjs_zod-$defs: &a83
             Role:
               type: string
               enum:
@@ -7173,7 +7202,7 @@ components:
           x-nestjs_zod-parent-id: User
           x-nestjs_zod-parent-metadata:
             description: A user account exposed to API clients.
-            example: &a82
+            example: &a84
               id: kZ8x2mN4pQ7rT1vW9yA3bC6dE5fG0hJ2
               email: ada@example.com
               name: Ada Lovelace
@@ -7190,11 +7219,11 @@ components:
           description: The user’s primary email address.
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a81
+          x-nestjs_zod-$defs: *a83
           x-nestjs_zod-parent-id: User
           x-nestjs_zod-parent-metadata:
             description: A user account exposed to API clients.
-            example: *a82
+            example: *a84
         name:
           description: Display name; null until the user sets one.
           type: ""
@@ -7204,21 +7233,21 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a81
+          x-nestjs_zod-$defs: *a83
           x-nestjs_zod-parent-id: User
           x-nestjs_zod-parent-metadata:
             description: A user account exposed to API clients.
-            example: *a82
+            example: *a84
         emailVerified:
           type: boolean
           description: Whether the email address has been verified.
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a81
+          x-nestjs_zod-$defs: *a83
           x-nestjs_zod-parent-id: User
           x-nestjs_zod-parent-metadata:
             description: A user account exposed to API clients.
-            example: *a82
+            example: *a84
         image:
           anyOf:
             - type: string
@@ -7228,11 +7257,11 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a81
+          x-nestjs_zod-$defs: *a83
           x-nestjs_zod-parent-id: User
           x-nestjs_zod-parent-metadata:
             description: A user account exposed to API clients.
-            example: *a82
+            example: *a84
         role:
           description: Global role; org-scoped roles live in `organisation_membership`.
           $ref: "#/$defs/Role"
@@ -7240,11 +7269,11 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a81
+          x-nestjs_zod-$defs: *a83
           x-nestjs_zod-parent-id: User
           x-nestjs_zod-parent-metadata:
             description: A user account exposed to API clients.
-            example: *a82
+            example: *a84
         deactivatedAt:
           anyOf:
             - type: string
@@ -7256,11 +7285,11 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a81
+          x-nestjs_zod-$defs: *a83
           x-nestjs_zod-parent-id: User
           x-nestjs_zod-parent-metadata:
             description: A user account exposed to API clients.
-            example: *a82
+            example: *a84
         createdAt:
           type: string
           format: date-time
@@ -7268,11 +7297,11 @@ components:
           description: ISO-8601 timestamp the account was created.
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a81
+          x-nestjs_zod-$defs: *a83
           x-nestjs_zod-parent-id: User
           x-nestjs_zod-parent-metadata:
             description: A user account exposed to API clients.
-            example: *a82
+            example: *a84
         updatedAt:
           type: string
           format: date-time
@@ -7280,11 +7309,11 @@ components:
           description: ISO-8601 timestamp the account was last modified.
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a81
+          x-nestjs_zod-$defs: *a83
           x-nestjs_zod-parent-id: User
           x-nestjs_zod-parent-metadata:
             description: A user account exposed to API clients.
-            example: *a82
+            example: *a84
       required:
         - id
         - email
@@ -7303,7 +7332,7 @@ components:
           items:
             $ref: "#/$defs/User"
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: &a83
+          x-nestjs_zod-$defs: &a85
             User:
               type: object
               properties:
@@ -7385,21 +7414,21 @@ components:
           minimum: 0
           maximum: 9007199254740991
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a83
+          x-nestjs_zod-$defs: *a85
           x-nestjs_zod-parent-id: ListUsersResponse
         page:
           type: integer
           minimum: 1
           maximum: 9007199254740991
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a83
+          x-nestjs_zod-$defs: *a85
           x-nestjs_zod-parent-id: ListUsersResponse
         perPage:
           type: integer
           minimum: 1
           maximum: 9007199254740991
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a83
+          x-nestjs_zod-$defs: *a85
           x-nestjs_zod-parent-id: ListUsersResponse
       required:
         - data
@@ -7429,7 +7458,7 @@ components:
           format: email
           pattern: ^(?:[A-Za-z0-9_'+\-]+\.)*[A-Za-z0-9_'+\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: &a84
+          x-nestjs_zod-$defs: &a86
             Role:
               type: string
               enum:
@@ -7443,14 +7472,14 @@ components:
           minLength: 1
           maxLength: 200
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a84
+          x-nestjs_zod-$defs: *a86
           x-nestjs_zod-parent-id: AddUserInput
         role:
           $ref: "#/$defs/Role"
           type: ""
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a84
+          x-nestjs_zod-$defs: *a86
           x-nestjs_zod-parent-id: AddUserInput
       required:
         - email
@@ -7463,7 +7492,7 @@ components:
           type: ""
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: &a85
+          x-nestjs_zod-$defs: &a87
             User:
               type: object
               properties:
@@ -7543,7 +7572,7 @@ components:
         setPasswordUrl:
           type: string
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a85
+          x-nestjs_zod-$defs: *a87
           x-nestjs_zod-parent-id: AddUserResponse
       required:
         - user
@@ -7556,7 +7585,7 @@ components:
           minLength: 1
           maxLength: 200
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: &a86
+          x-nestjs_zod-$defs: &a88
             Role:
               type: string
               enum:
@@ -7570,7 +7599,7 @@ components:
           type: ""
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a86
+          x-nestjs_zod-$defs: *a88
           x-nestjs_zod-parent-id: UpdateUserInput
     UserProfileDto:
       type: object
@@ -7578,15 +7607,26 @@ components:
         userId:
           type: string
           x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-$defs: &a89
+            Sex:
+              type: string
+              enum:
+                - F
+                - M
+                - X
+              description: F (female), M (male) or X (other or not stated), as the
+                federations’ grading reports ask for it.
           x-nestjs_zod-parent-id: UserProfile
           x-nestjs_zod-parent-metadata:
             description: A user's self-service profile — personal and taido-training
               details.
-            example: &a87
+            example: &a90
               userId: u-1
               firstName: Ada
               lastName: Lovelace
               dateOfBirth: 1990-12-10
+              sex: F
               taidoStartDate: 2015-09-01
               addressStreet: 12 Analytical Way
               addressPostalCode: "11122"
@@ -7606,24 +7646,28 @@ components:
             - string
             - "null"
           x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a89
           x-nestjs_zod-parent-id: UserProfile
           x-nestjs_zod-parent-metadata:
             description: A user's self-service profile — personal and taido-training
               details.
-            example: *a87
+            example: *a90
         lastName:
           type: ""
           x-nestjs_zod-type-array:
             - string
             - "null"
           x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a89
           x-nestjs_zod-parent-id: UserProfile
           x-nestjs_zod-parent-metadata:
             description: A user's self-service profile — personal and taido-training
               details.
-            example: *a87
+            example: *a90
         dateOfBirth:
           anyOf:
             - type: string
@@ -7631,12 +7675,27 @@ components:
               pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$
             - type: "null"
           x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a89
           x-nestjs_zod-parent-id: UserProfile
           x-nestjs_zod-parent-metadata:
             description: A user's self-service profile — personal and taido-training
               details.
-            example: *a87
+            example: *a90
+        sex:
+          anyOf:
+            - $ref: "#/$defs/Sex"
+            - type: "null"
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a89
+          x-nestjs_zod-parent-id: UserProfile
+          x-nestjs_zod-parent-metadata:
+            description: A user's self-service profile — personal and taido-training
+              details.
+            example: *a90
         taidoStartDate:
           anyOf:
             - type: string
@@ -7644,70 +7703,82 @@ components:
               pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$
             - type: "null"
           x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a89
           x-nestjs_zod-parent-id: UserProfile
           x-nestjs_zod-parent-metadata:
             description: A user's self-service profile — personal and taido-training
               details.
-            example: *a87
+            example: *a90
         addressStreet:
           type: ""
           x-nestjs_zod-type-array:
             - string
             - "null"
           x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a89
           x-nestjs_zod-parent-id: UserProfile
           x-nestjs_zod-parent-metadata:
             description: A user's self-service profile — personal and taido-training
               details.
-            example: *a87
+            example: *a90
         addressPostalCode:
           type: ""
           x-nestjs_zod-type-array:
             - string
             - "null"
           x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a89
           x-nestjs_zod-parent-id: UserProfile
           x-nestjs_zod-parent-metadata:
             description: A user's self-service profile — personal and taido-training
               details.
-            example: *a87
+            example: *a90
         addressCity:
           type: ""
           x-nestjs_zod-type-array:
             - string
             - "null"
           x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a89
           x-nestjs_zod-parent-id: UserProfile
           x-nestjs_zod-parent-metadata:
             description: A user's self-service profile — personal and taido-training
               details.
-            example: *a87
+            example: *a90
         addressCountry:
           type: ""
           x-nestjs_zod-type-array:
             - string
             - "null"
           x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a89
           x-nestjs_zod-parent-id: UserProfile
           x-nestjs_zod-parent-metadata:
             description: A user's self-service profile — personal and taido-training
               details.
-            example: *a87
+            example: *a90
         citizenships:
           type: array
           items:
             type: string
           x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-$defs: *a89
           x-nestjs_zod-parent-id: UserProfile
           x-nestjs_zod-parent-metadata:
             description: A user's self-service profile — personal and taido-training
               details.
-            example: *a87
+            example: *a90
         aboutMe:
           anyOf:
             - type: object
@@ -7719,12 +7790,14 @@ components:
                 - ops
             - type: "null"
           x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a89
           x-nestjs_zod-parent-id: UserProfile
           x-nestjs_zod-parent-metadata:
             description: A user's self-service profile — personal and taido-training
               details.
-            example: *a87
+            example: *a90
         referenceFederationId:
           anyOf:
             - type: string
@@ -7732,17 +7805,20 @@ components:
               pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
             - type: "null"
           x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a89
           x-nestjs_zod-parent-id: UserProfile
           x-nestjs_zod-parent-metadata:
             description: A user's self-service profile — personal and taido-training
               details.
-            example: *a87
+            example: *a90
       required:
         - userId
         - firstName
         - lastName
         - dateOfBirth
+        - sex
         - taidoStartDate
         - addressStreet
         - addressPostalCode
@@ -7760,11 +7836,21 @@ components:
               maxLength: 200
             - type: "null"
           x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: &a91
+            Sex:
+              type: string
+              enum:
+                - F
+                - M
+                - X
+              description: F (female), M (male) or X (other or not stated), as the
+                federations’ grading reports ask for it.
           x-nestjs_zod-parent-id: UpdateUserProfileInput
           x-nestjs_zod-parent-metadata:
             description: A partial profile patch — omit a field to leave it unchanged.
-            example: &a88
+            example: &a92
               firstName: Ada
               lastName: Lovelace
               citizenships:
@@ -7776,11 +7862,13 @@ components:
               maxLength: 200
             - type: "null"
           x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a91
           x-nestjs_zod-parent-id: UpdateUserProfileInput
           x-nestjs_zod-parent-metadata:
             description: A partial profile patch — omit a field to leave it unchanged.
-            example: *a88
+            example: *a92
         dateOfBirth:
           anyOf:
             - type: string
@@ -7788,11 +7876,25 @@ components:
               pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$
             - type: "null"
           x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a91
           x-nestjs_zod-parent-id: UpdateUserProfileInput
           x-nestjs_zod-parent-metadata:
             description: A partial profile patch — omit a field to leave it unchanged.
-            example: *a88
+            example: *a92
+        sex:
+          anyOf:
+            - $ref: "#/$defs/Sex"
+            - type: "null"
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a91
+          x-nestjs_zod-parent-id: UpdateUserProfileInput
+          x-nestjs_zod-parent-metadata:
+            description: A partial profile patch — omit a field to leave it unchanged.
+            example: *a92
         taidoStartDate:
           anyOf:
             - type: string
@@ -7800,64 +7902,76 @@ components:
               pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$
             - type: "null"
           x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a91
           x-nestjs_zod-parent-id: UpdateUserProfileInput
           x-nestjs_zod-parent-metadata:
             description: A partial profile patch — omit a field to leave it unchanged.
-            example: *a88
+            example: *a92
         addressStreet:
           anyOf:
             - type: string
               maxLength: 300
             - type: "null"
           x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a91
           x-nestjs_zod-parent-id: UpdateUserProfileInput
           x-nestjs_zod-parent-metadata:
             description: A partial profile patch — omit a field to leave it unchanged.
-            example: *a88
+            example: *a92
         addressPostalCode:
           anyOf:
             - type: string
               maxLength: 20
             - type: "null"
           x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a91
           x-nestjs_zod-parent-id: UpdateUserProfileInput
           x-nestjs_zod-parent-metadata:
             description: A partial profile patch — omit a field to leave it unchanged.
-            example: *a88
+            example: *a92
         addressCity:
           anyOf:
             - type: string
               maxLength: 200
             - type: "null"
           x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a91
           x-nestjs_zod-parent-id: UpdateUserProfileInput
           x-nestjs_zod-parent-metadata:
             description: A partial profile patch — omit a field to leave it unchanged.
-            example: *a88
+            example: *a92
         addressCountry:
           type: ""
           x-nestjs_zod-type-array:
             - string
             - "null"
           x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a91
           x-nestjs_zod-parent-id: UpdateUserProfileInput
           x-nestjs_zod-parent-metadata:
             description: A partial profile patch — omit a field to leave it unchanged.
-            example: *a88
+            example: *a92
         citizenships:
           type: array
           items:
             type: string
           x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-$defs: *a91
           x-nestjs_zod-parent-id: UpdateUserProfileInput
           x-nestjs_zod-parent-metadata:
             description: A partial profile patch — omit a field to leave it unchanged.
-            example: *a88
+            example: *a92
         aboutMe:
           anyOf:
             - type: object
@@ -7869,11 +7983,13 @@ components:
                 - ops
             - type: "null"
           x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a91
           x-nestjs_zod-parent-id: UpdateUserProfileInput
           x-nestjs_zod-parent-metadata:
             description: A partial profile patch — omit a field to leave it unchanged.
-            example: *a88
+            example: *a92
         referenceFederationId:
           anyOf:
             - type: string
@@ -7881,11 +7997,13 @@ components:
               pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
             - type: "null"
           x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a91
           x-nestjs_zod-parent-id: UpdateUserProfileInput
           x-nestjs_zod-parent-metadata:
             description: A partial profile patch — omit a field to leave it unchanged.
-            example: *a88
+            example: *a92
     ListOrganisationsResponseDto:
       type: object
       properties:
@@ -7894,7 +8012,7 @@ components:
           items:
             $ref: "#/$defs/Organisation"
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: &a89
+          x-nestjs_zod-$defs: &a93
             Organisation:
               type: object
               properties:
@@ -8037,7 +8155,7 @@ components:
           minimum: 0
           maximum: 9007199254740991
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a89
+          x-nestjs_zod-$defs: *a93
           x-nestjs_zod-parent-id: ListOrganisationsResponse
       required:
         - data
@@ -8052,7 +8170,7 @@ components:
           description: Unique identifier.
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: &a90
+          x-nestjs_zod-$defs: &a94
             OrganisationType:
               type: string
               enum:
@@ -8069,7 +8187,7 @@ components:
                 grading year.
           x-nestjs_zod-parent-id: Organisation
           x-nestjs_zod-parent-metadata:
-            example: &a91
+            example: &a95
               id: 7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5
               parentId: null
               type: international_federation
@@ -8097,20 +8215,20 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a90
+          x-nestjs_zod-$defs: *a94
           x-nestjs_zod-parent-id: Organisation
           x-nestjs_zod-parent-metadata:
-            example: *a91
+            example: *a95
         type:
           $ref: "#/$defs/OrganisationType"
           type: ""
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a90
+          x-nestjs_zod-$defs: *a94
           x-nestjs_zod-parent-id: Organisation
           x-nestjs_zod-parent-metadata:
-            example: *a91
+            example: *a95
         shortCode:
           type: string
           minLength: 1
@@ -8118,10 +8236,10 @@ components:
           description: Short display code, e.g. "WTF".
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a90
+          x-nestjs_zod-$defs: *a94
           x-nestjs_zod-parent-id: Organisation
           x-nestjs_zod-parent-metadata:
-            example: *a91
+            example: *a95
         slug:
           anyOf:
             - type: string
@@ -8132,10 +8250,10 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a90
+          x-nestjs_zod-$defs: *a94
           x-nestjs_zod-parent-id: Organisation
           x-nestjs_zod-parent-metadata:
-            example: *a91
+            example: *a95
         country:
           anyOf:
             - type: string
@@ -8145,40 +8263,40 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a90
+          x-nestjs_zod-$defs: *a94
           x-nestjs_zod-parent-id: Organisation
           x-nestjs_zod-parent-metadata:
-            example: *a91
+            example: *a95
         nameEn:
           type: string
           minLength: 1
           maxLength: 200
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a90
+          x-nestjs_zod-$defs: *a94
           x-nestjs_zod-parent-id: Organisation
           x-nestjs_zod-parent-metadata:
-            example: *a91
+            example: *a95
         nameSv:
           type: string
           minLength: 1
           maxLength: 200
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a90
+          x-nestjs_zod-$defs: *a94
           x-nestjs_zod-parent-id: Organisation
           x-nestjs_zod-parent-metadata:
-            example: *a91
+            example: *a95
         nameFi:
           type: string
           minLength: 1
           maxLength: 200
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a90
+          x-nestjs_zod-$defs: *a94
           x-nestjs_zod-parent-id: Organisation
           x-nestjs_zod-parent-metadata:
-            example: *a91
+            example: *a95
         nameJa:
           anyOf:
             - type: string
@@ -8187,10 +8305,10 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a90
+          x-nestjs_zod-$defs: *a94
           x-nestjs_zod-parent-id: Organisation
           x-nestjs_zod-parent-metadata:
-            example: *a91
+            example: *a95
         logoUrl:
           anyOf:
             - type: string
@@ -8199,10 +8317,10 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a90
+          x-nestjs_zod-$defs: *a94
           x-nestjs_zod-parent-id: Organisation
           x-nestjs_zod-parent-metadata:
-            example: *a91
+            example: *a95
         address:
           type: ""
           x-nestjs_zod-type-array:
@@ -8211,10 +8329,10 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a90
+          x-nestjs_zod-$defs: *a94
           x-nestjs_zod-parent-id: Organisation
           x-nestjs_zod-parent-metadata:
-            example: *a91
+            example: *a95
         contactEmail:
           anyOf:
             - type: string
@@ -8224,10 +8342,10 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a90
+          x-nestjs_zod-$defs: *a94
           x-nestjs_zod-parent-id: Organisation
           x-nestjs_zod-parent-metadata:
-            example: *a91
+            example: *a95
         headInstructorId:
           type: ""
           x-nestjs_zod-type-array:
@@ -8236,10 +8354,10 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a90
+          x-nestjs_zod-$defs: *a94
           x-nestjs_zod-parent-id: Organisation
           x-nestjs_zod-parent-metadata:
-            example: *a91
+            example: *a95
         gradingAgeBasis:
           anyOf:
             - $ref: "#/$defs/GradingAgeBasis"
@@ -8249,30 +8367,30 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a90
+          x-nestjs_zod-$defs: *a94
           x-nestjs_zod-parent-id: Organisation
           x-nestjs_zod-parent-metadata:
-            example: *a91
+            example: *a95
         createdAt:
           type: string
           format: date-time
           pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a90
+          x-nestjs_zod-$defs: *a94
           x-nestjs_zod-parent-id: Organisation
           x-nestjs_zod-parent-metadata:
-            example: *a91
+            example: *a95
         updatedAt:
           type: string
           format: date-time
           pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a90
+          x-nestjs_zod-$defs: *a94
           x-nestjs_zod-parent-id: Organisation
           x-nestjs_zod-parent-metadata:
-            example: *a91
+            example: *a95
       required:
         - id
         - parentId
@@ -8303,7 +8421,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: &a92
+          x-nestjs_zod-$defs: &a96
             OrganisationType:
               type: string
               enum:
@@ -8325,7 +8443,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a92
+          x-nestjs_zod-$defs: *a96
           x-nestjs_zod-parent-id: CreateOrganisationInput
         shortCode:
           type: string
@@ -8334,7 +8452,7 @@ components:
           description: Short display code, e.g. "WTF".
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a92
+          x-nestjs_zod-$defs: *a96
           x-nestjs_zod-parent-id: CreateOrganisationInput
         slug:
           anyOf:
@@ -8346,7 +8464,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a92
+          x-nestjs_zod-$defs: *a96
           x-nestjs_zod-parent-id: CreateOrganisationInput
         country:
           anyOf:
@@ -8357,7 +8475,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a92
+          x-nestjs_zod-$defs: *a96
           x-nestjs_zod-parent-id: CreateOrganisationInput
         nameEn:
           type: string
@@ -8365,7 +8483,7 @@ components:
           maxLength: 200
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a92
+          x-nestjs_zod-$defs: *a96
           x-nestjs_zod-parent-id: CreateOrganisationInput
         nameSv:
           type: string
@@ -8373,7 +8491,7 @@ components:
           maxLength: 200
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a92
+          x-nestjs_zod-$defs: *a96
           x-nestjs_zod-parent-id: CreateOrganisationInput
         nameFi:
           type: string
@@ -8381,7 +8499,7 @@ components:
           maxLength: 200
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a92
+          x-nestjs_zod-$defs: *a96
           x-nestjs_zod-parent-id: CreateOrganisationInput
         nameJa:
           anyOf:
@@ -8391,7 +8509,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a92
+          x-nestjs_zod-$defs: *a96
           x-nestjs_zod-parent-id: CreateOrganisationInput
         logoUrl:
           anyOf:
@@ -8401,7 +8519,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a92
+          x-nestjs_zod-$defs: *a96
           x-nestjs_zod-parent-id: CreateOrganisationInput
         address:
           type: ""
@@ -8411,7 +8529,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a92
+          x-nestjs_zod-$defs: *a96
           x-nestjs_zod-parent-id: CreateOrganisationInput
         contactEmail:
           anyOf:
@@ -8422,7 +8540,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a92
+          x-nestjs_zod-$defs: *a96
           x-nestjs_zod-parent-id: CreateOrganisationInput
         headInstructorId:
           type: ""
@@ -8432,7 +8550,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a92
+          x-nestjs_zod-$defs: *a96
           x-nestjs_zod-parent-id: CreateOrganisationInput
         gradingAgeBasis:
           anyOf:
@@ -8441,7 +8559,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a92
+          x-nestjs_zod-$defs: *a96
           x-nestjs_zod-parent-id: CreateOrganisationInput
       required:
         - parentId
@@ -8469,7 +8587,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: &a93
+          x-nestjs_zod-$defs: &a97
             GradingAgeBasis:
               type: string
               enum:
@@ -8485,7 +8603,7 @@ components:
           description: Short display code, e.g. "WTF".
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a93
+          x-nestjs_zod-$defs: *a97
           x-nestjs_zod-parent-id: UpdateOrganisationInput
         slug:
           anyOf:
@@ -8497,7 +8615,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a93
+          x-nestjs_zod-$defs: *a97
           x-nestjs_zod-parent-id: UpdateOrganisationInput
         country:
           anyOf:
@@ -8508,7 +8626,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a93
+          x-nestjs_zod-$defs: *a97
           x-nestjs_zod-parent-id: UpdateOrganisationInput
         nameEn:
           type: string
@@ -8516,7 +8634,7 @@ components:
           maxLength: 200
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a93
+          x-nestjs_zod-$defs: *a97
           x-nestjs_zod-parent-id: UpdateOrganisationInput
         nameSv:
           type: string
@@ -8524,7 +8642,7 @@ components:
           maxLength: 200
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a93
+          x-nestjs_zod-$defs: *a97
           x-nestjs_zod-parent-id: UpdateOrganisationInput
         nameFi:
           type: string
@@ -8532,7 +8650,7 @@ components:
           maxLength: 200
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a93
+          x-nestjs_zod-$defs: *a97
           x-nestjs_zod-parent-id: UpdateOrganisationInput
         nameJa:
           anyOf:
@@ -8542,7 +8660,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a93
+          x-nestjs_zod-$defs: *a97
           x-nestjs_zod-parent-id: UpdateOrganisationInput
         logoUrl:
           anyOf:
@@ -8552,7 +8670,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a93
+          x-nestjs_zod-$defs: *a97
           x-nestjs_zod-parent-id: UpdateOrganisationInput
         address:
           type: ""
@@ -8562,7 +8680,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a93
+          x-nestjs_zod-$defs: *a97
           x-nestjs_zod-parent-id: UpdateOrganisationInput
         contactEmail:
           anyOf:
@@ -8573,7 +8691,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a93
+          x-nestjs_zod-$defs: *a97
           x-nestjs_zod-parent-id: UpdateOrganisationInput
         headInstructorId:
           type: ""
@@ -8583,7 +8701,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a93
+          x-nestjs_zod-$defs: *a97
           x-nestjs_zod-parent-id: UpdateOrganisationInput
         gradingAgeBasis:
           anyOf:
@@ -8594,7 +8712,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a93
+          x-nestjs_zod-$defs: *a97
           x-nestjs_zod-parent-id: UpdateOrganisationInput
     ListMembershipsResponseDto:
       type: object
@@ -8604,7 +8722,7 @@ components:
           items:
             $ref: "#/$defs/OrganisationMembership"
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: &a94
+          x-nestjs_zod-$defs: &a98
             OrganisationMembership:
               type: object
               properties:
@@ -8668,7 +8786,7 @@ components:
           minimum: 0
           maximum: 9007199254740991
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a94
+          x-nestjs_zod-$defs: *a98
           x-nestjs_zod-parent-id: ListMembershipsResponse
       required:
         - data
@@ -8680,7 +8798,7 @@ components:
           type: string
           minLength: 1
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: &a95
+          x-nestjs_zod-$defs: &a99
             MembershipRole:
               type: string
               enum:
@@ -8695,14 +8813,14 @@ components:
           format: uuid
           pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a95
+          x-nestjs_zod-$defs: *a99
           x-nestjs_zod-parent-id: CreateMembershipInput
         role:
           $ref: "#/$defs/MembershipRole"
           type: ""
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a95
+          x-nestjs_zod-$defs: *a99
           x-nestjs_zod-parent-id: CreateMembershipInput
       required:
         - userId
@@ -8717,7 +8835,7 @@ components:
           pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: &a96
+          x-nestjs_zod-$defs: &a100
             MembershipRole:
               type: string
               enum:
@@ -8729,7 +8847,7 @@ components:
           x-nestjs_zod-parent-id: OrganisationMembership
           x-nestjs_zod-parent-metadata:
             description: A `(user, organisation, role)` binding.
-            example: &a97
+            example: &a101
               id: 7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5
               userId: u-admin
               organisationId: 0e2e8c4b-7a9a-46e1-9d1e-54b8f7d3a2e0
@@ -8743,55 +8861,55 @@ components:
           minLength: 1
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a96
+          x-nestjs_zod-$defs: *a100
           x-nestjs_zod-parent-id: OrganisationMembership
           x-nestjs_zod-parent-metadata:
             description: A `(user, organisation, role)` binding.
-            example: *a97
+            example: *a101
         organisationId:
           type: string
           format: uuid
           pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a96
+          x-nestjs_zod-$defs: *a100
           x-nestjs_zod-parent-id: OrganisationMembership
           x-nestjs_zod-parent-metadata:
             description: A `(user, organisation, role)` binding.
-            example: *a97
+            example: *a101
         role:
           $ref: "#/$defs/MembershipRole"
           type: ""
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a96
+          x-nestjs_zod-$defs: *a100
           x-nestjs_zod-parent-id: OrganisationMembership
           x-nestjs_zod-parent-metadata:
             description: A `(user, organisation, role)` binding.
-            example: *a97
+            example: *a101
         createdAt:
           type: string
           format: date-time
           pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a96
+          x-nestjs_zod-$defs: *a100
           x-nestjs_zod-parent-id: OrganisationMembership
           x-nestjs_zod-parent-metadata:
             description: A `(user, organisation, role)` binding.
-            example: *a97
+            example: *a101
         updatedAt:
           type: string
           format: date-time
           pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a96
+          x-nestjs_zod-$defs: *a100
           x-nestjs_zod-parent-id: OrganisationMembership
           x-nestjs_zod-parent-metadata:
             description: A `(user, organisation, role)` binding.
-            example: *a97
+            example: *a101
         userName:
           type: ""
           x-nestjs_zod-type-array:
@@ -8800,11 +8918,11 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a96
+          x-nestjs_zod-$defs: *a100
           x-nestjs_zod-parent-id: OrganisationMembership
           x-nestjs_zod-parent-metadata:
             description: A `(user, organisation, role)` binding.
-            example: *a97
+            example: *a101
         userEmail:
           type: ""
           x-nestjs_zod-type-array:
@@ -8813,11 +8931,11 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a96
+          x-nestjs_zod-$defs: *a100
           x-nestjs_zod-parent-id: OrganisationMembership
           x-nestjs_zod-parent-metadata:
             description: A `(user, organisation, role)` binding.
-            example: *a97
+            example: *a101
       required:
         - id
         - userId
@@ -8854,7 +8972,7 @@ components:
             $ref: "#/$defs/AuditLogEntry"
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: &a98
+          x-nestjs_zod-$defs: &a102
             AuditLogEntry:
               type: object
               properties:
@@ -8945,7 +9063,7 @@ components:
           maximum: 9007199254740991
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a98
+          x-nestjs_zod-$defs: *a102
           x-nestjs_zod-parent-id: ListAuditLogResponse
         perPage:
           type: integer
@@ -8953,7 +9071,7 @@ components:
           maximum: 9007199254740991
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a98
+          x-nestjs_zod-$defs: *a102
           x-nestjs_zod-parent-id: ListAuditLogResponse
         total:
           type: integer
@@ -8961,7 +9079,7 @@ components:
           maximum: 9007199254740991
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a98
+          x-nestjs_zod-$defs: *a102
           x-nestjs_zod-parent-id: ListAuditLogResponse
       required:
         - data
@@ -8977,7 +9095,7 @@ components:
           pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: &a99
+          x-nestjs_zod-$defs: &a103
             LegalDocumentKind:
               type: string
               enum:
@@ -9120,7 +9238,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a99
+          x-nestjs_zod-$defs: *a103
           x-nestjs_zod-parent-id: LegalDocument
           x-nestjs_zod-parent-metadata:
             description: A text owned by the platform (`organisationId` null) or an
@@ -9134,7 +9252,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a99
+          x-nestjs_zod-$defs: *a103
           x-nestjs_zod-parent-id: LegalDocument
           x-nestjs_zod-parent-metadata:
             description: A text owned by the platform (`organisationId` null) or an
@@ -9145,7 +9263,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a99
+          x-nestjs_zod-$defs: *a103
           x-nestjs_zod-parent-id: LegalDocument
           x-nestjs_zod-parent-metadata:
             description: A text owned by the platform (`organisationId` null) or an
@@ -9156,7 +9274,7 @@ components:
           pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a99
+          x-nestjs_zod-$defs: *a103
           x-nestjs_zod-parent-id: LegalDocument
           x-nestjs_zod-parent-metadata:
             description: A text owned by the platform (`organisationId` null) or an
@@ -9168,7 +9286,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a99
+          x-nestjs_zod-$defs: *a103
           x-nestjs_zod-parent-id: LegalDocument
           x-nestjs_zod-parent-metadata:
             description: A text owned by the platform (`organisationId` null) or an
@@ -9180,7 +9298,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a99
+          x-nestjs_zod-$defs: *a103
           x-nestjs_zod-parent-id: LegalDocument
           x-nestjs_zod-parent-metadata:
             description: A text owned by the platform (`organisationId` null) or an
@@ -9205,7 +9323,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-id: CreateLegalDocumentInput
           x-nestjs_zod-parent-metadata:
-            example: &a100
+            example: &a104
               kind: terms
               organisationId: c5a1d6f0-9f3a-4b2c-8d4e-6f7a8b9c0d1e
               audience: members
@@ -9219,7 +9337,7 @@ components:
           x-nestjs_zod-empty-type: true
           x-nestjs_zod-parent-id: CreateLegalDocumentInput
           x-nestjs_zod-parent-metadata:
-            example: *a100
+            example: *a104
         audience:
           type: string
           enum:
@@ -9228,7 +9346,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-id: CreateLegalDocumentInput
           x-nestjs_zod-parent-metadata:
-            example: *a100
+            example: *a104
       required:
         - kind
         - organisationId
@@ -9241,7 +9359,7 @@ components:
           type: ""
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: &a101
+          x-nestjs_zod-$defs: &a105
             LegalLocale:
               type: string
               enum:
@@ -9254,7 +9372,7 @@ components:
           default: true
           type: boolean
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a101
+          x-nestjs_zod-$defs: *a105
           x-nestjs_zod-parent-id: CreateLegalDocumentVersionInput
       required:
         - authoritativeLocale
@@ -9267,7 +9385,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: &a102
+          x-nestjs_zod-$defs: &a106
             LegalLocale:
               type: string
               enum:
@@ -9280,7 +9398,7 @@ components:
           type: boolean
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a102
+          x-nestjs_zod-$defs: *a106
           x-nestjs_zod-parent-id: UpdateLegalDocumentVersionInput
         changeSummary:
           anyOf:
@@ -9290,7 +9408,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a102
+          x-nestjs_zod-$defs: *a106
           x-nestjs_zod-parent-id: UpdateLegalDocumentVersionInput
     SaveLegalTranslationDto:
       type: object
@@ -9300,7 +9418,7 @@ components:
           minLength: 1
           maxLength: 200
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: &a103
+          x-nestjs_zod-$defs: &a107
             LegalBody:
               type: object
               properties:
@@ -9320,7 +9438,7 @@ components:
           type: ""
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a103
+          x-nestjs_zod-$defs: *a107
           x-nestjs_zod-parent-id: SaveLegalTranslationInput
           x-nestjs_zod-parent-metadata:
             description: On a draft this replaces the translation; on a published version it
@@ -9338,7 +9456,7 @@ components:
           pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: &a104
+          x-nestjs_zod-$defs: &a108
             LegalDocumentKind:
               type: string
               enum:
@@ -9380,7 +9498,7 @@ components:
             description: A published text in one language. When `translation.locale` differs
               from `authoritativeLocale`, the text is a translation and the
               authoritative language takes precedence.
-            example: &a105
+            example: &a109
               documentId: c5a1d6f0-9f3a-4b2c-8d4e-6f7a8b9c0d1e
               kind: terms
               audience: members
@@ -9407,26 +9525,26 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a104
+          x-nestjs_zod-$defs: *a108
           x-nestjs_zod-parent-id: PublishedLegalDocument
           x-nestjs_zod-parent-metadata:
             description: A published text in one language. When `translation.locale` differs
               from `authoritativeLocale`, the text is a translation and the
               authoritative language takes precedence.
-            example: *a105
+            example: *a109
         audience:
           $ref: "#/$defs/LegalAudience"
           type: ""
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a104
+          x-nestjs_zod-$defs: *a108
           x-nestjs_zod-parent-id: PublishedLegalDocument
           x-nestjs_zod-parent-metadata:
             description: A published text in one language. When `translation.locale` differs
               from `authoritativeLocale`, the text is a translation and the
               authoritative language takes precedence.
-            example: *a105
+            example: *a109
         organisationId:
           anyOf:
             - type: string
@@ -9436,78 +9554,78 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a104
+          x-nestjs_zod-$defs: *a108
           x-nestjs_zod-parent-id: PublishedLegalDocument
           x-nestjs_zod-parent-metadata:
             description: A published text in one language. When `translation.locale` differs
               from `authoritativeLocale`, the text is a translation and the
               authoritative language takes precedence.
-            example: *a105
+            example: *a109
         versionId:
           type: string
           format: uuid
           pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a104
+          x-nestjs_zod-$defs: *a108
           x-nestjs_zod-parent-id: PublishedLegalDocument
           x-nestjs_zod-parent-metadata:
             description: A published text in one language. When `translation.locale` differs
               from `authoritativeLocale`, the text is a translation and the
               authoritative language takes precedence.
-            example: *a105
+            example: *a109
         version:
           type: integer
           exclusiveMinimum: 0
           maximum: 9007199254740991
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a104
+          x-nestjs_zod-$defs: *a108
           x-nestjs_zod-parent-id: PublishedLegalDocument
           x-nestjs_zod-parent-metadata:
             description: A published text in one language. When `translation.locale` differs
               from `authoritativeLocale`, the text is a translation and the
               authoritative language takes precedence.
-            example: *a105
+            example: *a109
         publishedAt:
           type: string
           format: date-time
           pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a104
+          x-nestjs_zod-$defs: *a108
           x-nestjs_zod-parent-id: PublishedLegalDocument
           x-nestjs_zod-parent-metadata:
             description: A published text in one language. When `translation.locale` differs
               from `authoritativeLocale`, the text is a translation and the
               authoritative language takes precedence.
-            example: *a105
+            example: *a109
         authoritativeLocale:
           $ref: "#/$defs/LegalLocale"
           type: ""
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a104
+          x-nestjs_zod-$defs: *a108
           x-nestjs_zod-parent-id: PublishedLegalDocument
           x-nestjs_zod-parent-metadata:
             description: A published text in one language. When `translation.locale` differs
               from `authoritativeLocale`, the text is a translation and the
               authoritative language takes precedence.
-            example: *a105
+            example: *a109
         availableLocales:
           type: array
           items:
             $ref: "#/$defs/LegalLocale"
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a104
+          x-nestjs_zod-$defs: *a108
           x-nestjs_zod-parent-id: PublishedLegalDocument
           x-nestjs_zod-parent-metadata:
             description: A published text in one language. When `translation.locale` differs
               from `authoritativeLocale`, the text is a translation and the
               authoritative language takes precedence.
-            example: *a105
+            example: *a109
         translation:
           type: object
           properties:
@@ -9529,24 +9647,24 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-self-required: true
-          x-nestjs_zod-$defs: *a104
+          x-nestjs_zod-$defs: *a108
           x-nestjs_zod-parent-id: PublishedLegalDocument
           x-nestjs_zod-parent-metadata:
             description: A published text in one language. When `translation.locale` differs
               from `authoritativeLocale`, the text is a translation and the
               authoritative language takes precedence.
-            example: *a105
+            example: *a109
         isFallback:
           type: boolean
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a104
+          x-nestjs_zod-$defs: *a108
           x-nestjs_zod-parent-id: PublishedLegalDocument
           x-nestjs_zod-parent-metadata:
             description: A published text in one language. When `translation.locale` differs
               from `authoritativeLocale`, the text is a translation and the
               authoritative language takes precedence.
-            example: *a105
+            example: *a109
       required:
         - documentId
         - kind
@@ -9709,7 +9827,7 @@ components:
           minLength: 1
           maxLength: 200
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: &a106
+          x-nestjs_zod-$defs: &a110
             LegalLocale:
               type: string
               enum:
@@ -9733,7 +9851,7 @@ components:
           x-nestjs_zod-parent-metadata:
             description: Create an account without a club. The account must verify its email
               before signing in.
-            example: &a107
+            example: &a111
               name: Ada Lovelace
               email: ada@example.com
               password: a-long-password
@@ -9749,68 +9867,68 @@ components:
           format: email
           pattern: ^(?:[A-Za-z0-9_'+\-]+\.)*[A-Za-z0-9_'+\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a106
+          x-nestjs_zod-$defs: *a110
           x-nestjs_zod-parent-id: RegisterInput
           x-nestjs_zod-parent-metadata:
             description: Create an account without a club. The account must verify its email
               before signing in.
-            example: *a107
+            example: *a111
         password:
           type: string
           minLength: 8
           maxLength: 200
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a106
+          x-nestjs_zod-$defs: *a110
           x-nestjs_zod-parent-id: RegisterInput
           x-nestjs_zod-parent-metadata:
             description: Create an account without a club. The account must verify its email
               before signing in.
-            example: *a107
+            example: *a111
         locale:
           $ref: "#/$defs/LegalLocale"
           type: ""
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a106
+          x-nestjs_zod-$defs: *a110
           x-nestjs_zod-parent-id: RegisterInput
           x-nestjs_zod-parent-metadata:
             description: Create an account without a club. The account must verify its email
               before signing in.
-            example: *a107
+            example: *a111
         dateOfBirth:
           type: string
           format: date
           pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a106
+          x-nestjs_zod-$defs: *a110
           x-nestjs_zod-parent-id: RegisterInput
           x-nestjs_zod-parent-metadata:
             description: Create an account without a club. The account must verify its email
               before signing in.
-            example: *a107
+            example: *a111
         federationId:
           type: string
           format: uuid
           pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a106
+          x-nestjs_zod-$defs: *a110
           x-nestjs_zod-parent-id: RegisterInput
           x-nestjs_zod-parent-metadata:
             description: Create an account without a club. The account must verify its email
               before signing in.
-            example: *a107
+            example: *a111
         acknowledgements:
           maxItems: 10
           type: array
           items:
             $ref: "#/$defs/LegalAcknowledgementInput"
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a106
+          x-nestjs_zod-$defs: *a110
           x-nestjs_zod-parent-id: RegisterInput
           x-nestjs_zod-parent-metadata:
             description: Create an account without a club. The account must verify its email
               before signing in.
-            example: *a107
+            example: *a111
       required:
         - name
         - email
@@ -9839,7 +9957,7 @@ components:
           type: ""
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: &a108
+          x-nestjs_zod-$defs: &a112
             LegalLocale:
               type: string
               enum:
@@ -9867,7 +9985,7 @@ components:
           format: date
           pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))$
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a108
+          x-nestjs_zod-$defs: *a112
           x-nestjs_zod-parent-id: RegisterWithGoogleInput
           x-nestjs_zod-parent-metadata:
             description: Checks age, federation and accepted texts before a Google sign-up.
@@ -9876,7 +9994,7 @@ components:
           format: uuid
           pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a108
+          x-nestjs_zod-$defs: *a112
           x-nestjs_zod-parent-id: RegisterWithGoogleInput
           x-nestjs_zod-parent-metadata:
             description: Checks age, federation and accepted texts before a Google sign-up.
@@ -9886,7 +10004,7 @@ components:
           items:
             $ref: "#/$defs/LegalAcknowledgementInput"
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a108
+          x-nestjs_zod-$defs: *a112
           x-nestjs_zod-parent-id: RegisterWithGoogleInput
           x-nestjs_zod-parent-metadata:
             description: Checks age, federation and accepted texts before a Google sign-up.
@@ -10115,7 +10233,7 @@ components:
             $ref: "#/$defs/FeedbackInboxItem"
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: &a109
+          x-nestjs_zod-$defs: &a113
             FeedbackInboxItem:
               type: object
               properties:
@@ -10190,7 +10308,7 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a109
+          x-nestjs_zod-$defs: *a113
           x-nestjs_zod-parent-id: FeedbackInboxResponse
           x-nestjs_zod-parent-metadata:
             description: GET /api/feedback/inbox — unread threads for the actor, ordered by
@@ -10404,7 +10522,7 @@ components:
           pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: &a110
+          x-nestjs_zod-$defs: &a114
             PendingOperationType:
               type: string
               enum:
@@ -10513,7 +10631,7 @@ components:
           x-nestjs_zod-parent-metadata:
             description: A write proposed by an AI client. Nothing is written until the user
               who proposed it approves it in the web app.
-            example: &a111
+            example: &a115
               id: 7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5
               type: rank_history.create
               status: pending
@@ -10543,70 +10661,70 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a110
+          x-nestjs_zod-$defs: *a114
           x-nestjs_zod-parent-id: PendingOperation
           x-nestjs_zod-parent-metadata:
             description: A write proposed by an AI client. Nothing is written until the user
               who proposed it approves it in the web app.
-            example: *a111
+            example: *a115
         status:
           $ref: "#/$defs/PendingOperationStatus"
           type: ""
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a110
+          x-nestjs_zod-$defs: *a114
           x-nestjs_zod-parent-id: PendingOperation
           x-nestjs_zod-parent-metadata:
             description: A write proposed by an AI client. Nothing is written until the user
               who proposed it approves it in the web app.
-            example: *a111
+            example: *a115
         params:
           $ref: "#/$defs/ProposeRankEntryInput"
           type: ""
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a110
+          x-nestjs_zod-$defs: *a114
           x-nestjs_zod-parent-id: PendingOperation
           x-nestjs_zod-parent-metadata:
             description: A write proposed by an AI client. Nothing is written until the user
               who proposed it approves it in the web app.
-            example: *a111
+            example: *a115
         preview:
           $ref: "#/$defs/RankEntryPreview"
           type: ""
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a110
+          x-nestjs_zod-$defs: *a114
           x-nestjs_zod-parent-id: PendingOperation
           x-nestjs_zod-parent-metadata:
             description: A write proposed by an AI client. Nothing is written until the user
               who proposed it approves it in the web app.
-            example: *a111
+            example: *a115
         createdByUserId:
           type: string
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a110
+          x-nestjs_zod-$defs: *a114
           x-nestjs_zod-parent-id: PendingOperation
           x-nestjs_zod-parent-metadata:
             description: A write proposed by an AI client. Nothing is written until the user
               who proposed it approves it in the web app.
-            example: *a111
+            example: *a115
         createdVia:
           $ref: "#/$defs/PendingOperationVia"
           type: ""
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a110
+          x-nestjs_zod-$defs: *a114
           x-nestjs_zod-parent-id: PendingOperation
           x-nestjs_zod-parent-metadata:
             description: A write proposed by an AI client. Nothing is written until the user
               who proposed it approves it in the web app.
-            example: *a111
+            example: *a115
         resultEntityId:
           anyOf:
             - type: string
@@ -10616,12 +10734,12 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a110
+          x-nestjs_zod-$defs: *a114
           x-nestjs_zod-parent-id: PendingOperation
           x-nestjs_zod-parent-metadata:
             description: A write proposed by an AI client. Nothing is written until the user
               who proposed it approves it in the web app.
-            example: *a111
+            example: *a115
         error:
           type: ""
           x-nestjs_zod-type-array:
@@ -10630,24 +10748,24 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a110
+          x-nestjs_zod-$defs: *a114
           x-nestjs_zod-parent-id: PendingOperation
           x-nestjs_zod-parent-metadata:
             description: A write proposed by an AI client. Nothing is written until the user
               who proposed it approves it in the web app.
-            example: *a111
+            example: *a115
         createdAt:
           type: string
           format: date-time
           pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z))$
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
-          x-nestjs_zod-$defs: *a110
+          x-nestjs_zod-$defs: *a114
           x-nestjs_zod-parent-id: PendingOperation
           x-nestjs_zod-parent-metadata:
             description: A write proposed by an AI client. Nothing is written until the user
               who proposed it approves it in the web app.
-            example: *a111
+            example: *a115
         decidedAt:
           anyOf:
             - type: string
@@ -10657,12 +10775,12 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
-          x-nestjs_zod-$defs: *a110
+          x-nestjs_zod-$defs: *a114
           x-nestjs_zod-parent-id: PendingOperation
           x-nestjs_zod-parent-metadata:
             description: A write proposed by an AI client. Nothing is written until the user
               who proposed it approves it in the web app.
-            example: *a111
+            example: *a115
       required:
         - id
         - type
@@ -10727,6 +10845,8 @@ components:
       $ref: "#/components/schemas/ListAuditLogQuery"
     ListAuditLogResponse:
       $ref: "#/components/schemas/ListAuditLogResponse"
+    Sex:
+      $ref: "#/components/schemas/Sex"
     UserProfile:
       $ref: "#/components/schemas/UserProfile"
     UpdateUserProfileInput:
@@ -10985,6 +11105,10 @@ components:
       $ref: "#/components/schemas/ListGradingConditionsQuery"
     GradingConditionListItem:
       $ref: "#/components/schemas/GradingConditionListItem"
+    GradingReportRow:
+      $ref: "#/components/schemas/GradingReportRow"
+    GradingReportQuery:
+      $ref: "#/components/schemas/GradingReportQuery"
     ClubJoinRequestStatus:
       $ref: "#/components/schemas/ClubJoinRequestStatus"
     JoinableClub:

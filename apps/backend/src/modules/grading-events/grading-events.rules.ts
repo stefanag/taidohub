@@ -171,3 +171,16 @@ export function resolveDenial(input: {
   const covered = input.capRankIds.some((cap) => rankWithinCap(input.ranks, enrolment.rankId, cap));
   return covered ? null : 'EXAMINER_CAP_TOO_LOW';
 }
+
+/**
+ * A grade as the federations' reports write it: the level and the system,
+ * "5 Kyu", "1 Dan", "3 Mon". The no-rank step (level 0) keeps its name
+ * ("Mukyu").
+ */
+export function gradeLabel(rank: {
+  level: number;
+  rankName: string;
+  beltSystemName: string;
+}): string {
+  return rank.level === 0 ? rank.rankName : `${rank.level} ${rank.beltSystemName}`;
+}

@@ -224,6 +224,7 @@ entity "user_profile" as t_user_profile {
   first_name : text
   last_name : text
   date_of_birth : date
+  sex : text
   taido_start_date : date
   address_street : text
   address_postal_code : text
