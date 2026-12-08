@@ -10,6 +10,7 @@ import {
   GradingReportRowSchema,
   NextGradingEventResponseSchema,
 } from '@repo/contracts/grading-events';
+import { AccountExportSchema } from '@repo/contracts/account-export';
 import { GradingHistoryResponseSchema } from '@repo/contracts/rank-history';
 import { eq, inArray } from 'drizzle-orm';
 import request from 'supertest';
@@ -753,6 +754,44 @@ describe.skipIf(!hasDatabase())('Grading events (integration)', () => {
     const options = (await agents.nfAdmin.get('/api/grading-results/organisations').expect(200))
       .body as { id: string }[];
     expect(options.map((o) => o.id).sort()).toEqual([org.nf, org.clubA, org.clubB].sort());
+  });
+
+  it('includes the user’s grading results and appointments in their data export', async () => {
+    const exported = async (who: Person) =>
+      AccountExportSchema.parse((await agents[who].get('/api/account/export').expect(200)).body);
+
+    const studA = await exported('studA');
+    const pass = studA.gradingResults.find((r) => r.result === 'pass')!;
+    expect(pass).toMatchObject({
+      rank: { id: kyu2 },
+      score: 82,
+      examinerName: 'examiner',
+      recorded: {
+        firstName: 'Aiko',
+        lastName: 'Tanaka',
+        dateOfBirth: '2010-05-17',
+        sex: 'F',
+        appliedGrade: '3 Kyu',
+        resultGrade: '2 Kyu',
+      },
+      condition: null,
+    });
+    // Enrolments without a result are there too.
+    expect(studA.gradingResults.some((r) => r.result === null)).toBe(true);
+
+    // A fail and an unfulfilled condition are the taidoka's data as well.
+    const studB = await exported('studB');
+    expect(studB.gradingResults.map((r) => r.result).sort()).toEqual(
+      expect.arrayContaining(['conditional_pass', 'fail']),
+    );
+    expect(studB.gradingResults.find((r) => r.condition)?.condition).toMatchObject({
+      description: 'Show the third form',
+      status: 'not_fulfilled',
+    });
+
+    expect((await exported('examiner')).examinerAppointments.map((a) => a.organisation.id)).toEqual(
+      [org.nf],
+    );
   });
 
   it('refuses results before the grading date, and revokes appointments', async () => {

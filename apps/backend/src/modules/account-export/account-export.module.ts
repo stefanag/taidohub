@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 
+import { GradingEventsModule } from '../grading-events/grading-events.module.js';
 import { LegalDocumentsModule } from '../legal-documents/legal-documents.module.js';
 import { MembershipsModule } from '../memberships/memberships.module.js';
 import { ProfileModule } from '../profile/profile.module.js';
@@ -25,6 +26,7 @@ import { AccountExportService } from './account-export.service.js';
     ProgressModule,
     TrainingLogModule,
     LegalDocumentsModule,
+    GradingEventsModule,
   ],
   controllers: [AccountExportController],
   providers: [AccountExportService],
