@@ -42,6 +42,8 @@ export const SubjectSchema = z
     'LegalDocument',
     'TrainingSession',
     'ClubJoinRequest',
+    'GradingEvent',
+    'GradingEnrolment',
     'all',
   ])
   .meta({
@@ -261,6 +263,18 @@ export type ClubJoinRequestSubjectShape = {
   organisationId?: string;
 };
 
+export type GradingEventSubjectShape = {
+  readonly __caslSubjectType__: 'GradingEvent';
+  /** The organising club or federation. */
+  organisationId?: string;
+};
+
+export type GradingEnrolmentSubjectShape = {
+  readonly __caslSubjectType__: 'GradingEnrolment';
+  /** The enrolled taidoka. */
+  userId?: string | null;
+};
+
 export type AppSubject =
   | AppSubjectName
   | UserSubjectShape
@@ -288,7 +302,9 @@ export type AppSubject =
   | PendingOperationSubjectShape
   | LegalDocumentSubjectShape
   | TrainingSessionSubjectShape
-  | ClubJoinRequestSubjectShape;
+  | ClubJoinRequestSubjectShape
+  | GradingEventSubjectShape
+  | GradingEnrolmentSubjectShape;
 
 /**
  * Tuple type compatible with `MongoAbility<[AppAction, AppSubject]>` from

@@ -76,6 +76,7 @@ describe('FeatureFlagsService', () => {
         'training-log': false,
         'club-join-requests': false,
         'self-test': false,
+        'grading-events': false,
       });
     });
 
@@ -95,6 +96,7 @@ describe('FeatureFlagsService', () => {
       const map = await service.resolveMap();
       expect(Object.keys(map).sort()).toEqual([
         'club-join-requests',
+        'grading-events',
         'grading-history',
         'grading-history-verification',
         'grading-readiness',

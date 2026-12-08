@@ -348,6 +348,16 @@
         "types": "./dist/grading-age.d.cts",
         "default": "./dist/grading-age.cjs"
       }
+    },
+    "./grading-events": {
+      "import": {
+        "types": "./dist/grading-events.d.ts",
+        "default": "./dist/grading-events.js"
+      },
+      "require": {
+        "types": "./dist/grading-events.d.cts",
+        "default": "./dist/grading-events.cjs"
+      }
     }
   },
   "files": [

@@ -13,6 +13,7 @@ import { Route as AppRouteImport } from './routes/_app'
 import { Route as PublicRouteImport } from './routes/_public'
 import { Route as AppDashboardRouteImport } from './routes/_app.dashboard'
 import { Route as AppGradingHistoryRouteImport } from './routes/_app.grading-history'
+import { Route as AppGradingsRouteImport } from './routes/_app.gradings'
 import { Route as AppMyDataRouteImport } from './routes/_app.my-data'
 import { Route as AppMyOrganisationRouteImport } from './routes/_app.my-organisation'
 import { Route as AppPatternsRouteImport } from './routes/_app.patterns'
@@ -44,6 +45,9 @@ import { Route as AppAdminStatisticsRouteImport } from './routes/_app.admin.stat
 import { Route as AppAdminSystemDocsRouteImport } from './routes/_app.admin.system-docs'
 import { Route as AppAdminTechniquesRouteImport } from './routes/_app.admin.techniques'
 import { Route as AppAdminUsersRouteImport } from './routes/_app.admin.users'
+import { Route as AppGradingsIndexRouteImport } from './routes/_app.gradings.index'
+import { Route as AppGradingsEventIdRouteImport } from './routes/_app.gradings.$eventId'
+import { Route as AppGradingsNewRouteImport } from './routes/_app.gradings.new'
 import { Route as AppSettingsIndexRouteImport } from './routes/_app.settings.index'
 import { Route as AppSettingsLabelsRouteImport } from './routes/_app.settings.labels'
 import { Route as AppStudentsIndexRouteImport } from './routes/_app.students.index'
@@ -61,6 +65,8 @@ import { Route as AppAdminRequirementSetsIndexRouteImport } from './routes/_app.
 import { Route as AppAdminTechniquesIndexRouteImport } from './routes/_app.admin.techniques.index'
 import { Route as AppAdminTechniquesTechniqueIdRouteImport } from './routes/_app.admin.techniques.$techniqueId'
 import { Route as AppAdminTechniquesNewRouteImport } from './routes/_app.admin.techniques.new'
+import { Route as AppGradingsEventIdIndexRouteImport } from './routes/_app.gradings.$eventId.index'
+import { Route as AppGradingsEventIdEditRouteImport } from './routes/_app.gradings.$eventId.edit'
 import { Route as AppOrganisationIdStatisticsRouteImport } from './routes/_app.organisation.$id.statistics'
 import { Route as PublicLegalOwnerKindRouteImport } from './routes/_public.legal.$owner.$kind'
 import { Route as AppAdminOrganisationsOrganisationIdIndexRouteImport } from './routes/_app.admin.organisations.$organisationId.index'
@@ -86,6 +92,11 @@ const AppDashboardRoute = AppDashboardRouteImport.update({
 const AppGradingHistoryRoute = AppGradingHistoryRouteImport.update({
   id: '/grading-history',
   path: '/grading-history',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppGradingsRoute = AppGradingsRouteImport.update({
+  id: '/gradings',
+  path: '/gradings',
   getParentRoute: () => AppRoute,
 } as any)
 const AppMyDataRoute = AppMyDataRouteImport.update({
@@ -244,6 +255,21 @@ const AppAdminUsersRoute = AppAdminUsersRouteImport.update({
   path: '/admin/users',
   getParentRoute: () => AppRoute,
 } as any)
+const AppGradingsIndexRoute = AppGradingsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppGradingsRoute,
+} as any)
+const AppGradingsEventIdRoute = AppGradingsEventIdRouteImport.update({
+  id: '/$eventId',
+  path: '/$eventId',
+  getParentRoute: () => AppGradingsRoute,
+} as any)
+const AppGradingsNewRoute = AppGradingsNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => AppGradingsRoute,
+} as any)
 const AppSettingsIndexRoute = AppSettingsIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -336,6 +362,16 @@ const AppAdminTechniquesNewRoute = AppAdminTechniquesNewRouteImport.update({
   path: '/new',
   getParentRoute: () => AppAdminTechniquesRoute,
 } as any)
+const AppGradingsEventIdIndexRoute = AppGradingsEventIdIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppGradingsEventIdRoute,
+} as any)
+const AppGradingsEventIdEditRoute = AppGradingsEventIdEditRouteImport.update({
+  id: '/edit',
+  path: '/edit',
+  getParentRoute: () => AppGradingsEventIdRoute,
+} as any)
 const AppOrganisationIdStatisticsRoute =
   AppOrganisationIdStatisticsRouteImport.update({
     id: '/organisation/$id/statistics',
@@ -388,6 +424,7 @@ export interface FileRoutesByFullPath {
   '/': typeof PublicIndexRoute
   '/dashboard': typeof AppDashboardRoute
   '/grading-history': typeof AppGradingHistoryRoute
+  '/gradings': typeof AppGradingsRouteWithChildren
   '/my-data': typeof AppMyDataRoute
   '/my-organisation': typeof AppMyOrganisationRoute
   '/patterns': typeof AppPatternsRoute
@@ -418,10 +455,13 @@ export interface FileRoutesByFullPath {
   '/admin/system-docs': typeof AppAdminSystemDocsRoute
   '/admin/techniques': typeof AppAdminTechniquesRouteWithChildren
   '/admin/users': typeof AppAdminUsersRoute
+  '/gradings/$eventId': typeof AppGradingsEventIdRouteWithChildren
+  '/gradings/new': typeof AppGradingsNewRoute
   '/settings/labels': typeof AppSettingsLabelsRoute
   '/students/$userId': typeof AppStudentsUserIdRoute
   '/oauth/consent': typeof PublicOauthConsentRoute
   '/ranks/$slug': typeof PublicRanksSlugRoute
+  '/gradings/': typeof AppGradingsIndexRoute
   '/settings/': typeof AppSettingsIndexRoute
   '/students/': typeof AppStudentsIndexRoute
   '/admin/organisations/$organisationId': typeof AppAdminOrganisationsOrganisationIdRouteWithChildren
@@ -430,6 +470,7 @@ export interface FileRoutesByFullPath {
   '/admin/patterns/new': typeof AppAdminPatternsNewRoute
   '/admin/techniques/$techniqueId': typeof AppAdminTechniquesTechniqueIdRouteWithChildren
   '/admin/techniques/new': typeof AppAdminTechniquesNewRoute
+  '/gradings/$eventId/edit': typeof AppGradingsEventIdEditRoute
   '/organisation/$id/statistics': typeof AppOrganisationIdStatisticsRoute
   '/legal/$owner/$kind': typeof PublicLegalOwnerKindRoute
   '/admin/organisations/': typeof AppAdminOrganisationsIndexRoute
@@ -437,6 +478,7 @@ export interface FileRoutesByFullPath {
   '/admin/rank-requirements/': typeof AppAdminRankRequirementsIndexRoute
   '/admin/requirement-sets/': typeof AppAdminRequirementSetsIndexRoute
   '/admin/techniques/': typeof AppAdminTechniquesIndexRoute
+  '/gradings/$eventId/': typeof AppGradingsEventIdIndexRoute
   '/admin/organisations/$organisationId/edit': typeof AppAdminOrganisationsOrganisationIdEditRoute
   '/admin/patterns/$patternId/edit': typeof AppAdminPatternsPatternIdEditRoute
   '/admin/techniques/$techniqueId/edit': typeof AppAdminTechniquesTechniqueIdEditRoute
@@ -471,15 +513,18 @@ export interface FileRoutesByTo {
   '/admin/statistics': typeof AppAdminStatisticsRoute
   '/admin/system-docs': typeof AppAdminSystemDocsRoute
   '/admin/users': typeof AppAdminUsersRoute
+  '/gradings/new': typeof AppGradingsNewRoute
   '/settings/labels': typeof AppSettingsLabelsRoute
   '/students/$userId': typeof AppStudentsUserIdRoute
   '/oauth/consent': typeof PublicOauthConsentRoute
   '/ranks/$slug': typeof PublicRanksSlugRoute
+  '/gradings': typeof AppGradingsIndexRoute
   '/settings': typeof AppSettingsIndexRoute
   '/students': typeof AppStudentsIndexRoute
   '/admin/organisations/new': typeof AppAdminOrganisationsNewRoute
   '/admin/patterns/new': typeof AppAdminPatternsNewRoute
   '/admin/techniques/new': typeof AppAdminTechniquesNewRoute
+  '/gradings/$eventId/edit': typeof AppGradingsEventIdEditRoute
   '/organisation/$id/statistics': typeof AppOrganisationIdStatisticsRoute
   '/legal/$owner/$kind': typeof PublicLegalOwnerKindRoute
   '/admin/organisations': typeof AppAdminOrganisationsIndexRoute
@@ -487,6 +532,7 @@ export interface FileRoutesByTo {
   '/admin/rank-requirements': typeof AppAdminRankRequirementsIndexRoute
   '/admin/requirement-sets': typeof AppAdminRequirementSetsIndexRoute
   '/admin/techniques': typeof AppAdminTechniquesIndexRoute
+  '/gradings/$eventId': typeof AppGradingsEventIdIndexRoute
   '/admin/organisations/$organisationId/edit': typeof AppAdminOrganisationsOrganisationIdEditRoute
   '/admin/patterns/$patternId/edit': typeof AppAdminPatternsPatternIdEditRoute
   '/admin/techniques/$techniqueId/edit': typeof AppAdminTechniquesTechniqueIdEditRoute
@@ -500,6 +546,7 @@ export interface FileRoutesById {
   '/_public': typeof PublicRouteWithChildren
   '/_app/dashboard': typeof AppDashboardRoute
   '/_app/grading-history': typeof AppGradingHistoryRoute
+  '/_app/gradings': typeof AppGradingsRouteWithChildren
   '/_app/my-data': typeof AppMyDataRoute
   '/_app/my-organisation': typeof AppMyOrganisationRoute
   '/_app/patterns': typeof AppPatternsRoute
@@ -531,10 +578,13 @@ export interface FileRoutesById {
   '/_app/admin/system-docs': typeof AppAdminSystemDocsRoute
   '/_app/admin/techniques': typeof AppAdminTechniquesRouteWithChildren
   '/_app/admin/users': typeof AppAdminUsersRoute
+  '/_app/gradings/$eventId': typeof AppGradingsEventIdRouteWithChildren
+  '/_app/gradings/new': typeof AppGradingsNewRoute
   '/_app/settings/labels': typeof AppSettingsLabelsRoute
   '/_app/students/$userId': typeof AppStudentsUserIdRoute
   '/_public/oauth/consent': typeof PublicOauthConsentRoute
   '/_public/ranks/$slug': typeof PublicRanksSlugRoute
+  '/_app/gradings/': typeof AppGradingsIndexRoute
   '/_app/settings/': typeof AppSettingsIndexRoute
   '/_app/students/': typeof AppStudentsIndexRoute
   '/_app/admin/organisations/$organisationId': typeof AppAdminOrganisationsOrganisationIdRouteWithChildren
@@ -543,6 +593,7 @@ export interface FileRoutesById {
   '/_app/admin/patterns/new': typeof AppAdminPatternsNewRoute
   '/_app/admin/techniques/$techniqueId': typeof AppAdminTechniquesTechniqueIdRouteWithChildren
   '/_app/admin/techniques/new': typeof AppAdminTechniquesNewRoute
+  '/_app/gradings/$eventId/edit': typeof AppGradingsEventIdEditRoute
   '/_app/organisation/$id/statistics': typeof AppOrganisationIdStatisticsRoute
   '/_public/legal/$owner/$kind': typeof PublicLegalOwnerKindRoute
   '/_app/admin/organisations/': typeof AppAdminOrganisationsIndexRoute
@@ -550,6 +601,7 @@ export interface FileRoutesById {
   '/_app/admin/rank-requirements/': typeof AppAdminRankRequirementsIndexRoute
   '/_app/admin/requirement-sets/': typeof AppAdminRequirementSetsIndexRoute
   '/_app/admin/techniques/': typeof AppAdminTechniquesIndexRoute
+  '/_app/gradings/$eventId/': typeof AppGradingsEventIdIndexRoute
   '/_app/admin/organisations/$organisationId/edit': typeof AppAdminOrganisationsOrganisationIdEditRoute
   '/_app/admin/patterns/$patternId/edit': typeof AppAdminPatternsPatternIdEditRoute
   '/_app/admin/techniques/$techniqueId/edit': typeof AppAdminTechniquesTechniqueIdEditRoute
@@ -563,6 +615,7 @@ export interface FileRouteTypes {
     | '/'
     | '/dashboard'
     | '/grading-history'
+    | '/gradings'
     | '/my-data'
     | '/my-organisation'
     | '/patterns'
@@ -593,10 +646,13 @@ export interface FileRouteTypes {
     | '/admin/system-docs'
     | '/admin/techniques'
     | '/admin/users'
+    | '/gradings/$eventId'
+    | '/gradings/new'
     | '/settings/labels'
     | '/students/$userId'
     | '/oauth/consent'
     | '/ranks/$slug'
+    | '/gradings/'
     | '/settings/'
     | '/students/'
     | '/admin/organisations/$organisationId'
@@ -605,6 +661,7 @@ export interface FileRouteTypes {
     | '/admin/patterns/new'
     | '/admin/techniques/$techniqueId'
     | '/admin/techniques/new'
+    | '/gradings/$eventId/edit'
     | '/organisation/$id/statistics'
     | '/legal/$owner/$kind'
     | '/admin/organisations/'
@@ -612,6 +669,7 @@ export interface FileRouteTypes {
     | '/admin/rank-requirements/'
     | '/admin/requirement-sets/'
     | '/admin/techniques/'
+    | '/gradings/$eventId/'
     | '/admin/organisations/$organisationId/edit'
     | '/admin/patterns/$patternId/edit'
     | '/admin/techniques/$techniqueId/edit'
@@ -646,15 +704,18 @@ export interface FileRouteTypes {
     | '/admin/statistics'
     | '/admin/system-docs'
     | '/admin/users'
+    | '/gradings/new'
     | '/settings/labels'
     | '/students/$userId'
     | '/oauth/consent'
     | '/ranks/$slug'
+    | '/gradings'
     | '/settings'
     | '/students'
     | '/admin/organisations/new'
     | '/admin/patterns/new'
     | '/admin/techniques/new'
+    | '/gradings/$eventId/edit'
     | '/organisation/$id/statistics'
     | '/legal/$owner/$kind'
     | '/admin/organisations'
@@ -662,6 +723,7 @@ export interface FileRouteTypes {
     | '/admin/rank-requirements'
     | '/admin/requirement-sets'
     | '/admin/techniques'
+    | '/gradings/$eventId'
     | '/admin/organisations/$organisationId/edit'
     | '/admin/patterns/$patternId/edit'
     | '/admin/techniques/$techniqueId/edit'
@@ -674,6 +736,7 @@ export interface FileRouteTypes {
     | '/_public'
     | '/_app/dashboard'
     | '/_app/grading-history'
+    | '/_app/gradings'
     | '/_app/my-data'
     | '/_app/my-organisation'
     | '/_app/patterns'
@@ -705,10 +768,13 @@ export interface FileRouteTypes {
     | '/_app/admin/system-docs'
     | '/_app/admin/techniques'
     | '/_app/admin/users'
+    | '/_app/gradings/$eventId'
+    | '/_app/gradings/new'
     | '/_app/settings/labels'
     | '/_app/students/$userId'
     | '/_public/oauth/consent'
     | '/_public/ranks/$slug'
+    | '/_app/gradings/'
     | '/_app/settings/'
     | '/_app/students/'
     | '/_app/admin/organisations/$organisationId'
@@ -717,6 +783,7 @@ export interface FileRouteTypes {
     | '/_app/admin/patterns/new'
     | '/_app/admin/techniques/$techniqueId'
     | '/_app/admin/techniques/new'
+    | '/_app/gradings/$eventId/edit'
     | '/_app/organisation/$id/statistics'
     | '/_public/legal/$owner/$kind'
     | '/_app/admin/organisations/'
@@ -724,6 +791,7 @@ export interface FileRouteTypes {
     | '/_app/admin/rank-requirements/'
     | '/_app/admin/requirement-sets/'
     | '/_app/admin/techniques/'
+    | '/_app/gradings/$eventId/'
     | '/_app/admin/organisations/$organisationId/edit'
     | '/_app/admin/patterns/$patternId/edit'
     | '/_app/admin/techniques/$techniqueId/edit'
@@ -765,6 +833,13 @@ declare module '@tanstack/react-router' {
       path: '/grading-history'
       fullPath: '/grading-history'
       preLoaderRoute: typeof AppGradingHistoryRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/gradings': {
+      id: '/_app/gradings'
+      path: '/gradings'
+      fullPath: '/gradings'
+      preLoaderRoute: typeof AppGradingsRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/my-data': {
@@ -984,6 +1059,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAdminUsersRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/gradings/': {
+      id: '/_app/gradings/'
+      path: '/'
+      fullPath: '/gradings/'
+      preLoaderRoute: typeof AppGradingsIndexRouteImport
+      parentRoute: typeof AppGradingsRoute
+    }
+    '/_app/gradings/$eventId': {
+      id: '/_app/gradings/$eventId'
+      path: '/$eventId'
+      fullPath: '/gradings/$eventId'
+      preLoaderRoute: typeof AppGradingsEventIdRouteImport
+      parentRoute: typeof AppGradingsRoute
+    }
+    '/_app/gradings/new': {
+      id: '/_app/gradings/new'
+      path: '/new'
+      fullPath: '/gradings/new'
+      preLoaderRoute: typeof AppGradingsNewRouteImport
+      parentRoute: typeof AppGradingsRoute
+    }
     '/_app/settings/': {
       id: '/_app/settings/'
       path: '/'
@@ -1103,6 +1199,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAdminTechniquesNewRouteImport
       parentRoute: typeof AppAdminTechniquesRoute
     }
+    '/_app/gradings/$eventId/': {
+      id: '/_app/gradings/$eventId/'
+      path: '/'
+      fullPath: '/gradings/$eventId/'
+      preLoaderRoute: typeof AppGradingsEventIdIndexRouteImport
+      parentRoute: typeof AppGradingsEventIdRoute
+    }
+    '/_app/gradings/$eventId/edit': {
+      id: '/_app/gradings/$eventId/edit'
+      path: '/edit'
+      fullPath: '/gradings/$eventId/edit'
+      preLoaderRoute: typeof AppGradingsEventIdEditRouteImport
+      parentRoute: typeof AppGradingsEventIdRoute
+    }
     '/_app/organisation/$id/statistics': {
       id: '/_app/organisation/$id/statistics'
       path: '/organisation/$id/statistics'
@@ -1161,6 +1271,35 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface AppGradingsEventIdRouteChildren {
+  AppGradingsEventIdEditRoute: typeof AppGradingsEventIdEditRoute
+  AppGradingsEventIdIndexRoute: typeof AppGradingsEventIdIndexRoute
+}
+
+const AppGradingsEventIdRouteChildren: AppGradingsEventIdRouteChildren = {
+  AppGradingsEventIdEditRoute: AppGradingsEventIdEditRoute,
+  AppGradingsEventIdIndexRoute: AppGradingsEventIdIndexRoute,
+}
+
+const AppGradingsEventIdRouteWithChildren =
+  AppGradingsEventIdRoute._addFileChildren(AppGradingsEventIdRouteChildren)
+
+interface AppGradingsRouteChildren {
+  AppGradingsEventIdRoute: typeof AppGradingsEventIdRouteWithChildren
+  AppGradingsNewRoute: typeof AppGradingsNewRoute
+  AppGradingsIndexRoute: typeof AppGradingsIndexRoute
+}
+
+const AppGradingsRouteChildren: AppGradingsRouteChildren = {
+  AppGradingsEventIdRoute: AppGradingsEventIdRouteWithChildren,
+  AppGradingsNewRoute: AppGradingsNewRoute,
+  AppGradingsIndexRoute: AppGradingsIndexRoute,
+}
+
+const AppGradingsRouteWithChildren = AppGradingsRoute._addFileChildren(
+  AppGradingsRouteChildren,
+)
 
 interface AppSettingsRouteChildren {
   AppSettingsLabelsRoute: typeof AppSettingsLabelsRoute
@@ -1322,6 +1461,7 @@ const AppAdminTechniquesRouteWithChildren =
 interface AppRouteChildren {
   AppDashboardRoute: typeof AppDashboardRoute
   AppGradingHistoryRoute: typeof AppGradingHistoryRoute
+  AppGradingsRoute: typeof AppGradingsRouteWithChildren
   AppMyDataRoute: typeof AppMyDataRoute
   AppMyOrganisationRoute: typeof AppMyOrganisationRoute
   AppPatternsRoute: typeof AppPatternsRoute
@@ -1352,6 +1492,7 @@ interface AppRouteChildren {
 const AppRouteChildren: AppRouteChildren = {
   AppDashboardRoute: AppDashboardRoute,
   AppGradingHistoryRoute: AppGradingHistoryRoute,
+  AppGradingsRoute: AppGradingsRouteWithChildren,
   AppMyDataRoute: AppMyDataRoute,
   AppMyOrganisationRoute: AppMyOrganisationRoute,
   AppPatternsRoute: AppPatternsRoute,

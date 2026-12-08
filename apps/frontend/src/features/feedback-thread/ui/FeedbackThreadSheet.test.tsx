@@ -68,6 +68,7 @@ function renderSheet({
           'training-log': false,
           'club-join-requests': false,
           'self-test': false,
+          'grading-events': false,
         }}
       >
         <FeedbackThreadSheet

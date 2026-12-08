@@ -81,6 +81,12 @@ package "Progress and training" {
   entity "user_content_progress" as t_user_content_progress
 }
 
+package "Grading events" {
+  entity "grading_enrolment" as t_grading_enrolment
+  entity "grading_event" as t_grading_event
+  entity "grading_event_rank" as t_grading_event_rank
+}
+
 package "Legal documents" {
   entity "legal_document" as t_legal_document
   entity "legal_document_translation" as t_legal_document_translation
@@ -116,6 +122,13 @@ t_feedback_reaction }o--|| t_user
 t_feedback_read_status }o--|| t_feedback_thread
 t_feedback_read_status }o--|| t_user
 t_feedback_thread }o--|| t_user
+t_grading_enrolment }o--|| t_belt_ranks
+t_grading_enrolment }o--|| t_grading_event
+t_grading_enrolment }o--o| t_user
+t_grading_event }o--|| t_organisations
+t_grading_event }o--o| t_user
+t_grading_event_rank }o--|| t_belt_ranks
+t_grading_event_rank }o--|| t_grading_event
 t_legal_document }o--o| t_organisations
 t_legal_document }o--o| t_user
 t_legal_document_translation }o--|| t_legal_document_version

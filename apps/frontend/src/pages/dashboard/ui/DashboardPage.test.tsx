@@ -10,6 +10,7 @@ vi.mock('@/features/next-rank-card', () => ({
 }));
 vi.mock('@/features/join-club', () => ({ JoinClubCard: () => null }));
 vi.mock('@/features/review-join-requests', () => ({ JoinRequestsReview: () => null }));
+vi.mock('@/widgets/next-grading-card', () => ({ NextGradingCard: () => null }));
 vi.mock('@/features/training-goal', () => ({
   TrainingGoalCard: () => <div data-testid="training-goal-card" />,
 }));

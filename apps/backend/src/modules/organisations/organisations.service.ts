@@ -53,6 +53,12 @@ export class OrganisationsService {
     return data;
   }
 
+  /** Every organisation, for another module's choosers (grading organisers); callers authorize. */
+  async listAll(): Promise<DbOrganisation[]> {
+    const { data } = await this.repo.list({});
+    return data;
+  }
+
   /** Every club, for choosing one to ask to join. Public-to-authenticated data. */
   async listClubs(): Promise<DbOrganisation[]> {
     const { data } = await this.repo.list({ type: 'club' });
@@ -70,7 +76,10 @@ export class OrganisationsService {
     return row?.type === 'national_federation';
   }
 
-  async list(query: ListOrganisationsQuery, user: AuthenticatedUser | null): Promise<ListOrganisationsResponse> {
+  async list(
+    query: ListOrganisationsQuery,
+    user: AuthenticatedUser | null,
+  ): Promise<ListOrganisationsResponse> {
     const { tag, category, ...rest } = query;
     const labelFilter: { tagIds?: string[]; categoryIds?: string[] } = {};
     if (tag) labelFilter.tagIds = tag;
@@ -115,7 +124,11 @@ export class OrganisationsService {
     });
   }
 
-  async update(id: string, input: UpdateOrganisationInput, user: AuthenticatedUser): Promise<Organisation> {
+  async update(
+    id: string,
+    input: UpdateOrganisationInput,
+    user: AuthenticatedUser,
+  ): Promise<Organisation> {
     const existing = await this.requireById(id);
     this.assertCan(user, 'update', existing.id);
 
@@ -179,6 +192,27 @@ export class OrganisationsService {
     // is orphaned attachment rows pointing at a still-extant org, which
     // resolves on the next delete attempt.
     await this.labels.detachAllForTarget('organisation', id);
+    try {
+      await this.deleteRow(id, existing, user);
+    } catch (err) {
+      // Gradings it organised are kept for the federation reports.
+      if ((err as { cause?: { code?: string } }).cause?.code === '23503') {
+        throw new ConflictException({
+          error: {
+            code: 'ORGANISATION_IN_USE',
+            message: `Organisation ${id} is referenced by records that are kept, such as gradings.`,
+          },
+        });
+      }
+      throw err;
+    }
+  }
+
+  private async deleteRow(
+    id: string,
+    existing: DbOrganisation,
+    user: AuthenticatedUser,
+  ): Promise<void> {
     await this.db.transaction(async (tx) => {
       await this.repo.delete(id, tx);
       await this.audit.record({
@@ -199,7 +233,10 @@ export class OrganisationsService {
     if (type === 'international_federation') {
       if (parentId !== null) {
         throw new BadRequestException({
-          error: { code: 'INVALID_PARENT', message: 'International federations cannot have a parent.' },
+          error: {
+            code: 'INVALID_PARENT',
+            message: 'International federations cannot have a parent.',
+          },
         });
       }
       return;
@@ -217,12 +254,18 @@ export class OrganisationsService {
     }
     if (type === 'national_federation' && parent.type !== 'international_federation') {
       throw new BadRequestException({
-        error: { code: 'INVALID_PARENT', message: 'National federations must be parented by an international federation.' },
+        error: {
+          code: 'INVALID_PARENT',
+          message: 'National federations must be parented by an international federation.',
+        },
       });
     }
     if (type === 'club' && parent.type !== 'national_federation' && parent.type !== 'club') {
       throw new BadRequestException({
-        error: { code: 'INVALID_PARENT', message: 'A club must be parented by a national federation or another club.' },
+        error: {
+          code: 'INVALID_PARENT',
+          message: 'A club must be parented by a national federation or another club.',
+        },
       });
     }
   }
@@ -286,9 +329,7 @@ export class OrganisationsService {
     // back to the uncached factory call so the ability reflects the
     // anonymous rule set (which the cache wouldn't hold).
     const ability =
-      user === null
-        ? this.abilities.createForUser(null)
-        : this.abilities.forCurrentRequest();
+      user === null ? this.abilities.createForUser(null) : this.abilities.forCurrentRequest();
     const subject = organisationId
       ? ({ __caslSubjectType__: 'Organisation', id: organisationId } as const)
       : ({ __caslSubjectType__: 'Organisation' } as const);

@@ -9,6 +9,7 @@ export const FEATURE_FLAG_CODES = [
   'training-log',
   'club-join-requests',
   'self-test',
+  'grading-events',
 ] as const;
 
 export const FeatureFlagCodeSchema = z.enum(FEATURE_FLAG_CODES);

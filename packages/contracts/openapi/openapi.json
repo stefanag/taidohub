@@ -6511,6 +6511,252 @@
         ]
       }
     },
+    "/api/grading-events": {
+      "get": {
+        "operationId": "GradingEventsController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "tags": [
+          "grading-events"
+        ]
+      },
+      "post": {
+        "operationId": "GradingEventsController_create",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "tags": [
+          "grading-events"
+        ]
+      }
+    },
+    "/api/grading-events/next": {
+      "get": {
+        "operationId": "GradingEventsController_next",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "tags": [
+          "grading-events"
+        ]
+      }
+    },
+    "/api/grading-events/organisers": {
+      "get": {
+        "operationId": "GradingEventsController_organisers",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "tags": [
+          "grading-events"
+        ]
+      }
+    },
+    "/api/grading-events/{id}": {
+      "get": {
+        "operationId": "GradingEventsController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "tags": [
+          "grading-events"
+        ]
+      },
+      "put": {
+        "operationId": "GradingEventsController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "tags": [
+          "grading-events"
+        ]
+      },
+      "delete": {
+        "operationId": "GradingEventsController_delete",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "tags": [
+          "grading-events"
+        ]
+      }
+    },
+    "/api/grading-events/{id}/candidates": {
+      "get": {
+        "operationId": "GradingEventsController_candidates",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "tags": [
+          "grading-events"
+        ]
+      }
+    },
+    "/api/grading-events/{id}/enrolments": {
+      "post": {
+        "operationId": "GradingEventsController_enrol",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "tags": [
+          "grading-events"
+        ]
+      }
+    },
+    "/api/grading-events/{id}/enrolments/{enrolmentId}": {
+      "delete": {
+        "operationId": "GradingEventsController_withdraw",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "enrolmentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "tags": [
+          "grading-events"
+        ]
+      }
+    },
     "/api/club-join-requests/clubs": {
       "get": {
         "operationId": "ClubJoinRequestsController_clubs",
@@ -32884,6 +33130,45 @@
       },
       "TrainingGoal": {
         "$ref": "#/components/schemas/TrainingGoal"
+      },
+      "LocalisedNames": {
+        "$ref": "#/components/schemas/LocalisedNames"
+      },
+      "GradingOrganisation": {
+        "$ref": "#/components/schemas/GradingOrganisation"
+      },
+      "GradingEventStatus": {
+        "$ref": "#/components/schemas/GradingEventStatus"
+      },
+      "GradingEventRank": {
+        "$ref": "#/components/schemas/GradingEventRank"
+      },
+      "GradingEnrolment": {
+        "$ref": "#/components/schemas/GradingEnrolment"
+      },
+      "GradingEvent": {
+        "$ref": "#/components/schemas/GradingEvent"
+      },
+      "GradingEventDetail": {
+        "$ref": "#/components/schemas/GradingEventDetail"
+      },
+      "ListGradingEventsQuery": {
+        "$ref": "#/components/schemas/ListGradingEventsQuery"
+      },
+      "NextGradingEventResponse": {
+        "$ref": "#/components/schemas/NextGradingEventResponse"
+      },
+      "SaveGradingEventInput": {
+        "$ref": "#/components/schemas/SaveGradingEventInput"
+      },
+      "CreateGradingEnrolmentInput": {
+        "$ref": "#/components/schemas/CreateGradingEnrolmentInput"
+      },
+      "GradingEnrolmentCandidate": {
+        "$ref": "#/components/schemas/GradingEnrolmentCandidate"
+      },
+      "GradingEventOrganiserOption": {
+        "$ref": "#/components/schemas/GradingEventOrganiserOption"
       },
       "ClubJoinRequestStatus": {
         "$ref": "#/components/schemas/ClubJoinRequestStatus"

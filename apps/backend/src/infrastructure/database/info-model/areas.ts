@@ -54,6 +54,13 @@ export const INFO_MODEL_AREAS: readonly InfoModelArea[] = [
     files: ['user-content-progress.ts', 'feedback.ts', 'training-log.ts', 'pending-operations.ts'],
   },
   {
+    id: 'gradings',
+    title: 'Grading events',
+    description:
+      'Gradings set by a club or federation, the ranks that can be graded to there, and who is enrolled.',
+    files: ['grading-events.ts'],
+  },
+  {
     id: 'legal',
     title: 'Legal documents',
     description:
