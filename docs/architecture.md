@@ -62,7 +62,7 @@ module (README §8). REST paths are under `/api`.
 | Identity              | `auth`, `registration`, `profile`, `users`, `user-impersonation`, `account-export` | `/auth`, `/registration`, `/account`, `/users`, `/admin/impersonate-user`                             |
 | Organisations         | `organisations`, `memberships`, `club-join-requests`                               | `/admin/organisations`, `/memberships`, `/club-join-requests`                                         |
 | Ranks                 | `belt-catalog`, `rank-history`, `grading-history-projection`                       | `/belt-systems`, `/ranks`, `/shogo-titles`, `/public/ranks`, `/rank-history`, `/grading-events`       |
-| Gradings              | `grading-events`                                                                   | `/grading-events` (events, ranks offered, enrolments; flag `grading-events`)                          |
+| Gradings              | `grading-events`                                                                   | `/grading-events`, `/grading-enrolments`, `/grading-examiners` (flag `grading-events`)                |
 | Curriculum            | `technique`, `pattern`, `classification-category`, `labels`                        | `/techniques`, `/patterns`, `/classification-categories`, `/labels`                                   |
 | Requirements          | `grading-requirements`                                                             | `/requirement-sets`, `/requirements`                                                                  |
 | Students and training | `progress`, `students`, `feedback`, `training-log`, `pending-operations`           | `/progress`, `/students`, `/feedback`, `/training-sessions`, `/training-goals`, `/pending-operations` |
@@ -125,7 +125,7 @@ not add to them:
 
 ## 3. Data
 
-PostgreSQL 18, 57 tables. The [information model](information-model/README.md) is generated from
+PostgreSQL 18, 59 tables. The [information model](information-model/README.md) is generated from
 the Drizzle schema and drawn per area; CI fails if it drifts. Migrations come from `drizzle-kit
 generate` and run through `db:migrate` (`DIRECT_URL`); on the servers only from `deploy.sh`.
 Statistics triggers are SQL in the migrations. The better-auth tables (`user`, `session`, `account`,

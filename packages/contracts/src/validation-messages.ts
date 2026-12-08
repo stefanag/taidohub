@@ -19,6 +19,8 @@ export const VALIDATION_MESSAGES = {
   slugFormat: 'Slug must be lowercase letters, digits, and hyphens only.',
   timeFormat: 'Time must be in HH:MM form.',
   enrolmentClosesAfterGrading: 'Enrolment must close on or before the grading date.',
+  duplicateExaminer: 'An examiner can only be listed once.',
+  oneHeadExaminer: 'There can be only one head examiner.',
 } as const;
 
 export type ValidationMessageKey = keyof typeof VALIDATION_MESSAGES;

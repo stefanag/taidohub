@@ -1,10 +1,19 @@
 import {
   GradingEnrolmentCandidateSchema,
   GradingEventDetailSchema,
+  GradingEventExaminerCandidateSchema,
   GradingEventOrganiserOptionSchema,
   GradingEventSchema,
+  GradingExaminerAppointmentSchema,
+  GradingExaminerCandidateSchema,
   NextGradingEventResponseSchema,
+  type AppointGradingExaminerInput,
   type CreateGradingEnrolmentInput,
+  type GradingEventExaminerCandidate,
+  type GradingExaminerAppointment,
+  type GradingExaminerCandidate,
+  type ReportGradingResultInput,
+  type SetGradingEventExaminersInput,
   type GradingEnrolmentCandidate,
   type GradingEvent,
   type GradingEventDetail,
@@ -12,7 +21,7 @@ import {
   type NextGradingEventResponse,
   type SaveGradingEventInput,
 } from '@repo/contracts/grading-events';
-import { GradingEventRoutes } from '@repo/contracts/routes';
+import { GradingEventRoutes, GradingExaminerRoutes } from '@repo/contracts/routes';
 import { z } from 'zod';
 
 import { httpClient } from '@/shared/api';
@@ -85,4 +94,80 @@ export async function withdrawGradingEnrolment(args: {
   await httpClient(GradingEventRoutes.enrolment(args.eventId, args.enrolmentId), {
     method: 'DELETE',
   });
+}
+
+// ---------- examiners and results (phase 2) ----------
+
+export async function listEventExaminerCandidates(
+  eventId: string,
+): Promise<GradingEventExaminerCandidate[]> {
+  return z
+    .array(GradingEventExaminerCandidateSchema)
+    .parse(await httpClient(GradingEventRoutes.examinerCandidates(eventId)));
+}
+
+export async function setGradingEventExaminers(args: {
+  eventId: string;
+  input: SetGradingEventExaminersInput;
+}): Promise<GradingEventDetail> {
+  return GradingEventDetailSchema.parse(
+    await httpClient(GradingEventRoutes.examiners(args.eventId), {
+      method: 'PUT',
+      body: args.input,
+    }),
+  );
+}
+
+export async function reportGradingResult(args: {
+  enrolmentId: string;
+  input: ReportGradingResultInput;
+}): Promise<GradingEventDetail> {
+  return GradingEventDetailSchema.parse(
+    await httpClient(GradingEventRoutes.result(args.enrolmentId), {
+      method: 'PUT',
+      body: args.input,
+    }),
+  );
+}
+
+export async function listExaminerFederations(): Promise<GradingEventOrganiserOption[]> {
+  return z
+    .array(GradingEventOrganiserOptionSchema)
+    .parse(await httpClient(GradingExaminerRoutes.federations));
+}
+
+export async function listGradingExaminers(
+  organisationId: string,
+): Promise<GradingExaminerAppointment[]> {
+  return z
+    .array(GradingExaminerAppointmentSchema)
+    .parse(await httpClient(`${GradingExaminerRoutes.list}?organisationId=${organisationId}`));
+}
+
+export async function listExaminerCandidates(
+  organisationId: string,
+): Promise<GradingExaminerCandidate[]> {
+  return z
+    .array(GradingExaminerCandidateSchema)
+    .parse(
+      await httpClient(`${GradingExaminerRoutes.candidates}?organisationId=${organisationId}`),
+    );
+}
+
+export async function listMyExaminerAppointments(): Promise<GradingExaminerAppointment[]> {
+  return z
+    .array(GradingExaminerAppointmentSchema)
+    .parse(await httpClient(GradingExaminerRoutes.mine));
+}
+
+export async function appointGradingExaminer(
+  input: AppointGradingExaminerInput,
+): Promise<GradingExaminerAppointment> {
+  return GradingExaminerAppointmentSchema.parse(
+    await httpClient(GradingExaminerRoutes.list, { method: 'POST', body: input }),
+  );
+}
+
+export async function revokeGradingExaminer(id: string): Promise<void> {
+  await httpClient(GradingExaminerRoutes.one(id), { method: 'DELETE' });
 }

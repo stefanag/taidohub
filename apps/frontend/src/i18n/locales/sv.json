@@ -74,6 +74,7 @@
     "signOut": "Logga ut"
   },
   "nav": {
+    "adminGradingExaminers": "Graderingsförrättare",
     "gradings": "Graderingar",
     "adminSystemDocs": "Systemdokumentation",
     "selfTest": "Självtest",
@@ -1258,6 +1259,16 @@
     "network": "Det gick inte att nå servern. Kontrollera anslutningen och försök igen.",
     "generic": "Något gick fel. Försök igen.",
     "api": {
+      "GRADING_EVENT_HAS_RESULTS": "Graderingen har rapporterade resultat och kan varken ställas in eller flyttas.",
+      "GRADING_EVENT_CANCELLED": "Graderingen är inställd.",
+      "ENROLMENT_HAS_RESULT": "Anmälan har ett rapporterat resultat och sparas.",
+      "NOT_EVENT_EXAMINER": "Bara graderingens förrättare rapporterar dess resultat.",
+      "EXAMINER_NOT_APPOINTED": "Varje förrättare måste vara utsedd av arrangören, ett förbund ovanför den eller internationellt.",
+      "EXAMINER_CAP_TOO_LOW": "Ditt förordnande som förrättare räcker inte till den här graden.",
+      "CANNOT_GRADE_SELF": "En förrättare rapporterar aldrig sitt eget resultat.",
+      "RESULT_BEFORE_GRADING_DATE": "Resultat rapporteras från och med graderingsdagen.",
+      "RESULT_ALREADY_REPORTED": "En annan förrättare har rapporterat resultatet; bara den personen eller en systemadministratör kan ändra det.",
+      "NOT_A_FEDERATION": "Bara nationella och internationella förbund utser förrättare.",
       "ENROLMENT_CLOSED": "Anmälan till graderingen är stängd.",
       "ALREADY_ENROLLED": "Redan anmäld till graderingen.",
       "NOT_IN_GRADING_SCOPE": "Taidokan är inte medlem i en klubb som graderingen gäller.",
@@ -1364,6 +1375,8 @@
     }
   },
   "validation": {
+    "duplicateExaminer": "En förrättare kan bara anges en gång.",
+    "oneHeadExaminer": "Det kan bara finnas en huvudförrättare.",
     "timeFormat": "Ange tid som TT:MM.",
     "enrolmentClosesAfterGrading": "Sista anmälningsdag måste vara senast graderingsdagen.",
     "dateFormat": "Ange datumet som ÅÅÅÅ-MM-DD.",
@@ -1380,6 +1393,43 @@
     "slugFormat": "Använd bara små bokstäver, siffror och bindestreck."
   },
   "gradings": {
+    "examiners": {
+      "title": "Graderingsförrättare",
+      "set": "Välj förrättare",
+      "setTitle": "Förrättare vid graderingen",
+      "setDescription": "Utsedda förrättare vars förordnande gäller den här graderingen. Var och en kan rapportera resultat upp till sin högsta grad.",
+      "noCandidates": "Ingen utsedd förrättare gäller den här graderingen än.",
+      "noneAtEvent": "Inga förrättare valda än.",
+      "head": "Huvudförrättare",
+      "capFrom": "Upp till {{rank}} · {{federation}}",
+      "registerTitle": "Förrättarregister",
+      "registerDescription": "Förbundets officiella graderingsförrättare och den högsta grad var och en får gradera till.",
+      "noFederation": "Du administrerar inget förbunds förrättarregister.",
+      "federation": "Förbund",
+      "appointTitle": "Utse en förrättare",
+      "appointDescription": "En medlem i förbundet eller någon av dess klubbar. Att utse någon igen ändrar dennes högsta grad. Den förifylls med graden från personens senaste gradering.",
+      "member": "Medlem",
+      "chooseMember": "Välj en medlem",
+      "cap": "Får gradera upp till",
+      "appoint": "Utse",
+      "listTitle": "Förrättare i {{federation}}",
+      "none": "Inga förrättare utsedda.",
+      "appointedOn": "Utsedd",
+      "revoke": "Återkalla",
+      "confirmRevoke": "Återkalla förordnandet",
+      "mineTitle": "Förordnanden som förrättare",
+      "appointment": "{{federation}}: får gradera upp till {{rank}}"
+    },
+    "results": {
+      "title": "Resultat",
+      "report": "Rapportera resultat",
+      "correct": "Ändra resultat",
+      "dialogTitle": "Resultat för {{name}}",
+      "dialogDescription": "Godkänt registrerar {{rank}} på {{name}} direkt, verifierat av dig. Underkänt sparas bara i graderingen.",
+      "pass": "Godkänd",
+      "fail": "Underkänd",
+      "conditional_pass": "Godkänd med förbehåll"
+    },
     "title": "Graderingar",
     "unavailable": "Graderingar är inte tillgängliga än.",
     "new": "Ny gradering",

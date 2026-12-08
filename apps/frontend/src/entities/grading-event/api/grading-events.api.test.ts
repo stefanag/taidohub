@@ -7,9 +7,13 @@ vi.mock('@/shared/api', async (orig) => {
 });
 
 import {
+  appointGradingExaminer,
   enrolInGradingEvent,
   getNextGradingEvent,
   listGradingEvents,
+  listGradingExaminers,
+  reportGradingResult,
+  setGradingEventExaminers,
   withdrawGradingEnrolment,
 } from './grading-events.api.js';
 
@@ -19,6 +23,17 @@ const mockedHttp = vi.mocked(httpClient);
 const EVENT = GradingEventSchema.meta()!.example as Record<string, unknown>;
 const ID = EVENT.id as string;
 const RANK = (EVENT.ranks as { id: string }[])[0]!.id;
+const DETAIL = { ...EVENT, enrolments: [], examiners: [], isExaminer: false };
+const APPOINTMENT = {
+  id: '9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d',
+  organisation: EVENT.organisation,
+  userId: 'u-2',
+  name: 'Kenji Sato',
+  email: 'kenji@example.com',
+  maxRank: (EVENT.ranks as unknown[])[0],
+  appointedAt: '2026-12-08T10:00:00.000Z',
+  appointedByName: null,
+};
 
 describe('grading events api', () => {
   it('lists upcoming or past events', async () => {
@@ -33,7 +48,7 @@ describe('grading events api', () => {
   });
 
   it('enrols yourself and parses the updated event', async () => {
-    mockedHttp.mockResolvedValueOnce({ ...EVENT, enrolments: [] });
+    mockedHttp.mockResolvedValueOnce(DETAIL);
     const out = await enrolInGradingEvent({ eventId: ID, input: { rankId: RANK } });
     expect(out.id).toBe(ID);
     expect(mockedHttp).toHaveBeenCalledWith(`/api/grading-events/${ID}/enrolments`, {
@@ -53,5 +68,38 @@ describe('grading events api', () => {
   it('rejects a response that does not match the contract', async () => {
     mockedHttp.mockResolvedValueOnce([{ id: 'nope' }]);
     await expect(listGradingEvents('upcoming')).rejects.toThrow();
+  });
+
+  it('sets the examiners and reports a result, parsing the updated event', async () => {
+    mockedHttp.mockResolvedValueOnce(DETAIL);
+    await setGradingEventExaminers({
+      eventId: ID,
+      input: { examiners: [{ userId: 'u-2', isHead: true }] },
+    });
+    expect(mockedHttp).toHaveBeenCalledWith(`/api/grading-events/${ID}/examiners`, {
+      method: 'PUT',
+      body: { examiners: [{ userId: 'u-2', isHead: true }] },
+    });
+    mockedHttp.mockResolvedValueOnce(DETAIL);
+    expect((await reportGradingResult({ enrolmentId: 'e1', input: { result: 'pass' } })).id).toBe(
+      ID,
+    );
+    expect(mockedHttp).toHaveBeenCalledWith('/api/grading-enrolments/e1/result', {
+      method: 'PUT',
+      body: { result: 'pass' },
+    });
+  });
+
+  it('reads and extends a federation’s examiner register', async () => {
+    mockedHttp.mockResolvedValueOnce([APPOINTMENT]);
+    expect(await listGradingExaminers('org-1')).toEqual([APPOINTMENT]);
+    expect(mockedHttp).toHaveBeenCalledWith('/api/grading-examiners?organisationId=org-1');
+    mockedHttp.mockResolvedValueOnce(APPOINTMENT);
+    const input = { organisationId: ID, userId: 'u-2', maxRankId: RANK };
+    expect(await appointGradingExaminer(input)).toEqual(APPOINTMENT);
+    expect(mockedHttp).toHaveBeenCalledWith('/api/grading-examiners', {
+      method: 'POST',
+      body: input,
+    });
   });
 });

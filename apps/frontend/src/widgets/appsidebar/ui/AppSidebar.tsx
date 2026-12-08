@@ -1,5 +1,5 @@
 import { Link, useRouterState } from '@tanstack/react-router';
-import { Award, BarChart3, BookOpen, Bot, BrainCircuit, CalendarDays, Dumbbell, Building2, ClipboardCheck, ClipboardList, FileText, Flag, GraduationCap, History, LayoutDashboard, LibraryBig, Scale, ScrollText, Swords, Tag, TrendingUp, UserRound, Users, Wrench } from 'lucide-react';
+import { Award, BarChart3, BookOpen, Bot, BrainCircuit, CalendarDays, Dumbbell, Building2, ClipboardCheck, ClipboardList, FileText, Flag, GraduationCap, History, LayoutDashboard, LibraryBig, Scale, ScrollText, Swords, Tag, TrendingUp, UserCheck, UserRound, Users, Wrench } from 'lucide-react';
 import * as React from 'react';
 import { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -188,6 +188,19 @@ export function AppSidebar(): React.ReactElement {
                       <Link to="/admin/organisations">
                         <Building2 />
                         <span>{t('nav.adminOrganisations')}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ) : null}
+                {showGradings && (ability?.can('manage', 'all') || isOrgAdmin) ? (
+                  <SidebarMenuItem>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={pathname.startsWith('/admin/grading-examiners')}
+                    >
+                      <Link to="/admin/grading-examiners">
+                        <UserCheck />
+                        <span>{t('nav.adminGradingExaminers')}</span>
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>

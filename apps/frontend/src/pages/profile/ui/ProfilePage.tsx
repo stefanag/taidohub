@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { ExaminerAppointmentsCard } from '@/entities/grading-event';
 import { useSession } from '@/entities/me';
 import { myProfileQueryOptions } from '@/entities/profile';
 import { currentRank, useUserStatsQuery, useUserTrendsQuery } from '@/entities/statistic';
@@ -102,6 +103,7 @@ export function ProfilePage(): React.ReactElement {
         </CardContent>
       </Card>
       {currentUserId ? <ProgressionSection userId={currentUserId} /> : null}
+      <ExaminerAppointmentsCard />
       {session.data?.user.email ? (
         <Card className="max-w-2xl">
           <CardContent className="pt-6">

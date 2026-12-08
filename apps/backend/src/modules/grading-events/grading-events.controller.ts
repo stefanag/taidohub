@@ -18,12 +18,15 @@ import {
   type GradingEnrolmentCandidate,
   type GradingEvent,
   type GradingEventDetail,
+  type GradingEventExaminerCandidate,
   type GradingEventOrganiserOption,
   ListGradingEventsQuerySchema,
   type ListGradingEventsQuery,
   type NextGradingEventResponse,
   SaveGradingEventSchema,
   type SaveGradingEventInput,
+  SetGradingEventExaminersSchema,
+  type SetGradingEventExaminersInput,
 } from '@repo/contracts/grading-events';
 import { ZodValidationPipe } from 'nestjs-zod';
 
@@ -35,9 +38,10 @@ import { RequireFeatureFlag } from '../feature-flags/require-feature-flag.decora
 import { GradingEventsService } from './grading-events.service.js';
 
 /**
- * Grading events and enrolment, behind the `grading-events` flag (404 when
- * off). The CASL gate checks the action; visibility, scope and who may enrol
- * whom are checked by the service on the concrete event.
+ * Grading events, enrolment and the event's examiners, behind the
+ * `grading-events` flag (404 when off). The CASL gate checks the action;
+ * visibility, scope, who may enrol whom and whose appointment covers the
+ * event are checked by the service on the concrete event.
  */
 @ApiTags('grading-events')
 @ApiCookieAuth('session')
@@ -142,5 +146,27 @@ export class GradingEventsController {
     @Param('enrolmentId', ParseUUIDPipe) enrolmentId: string,
   ): Promise<void> {
     await this.service.withdraw(user, id, enrolmentId);
+  }
+
+  @Get(':id/examiner-candidates')
+  @RequireFeatureFlag('grading-events')
+  @CheckAbility('update', 'GradingEvent')
+  examinerCandidates(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id', ParseUUIDPipe) id: string,
+  ): Promise<GradingEventExaminerCandidate[]> {
+    return this.service.examinerCandidates(user, id);
+  }
+
+  @Put(':id/examiners')
+  @RequireFeatureFlag('grading-events')
+  @CheckAbility('update', 'GradingEvent')
+  setExaminers(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body(new ZodValidationPipe(SetGradingEventExaminersSchema))
+    input: SetGradingEventExaminersInput,
+  ): Promise<GradingEventDetail> {
+    return this.service.setExaminers(user, id, input);
   }
 }

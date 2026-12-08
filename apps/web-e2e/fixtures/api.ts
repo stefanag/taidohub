@@ -2,6 +2,15 @@ import { request, type APIRequestContext, type APIResponse } from '@playwright/t
 import { ClubJoinRequestSchema, type ClubJoinRequest } from '@repo/contracts/club-join-requests';
 import { FeatureFlagSchema, type FeatureFlagCode } from '@repo/contracts/feature-flags';
 import {
+  GradingEventDetailSchema,
+  GradingEventOrganiserOptionSchema,
+  GradingExaminerAppointmentSchema,
+  type GradingEventDetail,
+  type GradingEventOrganiserOption,
+  type GradingExaminerAppointment,
+  type SaveGradingEventInput,
+} from '@repo/contracts/grading-events';
+import {
   GradingRequirementsSchema,
   RequirementSetSchema,
   type GradingRequirements,
@@ -19,6 +28,8 @@ import {
   AccountRoutes,
   BeltRanksRoutes,
   ClubJoinRequestRoutes,
+  GradingEventRoutes,
+  GradingExaminerRoutes,
   LegalRoutes,
   MembershipsRoutes,
   OrganisationsRoutes,
@@ -228,6 +239,45 @@ export class Api {
       await ok(this.ctx.put(LegalRoutes.translation(draft.id, locale), { data: { title, body } }));
     }
     await ok(this.ctx.post(LegalRoutes.publish(draft.id)));
+  }
+
+  // ── Grading events ────────────────────────────────────────────────────────
+
+  async gradingOrganisers(): Promise<GradingEventOrganiserOption[]> {
+    return z
+      .array(GradingEventOrganiserOptionSchema)
+      .parse(await ok(this.ctx.get(GradingEventRoutes.organisers)));
+  }
+
+  async appointExaminer(
+    organisationId: string,
+    userId: string,
+    maxRankId: string,
+  ): Promise<GradingExaminerAppointment> {
+    return GradingExaminerAppointmentSchema.parse(
+      await ok(
+        this.ctx.post(GradingExaminerRoutes.list, { data: { organisationId, userId, maxRankId } }),
+      ),
+    );
+  }
+
+  async createGradingEvent(input: SaveGradingEventInput): Promise<GradingEventDetail> {
+    return GradingEventDetailSchema.parse(
+      await ok(this.ctx.post(GradingEventRoutes.list, { data: input })),
+    );
+  }
+
+  async setGradingExaminers(
+    eventId: string,
+    examiners: { userId: string; isHead: boolean }[],
+  ): Promise<GradingEventDetail> {
+    return GradingEventDetailSchema.parse(
+      await ok(this.ctx.put(GradingEventRoutes.examiners(eventId), { data: { examiners } })),
+    );
+  }
+
+  async enrolInGrading(eventId: string, userId: string, rankId: string): Promise<void> {
+    await ok(this.ctx.post(GradingEventRoutes.enrolments(eventId), { data: { userId, rankId } }));
   }
 
   // ── Club join requests ────────────────────────────────────────────────────

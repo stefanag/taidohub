@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  AppointGradingExaminerSchema,
   CreateGradingEnrolmentSchema,
   GradingEnrolmentSchema,
   GradingEventSchema,
+  ReportGradingResultSchema,
   SaveGradingEventSchema,
+  SetGradingEventExaminersSchema,
 } from '../grading-events.js';
 
 describe('grading-events contracts', () => {
@@ -42,5 +45,31 @@ describe('grading-events contracts', () => {
     expect(CreateGradingEnrolmentSchema.parse({ rankId: base.rankIds[0] })).toEqual({
       rankId: base.rankIds[0],
     });
+  });
+
+  it('accepts at most one head examiner and no duplicates', () => {
+    const one = { userId: 'u-1', isHead: true };
+    expect(SetGradingEventExaminersSchema.parse({ examiners: [{ userId: 'u-2' }, one] })).toEqual({
+      examiners: [{ userId: 'u-2', isHead: false }, one],
+    });
+    expect(
+      SetGradingEventExaminersSchema.safeParse({
+        examiners: [one, { userId: 'u-2', isHead: true }],
+      }).success,
+    ).toBe(false);
+    expect(SetGradingEventExaminersSchema.safeParse({ examiners: [one, one] }).success).toBe(false);
+  });
+
+  it('reports pass or fail, and appoints with a rank cap', () => {
+    expect(ReportGradingResultSchema.safeParse({ result: 'pass' }).success).toBe(true);
+    // Conditional passes come in phase 3.
+    expect(ReportGradingResultSchema.safeParse({ result: 'conditional_pass' }).success).toBe(false);
+    expect(
+      AppointGradingExaminerSchema.safeParse({
+        organisationId: base.organisationId,
+        userId: 'u-1',
+        maxRankId: base.rankIds[0],
+      }).success,
+    ).toBe(true);
   });
 });

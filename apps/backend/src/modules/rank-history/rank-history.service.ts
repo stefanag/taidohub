@@ -89,6 +89,56 @@ export class RankHistoryService {
     return passed[0]?.rankId ?? null;
   }
 
+  /**
+   * Registers a pass reported by a grading event's examiner (plan
+   * 2026-12-08-grading-events §4 "Results"): a verified `source = 'event'`
+   * row on the grading date, recorded and verified by the examiner, with the
+   * same requirement snapshot as a hand verification. The grading-events
+   * module has already checked who may report; event rows stay immutable
+   * through this module's own API. Runs inside the caller's transaction.
+   */
+  async recordEventPass(
+    input: {
+      userId: string;
+      rankId: string;
+      date: string;
+      eventId: string;
+      examinerUserId: string;
+      examinerName: string | null;
+      organisationName: string | null;
+    },
+    tx: DrizzleExecutor,
+  ): Promise<string> {
+    const now = new Date();
+    const row = await this.repo.insert(
+      {
+        userId: input.userId,
+        rankId: input.rankId,
+        shogoTitle: null,
+        date: input.date,
+        result: 'pass',
+        source: 'event',
+        eventId: input.eventId,
+        recordedByUserId: input.examinerUserId,
+        examinerName: input.examinerName,
+        organisationName: input.organisationName,
+        notes: null,
+        verified: true,
+        verifiedByUserId: input.examinerUserId,
+        verifiedAt: now,
+      },
+      tx,
+    );
+    await this.repo.update(row.id, await this.judgedSnapshot(row), tx);
+    return row.id;
+  }
+
+  /** Removes an event-registered grading when its result is corrected. Runs inside the caller's transaction. */
+  async removeEventGrading(id: string, tx: DrizzleExecutor): Promise<void> {
+    const row = await this.repo.findById(id, tx);
+    if (row?.source === 'event') await this.repo.delete(id, tx);
+  }
+
   async list(subjectUserId: string, actor: AuthenticatedUser): Promise<RankHistory[]> {
     const allowed = await this.auth.canRead(actor, subjectUserId);
     if (!allowed) {

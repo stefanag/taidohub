@@ -54,9 +54,32 @@ describe('GradingEventsAbilityRules', () => {
     }
   });
 
+  it('lets orgadmins, not instructors, keep their organisation’s examiner register', () => {
+    const examiner = (organisationId: string) => ({
+      __caslSubjectType__: 'GradingExaminer' as const,
+      organisationId,
+    });
+    const admin = abilityFor({
+      ...base,
+      memberships: [{ organisationId: 'se', role: 'orgadmin' }],
+    });
+    expect(admin.can('create', examiner('se'))).toBe(true);
+    expect(admin.can('delete', examiner('se'))).toBe(true);
+    expect(admin.can('create', examiner('fi'))).toBe(false);
+    const instructor = abilityFor({
+      ...base,
+      memberships: [{ organisationId: 'se', role: 'instructor' }],
+    });
+    expect(instructor.can('create', examiner('se'))).toBe(false);
+    // Everyone reads their own appointments and may try to report a result.
+    expect(instructor.can('read', 'GradingExaminer')).toBe(true);
+    expect(instructor.can('update', 'GradingEnrolment')).toBe(true);
+  });
+
   it('lets a sysadmin manage everything', () => {
     const a = abilityFor({ ...base, role: 'sysadmin' });
     expect(a.can('update', event('any'))).toBe(true);
     expect(a.can('manage', 'GradingEnrolment')).toBe(true);
+    expect(a.can('manage', 'GradingExaminer')).toBe(true);
   });
 });

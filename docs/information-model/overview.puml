@@ -84,7 +84,9 @@ package "Progress and training" {
 package "Grading events" {
   entity "grading_enrolment" as t_grading_enrolment
   entity "grading_event" as t_grading_event
+  entity "grading_event_examiner" as t_grading_event_examiner
   entity "grading_event_rank" as t_grading_event_rank
+  entity "grading_examiner" as t_grading_examiner
 }
 
 package "Legal documents" {
@@ -124,11 +126,18 @@ t_feedback_read_status }o--|| t_user
 t_feedback_thread }o--|| t_user
 t_grading_enrolment }o--|| t_belt_ranks
 t_grading_enrolment }o--|| t_grading_event
+t_grading_enrolment }o--o| t_organisations
+t_grading_enrolment }o--o| t_rank_history
 t_grading_enrolment }o--o| t_user
 t_grading_event }o--|| t_organisations
 t_grading_event }o--o| t_user
+t_grading_event_examiner }o--|| t_grading_event
+t_grading_event_examiner }o--|| t_user
 t_grading_event_rank }o--|| t_belt_ranks
 t_grading_event_rank }o--|| t_grading_event
+t_grading_examiner }o--|| t_belt_ranks
+t_grading_examiner }o--|| t_organisations
+t_grading_examiner }o--|| t_user
 t_legal_document }o--o| t_organisations
 t_legal_document }o--o| t_user
 t_legal_document_translation }o--|| t_legal_document_version
@@ -161,6 +170,7 @@ t_rank_grading_requirement }o--|| t_belt_ranks
 t_rank_grading_requirement }o--o| t_rank_requirement_age_group
 t_rank_grading_requirement }o--o| t_requirement_set
 t_rank_history }o--|| t_belt_ranks
+t_rank_history }o--o| t_grading_event
 t_rank_history }o--o| t_rank_requirement_age_group
 t_rank_history }o--o| t_requirement_set
 t_rank_history }o--o| t_shogo_titles

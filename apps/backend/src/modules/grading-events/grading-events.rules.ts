@@ -52,9 +52,11 @@ export function ladderFor<T extends LadderRank>(
 }
 
 /**
- * The rank after `latestRankId` when the event offers it: the rank's explicit
- * `nextRankId`, else the next level in the same system and ladder. Null when
- * there is no previous grading or the next rank isn't graded at the event.
+ * The rank after `latestRankId` when the event offers it: the rank's
+ * `nextRankId`, which the belt catalogue keeps (as the dashboard's next-rank
+ * card does). Null when there is no previous grading, no next rank, or the
+ * next rank isn't graded at the event. Levels are not compared: in the kyu
+ * system a lower level is the higher rank.
  */
 export function suggestNextRank(
   ranks: readonly LadderRank[],
@@ -62,19 +64,84 @@ export function suggestNextRank(
   offered: readonly { id: string }[],
 ): string | null {
   if (!latestRankId) return null;
-  const latest = ranks.find((r) => r.id === latestRankId);
-  if (!latest) return null;
-  let nextId = latest.nextRankId ?? null;
-  if (!nextId) {
-    const above = ranks
-      .filter(
-        (r) =>
-          r.systemId === latest.systemId &&
-          (r.organisationId ?? null) === (latest.organisationId ?? null) &&
-          r.level > latest.level,
-      )
-      .sort((a, b) => a.level - b.level);
-    nextId = above[0]?.id ?? null;
-  }
+  const nextId = ranks.find((r) => r.id === latestRankId)?.nextRankId ?? null;
   return nextId && offered.some((r) => r.id === nextId) ? nextId : null;
+}
+
+/**
+ * Whether an examiner whose cap is `capRankId` may grade to `rankId`: the cap
+ * itself, or any rank before it along the ladder's "next rank" chain (so a
+ * cap of 1st dan also covers every kyu rank that leads up to it).
+ */
+export function rankWithinCap(
+  ranks: readonly LadderRank[],
+  rankId: string,
+  capRankId: string,
+): boolean {
+  const byId = new Map(ranks.map((r) => [r.id, r]));
+  const seen = new Set<string>();
+  let current: string | null = rankId;
+  while (current && !seen.has(current)) {
+    if (current === capRankId) return true;
+    seen.add(current);
+    current = byId.get(current)?.nextRankId ?? null;
+  }
+  return false;
+}
+
+/**
+ * Whether an appointment by `federation` covers an event organised by the
+ * organisation whose ancestor chain is `eventAncestors` (`[self, …, root]`):
+ * the federation organises the event or is above it, and an international
+ * appointment covers every event (plan §9 D2).
+ */
+export function appointmentCovers(
+  federation: { id: string; type: string },
+  eventAncestors: readonly string[],
+): boolean {
+  return federation.type === 'international_federation' || eventAncestors.includes(federation.id);
+}
+
+export type ReportDenial =
+  | 'GRADING_EVENT_CANCELLED'
+  | 'RESULT_BEFORE_GRADING_DATE'
+  | 'RESULT_ALREADY_REPORTED'
+  | 'NOT_EVENT_EXAMINER'
+  | 'CANNOT_GRADE_SELF'
+  | 'EXAMINER_CAP_TOO_LOW';
+
+/**
+ * Why the actor may not report (or correct) an enrolment's result now, or
+ * null when they may (plan §4 "Results"): the event is not cancelled and has
+ * taken place; a reported result is corrected only by the examiner who
+ * reported it or a sysadmin; otherwise the actor examines at the event, is
+ * not the taidoka, and one of their appointments that cover the event has a
+ * cap reaching the rank.
+ */
+export function reportDenial(input: {
+  today: string;
+  event: { status: string; date: string };
+  enrolment: {
+    userId: string | null;
+    rankId: string;
+    result: string | null;
+    resultByUserId: string | null;
+  };
+  actor: { id: string; isSysadmin: boolean };
+  isEventExaminer: boolean;
+  /** The caps of the actor's active appointments that cover the event. */
+  capRankIds: readonly string[];
+  ranks: readonly LadderRank[];
+}): ReportDenial | null {
+  const { today, event, enrolment, actor } = input;
+  if (event.status === 'cancelled') return 'GRADING_EVENT_CANCELLED';
+  if (today < event.date) return 'RESULT_BEFORE_GRADING_DATE';
+  if (enrolment.result !== null) {
+    if (actor.isSysadmin) return null;
+    if (enrolment.resultByUserId !== actor.id) return 'RESULT_ALREADY_REPORTED';
+  }
+  if (!input.isEventExaminer) return 'NOT_EVENT_EXAMINER';
+  if (enrolment.userId === actor.id) return 'CANNOT_GRADE_SELF';
+  const covered = input.capRankIds.some((cap) => rankWithinCap(input.ranks, enrolment.rankId, cap));
+  return covered ? null : 'EXAMINER_CAP_TOO_LOW';
 }

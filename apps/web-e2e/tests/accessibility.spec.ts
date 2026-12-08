@@ -1,9 +1,10 @@
-import type { Page } from '@playwright/test';
 
 import { expectAccessible } from '../fixtures/a11y.js';
 import { storageState, type Role } from '../fixtures/env.js';
 import { expect, test } from '../fixtures/test.js';
 import { world } from '../fixtures/world.js';
+
+import type { Page } from '@playwright/test';
 
 /**
  * WCAG 2.1 A/AA checks with axe on the main page of each area, as each role
@@ -50,6 +51,7 @@ const PAGES: Partial<Record<Role | 'anonymous', Check[]>> = {
     { path: '/admin/rank-requirements', ready: heading('Rank requirements') },
     { path: '/admin/legal-documents', ready: heading('Terms and privacy') },
     { path: '/admin/feature-flags', ready: heading('Feature flags') },
+    { path: '/admin/grading-examiners', ready: heading('Examiner register') },
     {
       path: '/admin/system-docs?doc=docs/information-model/README.md',
       ready: heading('Information model'),

@@ -339,3 +339,56 @@ describe('RankHistoryService — unverify', () => {
     expect(repo.findHighestVerifiedShogo).toHaveBeenCalledWith('u-subject', FAKE_TX);
   });
 });
+
+describe('RankHistoryService — grading-event passes', () => {
+  it('registers a verified event pass with the examiner as recorder and verifier', async () => {
+    const repo = repoStub();
+    repo.insert.mockImplementation(async (values: Record<string, unknown>) =>
+      eventRow({ ...values, id: 'r-ev' }),
+    );
+    repo.update.mockResolvedValue(eventRow());
+    const { service } = await makeService(repo);
+    const id = await service.recordEventPass(
+      {
+        userId: 'u-subject',
+        rankId: UUID,
+        date: '2027-03-14',
+        eventId: 'ev-1',
+        examinerUserId: 'u-examiner',
+        examinerName: 'Kenji Sato',
+        organisationName: 'Swedish Taido Federation',
+      },
+      FAKE_TX,
+    );
+    expect(id).toBe('r-ev');
+    expect(repo.insert).toHaveBeenCalledWith(
+      expect.objectContaining({
+        source: 'event',
+        eventId: 'ev-1',
+        result: 'pass',
+        recordedByUserId: 'u-examiner',
+        verified: true,
+        verifiedByUserId: 'u-examiner',
+        examinerName: 'Kenji Sato',
+      }),
+      FAKE_TX,
+    );
+    // The same requirement snapshot as a hand verification.
+    expect(repo.update).toHaveBeenCalledWith(
+      'r-ev',
+      expect.objectContaining({ judgedSetId: 'set-1', judgedSetName: 'STF 2024' }),
+      FAKE_TX,
+    );
+  });
+
+  it('removes only event rows when a result is corrected', async () => {
+    const repo = repoStub();
+    const { service } = await makeService(repo);
+    repo.findById.mockResolvedValueOnce(eventRow({ id: 'r-ev' }));
+    await service.removeEventGrading('r-ev', FAKE_TX);
+    expect(repo.delete).toHaveBeenCalledWith('r-ev', FAKE_TX);
+    repo.findById.mockResolvedValueOnce(externalRow({ id: 'r-ext' }));
+    await service.removeEventGrading('r-ext', FAKE_TX);
+    expect(repo.delete).toHaveBeenCalledTimes(1);
+  });
+});
