@@ -1159,6 +1159,12 @@
     "printable": "Tulostettava yhteenveto"
   },
   "myData": {
+    "gradingResults": "Vyökoetulokset",
+    "noGradingResults": "Ei ilmoittautumisia vyökokeisiin.",
+    "grading": "Vyökoe",
+    "withdrawn": "Peruttu",
+    "noResultYet": "Ei vielä tulosta",
+    "examinerAppointments": "Vastaanottajan nimitykset",
     "title": "Omat tiedot",
     "exportedAt": "viety {{date}}",
     "print": "Tulosta tai tallenna PDF:nä",

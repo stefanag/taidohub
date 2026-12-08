@@ -707,6 +707,36 @@ export class GradingEventsRepository {
       );
   }
 
+  /** Every enrolment of the user, withdrawn ones included, for their data export. */
+  async exportRowsForUser(userId: string) {
+    return this.db
+      .select({
+        enrolment: gradingEnrolments,
+        event: {
+          id: gradingEvents.id,
+          date: gradingEvents.date,
+          title: gradingEvents.title,
+          location: gradingEvents.location,
+        },
+        organisation: {
+          id: organisations.id,
+          type: organisations.type,
+          nameEn: organisations.nameEn,
+          nameSv: organisations.nameSv,
+          nameFi: organisations.nameFi,
+        },
+        rank: rankColumns,
+        condition: gradingConditions,
+      })
+      .from(gradingEnrolments)
+      .innerJoin(gradingEvents, eq(gradingEvents.id, gradingEnrolments.eventId))
+      .innerJoin(organisations, eq(organisations.id, gradingEvents.organisationId))
+      .innerJoin(beltRanks, eq(beltRanks.id, gradingEnrolments.rankId))
+      .leftJoin(gradingConditions, eq(gradingConditions.enrolmentId, gradingEnrolments.id))
+      .where(eq(gradingEnrolments.userId, userId))
+      .orderBy(desc(gradingEvents.date), desc(gradingEnrolments.enrolledAt));
+  }
+
   /**
    * Memberships (any role) in the organisation and every organisation below
    * it: the people within a grading event's scope.

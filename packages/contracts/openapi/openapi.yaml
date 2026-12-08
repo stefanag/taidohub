@@ -11107,6 +11107,8 @@ components:
       $ref: "#/components/schemas/GradingConditionListItem"
     GradingReportRow:
       $ref: "#/components/schemas/GradingReportRow"
+    GradingResultExport:
+      $ref: "#/components/schemas/GradingResultExport"
     GradingReportQuery:
       $ref: "#/components/schemas/GradingReportQuery"
     ClubJoinRequestStatus:

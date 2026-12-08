@@ -26,6 +26,8 @@ describe('AccountExportService', () => {
       getGoal: vi.fn().mockResolvedValue({}),
     };
     const legal = { listOwnAcknowledgements: vi.fn().mockResolvedValue([]) };
+    const gradingEvents = { exportOwn: vi.fn().mockResolvedValue([{ enrolmentId: 'g' }]) };
+    const gradingExaminers = { mine: vi.fn().mockResolvedValue([{ id: 'a' }]) };
     const service = new AccountExportService(
       users as never,
       profile as never,
@@ -34,6 +36,8 @@ describe('AccountExportService', () => {
       progress as never,
       trainingLog as never,
       legal as never,
+      gradingEvents as never,
+      gradingExaminers as never,
     );
 
     const out = await service.export(actor);
@@ -50,5 +54,10 @@ describe('AccountExportService', () => {
       createdAt: '2026-01-01T00:00:00.000Z',
     });
     expect(out.memberships).toEqual([{ id: 'm' }]);
+    // Grading results (withdrawn and failed included) and examiner appointments.
+    expect(gradingEvents.exportOwn).toHaveBeenCalledWith(actor);
+    expect(gradingExaminers.mine).toHaveBeenCalledWith(actor);
+    expect(out.gradingResults).toEqual([{ enrolmentId: 'g' }]);
+    expect(out.examinerAppointments).toEqual([{ id: 'a' }]);
   });
 });

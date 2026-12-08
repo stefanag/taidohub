@@ -455,6 +455,51 @@ export const GradingConditionListItemSchema = z
   });
 export type GradingConditionListItem = z.infer<typeof GradingConditionListItemSchema>;
 
+export const GradingResultExportSchema = z
+  .object({
+    enrolmentId: z.uuid(),
+    event: z.object({
+      id: z.uuid(),
+      date: z.iso.date(),
+      title: z.string().nullable(),
+      location: z.string().nullable(),
+      organisation: GradingOrganisationSchema,
+    }),
+    rank: GradingEventRankSchema,
+    enrolledAt: z.iso.datetime(),
+    withdrawnAt: z.iso.datetime().nullable(),
+    result: GradingResultSchema.nullable(),
+    score: z.number().int().nullable(),
+    resultAt: z.iso.datetime().nullable(),
+    examinerName: z.string().nullable(),
+    /** What was recorded about the taidoka when the result was reported, for the federation reports. */
+    recorded: z.object({
+      firstName: z.string().nullable(),
+      lastName: z.string().nullable(),
+      name: z.string().nullable(),
+      dateOfBirth: z.iso.date().nullable(),
+      sex: z.string().nullable(),
+      club: z.string().nullable(),
+      appliedGrade: z.string().nullable(),
+      resultGrade: z.string().nullable(),
+    }),
+    condition: z
+      .object({
+        description: z.string(),
+        deadline: z.iso.date(),
+        status: GradingConditionStatusSchema,
+        resolvedAt: z.iso.datetime().nullable(),
+        resolutionNote: z.string().nullable(),
+      })
+      .nullable(),
+  })
+  .meta({
+    id: 'GradingResultExport',
+    description:
+      "One of the user's own grading enrolments, withdrawn ones included, with its result, condition and what was recorded about them for the federation reports.",
+  });
+export type GradingResultExport = z.infer<typeof GradingResultExportSchema>;
+
 /** The columns of the federations' grading report, in their order. */
 export const GRADING_REPORT_COLUMNS = [
   'FirstName',
@@ -557,5 +602,6 @@ export const GradingEventsOpenApiRegistry = {
   ListGradingConditionsQuery: ListGradingConditionsQuerySchema,
   GradingConditionListItem: GradingConditionListItemSchema,
   GradingReportRow: GradingReportRowSchema,
+  GradingResultExport: GradingResultExportSchema,
   GradingReportQuery: GradingReportQuerySchema,
 } as const;

@@ -4,6 +4,7 @@ import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { listBeltRanksQueryOptions } from '@/entities/belt-rank';
+import { localName } from '@/entities/grading-event';
 import { usePatternsQuery } from '@/entities/pattern';
 import { useTechniquesQuery } from '@/entities/technique';
 import { useAccountExportQuery } from '@/features/export-own-data';
@@ -12,7 +13,7 @@ import { rankLabel } from '@/shared/lib/rank-label';
 import { Button } from '@/shared/ui';
 
 /**
- * A printable summary of the user's own grading history and training log,
+ * A printable summary of the user's own grading history, grading results and training log,
  * from the same export as the JSON download. "Print" uses the browser's
  * print dialog, which can save as PDF: no PDF library involved.
  */
@@ -34,6 +35,8 @@ export function MyDataPage(): React.ReactElement {
     return rank ? rankLabel(rank, i18n.language) : id;
   };
   const date = (iso: string) => formatIsoDate(iso.slice(0, 10), i18n.language);
+  const orgName = (o: { nameEn: string; nameSv: string; nameFi: string }) =>
+    localName(o, i18n.language);
 
   if (data.isPending)
     return <main className="p-8 text-on-surface-variant">{t('common.loading')}</main>;
@@ -101,6 +104,70 @@ export function MyDataPage(): React.ReactElement {
             </tbody>
           </table>
         )}
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="text-lg font-semibold">{t('myData.gradingResults')}</h2>
+        {d.gradingResults.length === 0 ? (
+          <p className="text-sm text-on-surface-variant">{t('myData.noGradingResults')}</p>
+        ) : (
+          <table className="w-full border-collapse text-sm" data-testid="my-data-grading-results">
+            <thead>
+              <tr>
+                <th className={cell}>{t('myData.date')}</th>
+                <th className={cell}>{t('myData.grading')}</th>
+                <th className={cell}>{t('myData.rank')}</th>
+                <th className={cell}>{t('myData.result')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {d.gradingResults.map((g) => (
+                <tr key={g.enrolmentId}>
+                  <td className={cell}>{date(g.event.date)}</td>
+                  <td className={cell}>
+                    {g.event.title ?? orgName(g.event.organisation)}
+                    {g.event.title ? (
+                      <span className="text-on-surface-variant">
+                        {' '}
+                        · {orgName(g.event.organisation)}
+                      </span>
+                    ) : null}
+                  </td>
+                  <td className={cell}>{rankLabel(g.rank, i18n.language)}</td>
+                  <td className={cell}>
+                    {g.withdrawnAt
+                      ? t('myData.withdrawn')
+                      : g.result
+                        ? t(`gradings.results.${g.result}`)
+                        : t('myData.noResultYet')}
+                    {g.score !== null
+                      ? ` · ${t('gradings.results.scoreValue', { score: g.score })}`
+                      : ''}
+                    {g.condition ? (
+                      <span className="block text-on-surface-variant">
+                        {g.condition.description} ·{' '}
+                        {t(`gradings.conditions.status.${g.condition.status}`)}
+                      </span>
+                    ) : null}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+        {d.examinerAppointments.length > 0 ? (
+          <p className="text-sm">
+            {t('myData.examinerAppointments')}:{' '}
+            {d.examinerAppointments
+              .map((a) =>
+                t('gradings.examiners.appointment', {
+                  federation: orgName(a.organisation),
+                  rank: rankLabel(a.maxRank, i18n.language),
+                }),
+              )
+              .join('; ')}
+          </p>
+        ) : null}
       </section>
 
       <section className="space-y-2">

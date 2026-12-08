@@ -1,5 +1,9 @@
 import { z } from 'zod';
 
+import {
+  GradingExaminerAppointmentSchema,
+  GradingResultExportSchema,
+} from './grading-events.js';
 import { OrganisationMembershipSchema } from './memberships.js';
 import { UserProfileSchema } from './profile.js';
 import { ProgressSchema } from './progress.js';
@@ -35,6 +39,10 @@ export const AccountExportSchema = z
     profile: UserProfileSchema,
     memberships: z.array(OrganisationMembershipSchema),
     gradingHistory: z.array(RankHistorySchema),
+    /** Grading enrolments and their results, withdrawn ones included. */
+    gradingResults: z.array(GradingResultExportSchema),
+    /** Active appointments as an official examiner. */
+    examinerAppointments: z.array(GradingExaminerAppointmentSchema),
     progress: z.array(ProgressSchema),
     trainingSessions: z.array(TrainingSessionSchema),
     trainingGoal: TrainingGoalSchema,
