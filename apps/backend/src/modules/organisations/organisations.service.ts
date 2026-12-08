@@ -195,8 +195,10 @@ export class OrganisationsService {
     try {
       await this.deleteRow(id, existing, user);
     } catch (err) {
-      // Gradings it organised are kept for the federation reports.
-      if ((err as { cause?: { code?: string } }).cause?.code === '23503') {
+      // Gradings it organised are kept for the federation reports. A RESTRICT
+      // foreign key reports 23001 (restrict_violation), NO ACTION 23503.
+      const code = (err as { cause?: { code?: string } }).cause?.code;
+      if (code === '23503' || code === '23001') {
         throw new ConflictException({
           error: {
             code: 'ORGANISATION_IN_USE',

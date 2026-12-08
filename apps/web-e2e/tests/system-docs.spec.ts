@@ -24,7 +24,7 @@ test.describe('a sysadmin', () => {
 
     // Every diagram is an image that loaded, not the PlantUML-source fallback.
     const diagrams = page.locator('article img');
-    await expect(diagrams).toHaveCount(9);
+    await expect(diagrams).toHaveCount(10);
     for (const img of await diagrams.all()) {
       await expect(img).toHaveJSProperty('complete', true);
       expect(await img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
