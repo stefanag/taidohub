@@ -6962,6 +6962,53 @@
         ]
       }
     },
+    "/api/grading-conditions": {
+      "get": {
+        "operationId": "GradingConditionsController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "tags": [
+          "grading-events"
+        ]
+      }
+    },
+    "/api/grading-conditions/{id}/resolve": {
+      "post": {
+        "operationId": "GradingConditionsController_resolve",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "tags": [
+          "grading-events"
+        ]
+      }
+    },
     "/api/club-join-requests/clubs": {
       "get": {
         "operationId": "ClubJoinRequestsController_clubs",
@@ -33401,6 +33448,21 @@
       },
       "GradingEventExaminerCandidate": {
         "$ref": "#/components/schemas/GradingEventExaminerCandidate"
+      },
+      "GradingConditionStatus": {
+        "$ref": "#/components/schemas/GradingConditionStatus"
+      },
+      "GradingCondition": {
+        "$ref": "#/components/schemas/GradingCondition"
+      },
+      "ResolveGradingConditionInput": {
+        "$ref": "#/components/schemas/ResolveGradingConditionInput"
+      },
+      "ListGradingConditionsQuery": {
+        "$ref": "#/components/schemas/ListGradingConditionsQuery"
+      },
+      "GradingConditionListItem": {
+        "$ref": "#/components/schemas/GradingConditionListItem"
       },
       "ClubJoinRequestStatus": {
         "$ref": "#/components/schemas/ClubJoinRequestStatus"

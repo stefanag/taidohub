@@ -89,8 +89,8 @@ export const gradingEnrolments = pgTable(
     withdrawnByUserId: text('withdrawn_by_user_id').references(() => user.id, {
       onDelete: 'set null',
     }),
-    // The result (phase 2; `conditional_pass` comes in phase 3). A pass points
-    // at the verified grading it registered on the taidoka.
+    // The result. A pass, or a conditional pass whose condition was
+    // fulfilled, points at the verified grading it registered on the taidoka.
     result: text('result', { enum: ['fail', 'pass', 'conditional_pass'] }),
     resultByUserId: text('result_by_user_id').references(() => user.id, { onDelete: 'set null' }),
     resultAt: timestamp('result_at', { withTimezone: true, mode: 'date' }),
@@ -183,5 +183,50 @@ export type DbGradingEvent = typeof gradingEvents.$inferSelect;
 export type DbNewGradingEvent = typeof gradingEvents.$inferInsert;
 export type DbGradingEnrolment = typeof gradingEnrolments.$inferSelect;
 export type DbNewGradingEnrolment = typeof gradingEnrolments.$inferInsert;
+/**
+ * The condition of a conditional pass (plan phase 3): what the taidoka must
+ * still show or redo, by when, and which examiner follows it up. It stays
+ * active until an examiner resolves it: fulfilled registers the rank (dated
+ * the grading day, §9 D5), not fulfilled leaves the grading failed. Kept for
+ * the federation reports (`ON DELETE RESTRICT`).
+ */
+export const gradingConditions = pgTable(
+  'grading_condition',
+  {
+    id: uuid('id').defaultRandom().primaryKey(),
+    enrolmentId: uuid('enrolment_id')
+      .notNull()
+      .unique()
+      .references(() => gradingEnrolments.id, { onDelete: 'restrict' }),
+    description: text('description').notNull(),
+    deadline: date('deadline', { mode: 'string' }).notNull(),
+    // NULL once the examiner's account is deleted; another examiner of the
+    // event can still resolve it.
+    responsibleExaminerId: text('responsible_examiner_id').references(() => user.id, {
+      onDelete: 'set null',
+    }),
+    status: text('status', { enum: ['active', 'fulfilled', 'not_fulfilled'] })
+      .notNull()
+      .default('active'),
+    resolvedByUserId: text('resolved_by_user_id').references(() => user.id, {
+      onDelete: 'set null',
+    }),
+    resolvedAt: timestamp('resolved_at', { withTimezone: true, mode: 'date' }),
+    resolutionNote: text('resolution_note'),
+    createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
+  },
+  (table) => ({
+    responsibleIdx: index('grading_condition_responsible_status_idx').on(
+      table.responsibleExaminerId,
+      table.status,
+    ),
+    resolvedPair: check(
+      'grading_condition_resolved_pair',
+      sql`(${table.status} = 'active') = (${table.resolvedAt} IS NULL)`,
+    ),
+  }),
+);
+
+export type DbGradingCondition = typeof gradingConditions.$inferSelect;
 export type DbGradingExaminer = typeof gradingExaminers.$inferSelect;
 export type DbGradingEventExaminer = typeof gradingEventExaminers.$inferSelect;

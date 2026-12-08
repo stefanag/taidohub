@@ -48,6 +48,7 @@ import { Route as AppAdminTechniquesRouteImport } from './routes/_app.admin.tech
 import { Route as AppAdminUsersRouteImport } from './routes/_app.admin.users'
 import { Route as AppGradingsIndexRouteImport } from './routes/_app.gradings.index'
 import { Route as AppGradingsEventIdRouteImport } from './routes/_app.gradings.$eventId'
+import { Route as AppGradingsConditionsRouteImport } from './routes/_app.gradings.conditions'
 import { Route as AppGradingsNewRouteImport } from './routes/_app.gradings.new'
 import { Route as AppSettingsIndexRouteImport } from './routes/_app.settings.index'
 import { Route as AppSettingsLabelsRouteImport } from './routes/_app.settings.labels'
@@ -272,6 +273,11 @@ const AppGradingsEventIdRoute = AppGradingsEventIdRouteImport.update({
   path: '/$eventId',
   getParentRoute: () => AppGradingsRoute,
 } as any)
+const AppGradingsConditionsRoute = AppGradingsConditionsRouteImport.update({
+  id: '/conditions',
+  path: '/conditions',
+  getParentRoute: () => AppGradingsRoute,
+} as any)
 const AppGradingsNewRoute = AppGradingsNewRouteImport.update({
   id: '/new',
   path: '/new',
@@ -464,6 +470,7 @@ export interface FileRoutesByFullPath {
   '/admin/techniques': typeof AppAdminTechniquesRouteWithChildren
   '/admin/users': typeof AppAdminUsersRoute
   '/gradings/$eventId': typeof AppGradingsEventIdRouteWithChildren
+  '/gradings/conditions': typeof AppGradingsConditionsRoute
   '/gradings/new': typeof AppGradingsNewRoute
   '/settings/labels': typeof AppSettingsLabelsRoute
   '/students/$userId': typeof AppStudentsUserIdRoute
@@ -522,6 +529,7 @@ export interface FileRoutesByTo {
   '/admin/statistics': typeof AppAdminStatisticsRoute
   '/admin/system-docs': typeof AppAdminSystemDocsRoute
   '/admin/users': typeof AppAdminUsersRoute
+  '/gradings/conditions': typeof AppGradingsConditionsRoute
   '/gradings/new': typeof AppGradingsNewRoute
   '/settings/labels': typeof AppSettingsLabelsRoute
   '/students/$userId': typeof AppStudentsUserIdRoute
@@ -589,6 +597,7 @@ export interface FileRoutesById {
   '/_app/admin/techniques': typeof AppAdminTechniquesRouteWithChildren
   '/_app/admin/users': typeof AppAdminUsersRoute
   '/_app/gradings/$eventId': typeof AppGradingsEventIdRouteWithChildren
+  '/_app/gradings/conditions': typeof AppGradingsConditionsRoute
   '/_app/gradings/new': typeof AppGradingsNewRoute
   '/_app/settings/labels': typeof AppSettingsLabelsRoute
   '/_app/students/$userId': typeof AppStudentsUserIdRoute
@@ -658,6 +667,7 @@ export interface FileRouteTypes {
     | '/admin/techniques'
     | '/admin/users'
     | '/gradings/$eventId'
+    | '/gradings/conditions'
     | '/gradings/new'
     | '/settings/labels'
     | '/students/$userId'
@@ -716,6 +726,7 @@ export interface FileRouteTypes {
     | '/admin/statistics'
     | '/admin/system-docs'
     | '/admin/users'
+    | '/gradings/conditions'
     | '/gradings/new'
     | '/settings/labels'
     | '/students/$userId'
@@ -782,6 +793,7 @@ export interface FileRouteTypes {
     | '/_app/admin/techniques'
     | '/_app/admin/users'
     | '/_app/gradings/$eventId'
+    | '/_app/gradings/conditions'
     | '/_app/gradings/new'
     | '/_app/settings/labels'
     | '/_app/students/$userId'
@@ -1093,6 +1105,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppGradingsEventIdRouteImport
       parentRoute: typeof AppGradingsRoute
     }
+    '/_app/gradings/conditions': {
+      id: '/_app/gradings/conditions'
+      path: '/conditions'
+      fullPath: '/gradings/conditions'
+      preLoaderRoute: typeof AppGradingsConditionsRouteImport
+      parentRoute: typeof AppGradingsRoute
+    }
     '/_app/gradings/new': {
       id: '/_app/gradings/new'
       path: '/new'
@@ -1307,12 +1326,14 @@ const AppGradingsEventIdRouteWithChildren =
 
 interface AppGradingsRouteChildren {
   AppGradingsEventIdRoute: typeof AppGradingsEventIdRouteWithChildren
+  AppGradingsConditionsRoute: typeof AppGradingsConditionsRoute
   AppGradingsNewRoute: typeof AppGradingsNewRoute
   AppGradingsIndexRoute: typeof AppGradingsIndexRoute
 }
 
 const AppGradingsRouteChildren: AppGradingsRouteChildren = {
   AppGradingsEventIdRoute: AppGradingsEventIdRouteWithChildren,
+  AppGradingsConditionsRoute: AppGradingsConditionsRoute,
   AppGradingsNewRoute: AppGradingsNewRoute,
   AppGradingsIndexRoute: AppGradingsIndexRoute,
 }

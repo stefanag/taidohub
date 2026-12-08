@@ -9,7 +9,8 @@ import type { Browser, Page } from '@playwright/test';
  * Grading events (plan 2026-12-08). Phase 1: an instructor publishes a club
  * grading, a student of the club enrols from the dashboard card, and a
  * student of another club does not see it. Phase 2: an appointed examiner
- * reports a pass, which the taidoka sees at once.
+ * reports a pass, which the taidoka sees at once. Phase 3: a pass with
+ * conditions, followed up until the examiner resolves it.
  */
 test.use({ storageState: storageState.student });
 // Serial: the phase 2 test adds a grading today in the same club, which would
@@ -98,7 +99,10 @@ test('an appointed examiner reports a pass, which the taidoka sees', async ({ pa
         .getByTestId('grading-enrolment')
         .filter({ hasText: w.users.student.name });
       await row.getByRole('button', { name: 'Report result' }).click();
-      await examiner.getByRole('dialog').getByRole('button', { name: 'Passed' }).click();
+      await examiner
+        .getByRole('dialog')
+        .getByRole('button', { name: 'Passed', exact: true })
+        .click();
       await expect(row.getByTestId('grading-result')).toHaveText('Passed');
       await examiner.goto('/profile');
       await expect(examiner.getByTestId('examiner-appointments')).toBeVisible();
@@ -110,6 +114,73 @@ test('an appointed examiner reports a pass, which the taidoka sees', async ({ pa
       const mine = page.getByTestId('grading-enrolment').filter({ hasText: w.users.student.name });
       await expect(mine.getByTestId('grading-result')).toHaveText('Passed');
       await expect(mine.getByRole('button', { name: 'Withdraw' })).toHaveCount(0);
+    });
+  } finally {
+    await api.dispose();
+  }
+});
+
+test('a pass with conditions is followed up until the examiner resolves it', async ({
+  page,
+  browser,
+}) => {
+  const w = world();
+  const today = new Date().toISOString().slice(0, 10);
+  const deadline = new Date(Date.now() + 14 * 86_400_000).toISOString().slice(0, 10);
+  const task = `Redo the second form ${unique()}`;
+  const api = await Api.as(storageState.sysadmin);
+  try {
+    const club = (await api.gradingOrganisers()).find((o) => o.id === w.club.id)!;
+    const rank = club.ranks[0]!;
+    await api.appointExaminer(w.federation.id, w.users.instructor.id, rank.id);
+    const event = await api.createGradingEvent({
+      organisationId: w.club.id,
+      date: today,
+      title: `E2E conditions ${unique()}`,
+      status: 'published',
+      rankIds: [rank.id],
+    });
+    await api.setGradingExaminers(event.id, [{ userId: w.users.instructor.id, isHead: true }]);
+    await api.enrolInGrading(event.id, w.users.student.id, rank.id);
+    const examiner = await pageAs(browser, 'instructor');
+
+    await test.step('the examiner reports a pass with conditions', async () => {
+      await examiner.goto(`/gradings/${event.id}`);
+      const row = examiner
+        .getByTestId('grading-enrolment')
+        .filter({ hasText: w.users.student.name });
+      await row.getByRole('button', { name: 'Report result' }).click();
+      const dialog = examiner.getByRole('dialog');
+      await dialog.getByRole('button', { name: 'Passed with conditions…' }).click();
+      await dialog.getByLabel('What must be shown or redone').fill(task);
+      await dialog.getByLabel('Deadline').fill(deadline);
+      await dialog.getByRole('button', { name: 'Passed with conditions', exact: true }).click();
+      await expect(row.getByTestId('grading-result')).toHaveText('Passed with conditions');
+      await expect(row.getByTestId('grading-condition')).toContainText(task);
+    });
+
+    await test.step('the taidoka sees their open condition', async () => {
+      await page.goto('/gradings');
+      await expect(page.getByTestId('own-conditions')).toContainText(task);
+    });
+
+    await test.step('the examiner resolves it from "My conditions"', async () => {
+      await examiner.goto('/gradings/conditions');
+      const item = examiner.getByTestId('condition-item').filter({ hasText: task });
+      await expect(item.getByTestId('deadline')).toContainText('in 14 days');
+      await item.getByRole('button', { name: 'Resolve condition' }).click();
+      await examiner
+        .getByRole('dialog')
+        .getByRole('button', { name: 'Fulfilled', exact: true })
+        .click();
+      await expect(item).toHaveCount(0);
+      await examiner.context().close();
+    });
+
+    await test.step('the taidoka sees it fulfilled', async () => {
+      await page.goto(`/gradings/${event.id}`);
+      const mine = page.getByTestId('grading-enrolment').filter({ hasText: w.users.student.name });
+      await expect(mine.getByTestId('grading-condition')).toContainText('Fulfilled');
     });
   } finally {
     await api.dispose();

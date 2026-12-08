@@ -74,6 +74,9 @@ describe('GradingEventsAbilityRules', () => {
     // Everyone reads their own appointments and may try to report a result.
     expect(instructor.can('read', 'GradingExaminer')).toBe(true);
     expect(instructor.can('update', 'GradingEnrolment')).toBe(true);
+    // Who may resolve a condition is checked on the row.
+    expect(instructor.can('update', 'GradingCondition')).toBe(true);
+    expect(instructor.can('delete', 'GradingCondition')).toBe(false);
   });
 
   it('lets a sysadmin manage everything', () => {

@@ -145,3 +145,29 @@ export function reportDenial(input: {
   const covered = input.capRankIds.some((cap) => rankWithinCap(input.ranks, enrolment.rankId, cap));
   return covered ? null : 'EXAMINER_CAP_TOO_LOW';
 }
+
+export type ResolveDenial =
+  'CONDITION_RESOLVED' | 'CANNOT_GRADE_SELF' | 'NOT_EVENT_EXAMINER' | 'EXAMINER_CAP_TOO_LOW';
+
+/**
+ * Why the actor may not resolve a condition, or null when they may (plan §9
+ * D7): it is still active and the actor is not the taidoka; and they are its
+ * responsible examiner, a sysadmin, or another examiner of the grading whose
+ * cap reaches the rank.
+ */
+export function resolveDenial(input: {
+  condition: { status: string; responsibleExaminerId: string | null };
+  enrolment: { userId: string | null; rankId: string };
+  actor: { id: string; isSysadmin: boolean };
+  isEventExaminer: boolean;
+  capRankIds: readonly string[];
+  ranks: readonly LadderRank[];
+}): ResolveDenial | null {
+  const { condition, enrolment, actor } = input;
+  if (condition.status !== 'active') return 'CONDITION_RESOLVED';
+  if (enrolment.userId === actor.id) return 'CANNOT_GRADE_SELF';
+  if (actor.isSysadmin || condition.responsibleExaminerId === actor.id) return null;
+  if (!input.isEventExaminer) return 'NOT_EVENT_EXAMINER';
+  const covered = input.capRankIds.some((cap) => rankWithinCap(input.ranks, enrolment.rankId, cap));
+  return covered ? null : 'EXAMINER_CAP_TOO_LOW';
+}

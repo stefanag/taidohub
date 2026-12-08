@@ -1,5 +1,6 @@
 import { type NestExpressApplication } from '@nestjs/platform-express';
 import {
+  GradingConditionListItemSchema,
   GradingEnrolmentCandidateSchema,
   GradingEventDetailSchema,
   GradingEventOrganiserOptionSchema,
@@ -20,6 +21,7 @@ import {
   beltRanks,
   beltSystems,
   featureFlag,
+  gradingConditions,
   gradingEnrolments,
   gradingEvents,
   gradingExaminers,
@@ -31,10 +33,11 @@ import {
 import { buildTestApp, hasDatabase } from '../helpers/app-factory.js';
 
 /**
- * Grading events (plan 2026-12-08, phases 1 and 2) against the real app and
+ * Grading events (plan 2026-12-08, phases 1–3) against the real app and
  * database: who sees which events, who may create them, self-enrolment within
  * the scope, enrolling others, that enrolments are kept, the examiner
- * register, and reporting results (a pass registered as a verified grading).
+ * register, reporting results (a pass registered as a verified grading), and
+ * conditional passes with their conditions.
  *
  *   INT (international)
  *   ├── NF (national, own rank ladder) ── clubA, clubB
@@ -178,6 +181,17 @@ describe.skipIf(!hasDatabase())('Grading events (integration)', () => {
     const eventIds = events.map((e) => e.id);
     if (eventIds.length > 0) {
       await db.delete(rankHistory).where(inArray(rankHistory.eventId, eventIds));
+      const enrolmentIds = (
+        await db
+          .select({ id: gradingEnrolments.id })
+          .from(gradingEnrolments)
+          .where(inArray(gradingEnrolments.eventId, eventIds))
+      ).map((e) => e.id);
+      if (enrolmentIds.length > 0) {
+        await db
+          .delete(gradingConditions)
+          .where(inArray(gradingConditions.enrolmentId, enrolmentIds));
+      }
       await db.delete(gradingEnrolments).where(inArray(gradingEnrolments.eventId, eventIds));
       await db.delete(gradingEvents).where(inArray(gradingEvents.id, eventIds));
     }
@@ -551,6 +565,109 @@ describe.skipIf(!hasDatabase())('Grading events (integration)', () => {
     expect(await history('studA')).toEqual([]);
     await report('examiner', a, 'pass').expect(200);
     expect(await history('studA')).toHaveLength(1);
+  });
+
+  it('follows a conditional pass up until an examiner resolves it', async () => {
+    const event = await create('nfAdmin', org.nf, { date: future(0) });
+    const enrol = async (who: Person) =>
+      GradingEventDetailSchema.parse(
+        (
+          await agents[who]
+            .post(`/api/grading-events/${event.id}/enrolments`)
+            .send({ rankId: kyu3 })
+            .expect(201)
+        ).body,
+      ).myEnrolment!.id;
+    const a2 = await enrol('studA2');
+    const b = await enrol('studB');
+    await appoint('nfAdmin', org.nf, ids.lowExaminer, kyu3).expect(201);
+    await agents.nfAdmin
+      .put(`/api/grading-events/${event.id}/examiners`)
+      .send({ examiners: [{ userId: ids.examiner }, { userId: ids.lowExaminer }] })
+      .expect(200);
+
+    const conditional = (who: Person, enrolmentId: string, body: Record<string, unknown>) =>
+      agents[who]
+        .put(`/api/grading-enrolments/${enrolmentId}/result`)
+        .send({ result: 'conditional_pass', ...body });
+    await conditional('examiner', a2, {}).expect(400);
+    const early = await conditional('examiner', a2, {
+      condition: { description: 'Redo kata 2', deadline: future(-1) },
+    }).expect(400);
+    expect(early.body.error.code).toBe('CONDITION_DEADLINE_BEFORE_GRADING');
+
+    const reported = GradingEventDetailSchema.parse(
+      (
+        await conditional('examiner', a2, {
+          condition: { description: 'Redo kata 2', deadline: future(30) },
+        }).expect(200)
+      ).body,
+    );
+    expect(reported.enrolments.find((e) => e.id === a2)).toMatchObject({
+      result: 'conditional_pass',
+      condition: {
+        description: 'Redo kata 2',
+        deadline: future(30),
+        status: 'active',
+        responsibleExaminerName: 'examiner',
+        canResolve: true,
+      },
+    });
+    await conditional('examiner', b, {
+      condition: { description: 'Show the third form', deadline: future(10) },
+    }).expect(200);
+
+    const history = async (who: Person) =>
+      GradingHistoryResponseSchema.parse(
+        (await agents[who].get(`/api/grading-events/history/${ids[who]}`).expect(200)).body,
+      ).data.filter((r) => r.source === 'event' && r.date === event.date);
+    // No rank yet.
+    expect(await history('studA2')).toEqual([]);
+
+    const conditions = async (who: Person, scope: 'responsible' | 'own') =>
+      z
+        .array(GradingConditionListItemSchema)
+        .parse((await agents[who].get(`/api/grading-conditions?scope=${scope}`).expect(200)).body)
+        .filter((c) => c.event.id === event.id);
+    // The examiner's list, soonest deadline first; the taidoka sees their own.
+    expect((await conditions('examiner', 'responsible')).map((c) => c.enrolmentId)).toEqual([
+      b,
+      a2,
+    ]);
+    const own = await conditions('studA2', 'own');
+    expect(own.map((c) => [c.enrolmentId, c.condition.canResolve])).toEqual([[a2, false]]);
+    const conditionA2 = own[0]!.condition.id;
+    const conditionB = (await conditions('studB', 'own'))[0]!.condition.id;
+
+    const resolve = (who: Person, id: string, outcome: 'fulfilled' | 'not_fulfilled') =>
+      agents[who].post(`/api/grading-conditions/${id}/resolve`).send({ outcome, note: 'Seen' });
+    const self = await resolve('studA2', conditionA2, 'fulfilled').expect(403);
+    expect(self.body.error.code).toBe('CANNOT_GRADE_SELF');
+    // Another examiner of the grading whose cap reaches the rank (D7).
+    await resolve('lowExaminer', conditionB, 'not_fulfilled').expect(200);
+    expect(await history('studB')).toEqual([]);
+
+    const done = GradingEventDetailSchema.parse(
+      (await resolve('examiner', conditionA2, 'fulfilled').expect(200)).body,
+    );
+    expect(done.enrolments.find((e) => e.id === a2)?.condition).toMatchObject({
+      status: 'fulfilled',
+      resolvedByName: 'examiner',
+      resolutionNote: 'Seen',
+    });
+    // The rank is dated the grading day (D5), verified by the resolving examiner.
+    expect(await history('studA2')).toMatchObject([
+      { rankId: kyu3, date: event.date, verified: true, verifiedBy: { id: ids.examiner } },
+    ]);
+
+    const again = await resolve('examiner', conditionA2, 'not_fulfilled').expect(409);
+    expect(again.body.error.code).toBe('CONDITION_RESOLVED');
+    const correct = await agents.examiner
+      .put(`/api/grading-enrolments/${a2}/result`)
+      .send({ result: 'fail' })
+      .expect(409);
+    expect(correct.body.error.code).toBe('CONDITION_RESOLVED');
+    expect(await conditions('examiner', 'responsible')).toEqual([]);
   });
 
   it('refuses results before the grading date, and revokes appointments', async () => {

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   AppointGradingExaminerSchema,
   CreateGradingEnrolmentSchema,
+  GradingConditionSchema,
   GradingEnrolmentSchema,
   GradingEventSchema,
   ReportGradingResultSchema,
@@ -12,7 +13,7 @@ import {
 
 describe('grading-events contracts', () => {
   it('round-trips the examples', () => {
-    for (const schema of [GradingEventSchema, GradingEnrolmentSchema]) {
+    for (const schema of [GradingEventSchema, GradingEnrolmentSchema, GradingConditionSchema]) {
       const example = schema.meta()?.example;
       expect(schema.parse(example)).toEqual(example);
     }
@@ -62,8 +63,14 @@ describe('grading-events contracts', () => {
 
   it('reports pass or fail, and appoints with a rank cap', () => {
     expect(ReportGradingResultSchema.safeParse({ result: 'pass' }).success).toBe(true);
-    // Conditional passes come in phase 3.
+    // A conditional pass needs its condition.
     expect(ReportGradingResultSchema.safeParse({ result: 'conditional_pass' }).success).toBe(false);
+    expect(
+      ReportGradingResultSchema.safeParse({
+        result: 'conditional_pass',
+        condition: { description: 'Redo kata 2', deadline: '2027-04-30' },
+      }).success,
+    ).toBe(true);
     expect(
       AppointGradingExaminerSchema.safeParse({
         organisationId: base.organisationId,

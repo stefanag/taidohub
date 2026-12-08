@@ -7,6 +7,7 @@ import {
   ladderFor,
   rankWithinCap,
   reportDenial,
+  resolveDenial,
   suggestNextRank,
   todayIso,
 } from './grading-events.rules.js';
@@ -136,5 +137,39 @@ describe('reportDenial', () => {
         isEventExaminer: false,
       }),
     ).toBeNull();
+  });
+});
+
+describe('resolveDenial', () => {
+  const base = {
+    condition: { status: 'active', responsibleExaminerId: 'resp' },
+    enrolment: { userId: 'taidoka', rankId: 'g2' },
+    actor: { id: 'resp', isSysadmin: false },
+    isEventExaminer: false,
+    capRankIds: [] as string[],
+    ranks,
+  };
+
+  it('lets the responsible examiner resolve an active condition, even after leaving the grading', () => {
+    expect(resolveDenial(base)).toBeNull();
+    expect(resolveDenial({ ...base, condition: { ...base.condition, status: 'fulfilled' } })).toBe(
+      'CONDITION_RESOLVED',
+    );
+  });
+
+  it('lets another examiner of the grading resolve it when their cap reaches the rank (D7)', () => {
+    const other = { ...base, actor: { id: 'other', isSysadmin: false } };
+    expect(resolveDenial(other)).toBe('NOT_EVENT_EXAMINER');
+    expect(resolveDenial({ ...other, isEventExaminer: true, capRankIds: ['g3'] })).toBe(
+      'EXAMINER_CAP_TOO_LOW',
+    );
+    expect(resolveDenial({ ...other, isEventExaminer: true, capRankIds: ['g1'] })).toBeNull();
+    expect(resolveDenial({ ...other, actor: { id: 'admin', isSysadmin: true } })).toBeNull();
+  });
+
+  it('never lets the taidoka resolve their own condition', () => {
+    expect(resolveDenial({ ...base, enrolment: { ...base.enrolment, userId: 'resp' } })).toBe(
+      'CANNOT_GRADE_SELF',
+    );
   });
 });

@@ -1,4 +1,5 @@
 import {
+  GradingConditionListItemSchema,
   GradingEnrolmentCandidateSchema,
   GradingEventDetailSchema,
   GradingEventExaminerCandidateSchema,
@@ -9,6 +10,8 @@ import {
   NextGradingEventResponseSchema,
   type AppointGradingExaminerInput,
   type CreateGradingEnrolmentInput,
+  type GradingConditionListItem,
+  type ResolveGradingConditionInput,
   type GradingEventExaminerCandidate,
   type GradingExaminerAppointment,
   type GradingExaminerCandidate,
@@ -21,7 +24,11 @@ import {
   type NextGradingEventResponse,
   type SaveGradingEventInput,
 } from '@repo/contracts/grading-events';
-import { GradingEventRoutes, GradingExaminerRoutes } from '@repo/contracts/routes';
+import {
+  GradingConditionRoutes,
+  GradingEventRoutes,
+  GradingExaminerRoutes,
+} from '@repo/contracts/routes';
 import { z } from 'zod';
 
 import { httpClient } from '@/shared/api';
@@ -170,4 +177,26 @@ export async function appointGradingExaminer(
 
 export async function revokeGradingExaminer(id: string): Promise<void> {
   await httpClient(GradingExaminerRoutes.one(id), { method: 'DELETE' });
+}
+
+// ---------- conditions (phase 3) ----------
+
+export async function listGradingConditions(
+  scope: 'responsible' | 'own',
+): Promise<GradingConditionListItem[]> {
+  return z
+    .array(GradingConditionListItemSchema)
+    .parse(await httpClient(`${GradingConditionRoutes.list}?scope=${scope}`));
+}
+
+export async function resolveGradingCondition(args: {
+  conditionId: string;
+  input: ResolveGradingConditionInput;
+}): Promise<GradingEventDetail> {
+  return GradingEventDetailSchema.parse(
+    await httpClient(GradingConditionRoutes.resolve(args.conditionId), {
+      method: 'POST',
+      body: args.input,
+    }),
+  );
 }

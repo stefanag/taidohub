@@ -45,6 +45,7 @@ export const SubjectSchema = z
     'GradingEvent',
     'GradingEnrolment',
     'GradingExaminer',
+    'GradingCondition',
     'all',
   ])
   .meta({
@@ -282,6 +283,12 @@ export type GradingExaminerSubjectShape = {
   organisationId?: string;
 };
 
+export type GradingConditionSubjectShape = {
+  readonly __caslSubjectType__: 'GradingCondition';
+  /** The examiner who follows the condition up. */
+  responsibleExaminerId?: string | null;
+};
+
 export type AppSubject =
   | AppSubjectName
   | UserSubjectShape
@@ -312,7 +319,8 @@ export type AppSubject =
   | ClubJoinRequestSubjectShape
   | GradingEventSubjectShape
   | GradingEnrolmentSubjectShape
-  | GradingExaminerSubjectShape;
+  | GradingExaminerSubjectShape
+  | GradingConditionSubjectShape;
 
 /**
  * Tuple type compatible with `MongoAbility<[AppAction, AppSubject]>` from

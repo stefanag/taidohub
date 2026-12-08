@@ -3,6 +3,7 @@ import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import {
+  DeadlineBadge,
   deleteGradingEvent,
   GradingEventSummary,
   localName,
@@ -14,6 +15,7 @@ import {
 import { EnrolInGrading } from '@/features/enrol-in-grading';
 import { EnrolTaidokaDialog } from '@/features/enrol-taidoka-dialog';
 import { ReportGradingResult } from '@/features/report-grading-result';
+import { ResolveGradingCondition } from '@/features/resolve-grading-condition';
 import { SetGradingExaminersDialog } from '@/features/set-grading-examiners';
 import { useErrorMessage } from '@/shared/api';
 import { useFeatureFlag } from '@/shared/lib/feature-flags';
@@ -227,7 +229,7 @@ function GradingEventView({ event }: { event: GradingEventDetail }): React.React
                 {event.enrolments.map((en) => (
                   <tr
                     key={en.id}
-                    className="border-b border-outline-variant/20"
+                    className="border-b border-outline-variant/20 align-top"
                     data-testid="grading-enrolment"
                   >
                     <td className="py-2 pr-3">{en.userName ?? t('gradings.deletedAccount')}</td>
@@ -235,17 +237,46 @@ function GradingEventView({ event }: { event: GradingEventDetail }): React.React
                       {en.club ? localName(en.club, i18n.language) : '—'}
                     </td>
                     <td className="py-2 pr-3">{rankLabel(en.rank, i18n.language)}</td>
-                    <td className="py-2 pr-3" data-testid="grading-result">
-                      {en.result ? (
-                        <Badge variant={en.result === 'fail' ? 'outline' : 'default'}>
-                          {t(`gradings.results.${en.result}`)}
-                        </Badge>
-                      ) : (
-                        '—'
-                      )}
+                    <td className="py-2 pr-3">
+                      <span data-testid="grading-result">
+                        {en.result ? (
+                          <Badge variant={en.result === 'fail' ? 'outline' : 'default'}>
+                            {t(`gradings.results.${en.result}`)}
+                          </Badge>
+                        ) : (
+                          '—'
+                        )}
+                      </span>
+                      {en.condition ? (
+                        <div className="mt-1 space-y-1 text-xs" data-testid="grading-condition">
+                          <p className="whitespace-pre-line">{en.condition.description}</p>
+                          {en.condition.status === 'active' ? (
+                            <DeadlineBadge deadline={en.condition.deadline} />
+                          ) : (
+                            <p className="text-on-surface-variant">
+                              {t(`gradings.conditions.status.${en.condition.status}`)}
+                              {en.condition.resolvedByName
+                                ? ` · ${en.condition.resolvedByName}`
+                                : ''}
+                              {en.condition.resolutionNote
+                                ? ` · ${en.condition.resolutionNote}`
+                                : ''}
+                            </p>
+                          )}
+                        </div>
+                      ) : null}
                     </td>
                     <td className="space-x-2 py-2 text-right">
-                      {en.canReport ? <ReportGradingResult enrolment={en} /> : null}
+                      {en.canReport ? (
+                        <ReportGradingResult enrolment={en} gradingDate={event.date} />
+                      ) : null}
+                      {en.condition?.canResolve ? (
+                        <ResolveGradingCondition
+                          condition={en.condition}
+                          taidokaName={en.userName ?? t('gradings.deletedAccount')}
+                          rank={rankLabel(en.rank, i18n.language)}
+                        />
+                      ) : null}
                       {en.canWithdraw ? (
                         <Button
                           type="button"

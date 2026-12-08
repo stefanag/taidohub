@@ -1,6 +1,6 @@
 # Plan: Grading events, examiners and conditional passes
 
-Status: **agreed** 2026-12-08 (decisions in §9). Phases 1 and 2 shipped 2026-12-08; phase 3 next.
+Status: **agreed** 2026-12-08 (decisions in §9). Phases 1–3 shipped 2026-12-08; phase 4 next.
 Requested 2026-12-08.
 
 ## 1. What is asked
@@ -118,7 +118,7 @@ grading_condition             -- the conditions of a conditional pass
   enrolment_id               uuid NOT NULL UNIQUE → grading_enrolment ON DELETE RESTRICT
   description                text NOT NULL            -- what must be shown or redone
   deadline                   date NOT NULL
-  responsible_examiner_id    text NOT NULL → user     -- §9 D7
+  responsible_examiner_id    text NULL → user ON DELETE SET NULL  -- §9 D7
   status                     enum('active','fulfilled','not_fulfilled') NOT NULL DEFAULT 'active'
   resolved_by_user_id        text NULL → user
   resolved_at                timestamptz NULL

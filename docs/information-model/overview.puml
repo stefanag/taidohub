@@ -82,6 +82,7 @@ package "Progress and training" {
 }
 
 package "Grading events" {
+  entity "grading_condition" as t_grading_condition
   entity "grading_enrolment" as t_grading_enrolment
   entity "grading_event" as t_grading_event
   entity "grading_event_examiner" as t_grading_event_examiner
@@ -124,6 +125,8 @@ t_feedback_reaction }o--|| t_user
 t_feedback_read_status }o--|| t_feedback_thread
 t_feedback_read_status }o--|| t_user
 t_feedback_thread }o--|| t_user
+t_grading_condition ||--|| t_grading_enrolment
+t_grading_condition }o--o| t_user
 t_grading_enrolment }o--|| t_belt_ranks
 t_grading_enrolment }o--|| t_grading_event
 t_grading_enrolment }o--o| t_organisations

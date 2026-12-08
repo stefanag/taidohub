@@ -74,6 +74,7 @@
     "signOut": "Logga ut"
   },
   "nav": {
+    "gradingConditions": "Mina förbehåll",
     "adminGradingExaminers": "Graderingsförrättare",
     "gradings": "Graderingar",
     "adminSystemDocs": "Systemdokumentation",
@@ -1259,6 +1260,8 @@
     "network": "Det gick inte att nå servern. Kontrollera anslutningen och försök igen.",
     "generic": "Något gick fel. Försök igen.",
     "api": {
+      "CONDITION_DEADLINE_BEFORE_GRADING": "Deadline måste vara på eller efter graderingsdagen.",
+      "CONDITION_RESOLVED": "Förbehållet är redan rapporterat, så resultatet är slutgiltigt.",
       "GRADING_EVENT_HAS_RESULTS": "Graderingen har rapporterade resultat och kan varken ställas in eller flyttas.",
       "GRADING_EVENT_CANCELLED": "Graderingen är inställd.",
       "ENROLMENT_HAS_RESULT": "Anmälan har ett rapporterat resultat och sparas.",
@@ -1375,6 +1378,7 @@
     }
   },
   "validation": {
+    "conditionRequired": "Godkänt med förbehåll kräver vad som ska visas och en deadline.",
     "duplicateExaminer": "En förrättare kan bara anges en gång.",
     "oneHeadExaminer": "Det kan bara finnas en huvudförrättare.",
     "timeFormat": "Ange tid som TT:MM.",
@@ -1393,6 +1397,26 @@
     "slugFormat": "Använd bara små bokstäver, siffror och bindestreck."
   },
   "gradings": {
+    "conditions": {
+      "title": "Förbehåll att följa upp",
+      "pageDescription": "Godkännanden med förbehåll som du ansvarar för. Varje förbehåll är aktivt, även efter deadline, tills du rapporterar det uppfyllt eller inte.",
+      "none": "Du har inga förbehåll att följa upp.",
+      "ownTitle": "Dina öppna förbehåll",
+      "description": "Vad som ska visas eller göras om",
+      "deadline": "Deadline",
+      "back": "Tillbaka",
+      "overdue_one": "{{count}} dag försenat",
+      "overdue_other": "{{count}} dagar försenat",
+      "resolve": "Rapportera förbehåll",
+      "resolveTitle": "Förbehåll för {{name}}",
+      "resolveDescription": "Uppfyllt registrerar {{rank}} på {{name}}, daterat graderingsdagen och verifierat av dig. Ej uppfyllt innebär att graderingen är underkänd.",
+      "note": "Anteckning (valfri)",
+      "status": {
+        "active": "Aktivt",
+        "fulfilled": "Uppfyllt",
+        "not_fulfilled": "Ej uppfyllt"
+      }
+    },
     "examiners": {
       "title": "Graderingsförrättare",
       "set": "Välj förrättare",
@@ -1421,6 +1445,7 @@
       "appointment": "{{federation}}: får gradera upp till {{rank}}"
     },
     "results": {
+      "withConditions": "Godkänd med förbehåll…",
       "title": "Resultat",
       "report": "Rapportera resultat",
       "correct": "Ändra resultat",

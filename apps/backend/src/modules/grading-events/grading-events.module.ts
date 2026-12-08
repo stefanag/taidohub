@@ -6,6 +6,7 @@ import { MembershipsModule } from '../memberships/memberships.module.js';
 import { OrganisationsModule } from '../organisations/organisations.module.js';
 import { RankHistoryModule } from '../rank-history/rank-history.module.js';
 
+import { GradingConditionsController } from './grading-conditions.controller.js';
 import { GradingEventsAbilityRules } from './grading-events.abilities.js';
 import { GradingEventsController } from './grading-events.controller.js';
 import { GradingEventsRepository } from './grading-events.repository.js';
@@ -17,7 +18,7 @@ import { GradingResultsController } from './grading-results.controller.js';
 
 /**
  * Grading events, the examiner register and results (plan 2026-12-08,
- * phases 1 and 2). Reaches other modules through their services only: the
+ * phases 1–3). Reaches other modules through their services only: the
  * organisation tree (OrganisationsService), a taidoka's memberships
  * (MembershipsService), the rank ladders (BeltRanksService), and the grading
  * history (RankHistoryService: the latest passed grading, and registering or
@@ -32,7 +33,12 @@ import { GradingResultsController } from './grading-results.controller.js';
     OrganisationsModule,
     RankHistoryModule,
   ],
-  controllers: [GradingEventsController, GradingExaminersController, GradingResultsController],
+  controllers: [
+    GradingEventsController,
+    GradingExaminersController,
+    GradingResultsController,
+    GradingConditionsController,
+  ],
   providers: [
     GradingEventsRepository,
     GradingExaminersRepository,
