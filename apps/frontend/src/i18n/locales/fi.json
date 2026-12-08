@@ -74,6 +74,7 @@
     "signOut": "Kirjaudu ulos"
   },
   "nav": {
+    "adminGradingResults": "Vyökoeraportti",
     "gradingConditions": "Omat ehdot",
     "adminGradingExaminers": "Vyökokeen vastaanottajat",
     "gradings": "Vyökokeet",
@@ -173,11 +174,19 @@
     "detach": "Irrota"
   },
   "profile": {
+    "sex": {
+      "none": "Ei ilmoitettu",
+      "F": "Nainen (F)",
+      "M": "Mies (M)",
+      "X": "Muu (X)",
+      "hint": "Käytetään vain vyökoeraporteissa liitoille."
+    },
     "federationNone": "Liittoa ei ole valittu",
     "federationHelp": "Käytetään vyökoevaatimuksiisi niin kauan kuin et kuulu seuraan.",
     "title": "Oma profiili",
     "description": "Henkilökohtaiset tietosi ja taidoharjoittelun tiedot.",
     "fields": {
+      "sex": "Sukupuoli",
       "referenceFederation": "Kansallinen liitto",
       "firstName": "Etunimi",
       "lastName": "Sukunimi",
@@ -1378,6 +1387,7 @@
     }
   },
   "validation": {
+    "periodOrder": "Jakson on päätyttävä aikaisintaan alkupäivänä.",
     "conditionRequired": "Ehdollinen hyväksyntä vaatii, mitä on näytettävä, ja määräajan.",
     "duplicateExaminer": "Vastaanottajan voi lisätä vain kerran.",
     "oneHeadExaminer": "Päävastaanottajia voi olla vain yksi.",
@@ -1397,6 +1407,19 @@
     "slugFormat": "Käytä vain pieniä kirjaimia, numeroita ja yhdysmerkkejä."
   },
   "gradings": {
+    "report": {
+      "title": "Vyökoeraportti",
+      "description": "Hyväksytyt vyökokeet liittojen sarakkeissa kansallisille ja kansainvälisille liitoille raportointia varten. Nimet, syntymäaika, sukupuoli, seura ja arvot ovat tuloksen kirjaushetken mukaiset.",
+      "noOrganisation": "Et hallinnoi organisaatiota, josta voisit raportoida.",
+      "organisation": "Järjestäjä",
+      "from": "Alkaen",
+      "to": "Asti",
+      "includeDescendants": "Sisällytä alaiset seurat",
+      "download": "Lataa CSV",
+      "empty": "Ei hyväksyttyjä vyökokeita tällä jaksolla.",
+      "count_one": "{{count}} hyväksytty vyökoe",
+      "count_other": "{{count}} hyväksyttyä vyökoetta"
+    },
     "conditions": {
       "title": "Seurattavat ehdot",
       "pageDescription": "Ehdolliset hyväksynnät, joista vastaat. Ehto on voimassa myös määräajan jälkeen, kunnes kirjaat sen täytetyksi tai täyttämättömäksi.",
@@ -1445,6 +1468,8 @@
       "appointment": "{{federation}}: saa myöntää enintään {{rank}}"
     },
     "results": {
+      "score": "Pisteet (0–100, valinnainen)",
+      "scoreValue": "{{score}} p",
       "withConditions": "Hyväksytty ehdoin…",
       "title": "Tulos",
       "report": "Kirjaa tulos",

@@ -44,7 +44,10 @@ const PAGES: Partial<Record<Role | 'anonymous', Check[]>> = {
     { path: '/gradings/new', ready: heading('New grading') },
     { path: '/gradings/conditions', ready: heading('Conditions to follow up') },
   ],
-  orgadmin: [{ path: '/my-organisation', ready: heading('My organisation') }],
+  orgadmin: [
+    { path: '/my-organisation', ready: heading('My organisation') },
+    { path: '/admin/grading-results', ready: heading('Grading report') },
+  ],
   sysadmin: [
     { path: '/admin/users', ready: heading('Users') },
     { path: '/admin/organisations', ready: heading('Organisations') },

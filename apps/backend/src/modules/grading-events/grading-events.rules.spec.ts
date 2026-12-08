@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   appointmentCovers,
   enrolmentOpen,
+  gradeLabel,
   isManagerRole,
   ladderFor,
   rankWithinCap,
@@ -171,5 +172,13 @@ describe('resolveDenial', () => {
     expect(resolveDenial({ ...base, enrolment: { ...base.enrolment, userId: 'resp' } })).toBe(
       'CANNOT_GRADE_SELF',
     );
+  });
+});
+
+describe('gradeLabel', () => {
+  it('writes grades as the federation reports do', () => {
+    expect(gradeLabel({ level: 5, rankName: 'Gokyu', beltSystemName: 'Kyu' })).toBe('5 Kyu');
+    expect(gradeLabel({ level: 1, rankName: 'Shodan', beltSystemName: 'Dan' })).toBe('1 Dan');
+    expect(gradeLabel({ level: 0, rankName: 'Mukyu', beltSystemName: 'Kyu' })).toBe('Mukyu');
   });
 });

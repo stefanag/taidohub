@@ -125,6 +125,7 @@ export class ProfileService {
     if ('firstName' in input) patch.firstName = input.firstName ?? null;
     if ('lastName' in input) patch.lastName = input.lastName ?? null;
     if ('dateOfBirth' in input) patch.dateOfBirth = input.dateOfBirth ?? null;
+    if ('sex' in input) patch.sex = input.sex ?? null;
     if ('taidoStartDate' in input) patch.taidoStartDate = input.taidoStartDate ?? null;
     if ('addressStreet' in input) patch.addressStreet = input.addressStreet ?? null;
     if ('addressPostalCode' in input) patch.addressPostalCode = input.addressPostalCode ?? null;
@@ -142,6 +143,7 @@ export class ProfileService {
       firstName: null,
       lastName: null,
       dateOfBirth: null,
+      sex: null,
       taidoStartDate: null,
       addressStreet: null,
       addressPostalCode: null,
@@ -159,6 +161,7 @@ export class ProfileService {
       firstName: row.firstName,
       lastName: row.lastName,
       dateOfBirth: row.dateOfBirth,
+      sex: row.sex,
       taidoStartDate: row.taidoStartDate,
       addressStreet: row.addressStreet,
       addressPostalCode: row.addressPostalCode,

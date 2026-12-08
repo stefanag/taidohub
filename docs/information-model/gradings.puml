@@ -44,12 +44,18 @@ entity "grading_enrolment" as t_grading_enrolment {
   result_at : timestamp with time zone
   rank_history_id : uuid <<FK>>
   taidoka_name : text
+  taidoka_first_name : text
+  taidoka_last_name : text
   taidoka_birth_date : date
+  taidoka_sex : text
   club_organisation_id : uuid <<FK>>
   club_name : text
   rank_name : text
   belt_system_name : text
   examiner_name : text
+  applied_grade : text
+  result_grade : text
+  score : integer
 }
 
 entity "grading_event" as t_grading_event {

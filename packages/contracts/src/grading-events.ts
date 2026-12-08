@@ -112,6 +112,7 @@ export const GradingEnrolmentSchema = z
     enrolledAt: z.iso.datetime(),
     canWithdraw: z.boolean(),
     result: GradingResultSchema.nullable(),
+    score: z.number().int().nullable(),
     resultAt: z.iso.datetime().nullable(),
     /** The examiner who reported the result, as named when it was reported. */
     resultByName: z.string().nullable(),
@@ -134,6 +135,7 @@ export const GradingEnrolmentSchema = z
       enrolledAt: '2026-12-08T10:00:00.000Z',
       canWithdraw: false,
       result: 'pass',
+      score: 82,
       resultAt: '2027-03-14T15:00:00.000Z',
       resultByName: 'Kenji Sato',
       canReport: false,
@@ -329,6 +331,8 @@ export type SetGradingEventExaminersInput = z.infer<typeof SetGradingEventExamin
 export const ReportGradingResultSchema = z
   .object({
     result: GradingResultSchema,
+    /** The examination score, 0–100, when the grading gives one. */
+    score: z.number().int().min(0).max(100).nullable().optional(),
     /** Required for `conditional_pass`, ignored otherwise. */
     condition: z
       .object({
@@ -451,6 +455,79 @@ export const GradingConditionListItemSchema = z
   });
 export type GradingConditionListItem = z.infer<typeof GradingConditionListItemSchema>;
 
+/** The columns of the federations' grading report, in their order. */
+export const GRADING_REPORT_COLUMNS = [
+  'FirstName',
+  'LastName',
+  'DateOfBirth',
+  'Sex',
+  'AppliedGrade',
+  'Score',
+  'ResultGrade',
+  'Club',
+  'Location',
+  'Date',
+] as const;
+
+export const GradingReportRowSchema = z
+  .object({
+    enrolmentId: z.uuid(),
+    eventId: z.uuid(),
+    firstName: z.string().nullable(),
+    lastName: z.string().nullable(),
+    /** `YYYY-MM-DD`. */
+    dateOfBirth: z.iso.date().nullable(),
+    sex: z.enum(['F', 'M', 'X']).nullable(),
+    /** The grade held before the grading, e.g. "6 Kyu". */
+    appliedGrade: z.string().nullable(),
+    score: z.number().int().nullable(),
+    /** The grade passed to, e.g. "5 Kyu". */
+    resultGrade: z.string(),
+    club: z.string().nullable(),
+    location: z.string().nullable(),
+    /** The grading date, `YYYY-MM-DD`. */
+    date: z.iso.date(),
+  })
+  .meta({
+    id: 'GradingReportRow',
+    description:
+      'One passed grading (a pass, or a conditional pass whose condition was fulfilled) as the federations report it. Names, birth date, sex, club and grades are as they were when the result was reported.',
+    example: {
+      enrolmentId: UUID_EXAMPLE,
+      eventId: UUID_EXAMPLE,
+      firstName: 'Aiko',
+      lastName: 'Tanaka',
+      dateOfBirth: '2010-05-17',
+      sex: 'F',
+      appliedGrade: '6 Kyu',
+      score: 82,
+      resultGrade: '5 Kyu',
+      club: 'Stockholm Taido',
+      location: 'Stockholm',
+      date: '2027-03-14',
+    },
+  });
+export type GradingReportRow = z.infer<typeof GradingReportRowSchema>;
+
+export const GradingReportQuerySchema = z
+  .object({
+    organisationId: z.uuid(),
+    from: z.iso.date(),
+    to: z.iso.date(),
+    /** Also the gradings of the organisations below it (a federation's clubs). Default true. */
+    includeDescendants: z
+      .enum(['true', 'false'])
+      .default('true')
+      .transform((v) => v === 'true'),
+  })
+  .refine((v) => v.from <= v.to, { path: ['to'], message: VALIDATION_MESSAGES.periodOrder })
+  .meta({
+    id: 'GradingReportQuery',
+    description:
+      'Passed gradings organised by the organisation (and, by default, those below it) with grading dates from–to, inclusive.',
+  });
+export type GradingReportQuery = z.infer<typeof GradingReportQuerySchema>;
+
 export const GradingEventsOpenApiRegistry = {
   LocalisedNames: LocalisedNamesSchema,
   GradingOrganisation: GradingOrganisationSchema,
@@ -479,4 +556,6 @@ export const GradingEventsOpenApiRegistry = {
   ResolveGradingConditionInput: ResolveGradingConditionSchema,
   ListGradingConditionsQuery: ListGradingConditionsQuerySchema,
   GradingConditionListItem: GradingConditionListItemSchema,
+  GradingReportRow: GradingReportRowSchema,
+  GradingReportQuery: GradingReportQuerySchema,
 } as const;

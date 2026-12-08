@@ -74,6 +74,7 @@
     "signOut": "Sign out"
   },
   "nav": {
+    "adminGradingResults": "Grading report",
     "gradingConditions": "My conditions",
     "adminGradingExaminers": "Examiners",
     "gradings": "Gradings",
@@ -173,11 +174,19 @@
     "detach": "Detach"
   },
   "profile": {
+    "sex": {
+      "none": "Not stated",
+      "F": "Female (F)",
+      "M": "Male (M)",
+      "X": "Other (X)",
+      "hint": "Used only in grading reports to the federations."
+    },
     "federationNone": "No federation chosen",
     "federationHelp": "Used for your grading requirements while you are not in a club.",
     "title": "My profile",
     "description": "Your personal and taido-training details.",
     "fields": {
+      "sex": "Sex",
       "referenceFederation": "National federation",
       "firstName": "First name",
       "lastName": "Last name",
@@ -1395,6 +1404,7 @@
     }
   },
   "validation": {
+    "periodOrder": "The period must end on or after its start.",
     "conditionRequired": "A pass with conditions needs what must be shown and a deadline.",
     "duplicateExaminer": "An examiner can only be listed once.",
     "oneHeadExaminer": "There can be only one head examiner.",
@@ -1414,6 +1424,19 @@
     "slugFormat": "Use only lowercase letters, digits and hyphens."
   },
   "gradings": {
+    "report": {
+      "title": "Grading report",
+      "description": "Passed gradings in the federations’ columns, for reporting to the national and international federations. Names, birth date, sex, club and grades are as they were when the result was reported.",
+      "noOrganisation": "You administer no organisation to report on.",
+      "organisation": "Organiser",
+      "from": "From",
+      "to": "To",
+      "includeDescendants": "Include the clubs below",
+      "download": "Download CSV",
+      "empty": "No passed gradings in this period.",
+      "count_one": "{{count}} passed grading",
+      "count_other": "{{count}} passed gradings"
+    },
     "conditions": {
       "title": "Conditions to follow up",
       "pageDescription": "Conditional passes you are responsible for. Each stays active, also after its deadline, until you report it fulfilled or not.",
@@ -1462,6 +1485,8 @@
       "appointment": "{{federation}}: may grade up to {{rank}}"
     },
     "results": {
+      "score": "Score (0–100, optional)",
+      "scoreValue": "{{score}} p",
       "withConditions": "Passed with conditions…",
       "title": "Result",
       "report": "Report result",

@@ -74,6 +74,7 @@
     "signOut": "Logga ut"
   },
   "nav": {
+    "adminGradingResults": "Graderingsrapport",
     "gradingConditions": "Mina förbehåll",
     "adminGradingExaminers": "Graderingsförrättare",
     "gradings": "Graderingar",
@@ -173,11 +174,19 @@
     "detach": "Koppla bort"
   },
   "profile": {
+    "sex": {
+      "none": "Ej angivet",
+      "F": "Kvinna (F)",
+      "M": "Man (M)",
+      "X": "Annat (X)",
+      "hint": "Används bara i graderingsrapporter till förbunden."
+    },
     "federationNone": "Inget förbund valt",
     "federationHelp": "Används för dina graderingskrav så länge du inte är med i en klubb.",
     "title": "Min profil",
     "description": "Dina personliga uppgifter och uppgifter om taidoträning.",
     "fields": {
+      "sex": "Kön",
       "referenceFederation": "Nationellt förbund",
       "firstName": "Förnamn",
       "lastName": "Efternamn",
@@ -1378,6 +1387,7 @@
     }
   },
   "validation": {
+    "periodOrder": "Perioden måste sluta på eller efter startdatumet.",
     "conditionRequired": "Godkänt med förbehåll kräver vad som ska visas och en deadline.",
     "duplicateExaminer": "En förrättare kan bara anges en gång.",
     "oneHeadExaminer": "Det kan bara finnas en huvudförrättare.",
@@ -1397,6 +1407,19 @@
     "slugFormat": "Använd bara små bokstäver, siffror och bindestreck."
   },
   "gradings": {
+    "report": {
+      "title": "Graderingsrapport",
+      "description": "Godkända graderingar i förbundens kolumner, för rapportering till nationella och internationella förbund. Namn, födelsedatum, kön, klubb och grader är som de var när resultatet rapporterades.",
+      "noOrganisation": "Du administrerar ingen organisation att rapportera för.",
+      "organisation": "Arrangör",
+      "from": "Från",
+      "to": "Till",
+      "includeDescendants": "Ta med klubbarna under",
+      "download": "Ladda ner CSV",
+      "empty": "Inga godkända graderingar under perioden.",
+      "count_one": "{{count}} godkänd gradering",
+      "count_other": "{{count}} godkända graderingar"
+    },
     "conditions": {
       "title": "Förbehåll att följa upp",
       "pageDescription": "Godkännanden med förbehåll som du ansvarar för. Varje förbehåll är aktivt, även efter deadline, tills du rapporterar det uppfyllt eller inte.",
@@ -1445,6 +1468,8 @@
       "appointment": "{{federation}}: får gradera upp till {{rank}}"
     },
     "results": {
+      "score": "Poäng (0–100, valfritt)",
+      "scoreValue": "{{score}} p",
       "withConditions": "Godkänd med förbehåll…",
       "title": "Resultat",
       "report": "Rapportera resultat",

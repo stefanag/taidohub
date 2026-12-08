@@ -7009,6 +7009,63 @@
         ]
       }
     },
+    "/api/grading-results": {
+      "get": {
+        "operationId": "GradingReportsController_rows",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "tags": [
+          "grading-events"
+        ]
+      }
+    },
+    "/api/grading-results/organisations": {
+      "get": {
+        "operationId": "GradingReportsController_organisations",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "tags": [
+          "grading-events"
+        ]
+      }
+    },
+    "/api/grading-results/csv": {
+      "get": {
+        "operationId": "GradingReportsController_csv",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "tags": [
+          "grading-events"
+        ]
+      }
+    },
     "/api/club-join-requests/clubs": {
       "get": {
         "operationId": "ClubJoinRequestsController_clubs",
@@ -22964,6 +23021,18 @@
           "userId": {
             "type": "string",
             "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-$defs": {
+              "Sex": {
+                "type": "string",
+                "enum": [
+                  "F",
+                  "M",
+                  "X"
+                ],
+                "description": "F (female), M (male) or X (other or not stated), as the federations’ grading reports ask for it."
+              }
+            },
             "x-nestjs_zod-parent-id": "UserProfile",
             "x-nestjs_zod-parent-metadata": {
               "description": "A user's self-service profile — personal and taido-training details.",
@@ -22972,6 +23041,7 @@
                 "firstName": "Ada",
                 "lastName": "Lovelace",
                 "dateOfBirth": "1990-12-10",
+                "sex": "F",
                 "taidoStartDate": "2015-09-01",
                 "addressStreet": "12 Analytical Way",
                 "addressPostalCode": "11122",
@@ -22999,7 +23069,19 @@
               "null"
             ],
             "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
             "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "Sex": {
+                "type": "string",
+                "enum": [
+                  "F",
+                  "M",
+                  "X"
+                ],
+                "description": "F (female), M (male) or X (other or not stated), as the federations’ grading reports ask for it."
+              }
+            },
             "x-nestjs_zod-parent-id": "UserProfile",
             "x-nestjs_zod-parent-metadata": {
               "description": "A user's self-service profile — personal and taido-training details.",
@@ -23008,6 +23090,7 @@
                 "firstName": "Ada",
                 "lastName": "Lovelace",
                 "dateOfBirth": "1990-12-10",
+                "sex": "F",
                 "taidoStartDate": "2015-09-01",
                 "addressStreet": "12 Analytical Way",
                 "addressPostalCode": "11122",
@@ -23035,7 +23118,19 @@
               "null"
             ],
             "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
             "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "Sex": {
+                "type": "string",
+                "enum": [
+                  "F",
+                  "M",
+                  "X"
+                ],
+                "description": "F (female), M (male) or X (other or not stated), as the federations’ grading reports ask for it."
+              }
+            },
             "x-nestjs_zod-parent-id": "UserProfile",
             "x-nestjs_zod-parent-metadata": {
               "description": "A user's self-service profile — personal and taido-training details.",
@@ -23044,6 +23139,7 @@
                 "firstName": "Ada",
                 "lastName": "Lovelace",
                 "dateOfBirth": "1990-12-10",
+                "sex": "F",
                 "taidoStartDate": "2015-09-01",
                 "addressStreet": "12 Analytical Way",
                 "addressPostalCode": "11122",
@@ -23076,7 +23172,19 @@
               }
             ],
             "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
             "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "Sex": {
+                "type": "string",
+                "enum": [
+                  "F",
+                  "M",
+                  "X"
+                ],
+                "description": "F (female), M (male) or X (other or not stated), as the federations’ grading reports ask for it."
+              }
+            },
             "x-nestjs_zod-parent-id": "UserProfile",
             "x-nestjs_zod-parent-metadata": {
               "description": "A user's self-service profile — personal and taido-training details.",
@@ -23085,6 +23193,59 @@
                 "firstName": "Ada",
                 "lastName": "Lovelace",
                 "dateOfBirth": "1990-12-10",
+                "sex": "F",
+                "taidoStartDate": "2015-09-01",
+                "addressStreet": "12 Analytical Way",
+                "addressPostalCode": "11122",
+                "addressCity": "Stockholm",
+                "addressCountry": "SWE",
+                "citizenships": [
+                  "SWE",
+                  "GBR"
+                ],
+                "aboutMe": {
+                  "ops": [
+                    {
+                      "insert": "Started taido in 2015 …\n"
+                    }
+                  ]
+                },
+                "referenceFederationId": null
+              }
+            }
+          },
+          "sex": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Sex"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "Sex": {
+                "type": "string",
+                "enum": [
+                  "F",
+                  "M",
+                  "X"
+                ],
+                "description": "F (female), M (male) or X (other or not stated), as the federations’ grading reports ask for it."
+              }
+            },
+            "x-nestjs_zod-parent-id": "UserProfile",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "A user's self-service profile — personal and taido-training details.",
+              "example": {
+                "userId": "u-1",
+                "firstName": "Ada",
+                "lastName": "Lovelace",
+                "dateOfBirth": "1990-12-10",
+                "sex": "F",
                 "taidoStartDate": "2015-09-01",
                 "addressStreet": "12 Analytical Way",
                 "addressPostalCode": "11122",
@@ -23117,7 +23278,19 @@
               }
             ],
             "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
             "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "Sex": {
+                "type": "string",
+                "enum": [
+                  "F",
+                  "M",
+                  "X"
+                ],
+                "description": "F (female), M (male) or X (other or not stated), as the federations’ grading reports ask for it."
+              }
+            },
             "x-nestjs_zod-parent-id": "UserProfile",
             "x-nestjs_zod-parent-metadata": {
               "description": "A user's self-service profile — personal and taido-training details.",
@@ -23126,6 +23299,7 @@
                 "firstName": "Ada",
                 "lastName": "Lovelace",
                 "dateOfBirth": "1990-12-10",
+                "sex": "F",
                 "taidoStartDate": "2015-09-01",
                 "addressStreet": "12 Analytical Way",
                 "addressPostalCode": "11122",
@@ -23153,7 +23327,19 @@
               "null"
             ],
             "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
             "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "Sex": {
+                "type": "string",
+                "enum": [
+                  "F",
+                  "M",
+                  "X"
+                ],
+                "description": "F (female), M (male) or X (other or not stated), as the federations’ grading reports ask for it."
+              }
+            },
             "x-nestjs_zod-parent-id": "UserProfile",
             "x-nestjs_zod-parent-metadata": {
               "description": "A user's self-service profile — personal and taido-training details.",
@@ -23162,6 +23348,7 @@
                 "firstName": "Ada",
                 "lastName": "Lovelace",
                 "dateOfBirth": "1990-12-10",
+                "sex": "F",
                 "taidoStartDate": "2015-09-01",
                 "addressStreet": "12 Analytical Way",
                 "addressPostalCode": "11122",
@@ -23189,7 +23376,19 @@
               "null"
             ],
             "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
             "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "Sex": {
+                "type": "string",
+                "enum": [
+                  "F",
+                  "M",
+                  "X"
+                ],
+                "description": "F (female), M (male) or X (other or not stated), as the federations’ grading reports ask for it."
+              }
+            },
             "x-nestjs_zod-parent-id": "UserProfile",
             "x-nestjs_zod-parent-metadata": {
               "description": "A user's self-service profile — personal and taido-training details.",
@@ -23198,6 +23397,7 @@
                 "firstName": "Ada",
                 "lastName": "Lovelace",
                 "dateOfBirth": "1990-12-10",
+                "sex": "F",
                 "taidoStartDate": "2015-09-01",
                 "addressStreet": "12 Analytical Way",
                 "addressPostalCode": "11122",
@@ -23225,7 +23425,19 @@
               "null"
             ],
             "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
             "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "Sex": {
+                "type": "string",
+                "enum": [
+                  "F",
+                  "M",
+                  "X"
+                ],
+                "description": "F (female), M (male) or X (other or not stated), as the federations’ grading reports ask for it."
+              }
+            },
             "x-nestjs_zod-parent-id": "UserProfile",
             "x-nestjs_zod-parent-metadata": {
               "description": "A user's self-service profile — personal and taido-training details.",
@@ -23234,6 +23446,7 @@
                 "firstName": "Ada",
                 "lastName": "Lovelace",
                 "dateOfBirth": "1990-12-10",
+                "sex": "F",
                 "taidoStartDate": "2015-09-01",
                 "addressStreet": "12 Analytical Way",
                 "addressPostalCode": "11122",
@@ -23261,7 +23474,19 @@
               "null"
             ],
             "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
             "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "Sex": {
+                "type": "string",
+                "enum": [
+                  "F",
+                  "M",
+                  "X"
+                ],
+                "description": "F (female), M (male) or X (other or not stated), as the federations’ grading reports ask for it."
+              }
+            },
             "x-nestjs_zod-parent-id": "UserProfile",
             "x-nestjs_zod-parent-metadata": {
               "description": "A user's self-service profile — personal and taido-training details.",
@@ -23270,6 +23495,7 @@
                 "firstName": "Ada",
                 "lastName": "Lovelace",
                 "dateOfBirth": "1990-12-10",
+                "sex": "F",
                 "taidoStartDate": "2015-09-01",
                 "addressStreet": "12 Analytical Way",
                 "addressPostalCode": "11122",
@@ -23296,6 +23522,18 @@
               "type": "string"
             },
             "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-$defs": {
+              "Sex": {
+                "type": "string",
+                "enum": [
+                  "F",
+                  "M",
+                  "X"
+                ],
+                "description": "F (female), M (male) or X (other or not stated), as the federations’ grading reports ask for it."
+              }
+            },
             "x-nestjs_zod-parent-id": "UserProfile",
             "x-nestjs_zod-parent-metadata": {
               "description": "A user's self-service profile — personal and taido-training details.",
@@ -23304,6 +23542,7 @@
                 "firstName": "Ada",
                 "lastName": "Lovelace",
                 "dateOfBirth": "1990-12-10",
+                "sex": "F",
                 "taidoStartDate": "2015-09-01",
                 "addressStreet": "12 Analytical Way",
                 "addressPostalCode": "11122",
@@ -23343,7 +23582,19 @@
               }
             ],
             "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
             "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "Sex": {
+                "type": "string",
+                "enum": [
+                  "F",
+                  "M",
+                  "X"
+                ],
+                "description": "F (female), M (male) or X (other or not stated), as the federations’ grading reports ask for it."
+              }
+            },
             "x-nestjs_zod-parent-id": "UserProfile",
             "x-nestjs_zod-parent-metadata": {
               "description": "A user's self-service profile — personal and taido-training details.",
@@ -23352,6 +23603,7 @@
                 "firstName": "Ada",
                 "lastName": "Lovelace",
                 "dateOfBirth": "1990-12-10",
+                "sex": "F",
                 "taidoStartDate": "2015-09-01",
                 "addressStreet": "12 Analytical Way",
                 "addressPostalCode": "11122",
@@ -23384,7 +23636,19 @@
               }
             ],
             "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
             "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "Sex": {
+                "type": "string",
+                "enum": [
+                  "F",
+                  "M",
+                  "X"
+                ],
+                "description": "F (female), M (male) or X (other or not stated), as the federations’ grading reports ask for it."
+              }
+            },
             "x-nestjs_zod-parent-id": "UserProfile",
             "x-nestjs_zod-parent-metadata": {
               "description": "A user's self-service profile — personal and taido-training details.",
@@ -23393,6 +23657,7 @@
                 "firstName": "Ada",
                 "lastName": "Lovelace",
                 "dateOfBirth": "1990-12-10",
+                "sex": "F",
                 "taidoStartDate": "2015-09-01",
                 "addressStreet": "12 Analytical Way",
                 "addressPostalCode": "11122",
@@ -23419,6 +23684,7 @@
           "firstName",
           "lastName",
           "dateOfBirth",
+          "sex",
           "taidoStartDate",
           "addressStreet",
           "addressPostalCode",
@@ -23443,7 +23709,19 @@
               }
             ],
             "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
             "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "Sex": {
+                "type": "string",
+                "enum": [
+                  "F",
+                  "M",
+                  "X"
+                ],
+                "description": "F (female), M (male) or X (other or not stated), as the federations’ grading reports ask for it."
+              }
+            },
             "x-nestjs_zod-parent-id": "UpdateUserProfileInput",
             "x-nestjs_zod-parent-metadata": {
               "description": "A partial profile patch — omit a field to leave it unchanged.",
@@ -23468,7 +23746,19 @@
               }
             ],
             "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
             "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "Sex": {
+                "type": "string",
+                "enum": [
+                  "F",
+                  "M",
+                  "X"
+                ],
+                "description": "F (female), M (male) or X (other or not stated), as the federations’ grading reports ask for it."
+              }
+            },
             "x-nestjs_zod-parent-id": "UpdateUserProfileInput",
             "x-nestjs_zod-parent-metadata": {
               "description": "A partial profile patch — omit a field to leave it unchanged.",
@@ -23494,7 +23784,55 @@
               }
             ],
             "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
             "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "Sex": {
+                "type": "string",
+                "enum": [
+                  "F",
+                  "M",
+                  "X"
+                ],
+                "description": "F (female), M (male) or X (other or not stated), as the federations’ grading reports ask for it."
+              }
+            },
+            "x-nestjs_zod-parent-id": "UpdateUserProfileInput",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "A partial profile patch — omit a field to leave it unchanged.",
+              "example": {
+                "firstName": "Ada",
+                "lastName": "Lovelace",
+                "citizenships": [
+                  "SWE",
+                  "GBR"
+                ]
+              }
+            }
+          },
+          "sex": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Sex"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "Sex": {
+                "type": "string",
+                "enum": [
+                  "F",
+                  "M",
+                  "X"
+                ],
+                "description": "F (female), M (male) or X (other or not stated), as the federations’ grading reports ask for it."
+              }
+            },
             "x-nestjs_zod-parent-id": "UpdateUserProfileInput",
             "x-nestjs_zod-parent-metadata": {
               "description": "A partial profile patch — omit a field to leave it unchanged.",
@@ -23520,7 +23858,19 @@
               }
             ],
             "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
             "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "Sex": {
+                "type": "string",
+                "enum": [
+                  "F",
+                  "M",
+                  "X"
+                ],
+                "description": "F (female), M (male) or X (other or not stated), as the federations’ grading reports ask for it."
+              }
+            },
             "x-nestjs_zod-parent-id": "UpdateUserProfileInput",
             "x-nestjs_zod-parent-metadata": {
               "description": "A partial profile patch — omit a field to leave it unchanged.",
@@ -23545,7 +23895,19 @@
               }
             ],
             "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
             "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "Sex": {
+                "type": "string",
+                "enum": [
+                  "F",
+                  "M",
+                  "X"
+                ],
+                "description": "F (female), M (male) or X (other or not stated), as the federations’ grading reports ask for it."
+              }
+            },
             "x-nestjs_zod-parent-id": "UpdateUserProfileInput",
             "x-nestjs_zod-parent-metadata": {
               "description": "A partial profile patch — omit a field to leave it unchanged.",
@@ -23570,7 +23932,19 @@
               }
             ],
             "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
             "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "Sex": {
+                "type": "string",
+                "enum": [
+                  "F",
+                  "M",
+                  "X"
+                ],
+                "description": "F (female), M (male) or X (other or not stated), as the federations’ grading reports ask for it."
+              }
+            },
             "x-nestjs_zod-parent-id": "UpdateUserProfileInput",
             "x-nestjs_zod-parent-metadata": {
               "description": "A partial profile patch — omit a field to leave it unchanged.",
@@ -23595,7 +23969,19 @@
               }
             ],
             "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
             "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "Sex": {
+                "type": "string",
+                "enum": [
+                  "F",
+                  "M",
+                  "X"
+                ],
+                "description": "F (female), M (male) or X (other or not stated), as the federations’ grading reports ask for it."
+              }
+            },
             "x-nestjs_zod-parent-id": "UpdateUserProfileInput",
             "x-nestjs_zod-parent-metadata": {
               "description": "A partial profile patch — omit a field to leave it unchanged.",
@@ -23616,7 +24002,19 @@
               "null"
             ],
             "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
             "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "Sex": {
+                "type": "string",
+                "enum": [
+                  "F",
+                  "M",
+                  "X"
+                ],
+                "description": "F (female), M (male) or X (other or not stated), as the federations’ grading reports ask for it."
+              }
+            },
             "x-nestjs_zod-parent-id": "UpdateUserProfileInput",
             "x-nestjs_zod-parent-metadata": {
               "description": "A partial profile patch — omit a field to leave it unchanged.",
@@ -23636,6 +24034,18 @@
               "type": "string"
             },
             "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-$defs": {
+              "Sex": {
+                "type": "string",
+                "enum": [
+                  "F",
+                  "M",
+                  "X"
+                ],
+                "description": "F (female), M (male) or X (other or not stated), as the federations’ grading reports ask for it."
+              }
+            },
             "x-nestjs_zod-parent-id": "UpdateUserProfileInput",
             "x-nestjs_zod-parent-metadata": {
               "description": "A partial profile patch — omit a field to leave it unchanged.",
@@ -23668,7 +24078,19 @@
               }
             ],
             "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
             "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "Sex": {
+                "type": "string",
+                "enum": [
+                  "F",
+                  "M",
+                  "X"
+                ],
+                "description": "F (female), M (male) or X (other or not stated), as the federations’ grading reports ask for it."
+              }
+            },
             "x-nestjs_zod-parent-id": "UpdateUserProfileInput",
             "x-nestjs_zod-parent-metadata": {
               "description": "A partial profile patch — omit a field to leave it unchanged.",
@@ -23694,7 +24116,19 @@
               }
             ],
             "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
             "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "Sex": {
+                "type": "string",
+                "enum": [
+                  "F",
+                  "M",
+                  "X"
+                ],
+                "description": "F (female), M (male) or X (other or not stated), as the federations’ grading reports ask for it."
+              }
+            },
             "x-nestjs_zod-parent-id": "UpdateUserProfileInput",
             "x-nestjs_zod-parent-metadata": {
               "description": "A partial profile patch — omit a field to leave it unchanged.",
@@ -33077,6 +33511,9 @@
       "ListAuditLogResponse": {
         "$ref": "#/components/schemas/ListAuditLogResponse"
       },
+      "Sex": {
+        "$ref": "#/components/schemas/Sex"
+      },
       "UserProfile": {
         "$ref": "#/components/schemas/UserProfile"
       },
@@ -33463,6 +33900,12 @@
       },
       "GradingConditionListItem": {
         "$ref": "#/components/schemas/GradingConditionListItem"
+      },
+      "GradingReportRow": {
+        "$ref": "#/components/schemas/GradingReportRow"
+      },
+      "GradingReportQuery": {
+        "$ref": "#/components/schemas/GradingReportQuery"
       },
       "ClubJoinRequestStatus": {
         "$ref": "#/components/schemas/ClubJoinRequestStatus"

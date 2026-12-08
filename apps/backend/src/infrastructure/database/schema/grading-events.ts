@@ -4,6 +4,7 @@ import {
   check,
   date,
   index,
+  integer,
   pgTable,
   primaryKey,
   text,
@@ -100,7 +101,10 @@ export const gradingEnrolments = pgTable(
     // Snapshot taken when the result is reported, so the federation reports
     // still describe it after an account, club or rank changes or is deleted.
     taidokaName: text('taidoka_name'),
+    taidokaFirstName: text('taidoka_first_name'),
+    taidokaLastName: text('taidoka_last_name'),
     taidokaBirthDate: date('taidoka_birth_date', { mode: 'string' }),
+    taidokaSex: text('taidoka_sex'),
     clubOrganisationId: uuid('club_organisation_id').references(() => organisations.id, {
       onDelete: 'set null',
     }),
@@ -108,6 +112,12 @@ export const gradingEnrolments = pgTable(
     rankName: text('rank_name'),
     beltSystemName: text('belt_system_name'),
     examinerName: text('examiner_name'),
+    // As the federation reports write grades ("5 Kyu"): the taidoka's rank
+    // before the grading (empty when none), and the rank graded to.
+    appliedGrade: text('applied_grade'),
+    resultGrade: text('result_grade'),
+    /** The examination score, 0–100, when the examiner gave one. */
+    score: integer('score'),
   },
   (table) => ({
     oneActivePerUser: uniqueIndex('grading_enrolment_one_active_per_user')
@@ -117,6 +127,10 @@ export const gradingEnrolments = pgTable(
     resultPair: check(
       'grading_enrolment_result_pair',
       sql`(${table.result} IS NULL) = (${table.resultAt} IS NULL)`,
+    ),
+    scoreRange: check(
+      'grading_enrolment_score_range',
+      sql`${table.score} IS NULL OR ${table.score} BETWEEN 0 AND 100`,
     ),
   }),
 );

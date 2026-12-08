@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+
 import { Api } from '../fixtures/api.js';
 import { storageState, type Role } from '../fixtures/env.js';
 import { expect, test } from '../fixtures/test.js';
@@ -10,7 +12,8 @@ import type { Browser, Page } from '@playwright/test';
  * grading, a student of the club enrols from the dashboard card, and a
  * student of another club does not see it. Phase 2: an appointed examiner
  * reports a pass, which the taidoka sees at once. Phase 3: a pass with
- * conditions, followed up until the examiner resolves it.
+ * conditions, followed up until the examiner resolves it. Phase 4: the
+ * club's admin downloads the federation report.
  */
 test.use({ storageState: storageState.student });
 // Serial: the phase 2 test adds a grading today in the same club, which would
@@ -185,4 +188,29 @@ test('a pass with conditions is followed up until the examiner resolves it', asy
   } finally {
     await api.dispose();
   }
+});
+
+test('the club’s admin sees the passed gradings and downloads the report', async ({ browser }) => {
+  const w = world();
+  const today = new Date().toISOString().slice(0, 10);
+  const admin = await pageAs(browser, 'orgadmin');
+  await admin.goto('/admin/grading-results');
+  await expect(admin.getByRole('heading', { name: 'Grading report', level: 1 })).toBeVisible();
+  // The earlier tests passed the student at gradings in the club today.
+  const table = admin.getByTestId('report-table');
+  await expect(table).toContainText(today);
+  await expect(table).toContainText(w.club.nameEn);
+
+  const [download] = await Promise.all([
+    admin.waitForEvent('download'),
+    admin.getByRole('button', { name: 'Download CSV' }).click(),
+  ]);
+  expect(download.suggestedFilename()).toMatch(/^grading-results-\d{4}-01-01-\d{4}-12-31\.csv$/);
+  const csv = readFileSync((await download.path())!, 'utf8').replace(/^\uFEFF/, '');
+  const [header, ...lines] = csv.split('\r\n');
+  expect(header).toBe(
+    'FirstName,LastName,DateOfBirth,Sex,AppliedGrade,Score,ResultGrade,Club,Location,Date',
+  );
+  expect(lines.some((l) => l.endsWith(`,${today}`) && l.includes(w.club.nameEn))).toBe(true);
+  await admin.context().close();
 });

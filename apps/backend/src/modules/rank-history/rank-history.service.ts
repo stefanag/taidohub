@@ -139,6 +139,23 @@ export class RankHistoryService {
     if (row?.source === 'event') await this.repo.delete(id, tx);
   }
 
+  /**
+   * The rank of the user's latest passed grading on or before `date`, leaving
+   * out the given grading event's own: the grade a taidoka held when they
+   * were graded, for the federation reports. Not an authorization check.
+   */
+  async passedRankBefore(
+    userId: string,
+    date: string,
+    excludeEventId: string,
+  ): Promise<string | null> {
+    const rows = await this.repo.listByUser(userId);
+    const passed = rows
+      .filter((r) => r.result === 'pass' && r.date <= date && r.eventId !== excludeEventId)
+      .sort((a, b) => b.date.localeCompare(a.date));
+    return passed[0]?.rankId ?? null;
+  }
+
   async list(subjectUserId: string, actor: AuthenticatedUser): Promise<RankHistory[]> {
     const allowed = await this.auth.canRead(actor, subjectUserId);
     if (!allowed) {

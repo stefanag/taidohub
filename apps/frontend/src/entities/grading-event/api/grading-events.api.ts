@@ -1,5 +1,9 @@
 import {
   GradingConditionListItemSchema,
+  GradingOrganisationSchema,
+  GradingReportRowSchema,
+  type GradingOrganisation,
+  type GradingReportRow,
   GradingEnrolmentCandidateSchema,
   GradingEventDetailSchema,
   GradingEventExaminerCandidateSchema,
@@ -28,10 +32,12 @@ import {
   GradingConditionRoutes,
   GradingEventRoutes,
   GradingExaminerRoutes,
+  GradingResultRoutes,
 } from '@repo/contracts/routes';
 import { z } from 'zod';
 
 import { httpClient } from '@/shared/api';
+import { env } from '@/shared/lib/env';
 
 export async function listGradingEvents(when: 'upcoming' | 'past'): Promise<GradingEvent[]> {
   return z
@@ -199,4 +205,51 @@ export async function resolveGradingCondition(args: {
       body: args.input,
     }),
   );
+}
+
+// ---------- federation report (phase 4) ----------
+
+export interface GradingReportFilter {
+  organisationId: string;
+  from: string;
+  to: string;
+  includeDescendants: boolean;
+}
+
+function reportQuery(f: GradingReportFilter): string {
+  return new URLSearchParams({
+    organisationId: f.organisationId,
+    from: f.from,
+    to: f.to,
+    includeDescendants: String(f.includeDescendants),
+  }).toString();
+}
+
+export async function listGradingReportOrganisations(): Promise<GradingOrganisation[]> {
+  return z
+    .array(GradingOrganisationSchema)
+    .parse(await httpClient(GradingResultRoutes.organisations));
+}
+
+export async function listGradingReport(filter: GradingReportFilter): Promise<GradingReportRow[]> {
+  return z
+    .array(GradingReportRowSchema)
+    .parse(await httpClient(`${GradingResultRoutes.list}?${reportQuery(filter)}`));
+}
+
+/** Downloads the report as the federations' CSV file. */
+export async function downloadGradingReportCsv(filter: GradingReportFilter): Promise<void> {
+  const base = env.VITE_API_URL.replace(/\/+$/, '');
+  const res = await fetch(`${base}${GradingResultRoutes.csv}?${reportQuery(filter)}`, {
+    credentials: 'include',
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const url = URL.createObjectURL(await res.blob());
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `grading-results-${filter.from}-${filter.to}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
 }
