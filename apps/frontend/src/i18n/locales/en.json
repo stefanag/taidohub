@@ -1176,6 +1176,12 @@
     "printable": "Printable summary"
   },
   "myData": {
+    "gradingResults": "Grading results",
+    "noGradingResults": "No enrolments in gradings.",
+    "grading": "Grading",
+    "withdrawn": "Withdrawn",
+    "noResultYet": "No result yet",
+    "examinerAppointments": "Examiner appointments",
     "title": "My data",
     "exportedAt": "exported {{date}}",
     "print": "Print or save as PDF",

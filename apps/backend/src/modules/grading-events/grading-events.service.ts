@@ -17,6 +17,7 @@ import {
   type ListGradingEventsQuery,
   type GradingCondition,
   type GradingConditionListItem,
+  type GradingResultExport,
   type GradingEventExaminerCandidate,
   type ListGradingConditionsQuery,
   type NextGradingEventResponse,
@@ -652,6 +653,45 @@ export class GradingEventsService {
       await this.record(tx, actor, 'grading_condition', conditionId, 'update', condition, input);
     });
     return this.findOne(actor, event.id);
+  }
+
+  /**
+   * The user's own enrolments, withdrawn ones included, with their results,
+   * conditions and what was recorded about them, for their data export. Not
+   * gated by the feature flag: it is data held about them either way.
+   */
+  async exportOwn(actor: AuthenticatedUser): Promise<GradingResultExport[]> {
+    const rows = await this.repo.exportRowsForUser(actor.id);
+    return rows.map(({ enrolment: e, event, organisation, rank, condition: c }) => ({
+      enrolmentId: e.id,
+      event: { ...event, organisation },
+      rank: toEventRank(rank),
+      enrolledAt: e.enrolledAt.toISOString(),
+      withdrawnAt: e.withdrawnAt ? e.withdrawnAt.toISOString() : null,
+      result: e.result,
+      score: e.score,
+      resultAt: e.resultAt ? e.resultAt.toISOString() : null,
+      examinerName: e.examinerName,
+      recorded: {
+        firstName: e.taidokaFirstName,
+        lastName: e.taidokaLastName,
+        name: e.taidokaName,
+        dateOfBirth: e.taidokaBirthDate,
+        sex: e.taidokaSex,
+        club: e.clubName,
+        appliedGrade: e.appliedGrade,
+        resultGrade: e.resultGrade,
+      },
+      condition: c
+        ? {
+            description: c.description,
+            deadline: c.deadline,
+            status: c.status,
+            resolvedAt: c.resolvedAt ? c.resolvedAt.toISOString() : null,
+            resolutionNote: c.resolutionNote,
+          }
+        : null,
+    }));
   }
 
   /** Active conditions the caller follows up as examiner, or their own as taidoka. */

@@ -1159,6 +1159,12 @@
     "printable": "Utskriftsvänlig sammanställning"
   },
   "myData": {
+    "gradingResults": "Graderingsresultat",
+    "noGradingResults": "Inga anmälningar till graderingar.",
+    "grading": "Gradering",
+    "withdrawn": "Återkallad",
+    "noResultYet": "Inget resultat än",
+    "examinerAppointments": "Förordnanden som förrättare",
     "title": "Mina uppgifter",
     "exportedAt": "exporterad {{date}}",
     "print": "Skriv ut eller spara som PDF",

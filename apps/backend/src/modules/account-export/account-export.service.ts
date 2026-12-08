@@ -2,6 +2,8 @@ import { Injectable } from '@nestjs/common';
 import { type AccountExport } from '@repo/contracts/account-export';
 
 import { type AuthenticatedUser } from '../../infrastructure/auth/auth.types.js';
+import { GradingEventsService } from '../grading-events/grading-events.service.js';
+import { GradingExaminersService } from '../grading-events/grading-examiners.service.js';
 import { LegalDocumentsService } from '../legal-documents/legal-documents.service.js';
 import { MembershipsService } from '../memberships/memberships.service.js';
 import { ProfileService } from '../profile/profile.service.js';
@@ -25,6 +27,8 @@ export class AccountExportService {
     private readonly progress: ProgressService,
     private readonly trainingLog: TrainingLogService,
     private readonly legal: LegalDocumentsService,
+    private readonly gradingEvents: GradingEventsService,
+    private readonly gradingExaminers: GradingExaminersService,
   ) {}
 
   async export(actor: AuthenticatedUser): Promise<AccountExport> {
@@ -37,6 +41,8 @@ export class AccountExportService {
       trainingSessions,
       trainingGoal,
       acks,
+      gradingResults,
+      examinerAppointments,
     ] = await Promise.all([
       this.users.findOne(actor.id, actor),
       this.profile.getOwn(actor),
@@ -46,6 +52,8 @@ export class AccountExportService {
       this.trainingLog.list(actor, {}),
       this.trainingLog.getGoal(actor),
       this.legal.listOwnAcknowledgements(actor.id),
+      this.gradingEvents.exportOwn(actor),
+      this.gradingExaminers.mine(actor),
     ]);
     return {
       exportedAt: new Date().toISOString(),
@@ -59,6 +67,8 @@ export class AccountExportService {
       profile,
       memberships: memberships.data,
       gradingHistory,
+      gradingResults,
+      examinerAppointments,
       progress,
       trainingSessions,
       trainingGoal,
