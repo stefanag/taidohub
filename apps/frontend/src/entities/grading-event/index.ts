@@ -1,6 +1,8 @@
 export type {
   AppointGradingExaminerInput,
   CreateGradingEnrolmentInput,
+  GradingCondition,
+  GradingConditionListItem,
   GradingEnrolment,
   GradingEnrolmentCandidate,
   GradingEvent,
@@ -24,6 +26,7 @@ export {
   getGradingEvent,
   getNextGradingEvent,
   listEnrolmentCandidates,
+  listGradingConditions,
   listEventExaminerCandidates,
   listExaminerCandidates,
   listExaminerFederations,
@@ -32,6 +35,7 @@ export {
   listGradingOrganisers,
   listMyExaminerAppointments,
   reportGradingResult,
+  resolveGradingCondition,
   revokeGradingExaminer,
   setGradingEventExaminers,
   updateGradingEvent,
@@ -43,6 +47,7 @@ export {
   useEventExaminerCandidatesQuery,
   useExaminerCandidatesQuery,
   useExaminerFederationsQuery,
+  useGradingConditionsQuery,
   useGradingEventMutation,
   useGradingEventQuery,
   useGradingEventsQuery,
@@ -54,3 +59,5 @@ export {
 export { localName } from './lib/names.js';
 export { GradingEventSummary } from './ui/GradingEventSummary.js';
 export { ExaminerAppointmentsCard } from './ui/ExaminerAppointmentsCard.js';
+export { DeadlineBadge } from './ui/DeadlineBadge.js';
+export { daysUntil, localToday } from './lib/deadline.js';

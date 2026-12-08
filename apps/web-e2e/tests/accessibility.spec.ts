@@ -1,4 +1,3 @@
-
 import { expectAccessible } from '../fixtures/a11y.js';
 import { storageState, type Role } from '../fixtures/env.js';
 import { expect, test } from '../fixtures/test.js';
@@ -43,6 +42,7 @@ const PAGES: Partial<Record<Role | 'anonymous', Check[]>> = {
   instructor: [
     { path: '/students', ready: heading('Students') },
     { path: '/gradings/new', ready: heading('New grading') },
+    { path: '/gradings/conditions', ready: heading('Conditions to follow up') },
   ],
   orgadmin: [{ path: '/my-organisation', ready: heading('My organisation') }],
   sysadmin: [

@@ -330,6 +330,13 @@
       "when": 1796737898817,
       "tag": "0046_colossal_patriot",
       "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1796740137728,
+      "tag": "0047_colorful_lord_hawal",
+      "breakpoints": true
     }
   ]
 }

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import {
   GradingEventSummary,
+  useGradingConditionsQuery,
   useGradingEventsQuery,
   type GradingEvent,
 } from '@/entities/grading-event';
@@ -14,12 +15,15 @@ import {
   Badge,
   Card,
   CardContent,
+  CardHeader,
+  CardTitle,
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
   buttonVariants,
 } from '@/shared/ui';
+import { GradingConditionsList } from '@/widgets/grading-conditions-list';
 
 type When = 'upcoming' | 'past';
 
@@ -56,6 +60,7 @@ export function GradingsPage(): React.ReactElement {
           </Link>
         ) : null}
       </div>
+      <OwnConditions />
       <Tabs value={when} onValueChange={(v) => setWhen(v as When)}>
         <TabsList>
           <TabsTrigger value="upcoming">{t('gradings.upcoming')}</TabsTrigger>
@@ -69,6 +74,25 @@ export function GradingsPage(): React.ReactElement {
         </TabsContent>
       </Tabs>
     </main>
+  );
+}
+
+/** The user's own open conditions, when they have any. */
+function OwnConditions(): React.ReactElement | null {
+  const { t } = useTranslation();
+  const { data } = useGradingConditionsQuery('own');
+  if (!data || data.length === 0) return null;
+  return (
+    <Card className="mb-6" data-testid="own-conditions">
+      <CardHeader>
+        <CardTitle className="text-base font-semibold">
+          {t('gradings.conditions.ownTitle')}
+        </CardTitle>
+      </CardHeader>
+      <CardContent>
+        <GradingConditionsList scope="own" />
+      </CardContent>
+    </Card>
   );
 }
 

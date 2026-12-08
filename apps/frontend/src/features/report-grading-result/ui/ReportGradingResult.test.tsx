@@ -37,13 +37,14 @@ const ENROLMENT: GradingEnrolment = {
   resultAt: null,
   resultByName: null,
   canReport: true,
+  condition: null,
 };
 
 function renderIt(enrolment: GradingEnrolment) {
   return render(
     <QueryClientProvider client={new QueryClient()}>
       <I18nextProvider i18n={i18n}>
-        <ReportGradingResult enrolment={enrolment} />
+        <ReportGradingResult enrolment={enrolment} gradingDate="2027-03-14" />
       </I18nextProvider>
     </QueryClientProvider>,
   );
@@ -75,5 +76,29 @@ describe('<ReportGradingResult>', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Correct result' }));
     expect(screen.getByRole('button', { name: 'Passed' })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Failed' })).toBeEnabled();
+  });
+
+  it('reports a pass with conditions, with what to redo and a deadline', async () => {
+    renderIt(ENROLMENT);
+    fireEvent.click(screen.getByRole('button', { name: 'Report result' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Passed with conditions…' }));
+    const submit = screen.getByRole('button', { name: 'Passed with conditions' });
+    expect(submit).toBeDisabled();
+    fireEvent.change(screen.getByLabelText('What must be shown or redone'), {
+      target: { value: 'Redo kata 2' },
+    });
+    const deadline = screen.getByLabelText('Deadline');
+    expect(deadline).toHaveAttribute('min', '2027-03-14');
+    fireEvent.change(deadline, { target: { value: '2027-04-30' } });
+    fireEvent.click(submit);
+    await waitFor(() =>
+      expect(report).toHaveBeenCalledWith({
+        enrolmentId: ENROLMENT.id,
+        input: {
+          result: 'conditional_pass',
+          condition: { description: 'Redo kata 2', deadline: '2027-04-30' },
+        },
+      }),
+    );
   });
 });

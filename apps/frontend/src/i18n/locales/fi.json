@@ -74,6 +74,7 @@
     "signOut": "Kirjaudu ulos"
   },
   "nav": {
+    "gradingConditions": "Omat ehdot",
     "adminGradingExaminers": "Vyökokeen vastaanottajat",
     "gradings": "Vyökokeet",
     "adminSystemDocs": "Järjestelmädokumentaatio",
@@ -1259,6 +1260,8 @@
     "network": "Palvelimeen ei saatu yhteyttä. Tarkista yhteys ja yritä uudelleen.",
     "generic": "Jokin meni vikaan. Yritä uudelleen.",
     "api": {
+      "CONDITION_DEADLINE_BEFORE_GRADING": "Määräajan on oltava vyökokeen päivänä tai sen jälkeen.",
+      "CONDITION_RESOLVED": "Ehto on jo kirjattu, joten tulos on lopullinen.",
       "GRADING_EVENT_HAS_RESULTS": "Vyökokeeseen on kirjattu tuloksia, joten sitä ei voi perua eikä siirtää.",
       "GRADING_EVENT_CANCELLED": "Vyökoe on peruttu.",
       "ENROLMENT_HAS_RESULT": "Ilmoittautumiselle on kirjattu tulos, ja se säilytetään.",
@@ -1375,6 +1378,7 @@
     }
   },
   "validation": {
+    "conditionRequired": "Ehdollinen hyväksyntä vaatii, mitä on näytettävä, ja määräajan.",
     "duplicateExaminer": "Vastaanottajan voi lisätä vain kerran.",
     "oneHeadExaminer": "Päävastaanottajia voi olla vain yksi.",
     "timeFormat": "Anna aika muodossa HH:MM.",
@@ -1393,6 +1397,26 @@
     "slugFormat": "Käytä vain pieniä kirjaimia, numeroita ja yhdysmerkkejä."
   },
   "gradings": {
+    "conditions": {
+      "title": "Seurattavat ehdot",
+      "pageDescription": "Ehdolliset hyväksynnät, joista vastaat. Ehto on voimassa myös määräajan jälkeen, kunnes kirjaat sen täytetyksi tai täyttämättömäksi.",
+      "none": "Sinulla ei ole seurattavia ehtoja.",
+      "ownTitle": "Avoimet ehtosi",
+      "description": "Mitä on vielä näytettävä tai tehtävä uudelleen",
+      "deadline": "Määräaika",
+      "back": "Takaisin",
+      "overdue_one": "{{count}} päivä myöhässä",
+      "overdue_other": "{{count}} päivää myöhässä",
+      "resolve": "Kirjaa ehto",
+      "resolveTitle": "Ehto: {{name}}",
+      "resolveDescription": "Täytetty kirjaa arvon {{rank}} henkilölle {{name}} vyökokeen päivälle, sinun vahvistamanasi. Täyttämätön tarkoittaa, että vyökoe on hylätty.",
+      "note": "Huomautus (valinnainen)",
+      "status": {
+        "active": "Voimassa",
+        "fulfilled": "Täytetty",
+        "not_fulfilled": "Ei täytetty"
+      }
+    },
     "examiners": {
       "title": "Vastaanottajat",
       "set": "Valitse vastaanottajat",
@@ -1421,6 +1445,7 @@
       "appointment": "{{federation}}: saa myöntää enintään {{rank}}"
     },
     "results": {
+      "withConditions": "Hyväksytty ehdoin…",
       "title": "Tulos",
       "report": "Kirjaa tulos",
       "correct": "Korjaa tulos",

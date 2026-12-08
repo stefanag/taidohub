@@ -15,6 +15,20 @@ skinparam entity<<external>> {
 }
 title Grading events
 
+entity "grading_condition" as t_grading_condition {
+  * **id** : uuid <<PK>>
+  --
+  * enrolment_id : uuid <<FK>> <<UQ>>
+  * description : text
+  * deadline : date
+  responsible_examiner_id : text <<FK>>
+  * status : text
+  resolved_by_user_id : text <<FK>>
+  resolved_at : timestamp with time zone
+  resolution_note : text
+  * created_at : timestamp with time zone
+}
+
 entity "grading_enrolment" as t_grading_enrolment {
   * **id** : uuid <<PK>>
   --
@@ -85,6 +99,9 @@ entity "user" as t_user <<external>>
 hide <<external>> members
 hide <<external>> stereotype
 
+t_grading_condition ||--|| t_grading_enrolment : enrolment_id
+t_grading_condition }o--o| t_user : resolved_by_user_id
+t_grading_condition }o--o| t_user : responsible_examiner_id
 t_grading_enrolment }o--|| t_belt_ranks : rank_id
 t_grading_enrolment }o--|| t_grading_event : event_id
 t_grading_enrolment }o--o| t_organisations : club_organisation_id

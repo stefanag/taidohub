@@ -16,6 +16,7 @@ export const gradingEventKeys = {
   examinerPeople: (organisationId: string) =>
     ['grading-events', 'examiners', 'candidates', organisationId] as const,
   myAppointments: ['grading-events', 'examiners', 'mine'] as const,
+  conditions: (scope: 'responsible' | 'own') => ['grading-events', 'conditions', scope] as const,
 };
 
 export function useGradingEventsQuery(when: 'upcoming' | 'past', options?: { enabled?: boolean }) {
@@ -98,6 +99,17 @@ export function useMyExaminerAppointmentsQuery(options?: { enabled?: boolean }) 
   return useQuery({
     queryKey: gradingEventKeys.myAppointments,
     queryFn: api.listMyExaminerAppointments,
+    enabled: options?.enabled ?? true,
+  });
+}
+
+export function useGradingConditionsQuery(
+  scope: 'responsible' | 'own',
+  options?: { enabled?: boolean },
+) {
+  return useQuery({
+    queryKey: gradingEventKeys.conditions(scope),
+    queryFn: () => api.listGradingConditions(scope),
     enabled: options?.enabled ?? true,
   });
 }

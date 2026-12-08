@@ -74,6 +74,7 @@
     "signOut": "Sign out"
   },
   "nav": {
+    "gradingConditions": "My conditions",
     "adminGradingExaminers": "Examiners",
     "gradings": "Gradings",
     "adminSystemDocs": "System documentation",
@@ -1276,6 +1277,8 @@
     "network": "Couldn't reach the server. Check your connection and try again.",
     "generic": "Something went wrong. Try again.",
     "api": {
+      "CONDITION_DEADLINE_BEFORE_GRADING": "The deadline must be on or after the grading day.",
+      "CONDITION_RESOLVED": "The condition is already resolved, so the result is final.",
       "GRADING_EVENT_HAS_RESULTS": "The grading has reported results, so it can neither be cancelled nor moved.",
       "GRADING_EVENT_CANCELLED": "The grading is cancelled.",
       "ENROLMENT_HAS_RESULT": "The enrolment has a reported result and is kept.",
@@ -1392,6 +1395,7 @@
     }
   },
   "validation": {
+    "conditionRequired": "A pass with conditions needs what must be shown and a deadline.",
     "duplicateExaminer": "An examiner can only be listed once.",
     "oneHeadExaminer": "There can be only one head examiner.",
     "timeFormat": "Enter a time as HH:MM.",
@@ -1410,6 +1414,26 @@
     "slugFormat": "Use only lowercase letters, digits and hyphens."
   },
   "gradings": {
+    "conditions": {
+      "title": "Conditions to follow up",
+      "pageDescription": "Conditional passes you are responsible for. Each stays active, also after its deadline, until you report it fulfilled or not.",
+      "none": "You have no conditions to follow up.",
+      "ownTitle": "Your open conditions",
+      "description": "What must be shown or redone",
+      "deadline": "Deadline",
+      "back": "Back",
+      "overdue_one": "{{count}} day overdue",
+      "overdue_other": "{{count}} days overdue",
+      "resolve": "Resolve condition",
+      "resolveTitle": "Condition for {{name}}",
+      "resolveDescription": "Fulfilled registers {{rank}} on {{name}}, dated the grading day and verified by you. Not fulfilled leaves the grading failed.",
+      "note": "Note (optional)",
+      "status": {
+        "active": "Active",
+        "fulfilled": "Fulfilled",
+        "not_fulfilled": "Not fulfilled"
+      }
+    },
     "examiners": {
       "title": "Examiners",
       "set": "Choose examiners",
@@ -1438,6 +1462,7 @@
       "appointment": "{{federation}}: may grade up to {{rank}}"
     },
     "results": {
+      "withConditions": "Passed with conditions…",
       "title": "Result",
       "report": "Report result",
       "correct": "Correct result",

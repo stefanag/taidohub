@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 import { NavUser } from './NavUser.js';
 
+import { useMyExaminerAppointmentsQuery } from '@/entities/grading-event';
 import { useMyMembershipsQuery } from '@/entities/me';
 import { AbilityContext } from '@/shared/lib/casl';
 import { useFeatureFlag } from '@/shared/lib/feature-flags';
@@ -44,6 +45,9 @@ export function AppSidebar(): React.ReactElement {
   const showTrainingLog = useFeatureFlag('training-log');
   const showSelfTest = useFeatureFlag('self-test');
   const showGradings = useFeatureFlag('grading-events');
+  // "My conditions" for examiners: anyone with an active appointment.
+  const { data: appointments = [] } = useMyExaminerAppointmentsQuery({ enabled: showGradings });
+  const isExaminer = appointments.length > 0;
 
   // Students entry is visible to instructors (org-scoped role from
   // /api/me/memberships) and to sysadmins (CASL `manage all`). The
@@ -110,10 +114,26 @@ export function AppSidebar(): React.ReactElement {
               ) : null}
               {showGradings ? (
                 <SidebarMenuItem>
-                  <SidebarMenuButton asChild isActive={pathname.startsWith('/gradings')}>
+                  <SidebarMenuButton
+                    asChild
+                    isActive={
+                      pathname.startsWith('/gradings') &&
+                      !pathname.startsWith('/gradings/conditions')
+                    }
+                  >
                     <Link to="/gradings">
                       <CalendarDays />
                       <span>{t('nav.gradings')}</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ) : null}
+              {showGradings && isExaminer ? (
+                <SidebarMenuItem>
+                  <SidebarMenuButton asChild isActive={pathname.startsWith('/gradings/conditions')}>
+                    <Link to="/gradings/conditions">
+                      <ClipboardCheck />
+                      <span>{t('nav.gradingConditions')}</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>

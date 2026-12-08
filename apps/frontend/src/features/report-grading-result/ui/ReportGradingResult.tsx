@@ -16,40 +16,70 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  Input,
+  Label,
 } from '@/shared/ui';
 
 export interface ReportGradingResultProps {
   enrolment: GradingEnrolment;
+  /** The grading day, the earliest deadline for a condition. */
+  gradingDate: string;
 }
+
+const textareaClass =
+  'w-full rounded-sm border border-outline-variant/40 bg-surface px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-secondary';
 
 /**
  * For the grading's examiners: report (or correct) one enrolment's result.
  * A pass registers the rank on the taidoka at once, as verified by the
- * examiner; a fail is kept with the grading only. The dialog says so before
- * the examiner chooses.
+ * examiner; a fail is kept with the grading only; a pass with conditions
+ * asks what must still be shown or redone and by when, and registers the rank
+ * once the condition is resolved as fulfilled. The dialog says so before the
+ * examiner chooses.
  */
-export function ReportGradingResult({ enrolment }: ReportGradingResultProps): React.ReactElement {
+export function ReportGradingResult({
+  enrolment,
+  gradingDate,
+}: ReportGradingResultProps): React.ReactElement {
   const { t, i18n } = useTranslation();
   const errorText = useErrorMessage();
   const report = useGradingEventMutation(reportGradingResult);
   const [open, setOpen] = React.useState(false);
+  const [withConditions, setWithConditions] = React.useState(false);
+  const [description, setDescription] = React.useState('');
+  const [deadline, setDeadline] = React.useState('');
   const rank = rankLabel(enrolment.rank, i18n.language);
   const name = enrolment.userName ?? t('gradings.deletedAccount');
 
-  const choose = (result: 'pass' | 'fail') =>
-    report.mutate(
-      { enrolmentId: enrolment.id, input: { result } },
-      { onSuccess: () => setOpen(false) },
-    );
-
+  const close = () => setOpen(false);
   const onOpenChange = (next: boolean) => {
-    if (!next) report.reset();
+    if (next) {
+      report.reset();
+      setWithConditions(enrolment.result === 'conditional_pass');
+      setDescription(enrolment.condition?.description ?? '');
+      setDeadline(enrolment.condition?.deadline ?? '');
+    }
     setOpen(next);
+  };
+
+  const choose = (result: 'pass' | 'fail') =>
+    report.mutate({ enrolmentId: enrolment.id, input: { result } }, { onSuccess: close });
+
+  const onSubmitConditional = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!description.trim() || !deadline) return;
+    report.mutate(
+      {
+        enrolmentId: enrolment.id,
+        input: { result: 'conditional_pass', condition: { description, deadline } },
+      },
+      { onSuccess: close },
+    );
   };
 
   return (
     <>
-      <Button type="button" variant="outline" size="sm" onClick={() => setOpen(true)}>
+      <Button type="button" variant="outline" size="sm" onClick={() => onOpenChange(true)}>
         {enrolment.result ? t('gradings.results.correct') : t('gradings.results.report')}
       </Button>
       <Dialog open={open} onOpenChange={onOpenChange}>
@@ -60,31 +90,86 @@ export function ReportGradingResult({ enrolment }: ReportGradingResultProps): Re
               {t('gradings.results.dialogDescription', { name, rank })}
             </DialogDescription>
           </DialogHeader>
-          {report.isError ? (
-            <p role="alert" className="text-sm text-error">
-              {errorText(report.error)}
-            </p>
-          ) : null}
-          <DialogFooter className="gap-2">
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
-              {t('common.cancel')}
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              disabled={report.isPending || enrolment.result === 'fail'}
-              onClick={() => choose('fail')}
-            >
-              {t('gradings.results.fail')}
-            </Button>
-            <Button
-              type="button"
-              disabled={report.isPending || enrolment.result === 'pass'}
-              onClick={() => choose('pass')}
-            >
-              {t('gradings.results.pass')}
-            </Button>
-          </DialogFooter>
+          {withConditions ? (
+            <form onSubmit={onSubmitConditional} className="space-y-4" noValidate>
+              <div className="space-y-1">
+                <Label htmlFor="condition-description">
+                  {t('gradings.conditions.description')}
+                </Label>
+                <textarea
+                  id="condition-description"
+                  className={textareaClass}
+                  rows={3}
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                  required
+                />
+              </div>
+              <div className="space-y-1">
+                <Label htmlFor="condition-deadline">{t('gradings.conditions.deadline')}</Label>
+                <Input
+                  id="condition-deadline"
+                  type="date"
+                  min={gradingDate}
+                  value={deadline}
+                  onChange={(e) => setDeadline(e.target.value)}
+                  required
+                />
+              </div>
+              {report.isError ? (
+                <p role="alert" className="text-sm text-error">
+                  {errorText(report.error)}
+                </p>
+              ) : null}
+              <DialogFooter className="gap-2">
+                <Button type="button" variant="outline" onClick={() => setWithConditions(false)}>
+                  {t('gradings.conditions.back')}
+                </Button>
+                <Button
+                  type="submit"
+                  disabled={report.isPending || !description.trim() || !deadline}
+                >
+                  {t('gradings.results.conditional_pass')}
+                </Button>
+              </DialogFooter>
+            </form>
+          ) : (
+            <>
+              {report.isError ? (
+                <p role="alert" className="text-sm text-error">
+                  {errorText(report.error)}
+                </p>
+              ) : null}
+              <DialogFooter className="flex-wrap gap-2">
+                <Button type="button" variant="outline" onClick={close}>
+                  {t('common.cancel')}
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  disabled={report.isPending || enrolment.result === 'fail'}
+                  onClick={() => choose('fail')}
+                >
+                  {t('gradings.results.fail')}
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  disabled={report.isPending}
+                  onClick={() => setWithConditions(true)}
+                >
+                  {t('gradings.results.withConditions')}
+                </Button>
+                <Button
+                  type="button"
+                  disabled={report.isPending || enrolment.result === 'pass'}
+                  onClick={() => choose('pass')}
+                >
+                  {t('gradings.results.pass')}
+                </Button>
+              </DialogFooter>
+            </>
+          )}
         </DialogContent>
       </Dialog>
     </>

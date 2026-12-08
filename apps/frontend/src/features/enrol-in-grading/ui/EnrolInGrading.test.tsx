@@ -99,6 +99,7 @@ describe('<EnrolInGrading>', () => {
           resultAt: null,
           resultByName: null,
           canReport: false,
+          condition: null,
         },
       },
       true,

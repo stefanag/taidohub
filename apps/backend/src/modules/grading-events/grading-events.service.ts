@@ -15,9 +15,13 @@ import {
   type GradingEventOrganiserOption,
   type GradingEventRank,
   type ListGradingEventsQuery,
+  type GradingCondition,
+  type GradingConditionListItem,
   type GradingEventExaminerCandidate,
+  type ListGradingConditionsQuery,
   type NextGradingEventResponse,
   type ReportGradingResultInput,
+  type ResolveGradingConditionInput,
   type SaveGradingEventInput,
   type SetGradingEventExaminersInput,
 } from '@repo/contracts/grading-events';
@@ -32,6 +36,7 @@ import { OrganisationsService } from '../organisations/organisations.service.js'
 import { RankHistoryService } from '../rank-history/rank-history.service.js';
 
 import {
+  type ConditionRow,
   type EnrolmentRow,
   type EventRankRow,
   type EventRow,
@@ -43,6 +48,7 @@ import {
   isManagerRole,
   ladderFor,
   reportDenial,
+  resolveDenial,
   suggestNextRank,
   todayIso,
 } from './grading-events.rules.js';
@@ -55,7 +61,8 @@ import { toEventRank } from './grading-mapping.js';
  * visibility, enrolment by the taidoka or by an instructor or admin, the
  * event's examiners, and the results they report. A pass is registered on the
  * taidoka at once as a verified grading, with the examiner as verifier; a fail
- * is kept only on the enrolment (§9 D6).
+ * is kept only on the enrolment (§9 D6). A conditional pass carries a
+ * condition with a deadline; resolving it fulfilled registers the rank.
  *
  * The scope of an event is its organisation and everything below it: a club
  * event is for the club's members, a national one for the members of the
@@ -107,6 +114,7 @@ export class GradingEventsService {
     const canManage = this.canManage(ctx, row);
     const isExaminer = (await this.examinedEvents(ctx)).has(id);
     const all = await this.repo.activeEnrolmentsForEvent(id);
+    const conditions = await this.repo.conditionsForEnrolments(all.map((e) => e.id));
     const enrolments: GradingEnrolment[] = [];
     for (const e of all) {
       if (
@@ -115,7 +123,7 @@ export class GradingEventsService {
         e.userId === actor.id ||
         (e.userId && (await this.canEnrolUser(ctx, row, e.userId)))
       ) {
-        enrolments.push(await this.toApiEnrolment(ctx, row, e));
+        enrolments.push(await this.toApiEnrolment(ctx, row, e, conditions.get(e.id) ?? null));
       }
     }
     const examiners = (await this.repo.examinersForEvents([id])).map((x) => ({
@@ -490,11 +498,39 @@ export class GradingEventsService {
         error: { code: ErrorCodes[denial], message: REPORT_DENIAL_MESSAGES[denial] },
       });
     }
-    if (enrolment.result === input.result) return this.findOne(actor, event.id);
+    const condition = (await this.repo.conditionsForEnrolments([enrolmentId])).get(enrolmentId);
+    if (condition && condition.status !== 'active') {
+      throw new ConflictException({
+        error: {
+          code: ErrorCodes.CONDITION_RESOLVED,
+          message: 'The condition of this result is resolved; the result is final.',
+        },
+      });
+    }
+    const newCondition = input.result === 'conditional_pass' ? input.condition! : null;
+    if (newCondition && newCondition.deadline < event.date) {
+      throw new BadRequestException({
+        error: {
+          code: ErrorCodes.CONDITION_DEADLINE_BEFORE_GRADING,
+          message: 'The deadline of a condition is on or after the grading date.',
+        },
+      });
+    }
+    if (enrolment.result === input.result && !newCondition) return this.findOne(actor, event.id);
 
     await this.repo.transaction(async (tx) => {
       if (enrolment.rankHistoryId) {
         await this.rankHistory.removeEventGrading(enrolment.rankHistoryId, tx);
+      }
+      if (condition) await this.repo.deleteActiveCondition(tx, enrolmentId);
+      if (newCondition) {
+        // The reporting examiner follows the condition up (§9 D7).
+        await this.repo.insertCondition(tx, {
+          enrolmentId,
+          description: newCondition.description,
+          deadline: newCondition.deadline,
+          responsibleExaminerId: actor.id,
+        });
       }
       const snap = await this.repo.snapshotSource(tx, enrolment.userId, enrolment.rankId);
       const examinerName = actor.name;
@@ -533,11 +569,98 @@ export class GradingEventsService {
         'grading_enrolment',
         enrolmentId,
         'update',
-        { result: enrolment.result, resultByUserId: enrolment.resultByUserId },
-        { result: input.result, rankHistoryId },
+        { result: enrolment.result, resultByUserId: enrolment.resultByUserId, condition },
+        { result: input.result, rankHistoryId, condition: newCondition },
       );
     });
     return this.findOne(actor, event.id);
+  }
+
+  /**
+   * Resolves a conditional pass's condition (plan §4 "Conditions"). Fulfilled
+   * registers the rank as a pass does: dated the grading day (§9 D5), with
+   * the resolving examiner as verifier. Not fulfilled leaves the grading
+   * failed; the result stays a conditional pass with its outcome, for the
+   * federation reports.
+   */
+  async resolveCondition(
+    actor: AuthenticatedUser,
+    conditionId: string,
+    input: ResolveGradingConditionInput,
+  ): Promise<GradingEventDetail> {
+    const ctx = this.context(actor);
+    const condition = await this.repo.findCondition(conditionId);
+    const enrolment = condition ? await this.repo.findEnrolment(condition.enrolmentId) : null;
+    if (!condition || !enrolment) {
+      throw new NotFoundException({
+        error: { code: ErrorCodes.NOT_FOUND, message: 'Condition not found.' },
+      });
+    }
+    const event = await this.loadVisible(ctx, enrolment.eventId);
+    const denial = await this.resolveDenialFor(ctx, event, enrolment, condition);
+    if (denial) {
+      const status = denial === 'CONDITION_RESOLVED' ? ConflictException : ForbiddenException;
+      throw new status({
+        error: {
+          code: ErrorCodes[denial],
+          message:
+            denial === 'CONDITION_RESOLVED'
+              ? 'The condition is already resolved.'
+              : REPORT_DENIAL_MESSAGES[denial],
+        },
+      });
+    }
+    await this.repo.transaction(async (tx) => {
+      if (input.outcome === 'fulfilled' && enrolment.userId) {
+        const rankHistoryId = await this.rankHistory.recordEventPass(
+          {
+            userId: enrolment.userId,
+            rankId: enrolment.rankId,
+            date: event.date,
+            eventId: event.id,
+            examinerUserId: actor.id,
+            examinerName: actor.name,
+            organisationName: event.organisation.nameEn,
+          },
+          tx,
+        );
+        await this.repo.setRankHistory(tx, enrolment.id, rankHistoryId);
+      }
+      await this.repo.resolveCondition(tx, conditionId, {
+        status: input.outcome,
+        resolvedByUserId: actor.id,
+        note: input.note ?? null,
+      });
+      await this.record(tx, actor, 'grading_condition', conditionId, 'update', condition, input);
+    });
+    return this.findOne(actor, event.id);
+  }
+
+  /** Active conditions the caller follows up as examiner, or their own as taidoka. */
+  async listConditions(
+    actor: AuthenticatedUser,
+    query: ListGradingConditionsQuery,
+  ): Promise<GradingConditionListItem[]> {
+    const ctx = this.context(actor);
+    const rows = await this.repo.listActiveConditions(
+      query.scope === 'own' ? { taidokaId: actor.id } : { responsibleId: actor.id },
+    );
+    const out: GradingConditionListItem[] = [];
+    for (const r of rows) {
+      out.push({
+        condition: await this.toApiCondition(
+          ctx,
+          { id: r.event.id, organisationId: r.event.organisation.id },
+          { userId: r.enrolmentUserId, rankId: r.enrolmentRankId },
+          r.condition,
+        ),
+        enrolmentId: r.enrolmentId,
+        taidokaName: r.taidokaName,
+        rank: toEventRank(r.rank),
+        event: r.event,
+      });
+    }
+    return out;
   }
 
   // ---------- rules ----------
@@ -564,6 +687,22 @@ export class GradingEventsService {
       ctx.caps.set(organisationId, caps);
     }
     return caps;
+  }
+
+  private async resolveDenialFor(
+    ctx: Ctx,
+    event: { id: string; organisationId: string },
+    e: { userId: string | null; rankId: string },
+    c: ConditionRow,
+  ) {
+    return resolveDenial({
+      condition: c,
+      enrolment: e,
+      actor: { id: ctx.actor.id, isSysadmin: ctx.actor.role === 'sysadmin' },
+      isEventExaminer: (await this.examinedEvents(ctx)).has(event.id),
+      capRankIds: await this.capsFor(ctx, event.organisationId),
+      ranks: await this.ranks.list(),
+    });
   }
 
   private async reportDenialFor(ctx: Ctx, event: EventRow, e: EnrolmentRow) {
@@ -736,6 +875,7 @@ export class GradingEventsService {
       this.rankHistory.latestPassedRankId(ctx.actor.id),
     ]);
     const ranksByEvent = groupRanks(ranks);
+    const myConditions = await this.repo.conditionsForEnrolments(mine.map((e) => e.id));
     const own = ctx.actor.memberships.map((m) => m.organisationId);
     const today = todayIso();
     const out: GradingEvent[] = [];
@@ -755,7 +895,9 @@ export class GradingEventsService {
         status: row.status,
         ranks: eventRanks,
         enrolmentOpen: open,
-        myEnrolment: myRow ? await this.toApiEnrolment(ctx, row, myRow) : null,
+        myEnrolment: myRow
+          ? await this.toApiEnrolment(ctx, row, myRow, myConditions.get(myRow.id) ?? null)
+          : null,
         suggestedRankId: suggestNextRank(allRanks, latest, eventRanks),
         canEnrolSelf: open && myRow === null && (await this.inScope(ctx, row, own)),
         canEnrolOthers: open && (await this.canEnrolOthers(ctx, row)),
@@ -770,6 +912,7 @@ export class GradingEventsService {
     ctx: Ctx,
     event: EventRow,
     e: EnrolmentRow,
+    condition: ConditionRow | null,
   ): Promise<GradingEnrolment> {
     return {
       id: e.id,
@@ -783,7 +926,29 @@ export class GradingEventsService {
       result: e.result,
       resultAt: e.resultAt ? e.resultAt.toISOString() : null,
       resultByName: e.examinerName,
-      canReport: (await this.reportDenialFor(ctx, event, e)) === null,
+      canReport:
+        (condition === null || condition.status === 'active') &&
+        (await this.reportDenialFor(ctx, event, e)) === null,
+      condition: condition ? await this.toApiCondition(ctx, event, e, condition) : null,
+    };
+  }
+
+  private async toApiCondition(
+    ctx: Ctx,
+    event: { id: string; organisationId: string },
+    e: { userId: string | null; rankId: string },
+    c: ConditionRow,
+  ): Promise<GradingCondition> {
+    return {
+      id: c.id,
+      description: c.description,
+      deadline: c.deadline,
+      status: c.status,
+      responsibleExaminerName: c.responsibleExaminerName,
+      resolvedAt: c.resolvedAt ? c.resolvedAt.toISOString() : null,
+      resolvedByName: c.resolvedByName,
+      resolutionNote: c.resolutionNote,
+      canResolve: (await this.resolveDenialFor(ctx, event, e, c)) === null,
     };
   }
 

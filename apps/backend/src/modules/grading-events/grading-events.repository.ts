@@ -1,5 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { and, asc, count, desc, eq, gte, inArray, isNotNull, isNull, lt, sql } from 'drizzle-orm';
+import { alias } from 'drizzle-orm/pg-core';
 
 import {
   DRIZZLE,
@@ -12,6 +13,8 @@ import {
   type DbGradingEvent,
   type DbNewGradingEvent,
   beltSystems,
+  type DbGradingCondition,
+  gradingConditions,
   gradingEnrolments,
   gradingEventExaminers,
   gradingEventRanks,
@@ -88,6 +91,24 @@ export interface SnapshotSource {
   rankName: string;
   beltSystemName: string;
 }
+
+export interface ConditionRow extends DbGradingCondition {
+  responsibleExaminerName: string | null;
+  resolvedByName: string | null;
+}
+
+export interface ConditionListRow {
+  condition: ConditionRow;
+  enrolmentId: string;
+  enrolmentUserId: string | null;
+  enrolmentRankId: string;
+  taidokaName: string | null;
+  rank: RankSummary;
+  event: { id: string; date: string; title: string | null; organisation: OrganisationSummary };
+}
+
+const responsible = alias(user, 'responsible_examiner');
+const resolver = alias(user, 'condition_resolver');
 
 export interface MemberRow {
   userId: string;
@@ -351,6 +372,160 @@ export class GradingEventsRepository {
 
   async setResult(tx: DrizzleExecutor, enrolmentId: string, patch: ResultPatch): Promise<void> {
     await tx.update(gradingEnrolments).set(patch).where(eq(gradingEnrolments.id, enrolmentId));
+  }
+
+  private conditionSelect(tx: DrizzleExecutor) {
+    return tx
+      .select({
+        condition: gradingConditions,
+        responsibleExaminerName: responsible.name,
+        resolvedByName: resolver.name,
+      })
+      .from(gradingConditions)
+      .leftJoin(responsible, eq(responsible.id, gradingConditions.responsibleExaminerId))
+      .leftJoin(resolver, eq(resolver.id, gradingConditions.resolvedByUserId));
+  }
+
+  private static toConditionRow(r: {
+    condition: DbGradingCondition;
+    responsibleExaminerName: string | null;
+    resolvedByName: string | null;
+  }): ConditionRow {
+    return {
+      ...r.condition,
+      responsibleExaminerName: r.responsibleExaminerName,
+      resolvedByName: r.resolvedByName,
+    };
+  }
+
+  async conditionsForEnrolments(
+    enrolmentIds: readonly string[],
+  ): Promise<Map<string, ConditionRow>> {
+    if (enrolmentIds.length === 0) return new Map();
+    const rows = await this.conditionSelect(this.db).where(
+      inArray(gradingConditions.enrolmentId, [...enrolmentIds]),
+    );
+    return new Map(
+      rows.map((r) => [r.condition.enrolmentId, GradingEventsRepository.toConditionRow(r)]),
+    );
+  }
+
+  async findCondition(id: string, tx: DrizzleExecutor = this.db): Promise<ConditionRow | null> {
+    const [row] = await this.conditionSelect(tx).where(eq(gradingConditions.id, id)).limit(1);
+    return row ? GradingEventsRepository.toConditionRow(row) : null;
+  }
+
+  async insertCondition(
+    tx: DrizzleExecutor,
+    values: {
+      enrolmentId: string;
+      description: string;
+      deadline: string;
+      responsibleExaminerId: string;
+    },
+  ): Promise<string> {
+    const [row] = await tx
+      .insert(gradingConditions)
+      .values(values)
+      .returning({ id: gradingConditions.id });
+    return row!.id;
+  }
+
+  /** Removes an active condition when its result is corrected. */
+  async deleteActiveCondition(tx: DrizzleExecutor, enrolmentId: string): Promise<void> {
+    await tx
+      .delete(gradingConditions)
+      .where(
+        and(eq(gradingConditions.enrolmentId, enrolmentId), eq(gradingConditions.status, 'active')),
+      );
+  }
+
+  async resolveCondition(
+    tx: DrizzleExecutor,
+    id: string,
+    patch: { status: 'fulfilled' | 'not_fulfilled'; resolvedByUserId: string; note: string | null },
+  ): Promise<void> {
+    await tx
+      .update(gradingConditions)
+      .set({
+        status: patch.status,
+        resolvedByUserId: patch.resolvedByUserId,
+        resolvedAt: new Date(),
+        resolutionNote: patch.note,
+      })
+      .where(and(eq(gradingConditions.id, id), eq(gradingConditions.status, 'active')));
+  }
+
+  async setRankHistory(
+    tx: DrizzleExecutor,
+    enrolmentId: string,
+    rankHistoryId: string,
+  ): Promise<void> {
+    await tx
+      .update(gradingEnrolments)
+      .set({ rankHistoryId })
+      .where(eq(gradingEnrolments.id, enrolmentId));
+  }
+
+  /**
+   * Active conditions, soonest deadline first: those `responsibleId` follows
+   * up, or those of `taidokaId`'s own enrolments.
+   */
+  async listActiveConditions(
+    by: { responsibleId: string } | { taidokaId: string },
+  ): Promise<ConditionListRow[]> {
+    const taidoka = alias(user, 'condition_taidoka');
+    const rows = await this.db
+      .select({
+        condition: gradingConditions,
+        responsibleExaminerName: responsible.name,
+        resolvedByName: resolver.name,
+        enrolmentId: gradingEnrolments.id,
+        enrolmentUserId: gradingEnrolments.userId,
+        enrolmentRankId: gradingEnrolments.rankId,
+        taidokaName: sql<
+          string | null
+        >`coalesce(${taidoka.name}, ${gradingEnrolments.taidokaName})`,
+        rank: rankColumns,
+        event: {
+          id: gradingEvents.id,
+          date: gradingEvents.date,
+          title: gradingEvents.title,
+        },
+        organisation: {
+          id: organisations.id,
+          type: organisations.type,
+          nameEn: organisations.nameEn,
+          nameSv: organisations.nameSv,
+          nameFi: organisations.nameFi,
+        },
+      })
+      .from(gradingConditions)
+      .innerJoin(gradingEnrolments, eq(gradingEnrolments.id, gradingConditions.enrolmentId))
+      .innerJoin(gradingEvents, eq(gradingEvents.id, gradingEnrolments.eventId))
+      .innerJoin(organisations, eq(organisations.id, gradingEvents.organisationId))
+      .innerJoin(beltRanks, eq(beltRanks.id, gradingEnrolments.rankId))
+      .leftJoin(taidoka, eq(taidoka.id, gradingEnrolments.userId))
+      .leftJoin(responsible, eq(responsible.id, gradingConditions.responsibleExaminerId))
+      .leftJoin(resolver, eq(resolver.id, gradingConditions.resolvedByUserId))
+      .where(
+        and(
+          eq(gradingConditions.status, 'active'),
+          'responsibleId' in by
+            ? eq(gradingConditions.responsibleExaminerId, by.responsibleId)
+            : eq(gradingEnrolments.userId, by.taidokaId),
+        ),
+      )
+      .orderBy(asc(gradingConditions.deadline));
+    return rows.map((r) => ({
+      condition: GradingEventsRepository.toConditionRow(r),
+      enrolmentId: r.enrolmentId,
+      enrolmentUserId: r.enrolmentUserId,
+      enrolmentRankId: r.enrolmentRankId,
+      taidokaName: r.taidokaName,
+      rank: r.rank,
+      event: { ...r.event, organisation: r.organisation },
+    }));
   }
 
   /**

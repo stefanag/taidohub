@@ -8,8 +8,9 @@ import { VALIDATION_MESSAGES } from './validation-messages.js';
  * to grade at, with the ranks that can be graded to there; taidokas enrol
  * themselves or are enrolled by an instructor or admin; the event's examiners
  * report each result, and a pass is registered as a verified grading at once.
- * Phases 1 and 2 of docs/superpowers/plans/2026-12-08-grading-events.md
- * (conditional passes and the federation reports follow).
+ * A conditional pass carries a condition with a deadline, which an examiner
+ * later resolves. Phases 1–3 of docs/superpowers/plans/2026-12-08-grading-events.md
+ * (the federation reports follow).
  */
 
 const UUID_EXAMPLE = 'c5a1d6f0-9f3a-4b2c-8d4e-6f7a8b9c0d1e';
@@ -57,9 +58,48 @@ export const GRADING_RESULTS = ['fail', 'pass', 'conditional_pass'] as const;
 export const GradingResultSchema = z.enum(GRADING_RESULTS).meta({
   id: 'GradingResult',
   description:
-    'A reported result. `pass` registers the rank on the taidoka as verified; `fail` is kept only in the grading. `conditional_pass` comes with conditional passes (plan phase 3).',
+    'A reported result. `pass` registers the rank on the taidoka as verified; `fail` is kept only in the grading; `conditional_pass` comes with a condition, and registers the rank once the condition is fulfilled.',
 });
 export type GradingResult = z.infer<typeof GradingResultSchema>;
+
+export const GRADING_CONDITION_STATUSES = ['active', 'fulfilled', 'not_fulfilled'] as const;
+export const GradingConditionStatusSchema = z.enum(GRADING_CONDITION_STATUSES).meta({
+  id: 'GradingConditionStatus',
+  description:
+    '`active` until an examiner resolves it; `fulfilled` registered the rank; `not_fulfilled` leaves the grading failed.',
+});
+export type GradingConditionStatus = z.infer<typeof GradingConditionStatusSchema>;
+
+export const GradingConditionSchema = z
+  .object({
+    id: z.uuid(),
+    description: z.string(),
+    deadline: z.iso.date(),
+    status: GradingConditionStatusSchema,
+    responsibleExaminerName: z.string().nullable(),
+    resolvedAt: z.iso.datetime().nullable(),
+    resolvedByName: z.string().nullable(),
+    resolutionNote: z.string().nullable(),
+    /** The caller may resolve it now: its responsible examiner, or another examiner of the grading whose cap reaches the rank. */
+    canResolve: z.boolean(),
+  })
+  .meta({
+    id: 'GradingCondition',
+    description:
+      'The condition of a conditional pass: what the taidoka must still show or redo, and by when. Stays active after the deadline until resolved.',
+    example: {
+      id: '0d9c8b7a-6f5e-4d3c-8b2a-1f0e9d8c7b6a',
+      description: 'Redo the second kata in front of the head instructor.',
+      deadline: '2027-04-30',
+      status: 'active',
+      responsibleExaminerName: 'Kenji Sato',
+      resolvedAt: null,
+      resolvedByName: null,
+      resolutionNote: null,
+      canResolve: true,
+    },
+  });
+export type GradingCondition = z.infer<typeof GradingConditionSchema>;
 
 export const GradingEnrolmentSchema = z
   .object({
@@ -77,6 +117,8 @@ export const GradingEnrolmentSchema = z
     resultByName: z.string().nullable(),
     /** The caller may report (or, having reported it, correct) the result now. */
     canReport: z.boolean(),
+    /** The condition of a conditional pass. */
+    condition: GradingConditionSchema.nullable(),
   })
   .meta({
     id: 'GradingEnrolment',
@@ -95,6 +137,7 @@ export const GradingEnrolmentSchema = z
       resultAt: '2027-03-14T15:00:00.000Z',
       resultByName: 'Kenji Sato',
       canReport: false,
+      condition: null,
     },
   });
 export type GradingEnrolment = z.infer<typeof GradingEnrolmentSchema>;
@@ -283,11 +326,26 @@ export const SetGradingEventExaminersSchema = z
   });
 export type SetGradingEventExaminersInput = z.infer<typeof SetGradingEventExaminersSchema>;
 
-export const ReportGradingResultSchema = z.object({ result: z.enum(['pass', 'fail']) }).meta({
-  id: 'ReportGradingResultInput',
-  description:
-    "Report or correct an enrolment's result. A pass registers the rank on the taidoka as a verified grading on the grading date, with the reporting examiner as verifier; correcting a pass removes that grading again.",
-});
+export const ReportGradingResultSchema = z
+  .object({
+    result: GradingResultSchema,
+    /** Required for `conditional_pass`, ignored otherwise. */
+    condition: z
+      .object({
+        description: z.string().trim().min(1).max(2000),
+        deadline: z.iso.date(),
+      })
+      .optional(),
+  })
+  .refine((v) => v.result !== 'conditional_pass' || v.condition !== undefined, {
+    path: ['condition'],
+    message: VALIDATION_MESSAGES.conditionRequired,
+  })
+  .meta({
+    id: 'ReportGradingResultInput',
+    description:
+      "Report or correct an enrolment's result. A pass registers the rank on the taidoka as a verified grading on the grading date, with the reporting examiner as verifier; correcting a pass removes that grading again. A conditional pass needs the condition (what to show or redo, and a deadline on or after the grading date), which the reporting examiner follows up. A result whose condition is resolved can't be changed.",
+  });
 export type ReportGradingResultInput = z.infer<typeof ReportGradingResultSchema>;
 
 export const GradingExaminerAppointmentSchema = z
@@ -353,6 +411,46 @@ export const GradingEventExaminerCandidateSchema = z
   });
 export type GradingEventExaminerCandidate = z.infer<typeof GradingEventExaminerCandidateSchema>;
 
+export const ResolveGradingConditionSchema = z
+  .object({
+    outcome: z.enum(['fulfilled', 'not_fulfilled']),
+    note: z.string().trim().max(2000).nullable().optional(),
+  })
+  .meta({
+    id: 'ResolveGradingConditionInput',
+    description:
+      'Resolve a condition. Fulfilled registers the rank as a verified grading dated the grading day, with the resolving examiner as verifier; not fulfilled leaves the grading failed.',
+  });
+export type ResolveGradingConditionInput = z.infer<typeof ResolveGradingConditionSchema>;
+
+export const ListGradingConditionsQuerySchema = z
+  .object({ scope: z.enum(['responsible', 'own']).default('responsible') })
+  .meta({
+    id: 'ListGradingConditionsQuery',
+    description:
+      '`responsible`: the active conditions the caller follows up as examiner. `own`: the caller’s own active conditions as taidoka.',
+  });
+export type ListGradingConditionsQuery = z.infer<typeof ListGradingConditionsQuerySchema>;
+
+export const GradingConditionListItemSchema = z
+  .object({
+    condition: GradingConditionSchema,
+    enrolmentId: z.uuid(),
+    taidokaName: z.string().nullable(),
+    rank: GradingEventRankSchema,
+    event: z.object({
+      id: z.uuid(),
+      date: z.iso.date(),
+      title: z.string().nullable(),
+      organisation: GradingOrganisationSchema,
+    }),
+  })
+  .meta({
+    id: 'GradingConditionListItem',
+    description: 'An active condition with its taidoka, rank and grading, soonest deadline first.',
+  });
+export type GradingConditionListItem = z.infer<typeof GradingConditionListItemSchema>;
+
 export const GradingEventsOpenApiRegistry = {
   LocalisedNames: LocalisedNamesSchema,
   GradingOrganisation: GradingOrganisationSchema,
@@ -376,4 +474,9 @@ export const GradingEventsOpenApiRegistry = {
   AppointGradingExaminerInput: AppointGradingExaminerSchema,
   GradingExaminerCandidate: GradingExaminerCandidateSchema,
   GradingEventExaminerCandidate: GradingEventExaminerCandidateSchema,
+  GradingConditionStatus: GradingConditionStatusSchema,
+  GradingCondition: GradingConditionSchema,
+  ResolveGradingConditionInput: ResolveGradingConditionSchema,
+  ListGradingConditionsQuery: ListGradingConditionsQuerySchema,
+  GradingConditionListItem: GradingConditionListItemSchema,
 } as const;
