@@ -1,6 +1,6 @@
 # Plan: Grading events, examiners and conditional passes
 
-Status: **proposal**, awaiting the decisions in §9. Requested 2026-12-08.
+Status: **agreed** 2026-12-08 (decisions in §9); phase 1 next. Requested 2026-12-08.
 
 ## 1. What is asked
 
@@ -22,6 +22,8 @@ Status: **proposal**, awaiting the decisions in §9. Requested 2026-12-08.
   deadline, and clearly when a deadline has passed.
 - A **pass is registered on the user at once**: the new rank is verified, with the examiner as the
   verifier.
+- **Every result is kept**, fails included, because the results are the basis for reports to the
+  national and international federations (added 2026-12-08).
 
 ## 2. What already exists
 
@@ -88,8 +90,8 @@ grading_event_examiner        -- who examines at an event
 
 grading_enrolment
   id                    uuid PK
-  event_id              uuid NOT NULL → grading_event ON DELETE CASCADE
-  user_id               text NOT NULL → user ON DELETE CASCADE
+  event_id              uuid NOT NULL → grading_event ON DELETE RESTRICT  -- see "Results are kept"
+  user_id               text NULL → user ON DELETE SET NULL               -- the row outlives the account
   rank_id               uuid NOT NULL → belt_ranks      -- the rank graded to; one of the event's ranks
   enrolled_by_user_id   text NOT NULL → user            -- the taidoka, an instructor or an admin
   enrolled_at           timestamptz NOT NULL DEFAULT now()
@@ -98,12 +100,21 @@ grading_enrolment
   result_by_user_id     text NULL → user                -- the examiner who reported
   result_at             timestamptz NULL
   rank_history_id       uuid NULL → rank_history ON DELETE SET NULL
+  -- snapshot taken when the result is reported, for the federation reports (§4)
+  taidoka_name          text NULL
+  taidoka_birth_date    date NULL
+  club_organisation_id  uuid NULL → organisations ON DELETE SET NULL
+  club_name             text NULL
+  rank_name             text NULL
+  rank_level            int NULL
+  belt_system_name      text NULL
+  examiner_name         text NULL
   UNIQUE (event_id, user_id) WHERE withdrawn_at IS NULL
   CHECK result triple: result, result_by_user_id, result_at all set or all NULL
 
 grading_condition             -- the conditions of a conditional pass
   id                         uuid PK
-  enrolment_id               uuid NOT NULL UNIQUE → grading_enrolment ON DELETE CASCADE
+  enrolment_id               uuid NOT NULL UNIQUE → grading_enrolment ON DELETE RESTRICT
   description                text NOT NULL            -- what must be shown or redone
   deadline                   date NOT NULL
   responsible_examiner_id    text NOT NULL → user     -- §9 D7
@@ -120,6 +131,16 @@ not deleted). The column has never been filled, which the migration asserts befo
 Why a separate `grading_condition` table rather than columns on the enrolment: a condition has its
 own life cycle, owner and resolution, and the examiner's "my active conditions" list is one indexed
 query on it (`(responsible_examiner_id, status)`).
+
+### Results are kept
+
+A result, once reported, is never deleted: fails stay on the enrolment (they are not copied to the
+taidoka's grading history, §9 D6), and a corrected result keeps its history in the audit log. An
+event with results can be cancelled but not deleted, and its enrolments and conditions can't be
+deleted either (`ON DELETE RESTRICT`). If the taidoka's account is deleted, `user_id` becomes NULL
+and the snapshot (name, birth date, club, rank, examiner) still describes the result. Keeping
+results after an account is deleted needs a basis in the privacy notice (the federations'
+reporting); to be confirmed against the platform's privacy text before phase 2 ships.
 
 ### Ranks that can be graded to
 
@@ -145,14 +166,17 @@ refused. There is no separate "closed" state: what is reported, is registered.
 | National federation      | every signed-in user (§9 D4)                                            |
 | Club                     | members of the club (any role), orgadmins of its federations, sysadmins |
 
-Drafts: the organisation's orgadmins and sysadmins.
+Drafts: those who may manage the event (orgadmins and instructors of the organisation, §9 D2) and
+sysadmins.
 
 ### Enrolment
 
-- **Self**: a user who sees the event and is a member of an organisation within its scope enrols
-  (§9 D3), choosing a target rank among the event's ranks. One active enrolment per event and user.
-- **By someone else**: an instructor or orgadmin of the taidoka's club, or an orgadmin of the
-  event's organisation, enrols the taidoka.
+- **Self**: a member of an organisation within the event's scope enrols, choosing a target rank
+  among the event's ranks. The scope (§9 D3): a club event, the club's members; a national event,
+  members of the federation's clubs; an international event, every member. One active enrolment per
+  event and user.
+- **By someone else**: an instructor or orgadmin of the taidoka's club, or an instructor or
+  orgadmin of the event's organisation, enrols a taidoka within the scope.
 - **Withdrawal**: the taidoka, or whoever may enrol them, withdraws until a result is reported.
 
 ### Dashboard card
@@ -203,12 +227,33 @@ The card is behind the feature flag.
 - The taidoka sees their own active condition (text and deadline) on the event and in their
   grading history.
 
+### Reports to the federations
+
+All results are the basis for reports to the national and international federations. A report is
+a list of results filtered by:
+
+- period (grading dates from–to);
+- organiser, or a federation together with all its clubs;
+- rank system and result.
+
+Each row has:
+
+- the grading date and the organiser;
+- the taidoka's name, birth date and club;
+- the rank graded to and the result, a conditional pass with its outcome;
+- the examiner(s).
+
+Shown as a table and downloadable as CSV, generated by the backend without a new dependency.
+Orgadmins of a federation see their own federation and its clubs; sysadmins see everything. The
+exact columns each federation wants are to be confirmed before phase 4.
+
 ### Examiner register
 
 Orgadmins of a national or international federation, and sysadmins, appoint and revoke the
-federation's examiners: user, belt system, and the highest level they may grade to. Revoking
-doesn't change results already reported. The register is listed per federation; an examiner sees
-their own appointments on their profile.
+federation's examiners: user, belt system, and the highest level they may grade to. The level is
+individual (§9 D1): the form prefills the examiner's own highest verified level in that system, and
+the federation sets it. Revoking doesn't change results already reported. The register is listed
+per federation; an examiner sees their own appointments on their profile.
 
 ## 5. Authorization (CASL + service checks)
 
@@ -217,8 +262,8 @@ New subjects: `GradingEvent`, `GradingEnrolment`, `GradingExaminer`, `GradingCon
 
 - **Controller gates** (CASL):
   - `read GradingEvent` for any signed-in user;
-  - `manage GradingEvent` for sysadmins and orgadmins with `{ organisationId }` (§9 D2 if instructors
-    should create club events too);
+  - `manage GradingEvent` for sysadmins, and for orgadmins and instructors with
+    `{ organisationId }` of the organising organisation (§9 D2);
   - `manage GradingExaminer` for federation orgadmins and sysadmins;
   - `create GradingEnrolment` and `update GradingEnrolment` for any signed-in user.
 - **Service checks** on the concrete rows, which CASL can't express:
@@ -236,19 +281,20 @@ New subjects: `GradingEvent`, `GradingEnrolment`, `GradingExaminer`, `GradingCon
 
 ## 6. API (new module `grading-events`, contracts `@repo/contracts/grading-events`)
 
-| Method and path                                        | Purpose                                                                           |
-| ------------------------------------------------------ | --------------------------------------------------------------------------------- |
-| `GET /grading-events?from=&organisationId=`            | Events the user can see                                                           |
-| `GET /grading-events/next`                             | The dashboard card: the next visible event plus the user's enrolment              |
-| `GET /grading-events/:id`                              | One event, its ranks, examiners and, for organisers and examiners, its enrolments |
-| `POST /grading-events`, `PATCH /grading-events/:id`    | Create and edit, including the ranks and the publish/cancel status                |
-| `PUT /grading-events/:id/examiners`                    | Set the event's examiners                                                         |
-| `POST /grading-events/:id/enrolments`                  | Enrol self (no `userId`) or another taidoka (`userId`)                            |
-| `DELETE /grading-events/:id/enrolments/:enrolmentId`   | Withdraw                                                                          |
-| `PUT /grading-enrolments/:id/result`                   | Report or correct `fail` / `pass` / `conditional_pass` (+ condition)              |
-| `GET /grading-conditions?responsible=me&status=active` | The examiner's conditions                                                         |
-| `POST /grading-conditions/:id/resolve`                 | `fulfilled` / `not_fulfilled` + note                                              |
-| `GET/POST/DELETE /grading-examiners`                   | The federation's examiner register                                                |
+| Method and path                                                                 | Purpose                                                                           |
+| ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `GET /grading-events?from=&organisationId=`                                     | Events the user can see                                                           |
+| `GET /grading-events/next`                                                      | The dashboard card: the next visible event plus the user's enrolment              |
+| `GET /grading-events/:id`                                                       | One event, its ranks, examiners and, for organisers and examiners, its enrolments |
+| `POST /grading-events`, `PATCH /grading-events/:id`                             | Create and edit, including the ranks and the publish/cancel status                |
+| `PUT /grading-events/:id/examiners`                                             | Set the event's examiners                                                         |
+| `POST /grading-events/:id/enrolments`                                           | Enrol self (no `userId`) or another taidoka (`userId`)                            |
+| `DELETE /grading-events/:id/enrolments/:enrolmentId`                            | Withdraw                                                                          |
+| `PUT /grading-enrolments/:id/result`                                            | Report or correct `fail` / `pass` / `conditional_pass` (+ condition)              |
+| `GET /grading-conditions?responsible=me&status=active`                          | The examiner's conditions                                                         |
+| `POST /grading-conditions/:id/resolve`                                          | `fulfilled` / `not_fulfilled` + note                                              |
+| `GET/POST/DELETE /grading-examiners`                                            | The federation's examiner register                                                |
+| `GET /grading-results?from=&to=&organisationId=&includeDescendants=&format=csv` | The report basis (§4 "Reports to the federations")                                |
 
 New error codes go into `ErrorCodes` and get `errors.api.*` texts in en, sv and fi. Examples:
 `ENROLMENT_CLOSED`, `ALREADY_ENROLLED`, `RANK_NOT_OFFERED`, `NOT_EVENT_EXAMINER`,
@@ -304,28 +350,33 @@ an e2e spec, frontend tests and a Playwright flow with axe.
    - "My conditions" with countdown and overdue.
    - Resolving a condition, which registers the rank or fails it.
    - The taidoka's view of their own condition.
-4. **Later, if wanted** (not in this plan):
+4. **Reports to the federations.**
+   - The results table, filtered by period, organisation (with its clubs), system and result.
+   - The CSV download.
+   - A page under Admin for federation orgadmins and sysadmins.
+5. **Later, if wanted** (not in this plan):
    - email to the taidoka on enrolment and result;
    - a reminder to the examiner before a deadline;
    - statistics per event;
-   - exporting the enrolment list.
+   - exporting the enrolment list;
+   - a report format in a federation's own template.
 
 Estimated size: phases 1 and 2 are each comparable to the legal-documents phase 1; phase 3 is
 smaller.
 
-## 9. Decisions needed
+## 9. Decisions (2026-12-08)
 
-| #   | Question                                                                | Proposal                                                                                                                                                                                                                                                                                                         |
-| --- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| D1  | How is an examiner's cap set?                                           | Explicitly per appointment and belt system (`max_rank_level`), set by the federation, prefilled from the examiner's own rank (for example one level below). A rule that derives it automatically from the examiner's rank is possible if the federations have a fixed rule; which?                               |
-| D2  | Who creates events, and where does an appointment apply?                | Orgadmins of the organising organisation (and sysadmins). A national appointment covers the federation's own events and its clubs' events; an international one covers everything. Should club instructors also create club events?                                                                              |
-| D3  | Who may enrol in a national or international event?                     | National: members of clubs in that federation. International: every member.                                                                                                                                                                                                                                      |
-| D4  | Are national events visible to members of other countries' federations? | Yes, as asked ("all members"); enrolment is still limited by D3.                                                                                                                                                                                                                                                 |
-| D5  | Which date does a conditionally passed rank get?                        | The grading date; the verification time is when the condition was resolved.                                                                                                                                                                                                                                      |
-| D6  | Is a fail written to the grading history?                               | No: stored on the enrolment only, visible to the taidoka, instructors and examiners on the event; `rank_history` keeps passes.                                                                                                                                                                                   |
-| D7  | Who may resolve a condition?                                            | The responsible examiner, or another examiner of the same event whose cap covers the rank (if the first is unavailable). The event's orgadmin can change the responsible examiner.                                                                                                                               |
-| D8  | Should enrolment close before the grading date?                         | Optional per event (`enrolment_closes_on`); if empty, open until the grading date.                                                                                                                                                                                                                               |
-| D9  | Which ladder does a club event use?                                     | The nearest organisation up the ancestor chain with its own ranks, else the global ladder. Today's rule (`ranksForOrganisation`, and the backend's for requirement sets) looks only at the organisation itself, so a club under the Swedish federation would get the global ladder rather than the federation's. |
+| #   | Question                                                     | Decision                                                                                                                                                                                          |
+| --- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| D1  | How is an examiner's cap set?                                | Individually per examiner and belt system (`max_rank_level`), often based on the examiner's own rank: the form prefills it, the federation sets it.                                               |
+| D2  | Who creates events, and where does an appointment apply?     | Orgadmins **and instructors** of the organising organisation, and sysadmins. A national appointment covers the federation's events and its clubs' events; an international one covers everything. |
+| D3  | Who may enrol in a national event?                           | Members of the federation's clubs. International: every member.                                                                                                                                   |
+| D4  | Are national events visible to members of other federations? | Yes, as asked ("all members"); enrolment is limited by D3.                                                                                                                                        |
+| D5  | Which date does a conditionally passed rank get?             | The grading date; the verification time is when the condition was resolved.                                                                                                                       |
+| D6  | Is a fail written to the grading history?                    | No. A fail is kept only in the grading's results and is not copied to the taidoka; all results are kept for the federation reports.                                                               |
+| D7  | Who may resolve a condition?                                 | The responsible examiner, or another examiner of the same event whose cap covers the rank. The event's organisers can change the responsible examiner. (Proposal; not discussed.)                 |
+| D8  | Should enrolment close before the grading date?              | Optional per event (`enrolment_closes_on`); if empty, open until the grading date. (Proposal; not discussed.)                                                                                     |
+| D9  | Which ladder does a club event use?                          | The nearest organisation up the ancestor chain with its own ranks, else the global ladder.                                                                                                        |
 
 ## 10. Out of scope
 
