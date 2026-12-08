@@ -1,6 +1,5 @@
 import { ForbiddenException, Injectable } from '@nestjs/common';
 
-
 import { type AuthenticatedUser } from '../../infrastructure/auth/auth.types.js';
 import { toJudgedAgainst } from '../rank-history/judged-against.js';
 import {
@@ -24,10 +23,9 @@ import type { GradingHistoryRow } from '@repo/contracts/rank-history';
  * per-row capability flags reuse that context, keeping the projection
  * O(rows) instead of O(rows × roles).
  *
- * v1 footprint: `source='event'` rows return `examiner=null` and
- * `organisationName=null` because the `grading_events` table (followup D1)
- * does not exist yet. Once D1 lands, the projection's repository can left-join
- * the event tables and the hydration branch fills in.
+ * Event rows (`source='event'`) carry the examiner's and the organiser's
+ * names as the grading event wrote them when the pass was reported, so both
+ * sources read the same columns.
  */
 @Injectable()
 export class GradingHistoryService {
@@ -53,7 +51,6 @@ export class GradingHistoryService {
     ctx: RoleContext,
   ): GradingHistoryRow {
     const r = joined.row;
-    const isExternal = r.source === 'external';
     return {
       id: r.id,
       source: r.source,
@@ -63,9 +60,10 @@ export class GradingHistoryService {
       date: r.date,
       result: r.result,
       notes: r.notes,
-      // D1: event-sourced rows have null examiner/org until grading_events lands.
-      examiner: isExternal ? r.examinerName : null,
-      organisationName: isExternal ? r.organisationName : null,
+      // Event rows carry the reporting examiner's and the organiser's names,
+      // written when the grading event registered the pass.
+      examiner: r.examinerName,
+      organisationName: r.organisationName,
       verified: r.verified,
       verifiedBy: joined.verifiedBy
         ? { id: joined.verifiedBy.id, name: joined.verifiedBy.name ?? joined.verifiedBy.id }

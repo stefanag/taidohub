@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { and, asc, count, desc, eq, gte, inArray, isNull, lt, sql } from 'drizzle-orm';
+import { and, asc, count, desc, eq, gte, inArray, isNotNull, isNull, lt, sql } from 'drizzle-orm';
 
 import {
   DRIZZLE,
@@ -11,12 +11,15 @@ import {
   type DbGradingEnrolment,
   type DbGradingEvent,
   type DbNewGradingEvent,
+  beltSystems,
   gradingEnrolments,
+  gradingEventExaminers,
   gradingEventRanks,
   gradingEvents,
   organisationMembership,
   organisations,
   user,
+  userProfile,
 } from '../../infrastructure/database/schema/index.js';
 
 export type OrganisationType = 'international_federation' | 'national_federation' | 'club';
@@ -53,6 +56,37 @@ export interface EnrolmentRow extends DbGradingEnrolment {
   rank: RankSummary;
   /** The first club the taidoka is a member of, for display. */
   club: Names | null;
+}
+
+export interface EventExaminerRow {
+  eventId: string;
+  userId: string;
+  name: string | null;
+  isHead: boolean;
+}
+
+/** The result columns of an enrolment, written when a result is reported or corrected. */
+export interface ResultPatch {
+  result: 'fail' | 'pass' | 'conditional_pass' | null;
+  resultByUserId: string | null;
+  resultAt: Date | null;
+  rankHistoryId: string | null;
+  taidokaName: string | null;
+  taidokaBirthDate: string | null;
+  clubOrganisationId: string | null;
+  clubName: string | null;
+  rankName: string | null;
+  beltSystemName: string | null;
+  examinerName: string | null;
+}
+
+/** What the result snapshot records about the taidoka and the rank. */
+export interface SnapshotSource {
+  name: string | null;
+  birthDate: string | null;
+  club: { id: string; nameEn: string } | null;
+  rankName: string;
+  beltSystemName: string;
 }
 
 export interface MemberRow {
@@ -267,6 +301,102 @@ export class GradingEventsRepository {
       .update(gradingEnrolments)
       .set({ withdrawnAt: new Date(), withdrawnByUserId: byUserId })
       .where(and(eq(gradingEnrolments.id, id), isNull(gradingEnrolments.withdrawnAt)));
+  }
+
+  async examinersForEvents(eventIds: readonly string[]): Promise<EventExaminerRow[]> {
+    if (eventIds.length === 0) return [];
+    return this.db
+      .select({
+        eventId: gradingEventExaminers.eventId,
+        userId: gradingEventExaminers.userId,
+        name: user.name,
+        isHead: gradingEventExaminers.isHead,
+      })
+      .from(gradingEventExaminers)
+      .innerJoin(user, eq(user.id, gradingEventExaminers.userId))
+      .where(inArray(gradingEventExaminers.eventId, [...eventIds]))
+      .orderBy(desc(gradingEventExaminers.isHead), asc(user.name));
+  }
+
+  /** The events the user examines at. */
+  async eventIdsExaminedBy(userId: string): Promise<Set<string>> {
+    const rows = await this.db
+      .select({ eventId: gradingEventExaminers.eventId })
+      .from(gradingEventExaminers)
+      .where(eq(gradingEventExaminers.userId, userId));
+    return new Set(rows.map((r) => r.eventId));
+  }
+
+  async replaceExaminers(
+    tx: DrizzleExecutor,
+    eventId: string,
+    examiners: readonly { userId: string; isHead: boolean }[],
+  ): Promise<void> {
+    await tx.delete(gradingEventExaminers).where(eq(gradingEventExaminers.eventId, eventId));
+    if (examiners.length > 0) {
+      await tx
+        .insert(gradingEventExaminers)
+        .values(examiners.map((e) => ({ eventId, userId: e.userId, isHead: e.isHead })));
+    }
+  }
+
+  /** Enrolments of the event with a reported result. */
+  async countResults(eventId: string, tx: DrizzleExecutor = this.db): Promise<number> {
+    const [row] = await tx
+      .select({ n: count() })
+      .from(gradingEnrolments)
+      .where(and(eq(gradingEnrolments.eventId, eventId), isNotNull(gradingEnrolments.result)));
+    return Number(row?.n ?? 0);
+  }
+
+  async setResult(tx: DrizzleExecutor, enrolmentId: string, patch: ResultPatch): Promise<void> {
+    await tx.update(gradingEnrolments).set(patch).where(eq(gradingEnrolments.id, enrolmentId));
+  }
+
+  /**
+   * The taidoka's name, birth date and club (the first club they are a member
+   * of, as the enrolment list shows it) and the rank's names, for the result
+   * snapshot.
+   */
+  async snapshotSource(
+    tx: DrizzleExecutor,
+    userId: string | null,
+    rankId: string,
+  ): Promise<SnapshotSource> {
+    const [rank] = await tx
+      .select({ rankName: beltRanks.nameRomaji, beltSystemName: beltSystems.nameEn })
+      .from(beltRanks)
+      .innerJoin(beltSystems, eq(beltSystems.id, beltRanks.systemId))
+      .where(eq(beltRanks.id, rankId))
+      .limit(1);
+    let person: { name: string | null; birthDate: string | null } = {
+      name: null,
+      birthDate: null,
+    };
+    let club: SnapshotSource['club'] = null;
+    if (userId) {
+      const [p] = await tx
+        .select({ name: user.name, birthDate: userProfile.dateOfBirth })
+        .from(user)
+        .leftJoin(userProfile, eq(userProfile.userId, user.id))
+        .where(eq(user.id, userId))
+        .limit(1);
+      if (p) person = p;
+      const [c] = await tx
+        .select({ id: organisations.id, nameEn: organisations.nameEn })
+        .from(organisationMembership)
+        .innerJoin(organisations, eq(organisations.id, organisationMembership.organisationId))
+        .where(and(eq(organisationMembership.userId, userId), eq(organisations.type, 'club')))
+        .orderBy(asc(organisations.nameEn))
+        .limit(1);
+      club = c ?? null;
+    }
+    return {
+      ...person,
+      club,
+      rankName: rank?.rankName ?? '',
+      beltSystemName: rank?.beltSystemName ?? '',
+    };
   }
 
   /**

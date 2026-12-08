@@ -74,6 +74,7 @@
     "signOut": "Kirjaudu ulos"
   },
   "nav": {
+    "adminGradingExaminers": "Vyökokeen vastaanottajat",
     "gradings": "Vyökokeet",
     "adminSystemDocs": "Järjestelmädokumentaatio",
     "selfTest": "Itsetesti",
@@ -1258,6 +1259,16 @@
     "network": "Palvelimeen ei saatu yhteyttä. Tarkista yhteys ja yritä uudelleen.",
     "generic": "Jokin meni vikaan. Yritä uudelleen.",
     "api": {
+      "GRADING_EVENT_HAS_RESULTS": "Vyökokeeseen on kirjattu tuloksia, joten sitä ei voi perua eikä siirtää.",
+      "GRADING_EVENT_CANCELLED": "Vyökoe on peruttu.",
+      "ENROLMENT_HAS_RESULT": "Ilmoittautumiselle on kirjattu tulos, ja se säilytetään.",
+      "NOT_EVENT_EXAMINER": "Vain vyökokeen vastaanottajat kirjaavat sen tulokset.",
+      "EXAMINER_NOT_APPOINTED": "Jokaisen vastaanottajan on oltava järjestäjän, sen yläpuolisen liiton tai kansainvälisen liiton nimittämä.",
+      "EXAMINER_CAP_TOO_LOW": "Vastaanottajan nimityksesi ei ulotu tähän arvoon.",
+      "CANNOT_GRADE_SELF": "Vastaanottaja ei koskaan kirjaa omaa tulostaan.",
+      "RESULT_BEFORE_GRADING_DATE": "Tulokset kirjataan vyökokeen päivästä alkaen.",
+      "RESULT_ALREADY_REPORTED": "Toinen vastaanottaja kirjasi tuloksen; vain hän tai järjestelmänvalvoja voi muuttaa sitä.",
+      "NOT_A_FEDERATION": "Vain kansalliset ja kansainväliset liitot nimittävät vastaanottajia.",
       "ENROLMENT_CLOSED": "Ilmoittautuminen tähän vyökokeeseen on päättynyt.",
       "ALREADY_ENROLLED": "Olet jo ilmoittautunut tähän vyökokeeseen.",
       "NOT_IN_GRADING_SCOPE": "Taidoka ei ole jäsenenä seurassa, jota vyökoe koskee.",
@@ -1364,6 +1375,8 @@
     }
   },
   "validation": {
+    "duplicateExaminer": "Vastaanottajan voi lisätä vain kerran.",
+    "oneHeadExaminer": "Päävastaanottajia voi olla vain yksi.",
     "timeFormat": "Anna aika muodossa HH:MM.",
     "enrolmentClosesAfterGrading": "Ilmoittautumisen on päätyttävä viimeistään vyökokeen päivänä.",
     "dateFormat": "Anna päivämäärä muodossa VVVV-KK-PP.",
@@ -1380,6 +1393,43 @@
     "slugFormat": "Käytä vain pieniä kirjaimia, numeroita ja yhdysmerkkejä."
   },
   "gradings": {
+    "examiners": {
+      "title": "Vastaanottajat",
+      "set": "Valitse vastaanottajat",
+      "setTitle": "Vyökokeen vastaanottajat",
+      "setDescription": "Nimitetyt vastaanottajat, joiden nimitys kattaa tämän vyökokeen. Kukin voi kirjata tuloksia enimmäisarvoonsa asti.",
+      "noCandidates": "Yksikään nimitetty vastaanottaja ei vielä kata tätä vyökoetta.",
+      "noneAtEvent": "Vastaanottajia ei ole vielä valittu.",
+      "head": "Päävastaanottaja",
+      "capFrom": "Enintään {{rank}} · {{federation}}",
+      "registerTitle": "Vastaanottajarekisteri",
+      "registerDescription": "Liiton viralliset vyökokeen vastaanottajat ja korkein arvo, jonka kukin saa myöntää.",
+      "noFederation": "Et hallinnoi minkään liiton vastaanottajarekisteriä.",
+      "federation": "Liitto",
+      "appointTitle": "Nimitä vastaanottaja",
+      "appointDescription": "Liiton tai sen seuran jäsen. Uusi nimitys muuttaa enimmäisarvoa. Enimmäisarvoksi esitäytetään henkilön viimeisimmän vyökokeen arvo.",
+      "member": "Jäsen",
+      "chooseMember": "Valitse jäsen",
+      "cap": "Saa myöntää enintään",
+      "appoint": "Nimitä",
+      "listTitle": "{{federation}}: vastaanottajat",
+      "none": "Vastaanottajia ei ole nimitetty.",
+      "appointedOn": "Nimitetty",
+      "revoke": "Peru nimitys",
+      "confirmRevoke": "Peru nimitys",
+      "mineTitle": "Vastaanottajan nimitykset",
+      "appointment": "{{federation}}: saa myöntää enintään {{rank}}"
+    },
+    "results": {
+      "title": "Tulos",
+      "report": "Kirjaa tulos",
+      "correct": "Korjaa tulos",
+      "dialogTitle": "Tulos: {{name}}",
+      "dialogDescription": "Hyväksytty kirjaa arvon {{rank}} henkilölle {{name}} heti, sinun vahvistamanasi. Hylätty tallennetaan vain vyökokeeseen.",
+      "pass": "Hyväksytty",
+      "fail": "Hylätty",
+      "conditional_pass": "Hyväksytty ehdoin"
+    },
     "title": "Vyökokeet",
     "unavailable": "Vyökokeet eivät ole vielä käytettävissä.",
     "new": "Uusi vyökoe",

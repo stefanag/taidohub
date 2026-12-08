@@ -62,7 +62,7 @@ entity "rank_history" as t_rank_history {
   * date : date
   * result : rank_history_result
   * source : rank_history_source
-  event_id : uuid
+  event_id : uuid <<FK>>
   * recorded_by_user_id : text <<FK>>
   examiner_name : text
   organisation_name : text
@@ -93,6 +93,7 @@ entity "shogo_titles" as t_shogo_titles {
   * visuals : jsonb
 }
 
+entity "grading_event" as t_grading_event <<external>>
 entity "organisations" as t_organisations <<external>>
 entity "rank_requirement_age_group" as t_rank_requirement_age_group <<external>>
 entity "requirement_set" as t_requirement_set <<external>>
@@ -104,6 +105,7 @@ t_belt_ranks }o--o| t_belt_ranks : next_rank_id
 t_belt_ranks }o--|| t_belt_systems : system_id
 t_belt_ranks }o--o| t_organisations : organisation_id
 t_rank_history }o--|| t_belt_ranks : rank_id
+t_rank_history }o--o| t_grading_event : event_id
 t_rank_history }o--o| t_rank_requirement_age_group : judged_age_group_id
 t_rank_history }o--o| t_requirement_set : judged_set_id
 t_rank_history }o--o| t_shogo_titles : shogo_title

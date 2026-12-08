@@ -3,9 +3,12 @@ import {
   GradingEnrolmentCandidateSchema,
   GradingEventDetailSchema,
   GradingEventOrganiserOptionSchema,
+  GradingEventExaminerCandidateSchema,
   GradingEventSchema,
+  GradingExaminerAppointmentSchema,
   NextGradingEventResponseSchema,
 } from '@repo/contracts/grading-events';
+import { GradingHistoryResponseSchema } from '@repo/contracts/rank-history';
 import { eq, inArray } from 'drizzle-orm';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -19,6 +22,8 @@ import {
   featureFlag,
   gradingEnrolments,
   gradingEvents,
+  gradingExaminers,
+  rankHistory,
   organisationMembership,
   organisations,
   user as userTable,
@@ -26,9 +31,10 @@ import {
 import { buildTestApp, hasDatabase } from '../helpers/app-factory.js';
 
 /**
- * Grading events (plan 2026-12-08, phase 1) against the real app and
+ * Grading events (plan 2026-12-08, phases 1 and 2) against the real app and
  * database: who sees which events, who may create them, self-enrolment within
- * the scope, enrolling others, and that enrolments are kept.
+ * the scope, enrolling others, that enrolments are kept, the examiner
+ * register, and reporting results (a pass registered as a verified grading).
  *
  *   INT (international)
  *   ├── NF (national, own rank ladder) ── clubA, clubB
@@ -46,6 +52,8 @@ const PEOPLE = [
   'studA2',
   'studB',
   'studC',
+  'examiner',
+  'lowExaminer',
 ] as const;
 type Person = (typeof PEOPLE)[number];
 
@@ -126,8 +134,10 @@ describe.skipIf(!hasDatabase())('Grading events (integration)', () => {
       .values({ code: `gkyu${stamp}`, nameEn: 'Kyu', nameSv: 'Kyu', nameFi: 'Kyu' })
       .returning({ id: beltSystems.id });
     systemId = sys!.id;
-    kyu3 = await rank(1, `3 kyu ${stamp}`);
+    // As in the kyu system, the higher rank has the lower level; the order is the next-rank chain.
+    kyu3 = await rank(3, `3 kyu ${stamp}`);
     kyu2 = await rank(2, `2 kyu ${stamp}`);
+    await db.update(beltRanks).set({ nextRankId: kyu2 }).where(eq(beltRanks.id, kyu3));
 
     for (const name of PEOPLE) {
       const email = `grading-${name}-${stamp}@example.com`;
@@ -146,6 +156,8 @@ describe.skipIf(!hasDatabase())('Grading events (integration)', () => {
       { userId: ids.studA2, organisationId: org.clubA, role: 'student' },
       { userId: ids.studB, organisationId: org.clubB, role: 'student' },
       { userId: ids.studC, organisationId: org.clubC, role: 'student' },
+      { userId: ids.examiner, organisationId: org.clubB, role: 'student' },
+      { userId: ids.lowExaminer, organisationId: org.clubB, role: 'student' },
     ]);
     for (const name of PEOPLE) {
       agents[name] = request.agent(app.getHttpServer());
@@ -165,10 +177,17 @@ describe.skipIf(!hasDatabase())('Grading events (integration)', () => {
       .where(inArray(gradingEvents.organisationId, Object.values(org)));
     const eventIds = events.map((e) => e.id);
     if (eventIds.length > 0) {
+      await db.delete(rankHistory).where(inArray(rankHistory.eventId, eventIds));
       await db.delete(gradingEnrolments).where(inArray(gradingEnrolments.eventId, eventIds));
       await db.delete(gradingEvents).where(inArray(gradingEvents.id, eventIds));
     }
-    if (rankIds.length > 0) await db.delete(beltRanks).where(inArray(beltRanks.id, rankIds));
+    await db
+      .delete(gradingExaminers)
+      .where(inArray(gradingExaminers.organisationId, Object.values(org)));
+    if (rankIds.length > 0) {
+      await db.update(beltRanks).set({ nextRankId: null }).where(inArray(beltRanks.id, rankIds));
+      await db.delete(beltRanks).where(inArray(beltRanks.id, rankIds));
+    }
     if (systemId) await db.delete(beltSystems).where(eq(beltSystems.id, systemId));
     await db.delete(userTable).where(inArray(userTable.id, userIds));
     for (const id of orgIds) await db.delete(organisations).where(eq(organisations.id, id));
@@ -209,7 +228,7 @@ describe.skipIf(!hasDatabase())('Grading events (integration)', () => {
       .parse((await agents.instrA.get('/api/grading-events/organisers').expect(200)).body);
     expect(options.map((o) => o.id)).toEqual([org.clubA]);
     // The club has no ladder of its own: the federation's is used.
-    expect(options[0]!.ranks.map((r) => r.id)).toEqual([kyu3, kyu2]);
+    expect(options[0]!.ranks.map((r) => r.id).sort()).toEqual([kyu3, kyu2].sort());
 
     await create('instrA', org.clubA);
     await agents.studA
@@ -374,6 +393,199 @@ describe.skipIf(!hasDatabase())('Grading events (integration)', () => {
     }
     const empty = await create('adminA', org.clubA, { status: 'draft' });
     await agents.adminA.delete(`/api/grading-events/${empty.id}`).expect(204);
+  });
+
+  // ---------- phase 2: examiners and results ----------
+
+  const appoint = (who: Person, organisationId: string, userId: string, maxRankId: string) =>
+    agents[who].post('/api/grading-examiners').send({ organisationId, userId, maxRankId });
+
+  it('lets a federation’s admins keep its examiner register', async () => {
+    const federations = z
+      .array(GradingEventOrganiserOptionSchema)
+      .parse((await agents.nfAdmin.get('/api/grading-examiners/federations').expect(200)).body);
+    expect(federations.map((f) => f.id)).toEqual([org.nf]);
+
+    await appoint('nfAdmin', org.nf, ids.examiner, kyu3).expect(201);
+    // Appointing again replaces the cap.
+    const raised = GradingExaminerAppointmentSchema.parse(
+      (await appoint('nfAdmin', org.nf, ids.examiner, kyu2).expect(201)).body,
+    );
+    expect(raised.maxRank.id).toBe(kyu2);
+    await appoint('nfAdmin', org.nf, ids.lowExaminer, kyu3).expect(201);
+    const register = z
+      .array(GradingExaminerAppointmentSchema)
+      .parse(
+        (await agents.nfAdmin.get(`/api/grading-examiners?organisationId=${org.nf}`).expect(200))
+          .body,
+      );
+    expect(register.map((a) => [a.userId, a.maxRank.id]).sort()).toEqual(
+      [
+        [ids.examiner, kyu2],
+        [ids.lowExaminer, kyu3],
+      ].sort(),
+    );
+
+    // Not a member of the federation's clubs; not the caller's federation; a club.
+    const outside = await appoint('nfAdmin', org.nf, ids.studC, kyu3).expect(400);
+    expect(outside.body.error.code).toBe('NOT_IN_GRADING_SCOPE');
+    await appoint('adminA', org.nf, ids.studA, kyu3).expect(403);
+    const club = await appoint('adminA', org.clubA, ids.studA, kyu3).expect(400);
+    expect(club.body.error.code).toBe('NOT_A_FEDERATION');
+    await agents.studA.get(`/api/grading-examiners?organisationId=${org.nf}`).expect(403);
+
+    const mine = z
+      .array(GradingExaminerAppointmentSchema)
+      .parse((await agents.examiner.get('/api/grading-examiners/mine').expect(200)).body);
+    expect(mine.map((a) => a.organisation.id)).toEqual([org.nf]);
+  });
+
+  it('lets examiners report results, registering a pass as a verified grading', async () => {
+    const event = await create('nfAdmin', org.nf, { date: future(0) });
+    const enrol = async (who: Person, rankId: string) =>
+      GradingEventDetailSchema.parse(
+        (
+          await agents[who]
+            .post(`/api/grading-events/${event.id}/enrolments`)
+            .send({ rankId })
+            .expect(201)
+        ).body,
+      ).myEnrolment!.id;
+    const a = await enrol('studA', kyu2);
+    const b = await enrol('studB', kyu3);
+    const own = await enrol('examiner', kyu3);
+
+    const candidates = z
+      .array(GradingEventExaminerCandidateSchema)
+      .parse(
+        (
+          await agents.nfAdmin
+            .get(`/api/grading-events/${event.id}/examiner-candidates`)
+            .expect(200)
+        ).body,
+      );
+    expect(candidates.map((c) => c.userId).sort()).toEqual([ids.examiner, ids.lowExaminer].sort());
+    const notAppointed = await agents.nfAdmin
+      .put(`/api/grading-events/${event.id}/examiners`)
+      .send({ examiners: [{ userId: ids.studA }] })
+      .expect(400);
+    expect(notAppointed.body.error.code).toBe('EXAMINER_NOT_APPOINTED');
+    const withExaminers = GradingEventDetailSchema.parse(
+      (
+        await agents.nfAdmin
+          .put(`/api/grading-events/${event.id}/examiners`)
+          .send({
+            examiners: [
+              { userId: ids.examiner, isHead: true },
+              { userId: ids.lowExaminer, isHead: false },
+            ],
+          })
+          .expect(200)
+      ).body,
+    );
+    expect(withExaminers.examiners.map((x) => x.userId)).toEqual([ids.examiner, ids.lowExaminer]);
+
+    const report = (who: Person, enrolmentId: string, result: 'pass' | 'fail') =>
+      agents[who].put(`/api/grading-enrolments/${enrolmentId}/result`).send({ result });
+    const code = async (res: request.Test, status: number) =>
+      (await res.expect(status)).body.error.code as string;
+
+    expect(await code(report('studA2', a, 'pass'), 403)).toBe('NOT_EVENT_EXAMINER');
+    expect(await code(report('lowExaminer', a, 'pass'), 403)).toBe('EXAMINER_CAP_TOO_LOW');
+    expect(await code(report('examiner', own, 'pass'), 403)).toBe('CANNOT_GRADE_SELF');
+
+    // The examiner sees every enrolment and which results they may report.
+    const asExaminer = GradingEventDetailSchema.parse(
+      (await agents.examiner.get(`/api/grading-events/${event.id}`).expect(200)).body,
+    );
+    expect(asExaminer.isExaminer).toBe(true);
+    const canReport = Object.fromEntries(asExaminer.enrolments.map((e) => [e.id, e.canReport]));
+    expect(canReport).toEqual({ [a]: true, [b]: true, [own]: false });
+
+    const passed = GradingEventDetailSchema.parse(
+      (await report('examiner', a, 'pass').expect(200)).body,
+    );
+    expect(passed.enrolments.find((e) => e.id === a)).toMatchObject({
+      result: 'pass',
+      resultByName: 'examiner',
+    });
+    const history = async (who: Person) =>
+      GradingHistoryResponseSchema.parse(
+        (await agents[who].get(`/api/grading-events/history/${ids[who]}`).expect(200)).body,
+      ).data.filter((r) => r.source === 'event');
+    expect(await history('studA')).toMatchObject([
+      {
+        rankId: kyu2,
+        date: event.date,
+        result: 'pass',
+        verified: true,
+        examiner: 'examiner',
+        organisationName: event.organisation.nameEn,
+        verifiedBy: { id: ids.examiner },
+      },
+    ]);
+
+    // A fail is kept on the enrolment only.
+    await report('lowExaminer', b, 'fail').expect(200);
+    expect(await history('studB')).toEqual([]);
+
+    // Someone else's result, withdrawing it, cancelling or moving the event.
+    expect(await code(report('lowExaminer', a, 'fail'), 409)).toBe('RESULT_ALREADY_REPORTED');
+    expect(
+      await code(agents.studA.delete(`/api/grading-events/${event.id}/enrolments/${a}`), 409),
+    ).toBe('ENROLMENT_HAS_RESULT');
+    expect(
+      await code(
+        agents.nfAdmin.put(`/api/grading-events/${event.id}`).send({
+          organisationId: org.nf,
+          date: event.date,
+          rankIds: [kyu3, kyu2],
+          status: 'cancelled',
+        }),
+        409,
+      ),
+    ).toBe('GRADING_EVENT_HAS_RESULTS');
+
+    // The reporting examiner corrects the pass: the grading goes again.
+    await report('examiner', a, 'fail').expect(200);
+    expect(await history('studA')).toEqual([]);
+    await report('examiner', a, 'pass').expect(200);
+    expect(await history('studA')).toHaveLength(1);
+  });
+
+  it('refuses results before the grading date, and revokes appointments', async () => {
+    const later = await create('nfAdmin', org.nf, { date: future(5) });
+    const enrolment = GradingEventDetailSchema.parse(
+      (
+        await agents.studA2
+          .post(`/api/grading-events/${later.id}/enrolments`)
+          .send({ rankId: kyu3 })
+          .expect(201)
+      ).body,
+    ).myEnrolment!;
+    await agents.nfAdmin
+      .put(`/api/grading-events/${later.id}/examiners`)
+      .send({ examiners: [{ userId: ids.examiner }] })
+      .expect(200);
+    const early = await agents.examiner
+      .put(`/api/grading-enrolments/${enrolment.id}/result`)
+      .send({ result: 'pass' })
+      .expect(400);
+    expect(early.body.error.code).toBe('RESULT_BEFORE_GRADING_DATE');
+
+    const register = z
+      .array(GradingExaminerAppointmentSchema)
+      .parse(
+        (await agents.nfAdmin.get(`/api/grading-examiners?organisationId=${org.nf}`).expect(200))
+          .body,
+      );
+    const low = register.find((r) => r.userId === ids.lowExaminer)!;
+    await agents.adminA.delete(`/api/grading-examiners/${low.id}`).expect(403);
+    await agents.nfAdmin.delete(`/api/grading-examiners/${low.id}`).expect(204);
+    const after = z
+      .array(GradingExaminerAppointmentSchema)
+      .parse((await agents.lowExaminer.get('/api/grading-examiners/mine').expect(200)).body);
+    expect(after).toEqual([]);
   });
 
   it('refuses to delete an organisation whose gradings are kept', async () => {

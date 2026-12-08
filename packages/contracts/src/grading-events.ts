@@ -6,9 +6,10 @@ import { VALIDATION_MESSAGES } from './validation-messages.js';
 /**
  * Grading events: a club, national or international federation sets a date
  * to grade at, with the ranks that can be graded to there; taidokas enrol
- * themselves or are enrolled by an instructor or admin. Phase 1 of
- * docs/superpowers/plans/2026-12-08-grading-events.md (examiners, results
- * and conditions follow in later phases).
+ * themselves or are enrolled by an instructor or admin; the event's examiners
+ * report each result, and a pass is registered as a verified grading at once.
+ * Phases 1 and 2 of docs/superpowers/plans/2026-12-08-grading-events.md
+ * (conditional passes and the federation reports follow).
  */
 
 const UUID_EXAMPLE = 'c5a1d6f0-9f3a-4b2c-8d4e-6f7a8b9c0d1e';
@@ -52,6 +53,14 @@ const RANK_SAMPLE = {
   nameFi: '3. kyu',
 };
 
+export const GRADING_RESULTS = ['fail', 'pass', 'conditional_pass'] as const;
+export const GradingResultSchema = z.enum(GRADING_RESULTS).meta({
+  id: 'GradingResult',
+  description:
+    'A reported result. `pass` registers the rank on the taidoka as verified; `fail` is kept only in the grading. `conditional_pass` comes with conditional passes (plan phase 3).',
+});
+export type GradingResult = z.infer<typeof GradingResultSchema>;
+
 export const GradingEnrolmentSchema = z
   .object({
     id: z.uuid(),
@@ -62,11 +71,17 @@ export const GradingEnrolmentSchema = z
     enrolledByUserId: z.string().nullable(),
     enrolledAt: z.iso.datetime(),
     canWithdraw: z.boolean(),
+    result: GradingResultSchema.nullable(),
+    resultAt: z.iso.datetime().nullable(),
+    /** The examiner who reported the result, as named when it was reported. */
+    resultByName: z.string().nullable(),
+    /** The caller may report (or, having reported it, correct) the result now. */
+    canReport: z.boolean(),
   })
   .meta({
     id: 'GradingEnrolment',
     description:
-      'An active enrolment. `userId` is null once the account is deleted. `canWithdraw` is whether the caller may withdraw it now.',
+      'An active enrolment and its result. `userId` is null once the account is deleted. `canWithdraw` is whether the caller may withdraw it now.',
     example: {
       id: UUID_EXAMPLE,
       userId: 'u-1',
@@ -75,7 +90,11 @@ export const GradingEnrolmentSchema = z
       rank: RANK_SAMPLE,
       enrolledByUserId: 'u-1',
       enrolledAt: '2026-12-08T10:00:00.000Z',
-      canWithdraw: true,
+      canWithdraw: false,
+      result: 'pass',
+      resultAt: '2027-03-14T15:00:00.000Z',
+      resultByName: 'Kenji Sato',
+      canReport: false,
     },
   });
 export type GradingEnrolment = z.infer<typeof GradingEnrolmentSchema>;
@@ -141,12 +160,24 @@ export const GradingEventSchema = z
   });
 export type GradingEvent = z.infer<typeof GradingEventSchema>;
 
+export const GradingEventExaminerSchema = z
+  .object({
+    userId: z.string(),
+    name: z.string().nullable(),
+    isHead: z.boolean(),
+  })
+  .meta({ id: 'GradingEventExaminer', description: 'An examiner at a grading event.' });
+export type GradingEventExaminer = z.infer<typeof GradingEventExaminerSchema>;
+
 export const GradingEventDetailSchema = GradingEventSchema.extend({
-  /** The enrolments the caller may see: all for organisers, else their own and their clubs' members. */
+  /** The enrolments the caller may see: all for organisers and examiners, else their own and their clubs' members. */
   enrolments: z.array(GradingEnrolmentSchema),
+  examiners: z.array(GradingEventExaminerSchema),
+  /** The caller examines at this event. */
+  isExaminer: z.boolean(),
 }).meta({
   id: 'GradingEventDetail',
-  description: 'A grading event with the enrolments the caller may see.',
+  description: 'A grading event with its examiners and the enrolments the caller may see.',
 });
 export type GradingEventDetail = z.infer<typeof GradingEventDetailSchema>;
 
@@ -231,6 +262,97 @@ export const GradingEventOrganiserOptionSchema = GradingOrganisationSchema.exten
 });
 export type GradingEventOrganiserOption = z.infer<typeof GradingEventOrganiserOptionSchema>;
 
+export const SetGradingEventExaminersSchema = z
+  .object({
+    examiners: z
+      .array(z.object({ userId: z.string().min(1), isHead: z.boolean().default(false) }))
+      .max(30),
+  })
+  .refine((v) => new Set(v.examiners.map((e) => e.userId)).size === v.examiners.length, {
+    path: ['examiners'],
+    message: VALIDATION_MESSAGES.duplicateExaminer,
+  })
+  .refine((v) => v.examiners.filter((e) => e.isHead).length <= 1, {
+    path: ['examiners'],
+    message: VALIDATION_MESSAGES.oneHeadExaminer,
+  })
+  .meta({
+    id: 'SetGradingEventExaminersInput',
+    description:
+      "Replace the event's examiners. Each must hold an active appointment from the event's organisation or a federation above it (an international appointment covers every event). At most one head examiner.",
+  });
+export type SetGradingEventExaminersInput = z.infer<typeof SetGradingEventExaminersSchema>;
+
+export const ReportGradingResultSchema = z.object({ result: z.enum(['pass', 'fail']) }).meta({
+  id: 'ReportGradingResultInput',
+  description:
+    "Report or correct an enrolment's result. A pass registers the rank on the taidoka as a verified grading on the grading date, with the reporting examiner as verifier; correcting a pass removes that grading again.",
+});
+export type ReportGradingResultInput = z.infer<typeof ReportGradingResultSchema>;
+
+export const GradingExaminerAppointmentSchema = z
+  .object({
+    id: z.uuid(),
+    organisation: GradingOrganisationSchema,
+    userId: z.string(),
+    name: z.string().nullable(),
+    email: z.string(),
+    /** The highest rank the examiner may grade to; every rank before it on the ladder is covered too. */
+    maxRank: GradingEventRankSchema,
+    appointedAt: z.iso.datetime(),
+    appointedByName: z.string().nullable(),
+  })
+  .meta({
+    id: 'GradingExaminerAppointment',
+    description: "An active appointment in a federation's examiner register.",
+  });
+export type GradingExaminerAppointment = z.infer<typeof GradingExaminerAppointmentSchema>;
+
+export const ListGradingExaminersQuerySchema = z
+  .object({ organisationId: z.uuid() })
+  .meta({ id: 'ListGradingExaminersQuery', description: "A federation's examiner register." });
+export type ListGradingExaminersQuery = z.infer<typeof ListGradingExaminersQuerySchema>;
+
+export const AppointGradingExaminerSchema = z
+  .object({
+    organisationId: z.uuid(),
+    userId: z.string().min(1),
+    maxRankId: z.uuid(),
+  })
+  .meta({
+    id: 'AppointGradingExaminerInput',
+    description:
+      "Appoint an examiner, or change an examiner's cap (the active appointment is replaced). The organisation must be a national or international federation; the cap a rank of its ladder.",
+  });
+export type AppointGradingExaminerInput = z.infer<typeof AppointGradingExaminerSchema>;
+
+export const GradingExaminerCandidateSchema = z
+  .object({
+    userId: z.string(),
+    name: z.string().nullable(),
+    email: z.string(),
+    /** The rank on the member's latest passed grading, to prefill the cap. */
+    latestRankId: z.uuid().nullable(),
+  })
+  .meta({
+    id: 'GradingExaminerCandidate',
+    description: 'A member of the federation or one of its clubs who can be appointed.',
+  });
+export type GradingExaminerCandidate = z.infer<typeof GradingExaminerCandidateSchema>;
+
+export const GradingEventExaminerCandidateSchema = z
+  .object({
+    userId: z.string(),
+    name: z.string().nullable(),
+    maxRank: GradingEventRankSchema,
+    federation: GradingOrganisationSchema,
+  })
+  .meta({
+    id: 'GradingEventExaminerCandidate',
+    description: 'An appointed examiner whose appointment covers the event.',
+  });
+export type GradingEventExaminerCandidate = z.infer<typeof GradingEventExaminerCandidateSchema>;
+
 export const GradingEventsOpenApiRegistry = {
   LocalisedNames: LocalisedNamesSchema,
   GradingOrganisation: GradingOrganisationSchema,
@@ -245,4 +367,13 @@ export const GradingEventsOpenApiRegistry = {
   CreateGradingEnrolmentInput: CreateGradingEnrolmentSchema,
   GradingEnrolmentCandidate: GradingEnrolmentCandidateSchema,
   GradingEventOrganiserOption: GradingEventOrganiserOptionSchema,
+  GradingResult: GradingResultSchema,
+  GradingEventExaminer: GradingEventExaminerSchema,
+  SetGradingEventExaminersInput: SetGradingEventExaminersSchema,
+  ReportGradingResultInput: ReportGradingResultSchema,
+  GradingExaminerAppointment: GradingExaminerAppointmentSchema,
+  ListGradingExaminersQuery: ListGradingExaminersQuerySchema,
+  AppointGradingExaminerInput: AppointGradingExaminerSchema,
+  GradingExaminerCandidate: GradingExaminerCandidateSchema,
+  GradingEventExaminerCandidate: GradingEventExaminerCandidateSchema,
 } as const;

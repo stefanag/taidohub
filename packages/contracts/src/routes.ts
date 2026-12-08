@@ -57,6 +57,17 @@ export const GradingEventRoutes = {
   enrolments: (id: string) => `/api/grading-events/${id}/enrolments` as const,
   enrolment: (id: string, enrolmentId: string) =>
     `/api/grading-events/${id}/enrolments/${enrolmentId}` as const,
+  examiners: (id: string) => `/api/grading-events/${id}/examiners` as const,
+  examinerCandidates: (id: string) => `/api/grading-events/${id}/examiner-candidates` as const,
+  result: (enrolmentId: string) => `/api/grading-enrolments/${enrolmentId}/result` as const,
+} as const;
+
+export const GradingExaminerRoutes = {
+  list: '/api/grading-examiners',
+  federations: '/api/grading-examiners/federations',
+  candidates: '/api/grading-examiners/candidates',
+  mine: '/api/grading-examiners/mine',
+  one: (id: string) => `/api/grading-examiners/${id}` as const,
 } as const;
 
 export const AccountExportRoutes = {

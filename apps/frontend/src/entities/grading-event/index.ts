@@ -1,35 +1,56 @@
 export type {
+  AppointGradingExaminerInput,
   CreateGradingEnrolmentInput,
   GradingEnrolment,
   GradingEnrolmentCandidate,
   GradingEvent,
   GradingEventDetail,
+  GradingEventExaminer,
+  GradingEventExaminerCandidate,
   GradingEventOrganiserOption,
   GradingEventRank,
   GradingEventStatus,
+  GradingExaminerAppointment,
+  GradingExaminerCandidate,
+  GradingResult,
   SaveGradingEventInput,
 } from '@repo/contracts/grading-events';
 
 export {
+  appointGradingExaminer,
   createGradingEvent,
   deleteGradingEvent,
   enrolInGradingEvent,
   getGradingEvent,
   getNextGradingEvent,
   listEnrolmentCandidates,
+  listEventExaminerCandidates,
+  listExaminerCandidates,
+  listExaminerFederations,
   listGradingEvents,
+  listGradingExaminers,
   listGradingOrganisers,
+  listMyExaminerAppointments,
+  reportGradingResult,
+  revokeGradingExaminer,
+  setGradingEventExaminers,
   updateGradingEvent,
   withdrawGradingEnrolment,
 } from './api/grading-events.api.js';
 export {
   gradingEventKeys,
   useEnrolmentCandidatesQuery,
+  useEventExaminerCandidatesQuery,
+  useExaminerCandidatesQuery,
+  useExaminerFederationsQuery,
   useGradingEventMutation,
   useGradingEventQuery,
   useGradingEventsQuery,
+  useGradingExaminersQuery,
   useGradingOrganisersQuery,
+  useMyExaminerAppointmentsQuery,
   useNextGradingEventQuery,
 } from './lib/hooks.js';
 export { localName } from './lib/names.js';
 export { GradingEventSummary } from './ui/GradingEventSummary.js';
+export { ExaminerAppointmentsCard } from './ui/ExaminerAppointmentsCard.js';

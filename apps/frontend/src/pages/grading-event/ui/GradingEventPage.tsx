@@ -13,6 +13,8 @@ import {
 } from '@/entities/grading-event';
 import { EnrolInGrading } from '@/features/enrol-in-grading';
 import { EnrolTaidokaDialog } from '@/features/enrol-taidoka-dialog';
+import { ReportGradingResult } from '@/features/report-grading-result';
+import { SetGradingExaminersDialog } from '@/features/set-grading-examiners';
 import { useErrorMessage } from '@/shared/api';
 import { useFeatureFlag } from '@/shared/lib/feature-flags';
 import { rankLabel } from '@/shared/lib/rank-label';
@@ -68,6 +70,7 @@ function GradingEventView({ event }: { event: GradingEventDetail }): React.React
   const navigate = useNavigate();
   const errorText = useErrorMessage();
   const [enrolOpen, setEnrolOpen] = React.useState(false);
+  const [examinersOpen, setExaminersOpen] = React.useState(false);
   const [confirmDelete, setConfirmDelete] = React.useState(false);
   const remove = useGradingEventMutation(deleteGradingEvent);
   const withdraw = useGradingEventMutation(withdrawGradingEnrolment);
@@ -151,6 +154,40 @@ function GradingEventView({ event }: { event: GradingEventDetail }): React.React
         </Card>
       </div>
 
+      <Card data-testid="grading-examiners">
+        <CardHeader className="flex flex-row items-center justify-between gap-3">
+          <CardTitle className="text-base font-semibold">{t('gradings.examiners.title')}</CardTitle>
+          {event.canManage ? (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setExaminersOpen(true)}
+            >
+              {t('gradings.examiners.set')}
+            </Button>
+          ) : null}
+        </CardHeader>
+        <CardContent>
+          {event.examiners.length === 0 ? (
+            <p className="text-sm text-on-surface-variant">{t('gradings.examiners.noneAtEvent')}</p>
+          ) : (
+            <ul className="space-y-1 text-sm">
+              {event.examiners.map((x) => (
+                <li key={x.userId}>
+                  {x.name ?? t('gradings.deletedAccount')}
+                  {x.isHead ? (
+                    <Badge variant="secondary" className="ml-2">
+                      {t('gradings.examiners.head')}
+                    </Badge>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          )}
+        </CardContent>
+      </Card>
+
       <Card>
         <CardHeader className="flex flex-row items-center justify-between gap-3">
           <CardTitle className="text-base font-semibold">
@@ -178,6 +215,9 @@ function GradingEventView({ event }: { event: GradingEventDetail }): React.React
                   <th scope="col" className="py-2 pr-3 font-medium">
                     {t('gradings.rankToGrade')}
                   </th>
+                  <th scope="col" className="py-2 pr-3 font-medium">
+                    {t('gradings.results.title')}
+                  </th>
                   <th scope="col" className="py-2">
                     <span className="sr-only">{t('gradings.actions')}</span>
                   </th>
@@ -195,7 +235,17 @@ function GradingEventView({ event }: { event: GradingEventDetail }): React.React
                       {en.club ? localName(en.club, i18n.language) : '—'}
                     </td>
                     <td className="py-2 pr-3">{rankLabel(en.rank, i18n.language)}</td>
-                    <td className="py-2 text-right">
+                    <td className="py-2 pr-3" data-testid="grading-result">
+                      {en.result ? (
+                        <Badge variant={en.result === 'fail' ? 'outline' : 'default'}>
+                          {t(`gradings.results.${en.result}`)}
+                        </Badge>
+                      ) : (
+                        '—'
+                      )}
+                    </td>
+                    <td className="space-x-2 py-2 text-right">
+                      {en.canReport ? <ReportGradingResult enrolment={en} /> : null}
                       {en.canWithdraw ? (
                         <Button
                           type="button"
@@ -221,6 +271,14 @@ function GradingEventView({ event }: { event: GradingEventDetail }): React.React
         </CardContent>
       </Card>
 
+      {event.canManage ? (
+        <SetGradingExaminersDialog
+          eventId={event.id}
+          current={event.examiners}
+          open={examinersOpen}
+          onOpenChange={setExaminersOpen}
+        />
+      ) : null}
       {event.canEnrolOthers ? (
         <EnrolTaidokaDialog
           eventId={event.id}

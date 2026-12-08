@@ -9,6 +9,13 @@ export const gradingEventKeys = {
   one: (id: string) => ['grading-events', 'one', id] as const,
   organisers: ['grading-events', 'organisers'] as const,
   candidates: (id: string) => ['grading-events', 'candidates', id] as const,
+  examinerCandidates: (id: string) => ['grading-events', 'examiner-candidates', id] as const,
+  examinerFederations: ['grading-events', 'examiners', 'federations'] as const,
+  examiners: (organisationId: string) =>
+    ['grading-events', 'examiners', 'list', organisationId] as const,
+  examinerPeople: (organisationId: string) =>
+    ['grading-events', 'examiners', 'candidates', organisationId] as const,
+  myAppointments: ['grading-events', 'examiners', 'mine'] as const,
 };
 
 export function useGradingEventsQuery(when: 'upcoming' | 'past', options?: { enabled?: boolean }) {
@@ -52,6 +59,49 @@ export function useEnrolmentCandidatesQuery(eventId: string, options?: { enabled
 }
 
 /** Wraps a grading-event write; every list, card and detail is refreshed after it. */
+export function useEventExaminerCandidatesQuery(eventId: string, options?: { enabled?: boolean }) {
+  return useQuery({
+    queryKey: gradingEventKeys.examinerCandidates(eventId),
+    queryFn: () => api.listEventExaminerCandidates(eventId),
+    enabled: options?.enabled ?? true,
+  });
+}
+
+export function useExaminerFederationsQuery(options?: { enabled?: boolean }) {
+  return useQuery({
+    queryKey: gradingEventKeys.examinerFederations,
+    queryFn: api.listExaminerFederations,
+    enabled: options?.enabled ?? true,
+  });
+}
+
+export function useGradingExaminersQuery(organisationId: string, options?: { enabled?: boolean }) {
+  return useQuery({
+    queryKey: gradingEventKeys.examiners(organisationId),
+    queryFn: () => api.listGradingExaminers(organisationId),
+    enabled: (options?.enabled ?? true) && organisationId !== '',
+  });
+}
+
+export function useExaminerCandidatesQuery(
+  organisationId: string,
+  options?: { enabled?: boolean },
+) {
+  return useQuery({
+    queryKey: gradingEventKeys.examinerPeople(organisationId),
+    queryFn: () => api.listExaminerCandidates(organisationId),
+    enabled: (options?.enabled ?? true) && organisationId !== '',
+  });
+}
+
+export function useMyExaminerAppointmentsQuery(options?: { enabled?: boolean }) {
+  return useQuery({
+    queryKey: gradingEventKeys.myAppointments,
+    queryFn: api.listMyExaminerAppointments,
+    enabled: options?.enabled ?? true,
+  });
+}
+
 export function useGradingEventMutation<TArgs, TResult>(fn: (args: TArgs) => Promise<TResult>) {
   const qc = useQueryClient();
   return useMutation({

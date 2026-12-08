@@ -35,6 +35,7 @@ import { Route as PublicVerifyEmailRouteImport } from './routes/_public.verify-e
 import { Route as AppAdminAuditLogRouteImport } from './routes/_app.admin.audit-log'
 import { Route as AppAdminBeltCatalogRouteImport } from './routes/_app.admin.belt-catalog'
 import { Route as AppAdminFeatureFlagsRouteImport } from './routes/_app.admin.feature-flags'
+import { Route as AppAdminGradingExaminersRouteImport } from './routes/_app.admin.grading-examiners'
 import { Route as AppAdminLabelsRouteImport } from './routes/_app.admin.labels'
 import { Route as AppAdminLegalDocumentsRouteImport } from './routes/_app.admin.legal-documents'
 import { Route as AppAdminOrganisationsRouteImport } from './routes/_app.admin.organisations'
@@ -204,6 +205,12 @@ const AppAdminFeatureFlagsRoute = AppAdminFeatureFlagsRouteImport.update({
   path: '/admin/feature-flags',
   getParentRoute: () => AppRoute,
 } as any)
+const AppAdminGradingExaminersRoute =
+  AppAdminGradingExaminersRouteImport.update({
+    id: '/admin/grading-examiners',
+    path: '/admin/grading-examiners',
+    getParentRoute: () => AppRoute,
+  } as any)
 const AppAdminLabelsRoute = AppAdminLabelsRouteImport.update({
   id: '/admin/labels',
   path: '/admin/labels',
@@ -445,6 +452,7 @@ export interface FileRoutesByFullPath {
   '/admin/audit-log': typeof AppAdminAuditLogRoute
   '/admin/belt-catalog': typeof AppAdminBeltCatalogRoute
   '/admin/feature-flags': typeof AppAdminFeatureFlagsRoute
+  '/admin/grading-examiners': typeof AppAdminGradingExaminersRoute
   '/admin/labels': typeof AppAdminLabelsRoute
   '/admin/legal-documents': typeof AppAdminLegalDocumentsRoute
   '/admin/organisations': typeof AppAdminOrganisationsRouteWithChildren
@@ -508,6 +516,7 @@ export interface FileRoutesByTo {
   '/admin/audit-log': typeof AppAdminAuditLogRoute
   '/admin/belt-catalog': typeof AppAdminBeltCatalogRoute
   '/admin/feature-flags': typeof AppAdminFeatureFlagsRoute
+  '/admin/grading-examiners': typeof AppAdminGradingExaminersRoute
   '/admin/labels': typeof AppAdminLabelsRoute
   '/admin/legal-documents': typeof AppAdminLegalDocumentsRoute
   '/admin/statistics': typeof AppAdminStatisticsRoute
@@ -568,6 +577,7 @@ export interface FileRoutesById {
   '/_app/admin/audit-log': typeof AppAdminAuditLogRoute
   '/_app/admin/belt-catalog': typeof AppAdminBeltCatalogRoute
   '/_app/admin/feature-flags': typeof AppAdminFeatureFlagsRoute
+  '/_app/admin/grading-examiners': typeof AppAdminGradingExaminersRoute
   '/_app/admin/labels': typeof AppAdminLabelsRoute
   '/_app/admin/legal-documents': typeof AppAdminLegalDocumentsRoute
   '/_app/admin/organisations': typeof AppAdminOrganisationsRouteWithChildren
@@ -636,6 +646,7 @@ export interface FileRouteTypes {
     | '/admin/audit-log'
     | '/admin/belt-catalog'
     | '/admin/feature-flags'
+    | '/admin/grading-examiners'
     | '/admin/labels'
     | '/admin/legal-documents'
     | '/admin/organisations'
@@ -699,6 +710,7 @@ export interface FileRouteTypes {
     | '/admin/audit-log'
     | '/admin/belt-catalog'
     | '/admin/feature-flags'
+    | '/admin/grading-examiners'
     | '/admin/labels'
     | '/admin/legal-documents'
     | '/admin/statistics'
@@ -758,6 +770,7 @@ export interface FileRouteTypes {
     | '/_app/admin/audit-log'
     | '/_app/admin/belt-catalog'
     | '/_app/admin/feature-flags'
+    | '/_app/admin/grading-examiners'
     | '/_app/admin/labels'
     | '/_app/admin/legal-documents'
     | '/_app/admin/organisations'
@@ -987,6 +1000,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/feature-flags'
       fullPath: '/admin/feature-flags'
       preLoaderRoute: typeof AppAdminFeatureFlagsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/admin/grading-examiners': {
+      id: '/_app/admin/grading-examiners'
+      path: '/admin/grading-examiners'
+      fullPath: '/admin/grading-examiners'
+      preLoaderRoute: typeof AppAdminGradingExaminersRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/admin/labels': {
@@ -1476,6 +1496,7 @@ interface AppRouteChildren {
   AppAdminAuditLogRoute: typeof AppAdminAuditLogRoute
   AppAdminBeltCatalogRoute: typeof AppAdminBeltCatalogRoute
   AppAdminFeatureFlagsRoute: typeof AppAdminFeatureFlagsRoute
+  AppAdminGradingExaminersRoute: typeof AppAdminGradingExaminersRoute
   AppAdminLabelsRoute: typeof AppAdminLabelsRoute
   AppAdminLegalDocumentsRoute: typeof AppAdminLegalDocumentsRoute
   AppAdminOrganisationsRoute: typeof AppAdminOrganisationsRouteWithChildren
@@ -1507,6 +1528,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppAdminAuditLogRoute: AppAdminAuditLogRoute,
   AppAdminBeltCatalogRoute: AppAdminBeltCatalogRoute,
   AppAdminFeatureFlagsRoute: AppAdminFeatureFlagsRoute,
+  AppAdminGradingExaminersRoute: AppAdminGradingExaminersRoute,
   AppAdminLabelsRoute: AppAdminLabelsRoute,
   AppAdminLegalDocumentsRoute: AppAdminLegalDocumentsRoute,
   AppAdminOrganisationsRoute: AppAdminOrganisationsRouteWithChildren,

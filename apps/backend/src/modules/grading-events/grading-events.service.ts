@@ -15,10 +15,12 @@ import {
   type GradingEventOrganiserOption,
   type GradingEventRank,
   type ListGradingEventsQuery,
+  type GradingEventExaminerCandidate,
   type NextGradingEventResponse,
+  type ReportGradingResultInput,
   type SaveGradingEventInput,
+  type SetGradingEventExaminersInput,
 } from '@repo/contracts/grading-events';
-import { type BeltRank } from '@repo/contracts/ranks';
 
 import { AbilityFactory } from '../../infrastructure/ability/ability.factory.js';
 import { type AuthenticatedUser } from '../../infrastructure/auth/auth.types.js';
@@ -35,20 +37,25 @@ import {
   type EventRow,
   GradingEventsRepository,
   type Names,
-  type RankSummary,
 } from './grading-events.repository.js';
 import {
   enrolmentOpen,
   isManagerRole,
   ladderFor,
+  reportDenial,
   suggestNextRank,
   todayIso,
 } from './grading-events.rules.js';
+import { GradingExaminersService } from './grading-examiners.service.js';
+import { toEventRank } from './grading-mapping.js';
 
 /**
- * Grading events, phase 1 (docs/superpowers/plans/2026-12-08-grading-events.md):
- * events with the ranks that can be graded to, their visibility, and
- * enrolment by the taidoka or by an instructor or admin.
+ * Grading events (docs/superpowers/plans/2026-12-08-grading-events.md,
+ * phases 1 and 2): events with the ranks that can be graded to, their
+ * visibility, enrolment by the taidoka or by an instructor or admin, the
+ * event's examiners, and the results they report. A pass is registered on the
+ * taidoka at once as a verified grading, with the examiner as verifier; a fail
+ * is kept only on the enrolment (§9 D6).
  *
  * The scope of an event is its organisation and everything below it: a club
  * event is for the club's members, a national one for the members of the
@@ -72,6 +79,7 @@ export class GradingEventsService {
     private readonly rankHistory: RankHistoryService,
     private readonly abilities: AbilityFactory,
     private readonly audit: AuditLogService,
+    private readonly examiners: GradingExaminersService,
   ) {}
 
   // ---------- reads ----------
@@ -97,18 +105,45 @@ export class GradingEventsService {
     const row = await this.loadVisible(ctx, id);
     const [event] = await this.toApiList(ctx, [row]);
     const canManage = this.canManage(ctx, row);
+    const isExaminer = (await this.examinedEvents(ctx)).has(id);
     const all = await this.repo.activeEnrolmentsForEvent(id);
     const enrolments: GradingEnrolment[] = [];
     for (const e of all) {
       if (
         canManage ||
+        isExaminer ||
         e.userId === actor.id ||
         (e.userId && (await this.canEnrolUser(ctx, row, e.userId)))
       ) {
         enrolments.push(await this.toApiEnrolment(ctx, row, e));
       }
     }
-    return { ...event!, enrolments };
+    const examiners = (await this.repo.examinersForEvents([id])).map((x) => ({
+      userId: x.userId,
+      name: x.name,
+      isHead: x.isHead,
+    }));
+    return { ...event!, enrolments, examiners, isExaminer };
+  }
+
+  /** Appointed examiners whose appointment covers the event, for its organisers to choose from. */
+  async examinerCandidates(
+    actor: AuthenticatedUser,
+    eventId: string,
+  ): Promise<GradingEventExaminerCandidate[]> {
+    const ctx = this.context(actor);
+    const event = await this.loadManaged(ctx, eventId);
+    const rows = await this.examiners.coveringByExaminer(
+      await this.ancestors(ctx, event.organisationId),
+    );
+    return rows
+      .map((r) => ({
+        userId: r.userId,
+        name: r.userName ?? r.userEmail,
+        maxRank: toEventRank(r.maxRank),
+        federation: r.organisation,
+      }))
+      .sort((a, b) => (a.name ?? '').localeCompare(b.name ?? ''));
   }
 
   /** The organisations the caller may create events for, with their ladders. */
@@ -222,6 +257,17 @@ export class GradingEventsService {
       }
     }
     await this.assertRanksInLadder(ctx, input.organisationId, input.rankIds);
+    if (
+      (input.status === 'cancelled' || input.date !== event.date) &&
+      (await this.repo.countResults(id)) > 0
+    ) {
+      throw new ConflictException({
+        error: {
+          code: ErrorCodes.GRADING_EVENT_HAS_RESULTS,
+          message: 'A grading with reported results can neither be cancelled nor moved.',
+        },
+      });
+    }
     const active = await this.repo.activeEnrolmentsForEvent(id);
     const kept = new Set(input.rankIds);
     if (active.some((e) => !kept.has(e.rankId))) {
@@ -345,6 +391,14 @@ export class GradingEventsService {
         error: { code: ErrorCodes.NOT_FOUND, message: 'Enrolment not found.' },
       });
     }
+    if (enrolment.result !== null) {
+      throw new ConflictException({
+        error: {
+          code: ErrorCodes.ENROLMENT_HAS_RESULT,
+          message: 'An enrolment with a reported result is kept.',
+        },
+      });
+    }
     if (!(await this.canWithdraw(ctx, event, enrolment))) {
       throw new ForbiddenException({
         error: { code: ErrorCodes.FORBIDDEN, message: 'You may not withdraw this enrolment.' },
@@ -364,10 +418,164 @@ export class GradingEventsService {
     });
   }
 
+  // ---------- writes: examiners and results ----------
+
+  /** Replaces the event's examiners; each must hold an appointment covering the event. */
+  async setExaminers(
+    actor: AuthenticatedUser,
+    eventId: string,
+    input: SetGradingEventExaminersInput,
+  ): Promise<GradingEventDetail> {
+    const ctx = this.context(actor);
+    const event = await this.loadManaged(ctx, eventId);
+    const covering = new Set(
+      (
+        await this.examiners.coveringByExaminer(await this.ancestors(ctx, event.organisationId))
+      ).map((r) => r.userId),
+    );
+    if (!input.examiners.every((e) => covering.has(e.userId))) {
+      throw new BadRequestException({
+        error: {
+          code: ErrorCodes.EXAMINER_NOT_APPOINTED,
+          message:
+            'Every examiner must be appointed by the organiser or a federation above it, or internationally.',
+        },
+      });
+    }
+    const before = await this.repo.examinersForEvents([eventId]);
+    await this.repo.transaction(async (tx) => {
+      await this.repo.replaceExaminers(tx, eventId, input.examiners);
+      await this.record(
+        tx,
+        actor,
+        'grading_event',
+        eventId,
+        'update',
+        { examiners: before },
+        input,
+      );
+    });
+    return this.findOne(actor, eventId);
+  }
+
+  /**
+   * Reports or corrects an enrolment's result (plan §4 "Results"). A pass
+   * registers the rank on the taidoka as a verified grading on the grading
+   * date, with the examiner as verifier; correcting a pass removes that
+   * grading. The result, with a snapshot of the taidoka, club, rank and
+   * examiner, stays on the enrolment for the federation reports.
+   */
+  async reportResult(
+    actor: AuthenticatedUser,
+    enrolmentId: string,
+    input: ReportGradingResultInput,
+  ): Promise<GradingEventDetail> {
+    const ctx = this.context(actor);
+    const enrolment = await this.repo.findEnrolment(enrolmentId);
+    if (!enrolment || enrolment.withdrawnAt) {
+      throw new NotFoundException({
+        error: { code: ErrorCodes.NOT_FOUND, message: 'Enrolment not found.' },
+      });
+    }
+    const event = await this.loadVisible(ctx, enrolment.eventId);
+    const denial = await this.reportDenialFor(ctx, event, enrolment);
+    if (denial) {
+      const status =
+        denial === 'RESULT_BEFORE_GRADING_DATE' || denial === 'GRADING_EVENT_CANCELLED'
+          ? BadRequestException
+          : denial === 'RESULT_ALREADY_REPORTED'
+            ? ConflictException
+            : ForbiddenException;
+      throw new status({
+        error: { code: ErrorCodes[denial], message: REPORT_DENIAL_MESSAGES[denial] },
+      });
+    }
+    if (enrolment.result === input.result) return this.findOne(actor, event.id);
+
+    await this.repo.transaction(async (tx) => {
+      if (enrolment.rankHistoryId) {
+        await this.rankHistory.removeEventGrading(enrolment.rankHistoryId, tx);
+      }
+      const snap = await this.repo.snapshotSource(tx, enrolment.userId, enrolment.rankId);
+      const examinerName = actor.name;
+      const organisationName = event.organisation.nameEn;
+      const rankHistoryId =
+        input.result === 'pass' && enrolment.userId
+          ? await this.rankHistory.recordEventPass(
+              {
+                userId: enrolment.userId,
+                rankId: enrolment.rankId,
+                date: event.date,
+                eventId: event.id,
+                examinerUserId: actor.id,
+                examinerName,
+                organisationName,
+              },
+              tx,
+            )
+          : null;
+      await this.repo.setResult(tx, enrolmentId, {
+        result: input.result,
+        resultByUserId: actor.id,
+        resultAt: new Date(),
+        rankHistoryId,
+        taidokaName: snap.name,
+        taidokaBirthDate: snap.birthDate,
+        clubOrganisationId: snap.club?.id ?? null,
+        clubName: snap.club?.nameEn ?? null,
+        rankName: snap.rankName,
+        beltSystemName: snap.beltSystemName,
+        examinerName,
+      });
+      await this.record(
+        tx,
+        actor,
+        'grading_enrolment',
+        enrolmentId,
+        'update',
+        { result: enrolment.result, resultByUserId: enrolment.resultByUserId },
+        { result: input.result, rankHistoryId },
+      );
+    });
+    return this.findOne(actor, event.id);
+  }
+
   // ---------- rules ----------
 
   private context(actor: AuthenticatedUser): Ctx {
-    return { actor, ancestors: new Map(), members: new Map() };
+    return { actor, ancestors: new Map(), members: new Map(), examined: null, caps: new Map() };
+  }
+
+  /** The events the caller examines at, loaded once per call. */
+  private async examinedEvents(ctx: Ctx): Promise<Set<string>> {
+    ctx.examined ??= await this.repo.eventIdsExaminedBy(ctx.actor.id);
+    return ctx.examined;
+  }
+
+  /** The caps of the caller's appointments that cover an event of `organisationId`. */
+  private async capsFor(ctx: Ctx, organisationId: string): Promise<string[]> {
+    let caps = ctx.caps.get(organisationId);
+    if (!caps) {
+      const rows = await this.examiners.coveringAppointments(
+        ctx.actor.id,
+        await this.ancestors(ctx, organisationId),
+      );
+      caps = rows.map((r) => r.maxRankId);
+      ctx.caps.set(organisationId, caps);
+    }
+    return caps;
+  }
+
+  private async reportDenialFor(ctx: Ctx, event: EventRow, e: EnrolmentRow) {
+    return reportDenial({
+      today: todayIso(),
+      event,
+      enrolment: e,
+      actor: { id: ctx.actor.id, isSysadmin: ctx.actor.role === 'sysadmin' },
+      isEventExaminer: (await this.examinedEvents(ctx)).has(event.id),
+      capRankIds: await this.capsFor(ctx, event.organisationId),
+      ranks: await this.ranks.list(),
+    });
   }
 
   private async ancestors(ctx: Ctx, organisationId: string): Promise<string[]> {
@@ -420,6 +628,7 @@ export class GradingEventsService {
 
   private async isVisible(ctx: Ctx, event: EventRow): Promise<boolean> {
     if (this.canManage(ctx, event)) return true;
+    if ((await this.examinedEvents(ctx)).has(event.id)) return true;
     if (event.status === 'draft') return false;
     if (event.organisation.type !== 'club') return true;
     const own = ctx.actor.memberships.map((m) => m.organisationId);
@@ -492,6 +701,7 @@ export class GradingEventsService {
   }
 
   private async canWithdraw(ctx: Ctx, event: EventRow, e: EnrolmentRow): Promise<boolean> {
+    if (e.result !== null) return false;
     if (e.userId === ctx.actor.id) return true;
     if (this.canManage(ctx, event)) return true;
     return e.userId !== null && (await this.canEnrolUser(ctx, event, e.userId));
@@ -570,6 +780,10 @@ export class GradingEventsService {
       enrolledByUserId: e.enrolledByUserId,
       enrolledAt: e.enrolledAt.toISOString(),
       canWithdraw: event.date >= todayIso() && (await this.canWithdraw(ctx, event, e)),
+      result: e.result,
+      resultAt: e.resultAt ? e.resultAt.toISOString() : null,
+      resultByName: e.examinerName,
+      canReport: (await this.reportDenialFor(ctx, event, e)) === null,
     };
   }
 
@@ -602,19 +816,21 @@ interface Ctx {
   ancestors: Map<string, string[]>;
   /** User id → the organisations they are a member of. */
   members: Map<string, string[]>;
+  /** The events the caller examines at, once loaded. */
+  examined: Set<string> | null;
+  /** Organisation id → caps of the caller's appointments covering its events. */
+  caps: Map<string, string[]>;
 }
 
-function toEventRank(r: BeltRank | RankSummary): GradingEventRank {
-  return {
-    id: r.id,
-    systemId: r.systemId,
-    level: r.level,
-    nameRomaji: r.nameRomaji,
-    nameEn: r.nameEn,
-    nameSv: r.nameSv,
-    nameFi: r.nameFi,
-  };
-}
+const REPORT_DENIAL_MESSAGES = {
+  GRADING_EVENT_CANCELLED: 'The grading is cancelled.',
+  RESULT_BEFORE_GRADING_DATE: 'Results are reported from the grading date on.',
+  RESULT_ALREADY_REPORTED:
+    'Another examiner reported this result; only they or a sysadmin may change it.',
+  NOT_EVENT_EXAMINER: 'Only the grading’s examiners report its results.',
+  CANNOT_GRADE_SELF: 'An examiner never reports their own result.',
+  EXAMINER_CAP_TOO_LOW: 'Your examiner appointment does not reach this rank.',
+} as const;
 
 function names(o: Names): Names {
   return { nameEn: o.nameEn, nameSv: o.nameSv, nameFi: o.nameFi };

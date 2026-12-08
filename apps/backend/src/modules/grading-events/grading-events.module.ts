@@ -10,13 +10,19 @@ import { GradingEventsAbilityRules } from './grading-events.abilities.js';
 import { GradingEventsController } from './grading-events.controller.js';
 import { GradingEventsRepository } from './grading-events.repository.js';
 import { GradingEventsService } from './grading-events.service.js';
+import { GradingExaminersController } from './grading-examiners.controller.js';
+import { GradingExaminersRepository } from './grading-examiners.repository.js';
+import { GradingExaminersService } from './grading-examiners.service.js';
+import { GradingResultsController } from './grading-results.controller.js';
 
 /**
- * Grading events (plan 2026-12-08, phase 1). Reaches other modules through
- * their services only: the organisation tree (OrganisationsService), a
- * taidoka's memberships (MembershipsService), the rank ladders
- * (BeltRanksService), the latest passed grading (RankHistoryService) and the
- * audit log. DatabaseModule and AbilityModule are global.
+ * Grading events, the examiner register and results (plan 2026-12-08,
+ * phases 1 and 2). Reaches other modules through their services only: the
+ * organisation tree (OrganisationsService), a taidoka's memberships
+ * (MembershipsService), the rank ladders (BeltRanksService), and the grading
+ * history (RankHistoryService: the latest passed grading, and registering or
+ * removing an event's pass), and the audit log. DatabaseModule and
+ * AbilityModule are global.
  */
 @Module({
   imports: [
@@ -26,7 +32,13 @@ import { GradingEventsService } from './grading-events.service.js';
     OrganisationsModule,
     RankHistoryModule,
   ],
-  controllers: [GradingEventsController],
-  providers: [GradingEventsRepository, GradingEventsService, GradingEventsAbilityRules],
+  controllers: [GradingEventsController, GradingExaminersController, GradingResultsController],
+  providers: [
+    GradingEventsRepository,
+    GradingExaminersRepository,
+    GradingEventsService,
+    GradingExaminersService,
+    GradingEventsAbilityRules,
+  ],
 })
 export class GradingEventsModule {}

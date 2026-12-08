@@ -74,6 +74,7 @@
     "signOut": "Sign out"
   },
   "nav": {
+    "adminGradingExaminers": "Examiners",
     "gradings": "Gradings",
     "adminSystemDocs": "System documentation",
     "selfTest": "Self-test",
@@ -1275,6 +1276,16 @@
     "network": "Couldn't reach the server. Check your connection and try again.",
     "generic": "Something went wrong. Try again.",
     "api": {
+      "GRADING_EVENT_HAS_RESULTS": "The grading has reported results, so it can neither be cancelled nor moved.",
+      "GRADING_EVENT_CANCELLED": "The grading is cancelled.",
+      "ENROLMENT_HAS_RESULT": "The enrolment has a reported result and is kept.",
+      "NOT_EVENT_EXAMINER": "Only the grading's examiners report its results.",
+      "EXAMINER_NOT_APPOINTED": "Every examiner must be appointed by the organiser, a federation above it, or internationally.",
+      "EXAMINER_CAP_TOO_LOW": "Your examiner appointment does not reach this rank.",
+      "CANNOT_GRADE_SELF": "An examiner never reports their own result.",
+      "RESULT_BEFORE_GRADING_DATE": "Results are reported from the grading day on.",
+      "RESULT_ALREADY_REPORTED": "Another examiner reported this result; only they or a system administrator may change it.",
+      "NOT_A_FEDERATION": "Only national and international federations appoint examiners.",
       "ENROLMENT_CLOSED": "Enrolment for this grading is closed.",
       "ALREADY_ENROLLED": "Already enrolled in this grading.",
       "NOT_IN_GRADING_SCOPE": "The taidoka is not a member of a club this grading is for.",
@@ -1381,6 +1392,8 @@
     }
   },
   "validation": {
+    "duplicateExaminer": "An examiner can only be listed once.",
+    "oneHeadExaminer": "There can be only one head examiner.",
     "timeFormat": "Enter a time as HH:MM.",
     "enrolmentClosesAfterGrading": "Enrolment must close on or before the grading day.",
     "dateFormat": "Enter the date as YYYY-MM-DD.",
@@ -1397,6 +1410,43 @@
     "slugFormat": "Use only lowercase letters, digits and hyphens."
   },
   "gradings": {
+    "examiners": {
+      "title": "Examiners",
+      "set": "Choose examiners",
+      "setTitle": "Examiners at this grading",
+      "setDescription": "Appointed examiners whose appointment covers this grading. Each may report results up to their cap.",
+      "noCandidates": "No appointed examiner covers this grading yet.",
+      "noneAtEvent": "No examiners chosen yet.",
+      "head": "Head examiner",
+      "capFrom": "Up to {{rank}} · {{federation}}",
+      "registerTitle": "Examiner register",
+      "registerDescription": "The federation's official examiners and the highest rank each may grade to.",
+      "noFederation": "You keep no federation’s examiner register.",
+      "federation": "Federation",
+      "appointTitle": "Appoint an examiner",
+      "appointDescription": "A member of the federation or one of its clubs. Appointing someone again changes their cap. The cap is prefilled with the rank of their latest grading.",
+      "member": "Member",
+      "chooseMember": "Choose a member",
+      "cap": "May grade up to",
+      "appoint": "Appoint",
+      "listTitle": "Examiners of {{federation}}",
+      "none": "No examiners appointed.",
+      "appointedOn": "Appointed",
+      "revoke": "Revoke",
+      "confirmRevoke": "Revoke appointment",
+      "mineTitle": "Examiner appointments",
+      "appointment": "{{federation}}: may grade up to {{rank}}"
+    },
+    "results": {
+      "title": "Result",
+      "report": "Report result",
+      "correct": "Correct result",
+      "dialogTitle": "Result for {{name}}",
+      "dialogDescription": "A pass registers {{rank}} on {{name}} at once, verified by you. A fail is kept with the grading only.",
+      "pass": "Passed",
+      "fail": "Failed",
+      "conditional_pass": "Passed with conditions"
+    },
     "title": "Gradings",
     "unavailable": "Gradings are not available yet.",
     "new": "New grading",

@@ -148,14 +148,16 @@ describe('GradingHistoryService.list', () => {
     });
   });
 
-  it('returns null examiner/organisationName when source=event (D1 deferred)', async () => {
-    repo.listByUserJoined.mockResolvedValue([joinedEvent()]);
+  it('shows the examiner and organiser a grading event registered', async () => {
+    repo.listByUserJoined.mockResolvedValue([
+      joinedEvent({ examinerName: 'Kenji Sato', organisationName: 'Swedish Taido Federation' }),
+    ]);
     const { service } = await makeService(repo);
     const out = await service.list('u-1', sysadmin);
     expect(out[0]).toMatchObject({
       source: 'event',
-      examiner: null,
-      organisationName: null,
+      examiner: 'Kenji Sato',
+      organisationName: 'Swedish Taido Federation',
     });
   });
 

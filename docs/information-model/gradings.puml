@@ -25,6 +25,17 @@ entity "grading_enrolment" as t_grading_enrolment {
   * enrolled_at : timestamp with time zone
   withdrawn_at : timestamp with time zone
   withdrawn_by_user_id : text <<FK>>
+  result : text
+  result_by_user_id : text <<FK>>
+  result_at : timestamp with time zone
+  rank_history_id : uuid <<FK>>
+  taidoka_name : text
+  taidoka_birth_date : date
+  club_organisation_id : uuid <<FK>>
+  club_name : text
+  rank_name : text
+  belt_system_name : text
+  examiner_name : text
 }
 
 entity "grading_event" as t_grading_event {
@@ -43,24 +54,54 @@ entity "grading_event" as t_grading_event {
   * updated_at : timestamp with time zone
 }
 
+entity "grading_event_examiner" as t_grading_event_examiner {
+  * **event_id** : uuid <<PK>> <<FK>>
+  * **user_id** : text <<PK>> <<FK>>
+  --
+  * is_head : boolean
+}
+
 entity "grading_event_rank" as t_grading_event_rank {
   * **event_id** : uuid <<PK>> <<FK>>
   * **rank_id** : uuid <<PK>> <<FK>>
 }
 
+entity "grading_examiner" as t_grading_examiner {
+  * **id** : uuid <<PK>>
+  --
+  * organisation_id : uuid <<FK>>
+  * user_id : text <<FK>>
+  * max_rank_id : uuid <<FK>>
+  appointed_by_user_id : text <<FK>>
+  * appointed_at : timestamp with time zone
+  revoked_at : timestamp with time zone
+  revoked_by_user_id : text <<FK>>
+}
+
 entity "belt_ranks" as t_belt_ranks <<external>>
 entity "organisations" as t_organisations <<external>>
+entity "rank_history" as t_rank_history <<external>>
 entity "user" as t_user <<external>>
 hide <<external>> members
 hide <<external>> stereotype
 
 t_grading_enrolment }o--|| t_belt_ranks : rank_id
 t_grading_enrolment }o--|| t_grading_event : event_id
+t_grading_enrolment }o--o| t_organisations : club_organisation_id
+t_grading_enrolment }o--o| t_rank_history : rank_history_id
 t_grading_enrolment }o--o| t_user : enrolled_by_user_id
+t_grading_enrolment }o--o| t_user : result_by_user_id
 t_grading_enrolment }o--o| t_user : user_id
 t_grading_enrolment }o--o| t_user : withdrawn_by_user_id
 t_grading_event }o--|| t_organisations : organisation_id
 t_grading_event }o--o| t_user : created_by_user_id
+t_grading_event_examiner }o--|| t_grading_event : event_id
+t_grading_event_examiner }o--|| t_user : user_id
 t_grading_event_rank }o--|| t_belt_ranks : rank_id
 t_grading_event_rank }o--|| t_grading_event : event_id
+t_grading_examiner }o--|| t_belt_ranks : max_rank_id
+t_grading_examiner }o--|| t_organisations : organisation_id
+t_grading_examiner }o--o| t_user : appointed_by_user_id
+t_grading_examiner }o--o| t_user : revoked_by_user_id
+t_grading_examiner }o--|| t_user : user_id
 @enduml

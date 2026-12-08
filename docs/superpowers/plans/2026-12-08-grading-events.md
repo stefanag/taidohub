@@ -1,6 +1,7 @@
 # Plan: Grading events, examiners and conditional passes
 
-Status: **agreed** 2026-12-08 (decisions in §9); phase 1 next. Requested 2026-12-08.
+Status: **agreed** 2026-12-08 (decisions in §9). Phases 1 and 2 shipped 2026-12-08; phase 3 next.
+Requested 2026-12-08.
 
 ## 1. What is asked
 
@@ -75,12 +76,12 @@ grading_examiner              -- the federation's register of official examiners
   id                    uuid PK
   organisation_id       uuid NOT NULL → organisations   -- a national or international federation
   user_id               text NOT NULL → user
-  system_id             uuid NOT NULL → belt_systems
-  max_rank_level        int NOT NULL                    -- may grade up to this level (§9 D1)
-  appointed_by_user_id  text NOT NULL → user
+  max_rank_id           uuid NOT NULL → belt_ranks      -- may grade up to this rank (§9 D1, D10)
+  appointed_by_user_id  text NULL → user ON DELETE SET NULL
   appointed_at          timestamptz NOT NULL DEFAULT now()
   revoked_at            timestamptz NULL
-  UNIQUE (organisation_id, user_id, system_id) WHERE revoked_at IS NULL
+  revoked_by_user_id    text NULL → user ON DELETE SET NULL
+  UNIQUE (organisation_id, user_id) WHERE revoked_at IS NULL
 
 grading_event_examiner        -- who examines at an event
   event_id     uuid → grading_event ON DELETE CASCADE
@@ -366,17 +367,18 @@ smaller.
 
 ## 9. Decisions (2026-12-08)
 
-| #   | Question                                                     | Decision                                                                                                                                                                                          |
-| --- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| D1  | How is an examiner's cap set?                                | Individually per examiner and belt system (`max_rank_level`), often based on the examiner's own rank: the form prefills it, the federation sets it.                                               |
-| D2  | Who creates events, and where does an appointment apply?     | Orgadmins **and instructors** of the organising organisation, and sysadmins. A national appointment covers the federation's events and its clubs' events; an international one covers everything. |
-| D3  | Who may enrol in a national event?                           | Members of the federation's clubs. International: every member.                                                                                                                                   |
-| D4  | Are national events visible to members of other federations? | Yes, as asked ("all members"); enrolment is limited by D3.                                                                                                                                        |
-| D5  | Which date does a conditionally passed rank get?             | The grading date; the verification time is when the condition was resolved.                                                                                                                       |
-| D6  | Is a fail written to the grading history?                    | No. A fail is kept only in the grading's results and is not copied to the taidoka; all results are kept for the federation reports.                                                               |
-| D7  | Who may resolve a condition?                                 | The responsible examiner, or another examiner of the same event whose cap covers the rank. The event's organisers can change the responsible examiner. (Proposal; not discussed.)                 |
-| D8  | Should enrolment close before the grading date?              | Optional per event (`enrolment_closes_on`); if empty, open until the grading date. (Proposal; not discussed.)                                                                                     |
-| D9  | Which ladder does a club event use?                          | The nearest organisation up the ancestor chain with its own ranks, else the global ladder.                                                                                                        |
+| #   | Question                                                     | Decision                                                                                                                                                                                                                                                                         |
+| --- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| D1  | How is an examiner's cap set?                                | Individually per examiner and belt system (`max_rank_level`), often based on the examiner's own rank: the form prefills it, the federation sets it.                                                                                                                              |
+| D2  | Who creates events, and where does an appointment apply?     | Orgadmins **and instructors** of the organising organisation, and sysadmins. A national appointment covers the federation's events and its clubs' events; an international one covers everything.                                                                                |
+| D3  | Who may enrol in a national event?                           | Members of the federation's clubs. International: every member.                                                                                                                                                                                                                  |
+| D4  | Are national events visible to members of other federations? | Yes, as asked ("all members"); enrolment is limited by D3.                                                                                                                                                                                                                       |
+| D5  | Which date does a conditionally passed rank get?             | The grading date; the verification time is when the condition was resolved.                                                                                                                                                                                                      |
+| D6  | Is a fail written to the grading history?                    | No. A fail is kept only in the grading's results and is not copied to the taidoka; all results are kept for the federation reports.                                                                                                                                              |
+| D7  | Who may resolve a condition?                                 | The responsible examiner, or another examiner of the same event whose cap covers the rank. The event's organisers can change the responsible examiner. (Proposal; not discussed.)                                                                                                |
+| D8  | Should enrolment close before the grading date?              | Optional per event (`enrolment_closes_on`); if empty, open until the grading date. (Proposal; not discussed.)                                                                                                                                                                    |
+| D9  | Which ladder does a club event use?                          | The nearest organisation up the ancestor chain with its own ranks, else the global ladder.                                                                                                                                                                                       |
+| D10 | How is the cap compared with a rank? (phase 2)               | The cap is a rank, not a level: `level` runs downwards in the kyu system (1st kyu is the highest), so a rank is within the cap when the cap is reached along the ladder's "next rank" chain (`next_rank_id`). One appointment per federation and examiner, covering kyu and dan. |
 
 ## 10. Out of scope
 

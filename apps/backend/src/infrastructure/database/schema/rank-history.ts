@@ -14,6 +14,7 @@ import {
 } from 'drizzle-orm/pg-core';
 
 import { beltRanks } from './belt-ranks.js';
+import { gradingEvents } from './grading-events.js';
 import { rankRequirementAgeGroup, requirementSet } from './grading-requirements.js';
 import { shogoTitles } from './shogo-titles.js';
 import { user } from './users.js';
@@ -22,10 +23,11 @@ export const rankHistoryResult = pgEnum('rank_history_result', ['pass', 'fail'])
 export const rankHistorySource = pgEnum('rank_history_source', ['event', 'external']);
 
 /**
- * The unified log of every grading. `event_id` is a uuid with no FK constraint
- * in v1 (the `grading_events` table does not exist yet — followup D1); the
- * partial unique index still prevents double-mirroring an event for the same
- * user. Two CHECK constraints encode the source/event-id consistency and the
+ * The unified log of every grading. `event_id` points at the grading event
+ * whose examiner registered the pass (ON DELETE RESTRICT: an event with
+ * registered results is never deleted); the partial unique index prevents
+ * registering an event twice for the same user. Two CHECK constraints
+ * encode the source/event-id consistency and the
  * verification-triple atomicity invariants from spec §4.4.
  */
 export const rankHistory = pgTable(
@@ -45,7 +47,7 @@ export const rankHistory = pgTable(
     result: rankHistoryResult('result').notNull(),
     source: rankHistorySource('source').notNull(),
     // No FK constraint at v1; added by followup D1 when grading_events ships.
-    eventId: uuid('event_id'),
+    eventId: uuid('event_id').references(() => gradingEvents.id, { onDelete: 'restrict' }),
     recordedByUserId: text('recorded_by_user_id')
       .notNull()
       .references(() => user.id, { onDelete: 'restrict' }),
