@@ -1,5 +1,5 @@
 import { Link, useRouterState } from '@tanstack/react-router';
-import { Award, BarChart3, BookOpen, Bot, BrainCircuit, Dumbbell, Building2, ClipboardCheck, ClipboardList, FileText, Flag, GraduationCap, History, LayoutDashboard, LibraryBig, Scale, ScrollText, Swords, Tag, TrendingUp, UserRound, Users, Wrench } from 'lucide-react';
+import { Award, BarChart3, BookOpen, Bot, BrainCircuit, CalendarDays, Dumbbell, Building2, ClipboardCheck, ClipboardList, FileText, Flag, GraduationCap, History, LayoutDashboard, LibraryBig, Scale, ScrollText, Swords, Tag, TrendingUp, UserRound, Users, Wrench } from 'lucide-react';
 import * as React from 'react';
 import { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -43,6 +43,7 @@ export function AppSidebar(): React.ReactElement {
   const ability = useContext(AbilityContext);
   const showTrainingLog = useFeatureFlag('training-log');
   const showSelfTest = useFeatureFlag('self-test');
+  const showGradings = useFeatureFlag('grading-events');
 
   // Students entry is visible to instructors (org-scoped role from
   // /api/me/memberships) and to sysadmins (CASL `manage all`). The
@@ -103,6 +104,16 @@ export function AppSidebar(): React.ReactElement {
                     <Link to="/self-test">
                       <BrainCircuit />
                       <span>{t('nav.selfTest')}</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ) : null}
+              {showGradings ? (
+                <SidebarMenuItem>
+                  <SidebarMenuButton asChild isActive={pathname.startsWith('/gradings')}>
+                    <Link to="/gradings">
+                      <CalendarDays />
+                      <span>{t('nav.gradings')}</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>

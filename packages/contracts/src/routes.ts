@@ -48,6 +48,17 @@ export const ClubJoinRequestRoutes = {
   decline: (id: string) => `/api/club-join-requests/${id}/decline` as const,
 } as const;
 
+export const GradingEventRoutes = {
+  list: '/api/grading-events',
+  next: '/api/grading-events/next',
+  organisers: '/api/grading-events/organisers',
+  one: (id: string) => `/api/grading-events/${id}` as const,
+  candidates: (id: string) => `/api/grading-events/${id}/candidates` as const,
+  enrolments: (id: string) => `/api/grading-events/${id}/enrolments` as const,
+  enrolment: (id: string, enrolmentId: string) =>
+    `/api/grading-events/${id}/enrolments/${enrolmentId}` as const,
+} as const;
+
 export const AccountExportRoutes = {
   export: '/api/account/export',
 } as const;

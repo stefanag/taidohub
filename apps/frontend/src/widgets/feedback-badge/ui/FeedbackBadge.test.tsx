@@ -122,6 +122,7 @@ function renderBadge(instructorFeedback = true) {
           'training-log': false,
           'club-join-requests': false,
           'self-test': false,
+          'grading-events': false,
         }}
       >
         <FeedbackBadge />

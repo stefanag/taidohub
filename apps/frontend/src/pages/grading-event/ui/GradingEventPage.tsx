@@ -1,0 +1,234 @@
+import { Link, useNavigate, useParams } from '@tanstack/react-router';
+import * as React from 'react';
+import { useTranslation } from 'react-i18next';
+
+import {
+  deleteGradingEvent,
+  GradingEventSummary,
+  localName,
+  useGradingEventMutation,
+  useGradingEventQuery,
+  withdrawGradingEnrolment,
+  type GradingEventDetail,
+} from '@/entities/grading-event';
+import { EnrolInGrading } from '@/features/enrol-in-grading';
+import { EnrolTaidokaDialog } from '@/features/enrol-taidoka-dialog';
+import { useErrorMessage } from '@/shared/api';
+import { useFeatureFlag } from '@/shared/lib/feature-flags';
+import { rankLabel } from '@/shared/lib/rank-label';
+import {
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  buttonVariants,
+} from '@/shared/ui';
+
+/**
+ * One grading: when and where, the ranks it offers, the user's own
+ * enrolment, the enrolments the user may see, and — for its organisers —
+ * edit, delete and enrolling other taidokas.
+ */
+export function GradingEventPage(): React.ReactElement {
+  const { t } = useTranslation();
+  const enabled = useFeatureFlag('grading-events');
+  const { eventId } = useParams({ from: '/_app/gradings/$eventId/' });
+  const { data: event, isPending } = useGradingEventQuery(eventId, { enabled });
+
+  if (!enabled) {
+    return (
+      <main className="container py-8">
+        <p className="text-on-surface-variant">{t('gradings.unavailable')}</p>
+      </main>
+    );
+  }
+  if (isPending) {
+    return (
+      <main className="container py-8">
+        <p className="text-on-surface-variant">{t('common.loading')}</p>
+      </main>
+    );
+  }
+  if (!event) {
+    return (
+      <main className="container py-8">
+        <p role="alert" className="text-error">
+          {t('gradings.notFound')}
+        </p>
+      </main>
+    );
+  }
+  return <GradingEventView event={event} />;
+}
+
+function GradingEventView({ event }: { event: GradingEventDetail }): React.ReactElement {
+  const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
+  const errorText = useErrorMessage();
+  const [enrolOpen, setEnrolOpen] = React.useState(false);
+  const [confirmDelete, setConfirmDelete] = React.useState(false);
+  const remove = useGradingEventMutation(deleteGradingEvent);
+  const withdraw = useGradingEventMutation(withdrawGradingEnrolment);
+
+  const onDelete = () =>
+    remove.mutate(event.id, { onSuccess: () => void navigate({ to: '/gradings' }) });
+
+  return (
+    <main className="container space-y-6 py-8">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <h1 className="text-2xl font-semibold tracking-tight">
+            {event.title ?? t('gradings.untitled')}
+          </h1>
+          {event.status !== 'published' ? (
+            <Badge variant="outline">{t(`gradings.status.${event.status}`)}</Badge>
+          ) : null}
+        </div>
+        {event.canManage ? (
+          <div className="flex gap-2">
+            <Link
+              to="/gradings/$eventId/edit"
+              params={{ eventId: event.id }}
+              className={buttonVariants({ variant: 'outline' })}
+            >
+              {t('common.edit')}
+            </Link>
+            {event.enrolmentCount === 0 ? (
+              confirmDelete ? (
+                <>
+                  <Button
+                    type="button"
+                    variant="destructive"
+                    onClick={onDelete}
+                    disabled={remove.isPending}
+                  >
+                    {t('gradings.confirmDelete')}
+                  </Button>
+                  <Button type="button" variant="outline" onClick={() => setConfirmDelete(false)}>
+                    {t('common.cancel')}
+                  </Button>
+                </>
+              ) : (
+                <Button type="button" variant="outline" onClick={() => setConfirmDelete(true)}>
+                  {t('common.delete')}
+                </Button>
+              )
+            ) : null}
+          </div>
+        ) : null}
+      </div>
+      {remove.isError ? (
+        <p role="alert" className="text-sm text-error">
+          {errorText(remove.error)}
+        </p>
+      ) : null}
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base font-semibold">{t('gradings.when')}</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <GradingEventSummary event={{ ...event, title: null }} />
+            {event.notes ? <p className="whitespace-pre-line text-sm">{event.notes}</p> : null}
+            <div>
+              <p className="text-sm font-medium">{t('gradings.ranksOffered')}</p>
+              <p className="text-sm text-on-surface-variant">
+                {event.ranks.map((r) => rankLabel(r, i18n.language)).join(', ')}
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base font-semibold">{t('gradings.myEnrolment')}</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <EnrolInGrading event={event} />
+          </CardContent>
+        </Card>
+      </div>
+
+      <Card>
+        <CardHeader className="flex flex-row items-center justify-between gap-3">
+          <CardTitle className="text-base font-semibold">
+            {t('gradings.enrolments', { count: event.enrolmentCount })}
+          </CardTitle>
+          {event.canEnrolOthers && event.enrolmentOpen ? (
+            <Button type="button" variant="outline" size="sm" onClick={() => setEnrolOpen(true)}>
+              {t('gradings.enrolTaidoka')}
+            </Button>
+          ) : null}
+        </CardHeader>
+        <CardContent>
+          {event.enrolments.length === 0 ? (
+            <p className="text-sm text-on-surface-variant">{t('gradings.noEnrolmentsVisible')}</p>
+          ) : (
+            <table className="w-full text-left text-sm">
+              <thead>
+                <tr className="border-b border-outline-variant/40">
+                  <th scope="col" className="py-2 pr-3 font-medium">
+                    {t('gradings.taidoka')}
+                  </th>
+                  <th scope="col" className="py-2 pr-3 font-medium">
+                    {t('gradings.club')}
+                  </th>
+                  <th scope="col" className="py-2 pr-3 font-medium">
+                    {t('gradings.rankToGrade')}
+                  </th>
+                  <th scope="col" className="py-2">
+                    <span className="sr-only">{t('gradings.actions')}</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {event.enrolments.map((en) => (
+                  <tr
+                    key={en.id}
+                    className="border-b border-outline-variant/20"
+                    data-testid="grading-enrolment"
+                  >
+                    <td className="py-2 pr-3">{en.userName ?? t('gradings.deletedAccount')}</td>
+                    <td className="py-2 pr-3">
+                      {en.club ? localName(en.club, i18n.language) : '—'}
+                    </td>
+                    <td className="py-2 pr-3">{rankLabel(en.rank, i18n.language)}</td>
+                    <td className="py-2 text-right">
+                      {en.canWithdraw ? (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          disabled={withdraw.isPending}
+                          onClick={() => withdraw.mutate({ eventId: event.id, enrolmentId: en.id })}
+                        >
+                          {t('gradings.withdraw')}
+                        </Button>
+                      ) : null}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+          {withdraw.isError ? (
+            <p role="alert" className="mt-2 text-sm text-error">
+              {errorText(withdraw.error)}
+            </p>
+          ) : null}
+        </CardContent>
+      </Card>
+
+      {event.canEnrolOthers ? (
+        <EnrolTaidokaDialog
+          eventId={event.id}
+          ranks={event.ranks}
+          open={enrolOpen}
+          onOpenChange={setEnrolOpen}
+        />
+      ) : null}
+    </main>
+  );
+}

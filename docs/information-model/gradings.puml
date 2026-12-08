@@ -1,0 +1,66 @@
+@startuml gradings
+' Generated from the Drizzle schema by `pnpm --filter backend info-model:generate`.
+' Do not edit: change the schema and regenerate.
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam entity {
+  BackgroundColor #FFFFFF
+  BorderColor #26508C
+}
+skinparam entity<<external>> {
+  BackgroundColor #EEF1F5
+  BorderColor #8A94A6
+  FontColor #4A5568
+}
+title Grading events
+
+entity "grading_enrolment" as t_grading_enrolment {
+  * **id** : uuid <<PK>>
+  --
+  * event_id : uuid <<FK>>
+  user_id : text <<FK>>
+  * rank_id : uuid <<FK>>
+  enrolled_by_user_id : text <<FK>>
+  * enrolled_at : timestamp with time zone
+  withdrawn_at : timestamp with time zone
+  withdrawn_by_user_id : text <<FK>>
+}
+
+entity "grading_event" as t_grading_event {
+  * **id** : uuid <<PK>>
+  --
+  * organisation_id : uuid <<FK>>
+  * date : date
+  starts_at : time
+  location : text
+  title : text
+  notes : text
+  enrolment_closes_on : date
+  * status : text
+  created_by_user_id : text <<FK>>
+  * created_at : timestamp with time zone
+  * updated_at : timestamp with time zone
+}
+
+entity "grading_event_rank" as t_grading_event_rank {
+  * **event_id** : uuid <<PK>> <<FK>>
+  * **rank_id** : uuid <<PK>> <<FK>>
+}
+
+entity "belt_ranks" as t_belt_ranks <<external>>
+entity "organisations" as t_organisations <<external>>
+entity "user" as t_user <<external>>
+hide <<external>> members
+hide <<external>> stereotype
+
+t_grading_enrolment }o--|| t_belt_ranks : rank_id
+t_grading_enrolment }o--|| t_grading_event : event_id
+t_grading_enrolment }o--o| t_user : enrolled_by_user_id
+t_grading_enrolment }o--o| t_user : user_id
+t_grading_enrolment }o--o| t_user : withdrawn_by_user_id
+t_grading_event }o--|| t_organisations : organisation_id
+t_grading_event }o--o| t_user : created_by_user_id
+t_grading_event_rank }o--|| t_belt_ranks : rank_id
+t_grading_event_rank }o--|| t_grading_event : event_id
+@enduml

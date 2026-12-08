@@ -17,6 +17,8 @@ export const VALIDATION_MESSAGES = {
   classificationRequired: 'at least one classification required',
   hexColour: 'Must be a six-digit hex colour, e.g. #FFD700.',
   slugFormat: 'Slug must be lowercase letters, digits, and hyphens only.',
+  timeFormat: 'Time must be in HH:MM form.',
+  enrolmentClosesAfterGrading: 'Enrolment must close on or before the grading date.',
 } as const;
 
 export type ValidationMessageKey = keyof typeof VALIDATION_MESSAGES;

@@ -20,6 +20,7 @@ describe('FEATURE_FLAG_CODES', () => {
       'training-log',
       'club-join-requests',
       'self-test',
+      'grading-events',
     ]);
   });
 });

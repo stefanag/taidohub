@@ -29,6 +29,7 @@ const FLAG_MAP = {
   'training-log': false,
   'club-join-requests': false,
   'self-test': false,
+  'grading-events': false,
 };
 
 const mockedHttp = vi.mocked(httpClient);

@@ -39,5 +39,6 @@ export * from './mcp.js';
 export * from './legal-documents.js';
 export * from './registration.js';
 export * from './training-log.js';
+export * from './grading-events.js';
 export * from './club-join-requests.js';
 export * from './account-export.js';

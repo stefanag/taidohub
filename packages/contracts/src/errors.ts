@@ -37,8 +37,7 @@ export const ErrorEnvelopeSchema = z
   })
   .meta({
     id: 'ErrorEnvelope',
-    description:
-      'The uniform error envelope returned for every non-2xx response from the API.',
+    description: 'The uniform error envelope returned for every non-2xx response from the API.',
     example: {
       error: {
         code: 'NOT_FOUND',
@@ -95,6 +94,7 @@ export const ErrorCodes = {
   INVALID_ORGANISATION: 'INVALID_ORGANISATION',
   CYCLE: 'CYCLE',
   HAS_CHILDREN: 'HAS_CHILDREN',
+  ORGANISATION_IN_USE: 'ORGANISATION_IN_USE',
   AGE_BASIS_FEDERATION_ONLY: 'AGE_BASIS_FEDERATION_ONLY',
   MEMBERSHIP_EXISTS: 'MEMBERSHIP_EXISTS',
   INSTRUCTOR_REQUIRES_CLUB: 'INSTRUCTOR_REQUIRES_CLUB',
@@ -128,6 +128,15 @@ export const ErrorCodes = {
   ALREADY_VERIFIED: 'ALREADY_VERIFIED',
   ALREADY_UNVERIFIED: 'ALREADY_UNVERIFIED',
   OPERATION_NOT_PENDING: 'OPERATION_NOT_PENDING',
+
+  // Grading events
+  ENROLMENT_CLOSED: 'ENROLMENT_CLOSED',
+  ALREADY_ENROLLED: 'ALREADY_ENROLLED',
+  NOT_IN_GRADING_SCOPE: 'NOT_IN_GRADING_SCOPE',
+  RANK_NOT_OFFERED: 'RANK_NOT_OFFERED',
+  RANK_NOT_IN_LADDER: 'RANK_NOT_IN_LADDER',
+  GRADING_EVENT_HAS_ENROLMENTS: 'GRADING_EVENT_HAS_ENROLMENTS',
+  GRADING_EVENT_STARTED: 'GRADING_EVENT_STARTED',
 
   // Labels and feedback
   PARENT_CATEGORY_NOT_FOUND: 'PARENT_CATEGORY_NOT_FOUND',
