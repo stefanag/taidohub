@@ -2,6 +2,7 @@
 # Create the Taidohub servers on Hetzner Cloud with the hcloud CLI.
 # Run on your own machine, from deploy/hetzner/.
 #
+#   hcloud context use taidohub    # an active hcloud context, or:
 #   export HCLOUD_TOKEN=...        # Hetzner Console › project › Security › API tokens (read & write)
 #   ./provision.sh                 # creates taidohub-staging and taidohub-production
 #   ./provision.sh staging         # only one of them
@@ -16,7 +17,17 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-: "${HCLOUD_TOKEN:?export HCLOUD_TOKEN first}"
+need() { command -v "$1" >/dev/null || { echo "missing: $1" >&2; exit 1; }; }
+need hcloud; need jq
+
+# hcloud takes the token from HCLOUD_TOKEN or, without it, from the active
+# context (hcloud context create/use).
+if [[ -z "${HCLOUD_TOKEN:-}" && -z "$(hcloud context active 2>/dev/null || true)" ]]; then
+  echo "No Hetzner token: run 'hcloud context use <name>' (or 'hcloud context create <name>')," >&2
+  echo "or export HCLOUD_TOKEN=... (Hetzner Console › project › Security › API tokens)." >&2
+  exit 1
+fi
+
 LOCATION="${LOCATION:-hel1}"
 STAGING_TYPE="${STAGING_TYPE:-cx23}"
 PRODUCTION_TYPE="${PRODUCTION_TYPE:-cx23}"
@@ -26,9 +37,6 @@ KEY_NAME="taidohub-admin"
 FIREWALL="taidohub-web"
 
 if [[ $# -gt 0 ]]; then envs=("$@"); else envs=(staging production); fi
-
-need() { command -v "$1" >/dev/null || { echo "missing: $1" >&2; exit 1; }; }
-need hcloud; need jq
 
 # The server type must be orderable in the location right now. Hetzner has
 # had plans marked unavailable in 2026; fail early with the alternatives.

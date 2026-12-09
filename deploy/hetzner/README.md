@@ -55,7 +55,7 @@ On your own machine, with [hcloud](https://github.com/hetznercloud/cli) and `jq`
 
 ```bash
 cd deploy/hetzner
-export HCLOUD_TOKEN=...            # Hetzner Console › project › Security › API tokens (Read & Write)
+hcloud context use taidohub        # or: export HCLOUD_TOKEN=... (Hetzner Console › project › Security › API tokens, Read & Write)
 ./provision.sh                     # or: ./provision.sh staging
 ```
 
