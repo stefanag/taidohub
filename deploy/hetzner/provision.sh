@@ -50,11 +50,16 @@ check_type() {
     echo "         Update hcloud if server creation fails with resource_unavailable." >&2
     return 0
   fi
-  available="$(jq -r --arg loc "$LOCATION" \
-    '.[] | select(any(.locations[]?; .name == $loc and .available == true)) | .name' <<< "$json" | sort -u)"
-  if ! grep -qx "$type" <<< "$available"; then
+  # Decided and listed in jq alone: on Windows (Git Bash), `sort` can resolve
+  # to Windows' own sort.exe, and jq may end lines with CRLF.
+  if ! jq -e --arg loc "$LOCATION" --arg type "$type" \
+    'any(.[]; .name == $type and any(.locations[]?; .name == $loc and .available == true))' \
+    <<< "$json" >/dev/null; then
+    available="$(jq -j --arg loc "$LOCATION" \
+      '[.[] | select(any(.locations[]?; .name == $loc and .available == true)) | .name]
+       | unique | join(" ")' <<< "$json")"
     echo "Server type $type is not available in $LOCATION right now." >&2
-    echo "Available: $(tr '\n' ' ' <<< "$available")" >&2
+    echo "Available: $available" >&2
     echo "Set STAGING_TYPE / PRODUCTION_TYPE or LOCATION and rerun." >&2
     exit 1
   fi
@@ -113,10 +118,13 @@ echo
 echo "DNS records to create (A and AAAA):"
 for env in "${envs[@]}"; do
   name="taidohub-$env"
-  host=$([[ "$env" == production ]] && echo "taidohub.se" || echo "staging.taidohub.se")
-  ip4="$(hcloud server ip "$name")"
-  ip6="$(hcloud server ip -6 "$name")"
-  printf '  %-22s A     %s\n  %-22s AAAA  %s\n' "$host" "$ip4" "$host" "$ip6"
+  # Production answers www.taidohub.se and redirects taidohub.se there.
+  if [[ "$env" == production ]]; then hosts=(www.taidohub.se taidohub.se); else hosts=(staging.taidohub.se); fi
+  ip4="$(hcloud server ip "$name" | tr -d '\r')"
+  ip6="$(hcloud server ip -6 "$name" | tr -d '\r')"
+  for host in "${hosts[@]}"; do
+    printf '  %-22s A     %s\n  %-22s AAAA  %s\n' "$host" "$ip4" "$host" "$ip6"
+  done
 done
 echo
 echo "cloud-init needs a few minutes. Then: ssh deploy@<ip>"
