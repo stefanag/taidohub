@@ -1275,6 +1275,7 @@
     "network": "Det gick inte att nå servern. Kontrollera anslutningen och försök igen.",
     "generic": "Något gick fel. Försök igen.",
     "api": {
+      "RANK_ALREADY_HELD": "Taidokan har redan den graden.",
       "CONDITION_DEADLINE_BEFORE_GRADING": "Deadline måste vara på eller efter graderingsdagen.",
       "CONDITION_RESOLVED": "Förbehållet är redan rapporterat, så resultatet är slutgiltigt.",
       "GRADING_EVENT_HAS_RESULTS": "Graderingen har rapporterade resultat och kan varken ställas in eller flyttas.",
@@ -1413,6 +1414,8 @@
     "slugFormat": "Använd bara små bokstäver, siffror och bindestreck."
   },
   "gradings": {
+    "allRanksHeld": "Du har redan alla grader som graderingen erbjuder.",
+    "taidokaHoldsAllRanks": "Taidokan har redan alla grader som graderingen erbjuder.",
     "report": {
       "title": "Graderingsrapport",
       "description": "Godkända graderingar i förbundens kolumner, för rapportering till nationella och internationella förbund. Namn, födelsedatum, kön, klubb och grader är som de var när resultatet rapporterades.",

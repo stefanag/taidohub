@@ -83,6 +83,12 @@ export class RankHistoryService {
    * The rank on the user's latest passed grading, verified or not, for another
    * module to show (a club join request). Not an authorization check.
    */
+  /** Every rank the user has passed a grading to, verified or not. Not an authorization check. */
+  async passedRankIds(userId: string): Promise<Set<string>> {
+    const rows = await this.repo.listByUser(userId);
+    return new Set(rows.filter((r) => r.result === 'pass').map((r) => r.rankId));
+  }
+
   async latestPassedRankId(userId: string): Promise<string | null> {
     const rows = await this.repo.listByUser(userId);
     const passed = rows.filter((r) => r.result === 'pass').sort((a, b) => b.date.localeCompare(a.date));

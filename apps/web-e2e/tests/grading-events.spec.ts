@@ -134,7 +134,8 @@ test('a pass with conditions is followed up until the examiner resolves it', asy
   const api = await Api.as(storageState.sysadmin);
   try {
     const club = (await api.gradingOrganisers()).find((o) => o.id === w.club.id)!;
-    const rank = club.ranks[0]!;
+    // The student passed ranks[0] in the test above and can't be enrolled to it again.
+    const rank = club.ranks[1]!;
     await api.appointExaminer(w.federation.id, w.users.instructor.id, rank.id);
     const event = await api.createGradingEvent({
       organisationId: w.club.id,

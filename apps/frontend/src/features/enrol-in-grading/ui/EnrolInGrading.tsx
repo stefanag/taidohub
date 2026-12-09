@@ -40,8 +40,10 @@ export function EnrolInGrading({
   const errorText = useErrorMessage();
   const enrol = useGradingEventMutation(enrolInGradingEvent);
   const withdraw = useGradingEventMutation(withdrawGradingEnrolment);
+  // Ranks the taidoka already holds can't be graded to again.
+  const ranks = event.ranks.filter((r) => !event.heldRankIds.includes(r.id));
   const [rankId, setRankId] = React.useState(
-    event.suggestedRankId ?? (event.ranks.length === 1 ? event.ranks[0]!.id : ''),
+    event.suggestedRankId ?? (ranks.length === 1 ? ranks[0]!.id : ''),
   );
   const selectId = `enrol-rank-${event.id}`;
 
@@ -83,7 +85,9 @@ export function EnrolInGrading({
           ? t('gradings.cancelled')
           : !event.enrolmentOpen
             ? t('gradings.enrolmentClosed')
-            : t('gradings.notInScope')}
+            : ranks.length === 0
+              ? t('gradings.allRanksHeld')
+              : t('gradings.notInScope')}
       </p>
     );
   }
@@ -103,7 +107,7 @@ export function EnrolInGrading({
             <SelectValue placeholder={t('gradings.chooseRank')} />
           </SelectTrigger>
           <SelectContent>
-            {event.ranks.map((r) => (
+            {ranks.map((r) => (
               <SelectItem key={r.id} value={r.id}>
                 {rankLabel(r, i18n.language)}
               </SelectItem>

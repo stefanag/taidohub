@@ -571,6 +571,45 @@ describe.skipIf(!hasDatabase())('Grading events (integration)', () => {
     expect(await history('studA')).toHaveLength(1);
   });
 
+  it('refuses to enrol a taidoka to a rank they already hold', async () => {
+    // studA passed 2 kyu in the results test above.
+    const event = await create('nfAdmin', org.nf, { date: future(7) });
+    const asStudA = GradingEventDetailSchema.parse(
+      (await agents.studA.get(`/api/grading-events/${event.id}`).expect(200)).body,
+    );
+    expect(asStudA.heldRankIds).toEqual([kyu2]);
+    expect(asStudA.canEnrolSelf).toBe(true);
+
+    const self = await agents.studA
+      .post(`/api/grading-events/${event.id}/enrolments`)
+      .send({ rankId: kyu2 })
+      .expect(409);
+    expect(self.body.error.code).toBe('RANK_ALREADY_HELD');
+    const byInstructor = await agents.instrA
+      .post(`/api/grading-events/${event.id}/enrolments`)
+      .send({ userId: ids.studA, rankId: kyu2 })
+      .expect(409);
+    expect(byInstructor.body.error.code).toBe('RANK_ALREADY_HELD');
+
+    const candidates = z
+      .array(GradingEnrolmentCandidateSchema)
+      .parse(
+        (await agents.instrA.get(`/api/grading-events/${event.id}/candidates`).expect(200)).body,
+      );
+    expect(candidates.find((c) => c.userId === ids.studA)?.heldRankIds).toEqual([kyu2]);
+
+    // A rank not held is fine; and when every offered rank is held, self-enrolment closes.
+    await agents.studA
+      .post(`/api/grading-events/${event.id}/enrolments`)
+      .send({ rankId: kyu3 })
+      .expect(201);
+    const onlyHeld = await create('nfAdmin', org.nf, { date: future(7), rankIds: [kyu2] });
+    const view = GradingEventDetailSchema.parse(
+      (await agents.studA.get(`/api/grading-events/${onlyHeld.id}`).expect(200)).body,
+    );
+    expect(view.canEnrolSelf).toBe(false);
+  });
+
   it('follows a conditional pass up until an examiner resolves it', async () => {
     const event = await create('nfAdmin', org.nf, { date: future(0) });
     const enrol = async (who: Person) =>
@@ -795,12 +834,13 @@ describe.skipIf(!hasDatabase())('Grading events (integration)', () => {
   });
 
   it('refuses results before the grading date, and revokes appointments', async () => {
+    // studA2 already holds 3 kyu from the conditions test.
     const later = await create('nfAdmin', org.nf, { date: future(5) });
     const enrolment = GradingEventDetailSchema.parse(
       (
         await agents.studA2
           .post(`/api/grading-events/${later.id}/enrolments`)
-          .send({ rankId: kyu3 })
+          .send({ rankId: kyu2 })
           .expect(201)
       ).body,
     ).myEnrolment!;

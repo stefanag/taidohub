@@ -50,6 +50,7 @@ const EVENT: GradingEvent = {
   enrolmentOpen: true,
   myEnrolment: null,
   suggestedRankId: RANK.id,
+  heldRankIds: [],
   canEnrolSelf: true,
   canEnrolOthers: false,
   canManage: false,
@@ -118,6 +119,23 @@ describe('<EnrolInGrading>', () => {
     renderIt({ ...EVENT, canEnrolSelf: false, status: 'cancelled', enrolmentOpen: false });
     expect(screen.getByTestId('grading-cannot-enrol')).toHaveTextContent(
       'The grading is cancelled.',
+    );
+  });
+
+  it('does not offer a rank the taidoka already holds', () => {
+    const NEXT = { ...RANK, id: '66666666-6666-4666-8666-666666666666', nameRomaji: 'Yonkyu' };
+    const { unmount } = renderIt({
+      ...EVENT,
+      ranks: [RANK, NEXT],
+      heldRankIds: [RANK.id],
+      suggestedRankId: null,
+    });
+    // Only the rank left is offered, so it is preselected.
+    expect(screen.getByRole('combobox', { name: 'Rank to grade to' })).toHaveTextContent('Yonkyu');
+    unmount();
+    renderIt({ ...EVENT, heldRankIds: [RANK.id], canEnrolSelf: false, suggestedRankId: null });
+    expect(screen.getByTestId('grading-cannot-enrol')).toHaveTextContent(
+      'You already hold every rank this grading offers.',
     );
   });
 });
