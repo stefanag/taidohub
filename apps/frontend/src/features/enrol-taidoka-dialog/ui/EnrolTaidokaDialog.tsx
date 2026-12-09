@@ -51,7 +51,7 @@ export function EnrolTaidokaDialog({
   const [rankId, setRankId] = React.useState('');
 
   const available = (candidates.data ?? []).filter((c) => !c.enrolled);
-  // The chosen taidoka's ranks: not those they already hold.
+  // The chosen taidoka's ranks: not those they hold or that are below one they hold.
   const held = available.find((c) => c.userId === userId)?.heldRankIds ?? [];
   const rankOptions = ranks.filter((r) => !held.includes(r.id));
 

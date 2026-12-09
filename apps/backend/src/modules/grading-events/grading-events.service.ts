@@ -46,7 +46,9 @@ import {
 } from './grading-events.repository.js';
 import {
   enrolmentOpen,
+  heldOrBelow,
   isManagerRole,
+  type LadderRank,
   ladderFor,
   reportDenial,
   resolveDenial,
@@ -217,7 +219,7 @@ export class GradingEventsService {
           await this.rankHistory.latestPassedRankId(m.userId),
           ranks,
         ),
-        heldRankIds: heldOf(await this.rankHistory.passedRankIds(m.userId), ranks),
+        heldRankIds: heldOf(allRanks, await this.rankHistory.passedRankIds(m.userId), ranks),
         enrolled: enrolled.has(m.userId),
       });
     }
@@ -370,11 +372,12 @@ export class GradingEventsService {
         },
       });
     }
-    if ((await this.rankHistory.passedRankIds(targetId)).has(input.rankId)) {
+    const held = await this.rankHistory.passedRankIds(targetId);
+    if (heldOrBelow(await this.ranks.list(), input.rankId, held)) {
       throw new ConflictException({
         error: {
           code: ErrorCodes.RANK_ALREADY_HELD,
-          message: 'The taidoka already holds that rank.',
+          message: 'The taidoka already holds that rank or a higher one.',
         },
       });
     }
@@ -967,11 +970,11 @@ export class GradingEventsService {
           ? await this.toApiEnrolment(ctx, row, myRow, myConditions.get(myRow.id) ?? null)
           : null,
         suggestedRankId: suggestNextRank(allRanks, latest, eventRanks),
-        heldRankIds: heldOf(held, eventRanks),
+        heldRankIds: heldOf(allRanks, held, eventRanks),
         canEnrolSelf:
           open &&
           myRow === null &&
-          eventRanks.some((r) => !held.has(r.id)) &&
+          eventRanks.some((r) => !heldOrBelow(allRanks, r.id, held)) &&
           (await this.inScope(ctx, row, own)),
         canEnrolOthers: open && (await this.canEnrolOthers(ctx, row)),
         canManage: this.canManage(ctx, row),
@@ -1071,9 +1074,13 @@ const REPORT_DENIAL_MESSAGES = {
   EXAMINER_CAP_TOO_LOW: 'Your examiner appointment does not reach this rank.',
 } as const;
 
-/** The offered ranks among those held. */
-function heldOf(held: Set<string>, offered: readonly { id: string }[]): string[] {
-  return offered.filter((r) => held.has(r.id)).map((r) => r.id);
+/** The offered ranks the taidoka holds or that are below one they hold. */
+function heldOf(
+  ladder: readonly LadderRank[],
+  held: Set<string>,
+  offered: readonly { id: string }[],
+): string[] {
+  return offered.filter((r) => heldOrBelow(ladder, r.id, held)).map((r) => r.id);
 }
 
 function names(o: Names): Names {

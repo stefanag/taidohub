@@ -165,7 +165,7 @@ export const GradingEventSchema = z
     myEnrolment: GradingEnrolmentSchema.nullable(),
     /** The rank after the caller's latest passed grading, when the event offers it. */
     suggestedRankId: z.uuid().nullable(),
-    /** The offered ranks the caller already holds (has passed); they can't enrol to these. */
+    /** The offered ranks the caller already holds, or that are below one they hold; they can't enrol to these. */
     heldRankIds: z.array(z.uuid()),
     /** The caller may enrol themselves now (in scope, open, not yet enrolled, a rank left they don't hold). */
     canEnrolSelf: z.boolean(),
@@ -294,7 +294,7 @@ export const GradingEnrolmentCandidateSchema = z
     email: z.string(),
     club: LocalisedNamesSchema.nullable(),
     suggestedRankId: z.uuid().nullable(),
-    /** The offered ranks this taidoka already holds; they can't be enrolled to these. */
+    /** The offered ranks this taidoka already holds, or that are below one they hold; they can't be enrolled to these. */
     heldRankIds: z.array(z.uuid()),
     enrolled: z.boolean(),
   })

@@ -135,7 +135,7 @@ describe('<EnrolInGrading>', () => {
     unmount();
     renderIt({ ...EVENT, heldRankIds: [RANK.id], canEnrolSelf: false, suggestedRankId: null });
     expect(screen.getByTestId('grading-cannot-enrol')).toHaveTextContent(
-      'You already hold every rank this grading offers.',
+      'You already hold every rank this grading offers, or a higher one.',
     );
   });
 });

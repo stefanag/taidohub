@@ -40,7 +40,7 @@ export function EnrolInGrading({
   const errorText = useErrorMessage();
   const enrol = useGradingEventMutation(enrolInGradingEvent);
   const withdraw = useGradingEventMutation(withdrawGradingEnrolment);
-  // Ranks the taidoka already holds can't be graded to again.
+  // Ranks the taidoka holds, or that are below one they hold, can't be graded to.
   const ranks = event.ranks.filter((r) => !event.heldRankIds.includes(r.id));
   const [rankId, setRankId] = React.useState(
     event.suggestedRankId ?? (ranks.length === 1 ? ranks[0]!.id : ''),

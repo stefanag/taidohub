@@ -571,23 +571,26 @@ describe.skipIf(!hasDatabase())('Grading events (integration)', () => {
     expect(await history('studA')).toHaveLength(1);
   });
 
-  it('refuses to enrol a taidoka to a rank they already hold', async () => {
-    // studA passed 2 kyu in the results test above.
+  it('refuses to enrol a taidoka to a rank they hold or one below it', async () => {
+    // studA passed 2 kyu in the results test above; 3 kyu is below it.
     const event = await create('nfAdmin', org.nf, { date: future(7) });
     const asStudA = GradingEventDetailSchema.parse(
       (await agents.studA.get(`/api/grading-events/${event.id}`).expect(200)).body,
     );
-    expect(asStudA.heldRankIds).toEqual([kyu2]);
-    expect(asStudA.canEnrolSelf).toBe(true);
+    expect([...asStudA.heldRankIds].sort()).toEqual([kyu3, kyu2].sort());
+    // Nothing left to grade to.
+    expect(asStudA.canEnrolSelf).toBe(false);
 
-    const self = await agents.studA
-      .post(`/api/grading-events/${event.id}/enrolments`)
-      .send({ rankId: kyu2 })
-      .expect(409);
-    expect(self.body.error.code).toBe('RANK_ALREADY_HELD');
+    for (const rankId of [kyu2, kyu3]) {
+      const self = await agents.studA
+        .post(`/api/grading-events/${event.id}/enrolments`)
+        .send({ rankId })
+        .expect(409);
+      expect(self.body.error.code).toBe('RANK_ALREADY_HELD');
+    }
     const byInstructor = await agents.instrA
       .post(`/api/grading-events/${event.id}/enrolments`)
-      .send({ userId: ids.studA, rankId: kyu2 })
+      .send({ userId: ids.studA, rankId: kyu3 })
       .expect(409);
     expect(byInstructor.body.error.code).toBe('RANK_ALREADY_HELD');
 
@@ -596,18 +599,16 @@ describe.skipIf(!hasDatabase())('Grading events (integration)', () => {
       .parse(
         (await agents.instrA.get(`/api/grading-events/${event.id}/candidates`).expect(200)).body,
       );
-    expect(candidates.find((c) => c.userId === ids.studA)?.heldRankIds).toEqual([kyu2]);
-
-    // A rank not held is fine; and when every offered rank is held, self-enrolment closes.
-    await agents.studA
-      .post(`/api/grading-events/${event.id}/enrolments`)
-      .send({ rankId: kyu3 })
-      .expect(201);
-    const onlyHeld = await create('nfAdmin', org.nf, { date: future(7), rankIds: [kyu2] });
-    const view = GradingEventDetailSchema.parse(
-      (await agents.studA.get(`/api/grading-events/${onlyHeld.id}`).expect(200)).body,
+    expect([...(candidates.find((c) => c.userId === ids.studA)?.heldRankIds ?? [])].sort()).toEqual(
+      [kyu3, kyu2].sort(),
     );
-    expect(view.canEnrolSelf).toBe(false);
+
+    // A taidoka who holds only the lower rank can still go for the higher one.
+    const asStudA2 = GradingEventDetailSchema.parse(
+      (await agents.studA2.get(`/api/grading-events/${event.id}`).expect(200)).body,
+    );
+    expect(asStudA2.heldRankIds).toEqual([]);
+    expect(asStudA2.canEnrolSelf).toBe(true);
   });
 
   it('follows a conditional pass up until an examiner resolves it', async () => {

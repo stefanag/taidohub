@@ -5,7 +5,7 @@ import { type MembershipRole } from '@repo/contracts/memberships';
  * tested without the database.
  */
 
-interface LadderRank {
+export interface LadderRank {
   id: string;
   organisationId?: string | null | undefined;
   systemId: string;
@@ -87,6 +87,19 @@ export function rankWithinCap(
     current = byId.get(current)?.nextRankId ?? null;
   }
   return false;
+}
+
+/**
+ * Whether `rankId` is a rank the taidoka holds or one below it: one of the
+ * held ranks is reached from it along the ladder's "next rank" chain. A
+ * taidoka is never graded to such a rank.
+ */
+export function heldOrBelow(
+  ranks: readonly LadderRank[],
+  rankId: string,
+  held: ReadonlySet<string>,
+): boolean {
+  return [...held].some((h) => rankWithinCap(ranks, rankId, h));
 }
 
 /**
