@@ -51,11 +51,15 @@ export function EnrolTaidokaDialog({
   const [rankId, setRankId] = React.useState('');
 
   const available = (candidates.data ?? []).filter((c) => !c.enrolled);
+  // The chosen taidoka's ranks: not those they hold or that are below one they hold.
+  const held = available.find((c) => c.userId === userId)?.heldRankIds ?? [];
+  const rankOptions = ranks.filter((r) => !held.includes(r.id));
 
   const chooseUser = (id: string) => {
     setUserId(id);
-    const suggested = available.find((c) => c.userId === id)?.suggestedRankId;
-    if (suggested) setRankId(suggested);
+    const candidate = available.find((c) => c.userId === id);
+    if (candidate?.suggestedRankId) setRankId(candidate.suggestedRankId);
+    else if (candidate?.heldRankIds.includes(rankId)) setRankId('');
   };
 
   const close = (next: boolean) => {
@@ -109,13 +113,18 @@ export function EnrolTaidokaDialog({
                     <SelectValue placeholder={t('gradings.chooseRank')} />
                   </SelectTrigger>
                   <SelectContent>
-                    {ranks.map((r) => (
+                    {rankOptions.map((r) => (
                       <SelectItem key={r.id} value={r.id}>
                         {rankLabel(r, i18n.language)}
                       </SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
+                {userId && rankOptions.length === 0 ? (
+                  <p className="text-sm text-on-surface-variant">
+                    {t('gradings.taidokaHoldsAllRanks')}
+                  </p>
+                ) : null}
               </div>
             </>
           )}

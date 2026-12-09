@@ -46,7 +46,9 @@ import {
 } from './grading-events.repository.js';
 import {
   enrolmentOpen,
+  heldOrBelow,
   isManagerRole,
+  type LadderRank,
   ladderFor,
   reportDenial,
   resolveDenial,
@@ -217,6 +219,7 @@ export class GradingEventsService {
           await this.rankHistory.latestPassedRankId(m.userId),
           ranks,
         ),
+        heldRankIds: heldOf(allRanks, await this.rankHistory.passedRankIds(m.userId), ranks),
         enrolled: enrolled.has(m.userId),
       });
     }
@@ -366,6 +369,15 @@ export class GradingEventsService {
         error: {
           code: ErrorCodes.RANK_NOT_OFFERED,
           message: 'That rank is not graded at this event.',
+        },
+      });
+    }
+    const held = await this.rankHistory.passedRankIds(targetId);
+    if (heldOrBelow(await this.ranks.list(), input.rankId, held)) {
+      throw new ConflictException({
+        error: {
+          code: ErrorCodes.RANK_ALREADY_HELD,
+          message: 'The taidoka already holds that rank or a higher one.',
         },
       });
     }
@@ -925,12 +937,13 @@ export class GradingEventsService {
 
   private async toApiList(ctx: Ctx, rows: EventRow[]): Promise<GradingEvent[]> {
     const ids = rows.map((r) => r.id);
-    const [ranks, counts, mine, allRanks, latest] = await Promise.all([
+    const [ranks, counts, mine, allRanks, latest, held] = await Promise.all([
       this.repo.ranksForEvents(ids),
       this.repo.activeEnrolmentCounts(ids),
       this.repo.activeEnrolmentsForUser(ctx.actor.id, ids),
       this.ranks.list(),
       this.rankHistory.latestPassedRankId(ctx.actor.id),
+      this.rankHistory.passedRankIds(ctx.actor.id),
     ]);
     const ranksByEvent = groupRanks(ranks);
     const myConditions = await this.repo.conditionsForEnrolments(mine.map((e) => e.id));
@@ -957,7 +970,12 @@ export class GradingEventsService {
           ? await this.toApiEnrolment(ctx, row, myRow, myConditions.get(myRow.id) ?? null)
           : null,
         suggestedRankId: suggestNextRank(allRanks, latest, eventRanks),
-        canEnrolSelf: open && myRow === null && (await this.inScope(ctx, row, own)),
+        heldRankIds: heldOf(allRanks, held, eventRanks),
+        canEnrolSelf:
+          open &&
+          myRow === null &&
+          eventRanks.some((r) => !heldOrBelow(allRanks, r.id, held)) &&
+          (await this.inScope(ctx, row, own)),
         canEnrolOthers: open && (await this.canEnrolOthers(ctx, row)),
         canManage: this.canManage(ctx, row),
         enrolmentCount: counts.get(row.id) ?? 0,
@@ -1055,6 +1073,15 @@ const REPORT_DENIAL_MESSAGES = {
   CANNOT_GRADE_SELF: 'An examiner never reports their own result.',
   EXAMINER_CAP_TOO_LOW: 'Your examiner appointment does not reach this rank.',
 } as const;
+
+/** The offered ranks the taidoka holds or that are below one they hold. */
+function heldOf(
+  ladder: readonly LadderRank[],
+  held: Set<string>,
+  offered: readonly { id: string }[],
+): string[] {
+  return offered.filter((r) => heldOrBelow(ladder, r.id, held)).map((r) => r.id);
+}
 
 function names(o: Names): Names {
   return { nameEn: o.nameEn, nameSv: o.nameSv, nameFi: o.nameFi };

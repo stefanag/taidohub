@@ -4,6 +4,7 @@ import {
   appointmentCovers,
   enrolmentOpen,
   gradeLabel,
+  heldOrBelow,
   isManagerRole,
   ladderFor,
   rankWithinCap,
@@ -180,5 +181,16 @@ describe('gradeLabel', () => {
     expect(gradeLabel({ level: 5, rankName: 'Gokyu', beltSystemName: 'Kyu' })).toBe('5 Kyu');
     expect(gradeLabel({ level: 1, rankName: 'Shodan', beltSystemName: 'Dan' })).toBe('1 Dan');
     expect(gradeLabel({ level: 0, rankName: 'Mukyu', beltSystemName: 'Kyu' })).toBe('Mukyu');
+  });
+});
+
+describe('heldOrBelow', () => {
+  it('blocks a held rank and every rank below it on the chain', () => {
+    const held = new Set(['g2']);
+    expect(heldOrBelow(ranks, 'g2', held)).toBe(true);
+    expect(heldOrBelow(ranks, 'g3', held)).toBe(true);
+    expect(heldOrBelow(ranks, 'g1', held)).toBe(false);
+    expect(heldOrBelow(ranks, 'gd1', held)).toBe(false);
+    expect(heldOrBelow(ranks, 'g3', new Set())).toBe(false);
   });
 });

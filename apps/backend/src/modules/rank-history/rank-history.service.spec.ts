@@ -408,3 +408,16 @@ describe('RankHistoryService — grade before a grading', () => {
     expect(await service.passedRankBefore('u-1', '2025-01-01', 'ev-1')).toBeNull();
   });
 });
+
+describe('RankHistoryService — ranks held', () => {
+  it('lists every rank passed to, not failed ones', async () => {
+    const repo = repoStub();
+    repo.listByUser.mockResolvedValue([
+      externalRow({ id: 'a', rankId: 'r5' }),
+      eventRow({ id: 'b', rankId: 'r4', eventId: 'ev-1' }),
+      externalRow({ id: 'c', rankId: 'r3', result: 'fail' }),
+    ]);
+    const { service } = await makeService(repo);
+    expect([...(await service.passedRankIds('u-1'))].sort()).toEqual(['r4', 'r5']);
+  });
+});

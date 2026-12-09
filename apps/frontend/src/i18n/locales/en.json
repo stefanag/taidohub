@@ -1292,6 +1292,7 @@
     "network": "Couldn't reach the server. Check your connection and try again.",
     "generic": "Something went wrong. Try again.",
     "api": {
+      "RANK_ALREADY_HELD": "The taidoka already holds that rank or a higher one.",
       "CONDITION_DEADLINE_BEFORE_GRADING": "The deadline must be on or after the grading day.",
       "CONDITION_RESOLVED": "The condition is already resolved, so the result is final.",
       "GRADING_EVENT_HAS_RESULTS": "The grading has reported results, so it can neither be cancelled nor moved.",
@@ -1430,6 +1431,8 @@
     "slugFormat": "Use only lowercase letters, digits and hyphens."
   },
   "gradings": {
+    "allRanksHeld": "You already hold every rank this grading offers, or a higher one.",
+    "taidokaHoldsAllRanks": "The taidoka already holds every rank this grading offers, or a higher one.",
     "report": {
       "title": "Grading report",
       "description": "Passed gradings in the federations’ columns, for reporting to the national and international federations. Names, birth date, sex, club and grades are as they were when the result was reported.",

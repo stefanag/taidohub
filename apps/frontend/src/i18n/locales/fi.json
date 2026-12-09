@@ -1275,6 +1275,7 @@
     "network": "Palvelimeen ei saatu yhteyttä. Tarkista yhteys ja yritä uudelleen.",
     "generic": "Jokin meni vikaan. Yritä uudelleen.",
     "api": {
+      "RANK_ALREADY_HELD": "Taidokalla on jo tämä arvo tai korkeampi.",
       "CONDITION_DEADLINE_BEFORE_GRADING": "Määräajan on oltava vyökokeen päivänä tai sen jälkeen.",
       "CONDITION_RESOLVED": "Ehto on jo kirjattu, joten tulos on lopullinen.",
       "GRADING_EVENT_HAS_RESULTS": "Vyökokeeseen on kirjattu tuloksia, joten sitä ei voi perua eikä siirtää.",
@@ -1413,6 +1414,8 @@
     "slugFormat": "Käytä vain pieniä kirjaimia, numeroita ja yhdysmerkkejä."
   },
   "gradings": {
+    "allRanksHeld": "Sinulla on jo kaikki arvot, joita tässä vyökokeessa voi suorittaa, tai korkeampi.",
+    "taidokaHoldsAllRanks": "Taidokalla on jo kaikki arvot, joita tässä vyökokeessa voi suorittaa, tai korkeampi.",
     "report": {
       "title": "Vyökoeraportti",
       "description": "Hyväksytyt vyökokeet liittojen sarakkeissa kansallisille ja kansainvälisille liitoille raportointia varten. Nimet, syntymäaika, sukupuoli, seura ja arvot ovat tuloksen kirjaushetken mukaiset.",
