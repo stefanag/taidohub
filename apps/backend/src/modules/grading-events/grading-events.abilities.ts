@@ -11,9 +11,10 @@ import { type AuthenticatedUser } from '../../infrastructure/auth/auth.types.js'
 import { isManagerRole } from './grading-events.rules.js';
 
 /**
- * GradingEvent, GradingEnrolment, GradingExaminer, GradingCondition and
- * GradingResult CASL rules (docs/superpowers/plans/2026-12-08-grading-events.md,
- * phases 1–4).
+ * GradingEvent, GradingEnrolment, GradingExaminer, GradingCondition,
+ * GradingResult and GradingProtocol CASL rules
+ * (docs/superpowers/plans/2026-12-08-grading-events.md, phases 1–4, and
+ * 2026-12-10-grading-protocols).
  *
  *  - Anonymous: nothing.
  *  - Every signed-in user: `read` GradingEvent; `create`/`delete`/`update`
@@ -31,7 +32,11 @@ import { isManagerRole } from './grading-events.rules.js';
  *    service accepts only national and international federations.
  *  - Orgadmins: `read` GradingResult (the federation report) of their own
  *    organisation; the service lets that cover the organisations below it.
- *  - Sysadmin: `manage` all five subjects.
+ *  - Every signed-in user: `read`/`create` GradingProtocol, and `update` their
+ *    own (`examinerUserId`). Whose protocols they see and whether they may
+ *    record one (an examiner of the event whose appointment reaches the
+ *    rank, not the taidoka) is checked on the concrete rows by the service.
+ *  - Sysadmin: `manage` all six subjects.
  */
 @AbilityContributor()
 @Injectable()
@@ -44,12 +49,15 @@ export class GradingEventsAbilityRules implements AbilityRuleContributor {
       builder.can('manage', 'GradingExaminer');
       builder.can('manage', 'GradingCondition');
       builder.can('manage', 'GradingResult');
+      builder.can('manage', 'GradingProtocol');
       return;
     }
     builder.can('read', 'GradingEvent');
     builder.can(['create', 'delete', 'update'], 'GradingEnrolment');
     builder.can('read', 'GradingExaminer');
     builder.can(['read', 'update'], 'GradingCondition');
+    builder.can(['read', 'create'], 'GradingProtocol');
+    builder.can('update', 'GradingProtocol', { examinerUserId: user.id });
     for (const m of user.memberships) {
       if (isManagerRole(m.role)) {
         builder.can('manage', 'GradingEvent', { organisationId: m.organisationId });

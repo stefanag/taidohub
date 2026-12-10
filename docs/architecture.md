@@ -57,17 +57,17 @@ NestJS 11 on Express, in `apps/backend/src`.
 Each module in `src/modules/` follows schema → repository → service → controller → abilities →
 module (README §8). REST paths are under `/api`.
 
-| Area                  | Modules                                                                            | Main routes                                                                                               |
-| --------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Identity              | `auth`, `registration`, `profile`, `users`, `user-impersonation`, `account-export` | `/auth`, `/registration`, `/account`, `/users`, `/admin/impersonate-user`                                 |
-| Organisations         | `organisations`, `memberships`, `club-join-requests`                               | `/admin/organisations`, `/memberships`, `/club-join-requests`                                             |
-| Ranks                 | `belt-catalog`, `rank-history`, `grading-history-projection`                       | `/belt-systems`, `/ranks`, `/shogo-titles`, `/public/ranks`, `/rank-history`, `/grading-events`           |
-| Gradings              | `grading-events`                                                                   | `/grading-events`, `/grading-enrolments`, `/grading-examiners`, `/grading-conditions`, `/grading-results` |
-| Curriculum            | `technique`, `pattern`, `classification-category`, `labels`                        | `/techniques`, `/patterns`, `/classification-categories`, `/labels`                                       |
-| Requirements          | `grading-requirements`                                                             | `/requirement-sets`, `/requirements`                                                                      |
-| Students and training | `progress`, `students`, `feedback`, `training-log`, `pending-operations`           | `/progress`, `/students`, `/feedback`, `/training-sessions`, `/training-goals`, `/pending-operations`     |
-| Legal                 | `legal-documents`                                                                  | `/legal`, `/legal-documents`                                                                              |
-| Platform              | `audit-log`, `feature-flags`, `statistics`, `health`, `mcp`                        | `/admin/audit-log`, `/feature-flags`, `/statistics`, `/health`                                            |
+| Area                  | Modules                                                                            | Main routes                                                                                                                     |
+| --------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Identity              | `auth`, `registration`, `profile`, `users`, `user-impersonation`, `account-export` | `/auth`, `/registration`, `/account`, `/users`, `/admin/impersonate-user`                                                       |
+| Organisations         | `organisations`, `memberships`, `club-join-requests`                               | `/admin/organisations`, `/memberships`, `/club-join-requests`                                                                   |
+| Ranks                 | `belt-catalog`, `rank-history`, `grading-history-projection`                       | `/belt-systems`, `/ranks`, `/shogo-titles`, `/public/ranks`, `/rank-history`, `/grading-events`                                 |
+| Gradings              | `grading-events`                                                                   | `/grading-events`, `/grading-enrolments`, `/grading-examiners`, `/grading-conditions`, `/grading-results`, `/grading-protocols` |
+| Curriculum            | `technique`, `pattern`, `classification-category`, `labels`                        | `/techniques`, `/patterns`, `/classification-categories`, `/labels`                                                             |
+| Requirements          | `grading-requirements`                                                             | `/requirement-sets`, `/requirements`                                                                                            |
+| Students and training | `progress`, `students`, `feedback`, `training-log`, `pending-operations`           | `/progress`, `/students`, `/feedback`, `/training-sessions`, `/training-goals`, `/pending-operations`                           |
+| Legal                 | `legal-documents`                                                                  | `/legal`, `/legal-documents`                                                                                                    |
+| Platform              | `audit-log`, `feature-flags`, `statistics`, `health`, `mcp`                        | `/admin/audit-log`, `/feature-flags`, `/statistics`, `/health`                                                                  |
 
 Swagger at `/api/docs` (README §11) lists every endpoint; `packages/contracts/openapi/` holds the
 same spec as committed files.

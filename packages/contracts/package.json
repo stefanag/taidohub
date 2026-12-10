@@ -359,6 +359,16 @@
         "default": "./dist/grading-checklists.cjs"
       }
     },
+    "./grading-protocols": {
+      "import": {
+        "types": "./dist/grading-protocols.d.ts",
+        "default": "./dist/grading-protocols.js"
+      },
+      "require": {
+        "types": "./dist/grading-protocols.d.cts",
+        "default": "./dist/grading-protocols.cjs"
+      }
+    },
     "./grading-events": {
       "import": {
         "types": "./dist/grading-events.d.ts",

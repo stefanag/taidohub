@@ -7066,6 +7066,214 @@
         ]
       }
     },
+    "/api/grading-enrolments/{id}/protocols": {
+      "get": {
+        "operationId": "GradingProtocolsController_list",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "tags": [
+          "grading-events"
+        ]
+      },
+      "post": {
+        "operationId": "GradingProtocolsController_create",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "tags": [
+          "grading-events"
+        ]
+      }
+    },
+    "/api/grading-enrolments/{id}/protocol-form": {
+      "put": {
+        "operationId": "GradingProtocolsController_setForm",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "tags": [
+          "grading-events"
+        ]
+      }
+    },
+    "/api/grading-protocols/{id}/marks/{key}": {
+      "put": {
+        "operationId": "GradingProtocolsController_mark",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "tags": [
+          "grading-events"
+        ]
+      },
+      "delete": {
+        "operationId": "GradingProtocolsController_clearMark",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "tags": [
+          "grading-events"
+        ]
+      }
+    },
+    "/api/grading-protocols/{id}": {
+      "patch": {
+        "operationId": "GradingProtocolsController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "tags": [
+          "grading-events"
+        ]
+      }
+    },
+    "/api/grading-protocols/{id}/lock": {
+      "post": {
+        "operationId": "GradingProtocolsController_lock",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "tags": [
+          "grading-events"
+        ]
+      }
+    },
     "/api/club-join-requests/clubs": {
       "get": {
         "operationId": "ClubJoinRequestsController_clubs",
@@ -37667,6 +37875,27 @@
       },
       "GradingReportQuery": {
         "$ref": "#/components/schemas/GradingReportQuery"
+      },
+      "ProtocolScore": {
+        "$ref": "#/components/schemas/ProtocolScore"
+      },
+      "ProtocolMark": {
+        "$ref": "#/components/schemas/ProtocolMark"
+      },
+      "GradingProtocol": {
+        "$ref": "#/components/schemas/GradingProtocol"
+      },
+      "GradingProtocolsResponse": {
+        "$ref": "#/components/schemas/GradingProtocolsResponse"
+      },
+      "SetProtocolFormInput": {
+        "$ref": "#/components/schemas/SetProtocolFormInput"
+      },
+      "MarkCheckpointInput": {
+        "$ref": "#/components/schemas/MarkCheckpointInput"
+      },
+      "UpdateGradingProtocolInput": {
+        "$ref": "#/components/schemas/UpdateGradingProtocolInput"
       },
       "ClubJoinRequestStatus": {
         "$ref": "#/components/schemas/ClubJoinRequestStatus"

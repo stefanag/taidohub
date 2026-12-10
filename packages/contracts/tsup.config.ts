@@ -29,6 +29,7 @@ export default defineConfig({
     'grading-requirements': 'src/grading-requirements.ts',
     'grading-age': 'src/grading-age.ts',
     'grading-checklists': 'src/grading-checklists.ts',
+    'grading-protocols': 'src/grading-protocols.ts',
     statistics: 'src/statistics.ts',
     'legal-documents': 'src/legal-documents.ts',
     registration: 'src/registration.ts',

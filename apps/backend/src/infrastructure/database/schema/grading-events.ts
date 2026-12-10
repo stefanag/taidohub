@@ -1,12 +1,15 @@
 import { sql } from 'drizzle-orm';
 import {
+  type AnyPgColumn,
   boolean,
   check,
   date,
   index,
   integer,
+  jsonb,
   pgTable,
   primaryKey,
+  smallint,
   text,
   time,
   timestamp,
@@ -126,6 +129,10 @@ export const gradingEnrolments = pgTable(
     resultGrade: text('result_grade'),
     /** The examination score, 0–100, when the examiner gave one. */
     score: integer('score'),
+    // The grading checklist every protocol of this enrolment uses
+    // (plan 2026-12-10-grading-protocols); set with the first protocol.
+    protocolForm: text('protocol_form', { enum: ['tai_in', 'sei', 'mei'] }),
+    protocolFormVersion: text('protocol_form_version'),
   },
   (table) => ({
     oneActivePerUser: uniqueIndex('grading_enrolment_one_active_per_user')
@@ -249,6 +256,81 @@ export const gradingConditions = pgTable(
   }),
 );
 
+/**
+ * One examiner's protocol of one enrolment, on the enrolment's checklist
+ * (plan 2026-12-10-grading-protocols §3.4). The technical score is
+ * recomputed from the marks on every change.
+ */
+export const gradingProtocols = pgTable(
+  'grading_protocol',
+  {
+    id: uuid('id').defaultRandom().primaryKey(),
+    enrolmentId: uuid('enrolment_id')
+      .notNull()
+      .references(() => gradingEnrolments.id, { onDelete: 'restrict' }),
+    // NULL once the examiner's account is deleted; the name stays.
+    examinerUserId: text('examiner_user_id').references(() => user.id, { onDelete: 'set null' }),
+    examinerName: text('examiner_name').notNull(),
+    isHead: boolean('is_head').notNull().default(false),
+    technicalScore: integer('technical_score').notNull().default(100),
+    writtenScore: integer('written_score'),
+    goodPoints: text('good_points'),
+    badPoints: text('bad_points'),
+    generalComment: text('general_comment'),
+    /** Notes per item or section key. */
+    notes: jsonb('notes')
+      .$type<Record<string, string>>()
+      .notNull()
+      .default(sql`'{}'::jsonb`),
+    lockedAt: timestamp('locked_at', { withTimezone: true, mode: 'date' }),
+    approvedAt: timestamp('approved_at', { withTimezone: true, mode: 'date' }),
+    createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
+  },
+  (table) => ({
+    onePerExaminer: uniqueIndex('grading_protocol_enrolment_examiner_unique').on(
+      table.enrolmentId,
+      table.examinerUserId,
+    ),
+    oneApproved: uniqueIndex('grading_protocol_one_approved')
+      .on(table.enrolmentId)
+      .where(sql`${table.approvedAt} IS NOT NULL`),
+    examinerIdx: index('grading_protocol_examiner_user_id_idx').on(table.examinerUserId),
+    technicalRange: check(
+      'grading_protocol_technical_score_range',
+      sql`${table.technicalScore} BETWEEN 0 AND 100`,
+    ),
+    writtenRange: check(
+      'grading_protocol_written_score_range',
+      sql`${table.writtenScore} IS NULL OR ${table.writtenScore} BETWEEN 0 AND 100`,
+    ),
+  }),
+);
+
+/** A marked check point on a protocol. */
+export const gradingProtocolMarks = pgTable(
+  'grading_protocol_mark',
+  {
+    protocolId: uuid('protocol_id')
+      .notNull()
+      .references(() => gradingProtocols.id, { onDelete: 'cascade' }),
+    checkpointKey: text('checkpoint_key').notNull(),
+    points: smallint('points').notNull().default(1),
+    // The head examiner took the mark over from another examiner's protocol.
+    copiedFromProtocolId: uuid('copied_from_protocol_id').references(
+      (): AnyPgColumn => gradingProtocols.id,
+      { onDelete: 'set null' },
+    ),
+    markedAt: timestamp('marked_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
+  },
+  (table) => ({
+    pk: primaryKey({ columns: [table.protocolId, table.checkpointKey] }),
+    pointsRange: check('grading_protocol_mark_points_range', sql`${table.points} BETWEEN 1 AND 2`),
+  }),
+);
+
+export type DbGradingProtocol = typeof gradingProtocols.$inferSelect;
+export type DbGradingProtocolMark = typeof gradingProtocolMarks.$inferSelect;
 export type DbGradingCondition = typeof gradingConditions.$inferSelect;
 export type DbGradingExaminer = typeof gradingExaminers.$inferSelect;
 export type DbGradingEventExaminer = typeof gradingEventExaminers.$inferSelect;

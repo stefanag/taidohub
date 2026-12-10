@@ -19,6 +19,7 @@ import { LegalDocumentsOpenApiRegistry } from './legal-documents.js';
 import { RegistrationOpenApiRegistry } from './registration.js';
 import { TrainingLogOpenApiRegistry } from './training-log.js';
 import { GradingEventsOpenApiRegistry } from './grading-events.js';
+import { GradingProtocolsOpenApiRegistry } from './grading-protocols.js';
 import { ClubJoinRequestsOpenApiRegistry } from './club-join-requests.js';
 import { AccountExportOpenApiRegistry } from './account-export.js';
 import { OrganisationsOpenApiRegistry } from './organisations.js';
@@ -79,6 +80,7 @@ export function registerContractSchemas(
     RegistrationOpenApiRegistry,
     TrainingLogOpenApiRegistry,
     GradingEventsOpenApiRegistry,
+    GradingProtocolsOpenApiRegistry,
     ClubJoinRequestsOpenApiRegistry,
     AccountExportOpenApiRegistry,
   ],
@@ -129,6 +131,7 @@ export const ContractRegistries = {
   registration: RegistrationOpenApiRegistry,
   trainingLog: TrainingLogOpenApiRegistry,
   gradingEvents: GradingEventsOpenApiRegistry,
+  gradingProtocols: GradingProtocolsOpenApiRegistry,
   clubJoinRequests: ClubJoinRequestsOpenApiRegistry,
   accountExport: AccountExportOpenApiRegistry,
 } as const;

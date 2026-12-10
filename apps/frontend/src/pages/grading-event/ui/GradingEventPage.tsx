@@ -12,6 +12,7 @@ import {
   withdrawGradingEnrolment,
   type GradingEventDetail,
 } from '@/entities/grading-event';
+import { useSession } from '@/features/auth-by-email';
 import { EnrolInGrading } from '@/features/enrol-in-grading';
 import { EnrolTaidokaDialog } from '@/features/enrol-taidoka-dialog';
 import { ReportGradingResult } from '@/features/report-grading-result';
@@ -70,6 +71,7 @@ export function GradingEventPage(): React.ReactElement {
 function GradingEventView({ event }: { event: GradingEventDetail }): React.ReactElement {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
+  const meId = useSession().data?.user.id;
   const errorText = useErrorMessage();
   const [enrolOpen, setEnrolOpen] = React.useState(false);
   const [examinersOpen, setExaminersOpen] = React.useState(false);
@@ -282,6 +284,15 @@ function GradingEventView({ event }: { event: GradingEventDetail }): React.React
                       ) : null}
                     </td>
                     <td className="space-x-2 py-2 text-right">
+                      {event.isExaminer && en.userId !== meId ? (
+                        <Link
+                          to="/gradings/$eventId/enrolments/$enrolmentId/protocol"
+                          params={{ eventId: event.id, enrolmentId: en.id }}
+                          className={buttonVariants({ variant: 'outline', size: 'sm' })}
+                        >
+                          {t('gradings.protocols.open')}
+                        </Link>
+                      ) : null}
                       {en.canReport ? (
                         <ReportGradingResult
                           enrolment={en}
