@@ -15,5 +15,9 @@ export {
   type ExplanationImage,
   type SectionExplanations,
 } from './lib/explanations.js';
-export { ChecklistGrid, type ChecklistGridProps } from './ui/ChecklistGrid.js';
+export {
+  ChecklistGrid,
+  type ChecklistGridProps,
+  type ChecklistOverlay,
+} from './ui/ChecklistGrid.js';
 export { ExplanationSheet, type ExplanationSheetProps } from './ui/ExplanationSheet.js';

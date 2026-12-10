@@ -284,13 +284,15 @@ function GradingEventView({ event }: { event: GradingEventDetail }): React.React
                       ) : null}
                     </td>
                     <td className="space-x-2 py-2 text-right">
-                      {event.isExaminer && en.userId !== meId ? (
+                      {(event.isExaminer && en.userId !== meId) || en.approvedProtocol ? (
                         <Link
                           to="/gradings/$eventId/enrolments/$enrolmentId/protocol"
                           params={{ eventId: event.id, enrolmentId: en.id }}
                           className={buttonVariants({ variant: 'outline', size: 'sm' })}
                         >
-                          {t('gradings.protocols.open')}
+                          {event.isExaminer && en.userId !== meId
+                            ? t('gradings.protocols.open')
+                            : t('gradings.protocols.show')}
                         </Link>
                       ) : null}
                       {en.canReport ? (

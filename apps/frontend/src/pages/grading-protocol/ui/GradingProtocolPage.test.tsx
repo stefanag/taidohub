@@ -49,6 +49,9 @@ const DATA: GradingProtocolsResponse = {
   formVersion: 'honin-2024.1',
   canRecord: true,
   canChangeForm: true,
+  isHead: true,
+  canApprove: false,
+  approvedProtocolId: null,
   protocols: [
     {
       id: '22222222-2222-4222-8222-222222222222',
@@ -71,13 +74,13 @@ const DATA: GradingProtocolsResponse = {
   ],
 };
 
-function renderIt(data: GradingProtocolsResponse) {
+function renderIt(data: GradingProtocolsResponse, enrolment: Record<string, unknown> = {}) {
   const client = new QueryClient({
     defaultOptions: { queries: { staleTime: Infinity, retry: false } },
   });
   client.setQueryData(gradingProtocolKeys.forEnrolment(ID), data);
   client.setQueryData(gradingEventKeys.one(ID), {
-    enrolments: [{ id: ID, twoStepRank: null }],
+    enrolments: [{ id: ID, twoStepRank: null, ...enrolment }],
     gradingThresholds: STF_GRADING_THRESHOLDS,
   });
   return render(
@@ -129,5 +132,33 @@ describe('<GradingProtocolPage>', () => {
     renderIt({ ...DATA, canRecord: false });
     expect(screen.queryByRole('button', { name: 'Start protocol' })).not.toBeInTheDocument();
     expect(screen.getByText('You do not record a protocol of this grading.')).toBeInTheDocument();
+  });
+
+  it('lets the taidoka read the approved protocol with explanations', async () => {
+    const approved = {
+      ...DATA.protocols[0]!,
+      marks: [{ checkpointKey: 'kiso.rei.shui', points: 1, copiedFromProtocolId: null }],
+      approvedAt: '2027-03-14T12:00:00.000Z',
+      lockedAt: '2027-03-14T12:00:00.000Z',
+      goodPoints: 'Strong kiai',
+      notes: { 'kiso.rei': 'Hands drift' },
+    };
+    renderIt({
+      ...DATA,
+      canRecord: false,
+      canChangeForm: false,
+      isHead: false,
+      approvedProtocolId: approved.id,
+      protocols: [approved],
+    });
+    expect(screen.getByRole('heading', { name: 'Protocol by Kenji Sato' })).toBeInTheDocument();
+    expect(screen.getByText('Strong kiai')).toBeInTheDocument();
+    expect(screen.getByText(/Hands drift/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Start protocol' })).not.toBeInTheDocument();
+    expect(screen.queryByTestId('other-protocols')).not.toBeInTheDocument();
+    const fault = document.querySelector<HTMLButtonElement>('[data-checkpoint="kiso.rei.shui"]')!;
+    expect(fault).toHaveAttribute('data-points', '1');
+    await userEvent.click(fault);
+    expect(await screen.findByTestId('explanation-sheet')).toBeInTheDocument();
   });
 });

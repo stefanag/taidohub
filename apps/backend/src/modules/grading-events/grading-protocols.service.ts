@@ -135,14 +135,28 @@ export class GradingProtocolsService {
     protocolId: string,
     checkpointKey: string,
     points: number,
+    copiedFrom?: string,
   ): Promise<ProtocolScore> {
     const { row, form } = await this.editable(actor, protocolId);
+    if (copiedFrom !== undefined) {
+      // Only another protocol of the same enrolment can lend a mark.
+      const source = await this.repo.findById(copiedFrom);
+      if (!source || source.id === row.id || source.enrolmentId !== row.enrolmentId) {
+        throw new BadRequestException({
+          error: {
+            code: ErrorCodes.VALIDATION_FAILED,
+            message: 'A mark can only be taken over from another protocol of the same enrolment.',
+            details: { field: 'copiedFrom' },
+          },
+        });
+      }
+    }
     const located = findCheckpoint(form, checkpointKey);
     if (!located) throw this.unknownKey(checkpointKey);
     const scoring = located.section.scoring;
     const value = scoring.kind === 'graded' ? Math.min(Math.max(1, points), scoring.max) : 1;
     return this.repo.transaction(async (tx) => {
-      await this.repo.setMark(tx, row.id, checkpointKey, value);
+      await this.repo.setMark(tx, row.id, checkpointKey, value, copiedFrom ?? null);
       return this.rescore(tx, row.id, form);
     });
   }
@@ -201,6 +215,45 @@ export class GradingProtocolsService {
     return this.one(actor, protocolId);
   }
 
+  /**
+   * The head examiner approves their protocol as the basis for the result
+   * (plan §2 "Approval"). Every protocol of the enrolment is locked; only one
+   * is ever approved. A protocol already marked done can still be approved.
+   */
+  async approve(actor: AuthenticatedUser, protocolId: string): Promise<GradingProtocolsResponse> {
+    const row = await this.repo.findById(protocolId);
+    if (!row) throw this.notFound();
+    const access = await this.events.protocolAccess(actor, row.enrolmentId);
+    this.assertOwn(actor, row);
+    this.assertMayRecord(access);
+    if (!access.isHead) {
+      throw new ForbiddenException({
+        error: {
+          code: ErrorCodes.NOT_HEAD_EXAMINER,
+          message: 'Only the head examiner approves a protocol.',
+        },
+      });
+    }
+    await this.repo.transaction(async (tx) => {
+      const rows = await this.repo.listForEnrolment(row.enrolmentId, tx);
+      if (rows.some((r) => r.approvedAt !== null)) {
+        throw new ConflictException({
+          error: {
+            code: ErrorCodes.PROTOCOL_ALREADY_APPROVED,
+            message: 'A protocol of this enrolment is already approved.',
+          },
+        });
+      }
+      await this.repo.approve(tx, row.enrolmentId, row.id);
+      await this.record(tx, actor, row.id, 'update', null, {
+        approvedAt: true,
+        technicalScore: row.technicalScore,
+        protocols: rows.length,
+      });
+    });
+    return this.list(actor, row.enrolmentId);
+  }
+
   // ---------- helpers ----------
 
   private async one(actor: AuthenticatedUser, protocolId: string): Promise<GradingProtocol> {
@@ -221,6 +274,7 @@ export class GradingProtocolsService {
       (a, b) => Number(b.examinerUserId === actor.id) - Number(a.examinerUserId === actor.id),
     );
     const mayRecord = access.recordDenial === null;
+    const approved = rows.find((r) => r.approvedAt !== null);
     return {
       enrolmentId: access.enrolment.id,
       eventId: access.event.id,
@@ -233,6 +287,13 @@ export class GradingProtocolsService {
       formVersion: form.version,
       canRecord: mayRecord,
       canChangeForm: mayRecord && access.isHead && rows.every((r) => r.marks.length === 0),
+      isHead: access.isHead,
+      canApprove:
+        mayRecord &&
+        access.isHead &&
+        approved === undefined &&
+        rows.some((r) => r.examinerUserId === actor.id),
+      approvedProtocolId: approved?.id ?? null,
       protocols: visible.map((r) => this.toApi(actor, access, r, form)),
     };
   }
@@ -243,7 +304,11 @@ export class GradingProtocolsService {
     row: ProtocolRow,
     form: ChecklistFormVersion,
   ): GradingProtocol {
-    const marks = row.marks.map((m) => ({ checkpointKey: m.checkpointKey, points: m.points }));
+    const marks = row.marks.map((m) => ({
+      checkpointKey: m.checkpointKey,
+      points: m.points,
+      copiedFromProtocolId: m.copiedFromProtocolId,
+    }));
     return {
       id: row.id,
       enrolmentId: row.enrolmentId,
@@ -281,13 +346,27 @@ export class GradingProtocolsService {
     protocolId: string,
   ): Promise<{ row: ProtocolRow; form: ChecklistFormVersion }> {
     const row = await this.repo.findById(protocolId);
-    if (!row) {
-      throw new NotFoundException({
-        error: { code: ErrorCodes.NOT_FOUND, message: 'Protocol not found.' },
-      });
-    }
+    if (!row) throw this.notFound();
     // A protocol of an enrolment the caller cannot see answers 404 too.
     const access = await this.events.protocolAccess(actor, row.enrolmentId);
+    this.assertOwn(actor, row);
+    this.assertMayRecord(access);
+    if (row.lockedAt) {
+      throw new ConflictException({
+        error: { code: ErrorCodes.PROTOCOL_LOCKED, message: 'The protocol is marked done.' },
+      });
+    }
+    return { row, form: this.formOf(access) };
+  }
+
+  private notFound(): NotFoundException {
+    return new NotFoundException({
+      error: { code: ErrorCodes.NOT_FOUND, message: 'Protocol not found.' },
+    });
+  }
+
+  /** Only its examiner changes a protocol (the CASL rule on the concrete row). */
+  private assertOwn(actor: AuthenticatedUser, row: ProtocolRow): void {
     const ability = this.abilities.createForUser(actor);
     if (
       ability.cannot('update', subject('GradingProtocol', { examinerUserId: row.examinerUserId }))
@@ -296,13 +375,6 @@ export class GradingProtocolsService {
         error: { code: ErrorCodes.FORBIDDEN, message: 'Only its examiner changes a protocol.' },
       });
     }
-    this.assertMayRecord(access);
-    if (row.lockedAt) {
-      throw new ConflictException({
-        error: { code: ErrorCodes.PROTOCOL_LOCKED, message: 'The protocol is marked done.' },
-      });
-    }
-    return { row, form: this.formOf(access) };
   }
 
   private assertMayRecord(access: ProtocolAccess): void {

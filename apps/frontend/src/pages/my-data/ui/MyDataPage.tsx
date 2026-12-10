@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { Link } from '@tanstack/react-router';
 import { Printer } from 'lucide-react';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -147,6 +148,20 @@ export function MyDataPage(): React.ReactElement {
                       <span className="block text-on-surface-variant">
                         {g.condition.description} ·{' '}
                         {t(`gradings.conditions.status.${g.condition.status}`)}
+                      </span>
+                    ) : null}
+                    {g.protocol ? (
+                      <span className="block" data-testid="my-data-protocol">
+                        <Link
+                          to="/gradings/$eventId/enrolments/$enrolmentId/protocol"
+                          params={{ eventId: g.event.id, enrolmentId: g.enrolmentId }}
+                          className="text-primary underline-offset-4 hover:underline print:no-underline"
+                        >
+                          {t('myData.protocol', {
+                            name: g.protocol.examinerName,
+                            score: g.protocol.technicalScore,
+                          })}
+                        </Link>
                       </span>
                     ) : null}
                   </td>

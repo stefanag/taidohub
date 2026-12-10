@@ -1088,6 +1088,106 @@ describe.skipIf(!hasDatabase())('Grading events (integration)', () => {
     expect(asOrganiser.protocols[0]).toMatchObject({ canEdit: false, score: { technical: 99 } });
   });
 
+  it('lets the head examiner approve their protocol, which the taidoka then reads', async () => {
+    await appoint('nfAdmin', org.nf, ids.lowExaminer, kyu2).expect(201);
+    const event = await create('nfAdmin', org.nf, { date: future(0) });
+    await agents.nfAdmin
+      .put(`/api/grading-events/${event.id}/examiners`)
+      .send({
+        examiners: [
+          { userId: ids.examiner, isHead: true },
+          { userId: ids.lowExaminer, isHead: false },
+        ],
+      })
+      .expect(200);
+    const enrolled = GradingEventDetailSchema.parse(
+      (
+        await agents.studB
+          .post(`/api/grading-events/${event.id}/enrolments`)
+          .send({ rankId: kyu2 })
+          .expect(201)
+      ).body,
+    );
+    const enrolmentId = enrolled.myEnrolment!.id;
+    const start = async (who: Person) =>
+      GradingProtocolsResponseSchema.parse(
+        (await agents[who].post(`/api/grading-enrolments/${enrolmentId}/protocols`).expect(200))
+          .body,
+      ).protocols.find((p) => p.examinerUserId === ids[who])!;
+    const head = await start('examiner');
+    const second = await start('lowExaminer');
+    const mark = (who: Person, id: string, key: string, body: object = {}) =>
+      agents[who].put(`/api/grading-protocols/${id}/marks/${key}`).send(body);
+
+    await mark('lowExaminer', second.id, 'kiso.rei.shui').expect(200);
+    await mark('lowExaminer', second.id, 'kihon.keri.bui').expect(200);
+    await mark('examiner', head.id, 'kiso.rei.shui').expect(200);
+    // The head examiner takes a fault over from the second examiner's protocol.
+    await mark('examiner', head.id, 'kihon.keri.bui', { copiedFrom: second.id }).expect(200);
+
+    // Only the head examiner approves; the taidoka sees nothing before that.
+    const notHead = await agents.lowExaminer
+      .post(`/api/grading-protocols/${second.id}/approve`)
+      .expect(403);
+    expect(notHead.body.error.code).toBe('NOT_HEAD_EXAMINER');
+    const before = GradingProtocolsResponseSchema.parse(
+      (await agents.studB.get(`/api/grading-enrolments/${enrolmentId}/protocols`).expect(200)).body,
+    );
+    expect(before.protocols).toEqual([]);
+
+    const approved = GradingProtocolsResponseSchema.parse(
+      (await agents.examiner.post(`/api/grading-protocols/${head.id}/approve`).expect(200)).body,
+    );
+    expect(approved).toMatchObject({ approvedProtocolId: head.id, canApprove: false });
+    expect(approved.protocols.every((p) => p.lockedAt !== null && !p.canEdit)).toBe(true);
+    expect((await mark('lowExaminer', second.id, 'kiso.rei.zai').expect(409)).body.error.code).toBe(
+      'PROTOCOL_LOCKED',
+    );
+    expect(
+      (await agents.examiner.post(`/api/grading-protocols/${head.id}/approve`).expect(409)).body
+        .error.code,
+    ).toBe('PROTOCOL_ALREADY_APPROVED');
+
+    // The result dialog's prefill, and what the taidoka reads.
+    const detail = GradingEventDetailSchema.parse(
+      (await agents.examiner.get(`/api/grading-events/${event.id}`).expect(200)).body,
+    );
+    expect(detail.enrolments.find((e) => e.id === enrolmentId)!.approvedProtocol).toMatchObject({
+      id: head.id,
+      technicalScore: 98,
+    });
+    const read = GradingProtocolsResponseSchema.parse(
+      (await agents.studB.get(`/api/grading-enrolments/${enrolmentId}/protocols`).expect(200)).body,
+    );
+    expect(read.protocols.map((p) => p.id)).toEqual([head.id]);
+    expect(read.protocols[0]!.marks).toContainEqual({
+      checkpointKey: 'kihon.keri.bui',
+      points: 1,
+      copiedFromProtocolId: second.id,
+    });
+
+    // The result records the approved protocol; the taidoka's export carries it.
+    await agents.examiner
+      .put(`/api/grading-enrolments/${enrolmentId}/result`)
+      .send({ result: 'pass', score: 98 })
+      .expect(200);
+    const [row] = await db
+      .select({ protocolId: gradingEnrolments.protocolId })
+      .from(gradingEnrolments)
+      .where(eq(gradingEnrolments.id, enrolmentId));
+    expect(row?.protocolId).toBe(head.id);
+    const exported = AccountExportSchema.parse(
+      (await agents.studB.get('/api/account/export').expect(200)).body,
+    );
+    expect(
+      exported.gradingResults.find((r) => r.enrolmentId === enrolmentId)!.protocol,
+    ).toMatchObject({
+      form: 'tai_in',
+      examinerName: 'examiner',
+      technicalScore: 98,
+    });
+  });
+
   it('refuses to delete an organisation whose gradings are kept', async () => {
     const res = await agents.sysadmin.delete(`/api/admin/organisations/${org.clubB}`);
     // clubB organises nothing, so it goes; clubA organises gradings.

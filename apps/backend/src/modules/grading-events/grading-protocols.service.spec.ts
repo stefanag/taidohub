@@ -93,6 +93,7 @@ function setup(acc: ProtocolAccess = access(), row: ProtocolRow = protocol()) {
     setMark: vi.fn(),
     clearMark: vi.fn(),
     update: vi.fn(),
+    approve: vi.fn(),
   };
   const events = { protocolAccess: vi.fn().mockResolvedValue(acc) };
   const abilities = {
@@ -136,7 +137,7 @@ describe('GradingProtocolsService', () => {
       }),
     );
     const score = await s.service.mark(actor, 'p1', 'kiso.rei.shui', 2);
-    expect(s.repo.setMark).toHaveBeenCalledWith('tx', 'p1', 'kiso.rei.shui', 1);
+    expect(s.repo.setMark).toHaveBeenCalledWith('tx', 'p1', 'kiso.rei.shui', 1, null);
     expect(score).toMatchObject({ technical: 99, faults: 1 });
     expect(s.repo.update).toHaveBeenCalledWith('tx', 'p1', { technicalScore: 99 });
   });
@@ -144,7 +145,7 @@ describe('GradingProtocolsService', () => {
   it('takes 1–2 points on a -mei breathing method', async () => {
     s = setup(access({ enrolment: { ...access().enrolment, protocolForm: 'mei' } }));
     await s.service.mark(actor, 'p1', 'taiki.kyuho.muki_yutai', 5);
-    expect(s.repo.setMark).toHaveBeenCalledWith('tx', 'p1', 'taiki.kyuho.muki_yutai', 2);
+    expect(s.repo.setMark).toHaveBeenCalledWith('tx', 'p1', 'taiki.kyuho.muki_yutai', 2, null);
   });
 
   it('refuses a check point that is not on the form', async () => {
@@ -227,5 +228,40 @@ describe('GradingProtocolsService', () => {
     expect(res.protocols.map((p) => p.id)).toEqual(['p2']);
     expect(res.canRecord).toBe(false);
     expect(res.protocols[0]?.canEdit).toBe(false);
+  });
+
+  it('takes a mark over only from another protocol of the same enrolment', async () => {
+    const other = protocol({ id: 'p2', examinerUserId: 'ex2', isHead: false });
+    s.repo.findById.mockImplementation(async (id: string) =>
+      id === 'p2' ? other : id === 'px' ? protocol({ id: 'px', enrolmentId: 'en9' }) : protocol(),
+    );
+    await s.service.mark(actor, 'p1', 'kiso.rei.shui', 1, 'p2');
+    expect(s.repo.setMark).toHaveBeenCalledWith('tx', 'p1', 'kiso.rei.shui', 1, 'p2');
+    await expect(s.service.mark(actor, 'p1', 'kiso.rei.shui', 1, 'px')).rejects.toThrow(
+      BadRequestException,
+    );
+    await expect(s.service.mark(actor, 'p1', 'kiso.rei.shui', 1, 'p1')).rejects.toThrow(
+      BadRequestException,
+    );
+  });
+
+  it('lets the head examiner approve their own protocol once, locking the others', async () => {
+    const res = await s.service.list(actor, 'en1');
+    expect(res).toMatchObject({ isHead: true, canApprove: true, approvedProtocolId: null });
+    await s.service.approve(actor, 'p1');
+    expect(s.repo.approve).toHaveBeenCalledWith('tx', 'en1', 'p1');
+
+    s.repo.listForEnrolment.mockResolvedValue([protocol({ approvedAt: new Date() })]);
+    await expect(s.service.approve(actor, 'p1')).rejects.toThrow(ConflictException);
+    expect((await s.service.list(actor, 'en1')).canApprove).toBe(false);
+  });
+
+  it('refuses approval by anyone but the head examiner, or of another’s protocol', async () => {
+    s = setup(access({ isHead: false }));
+    await expect(s.service.approve(actor, 'p1')).rejects.toThrow(ForbiddenException);
+    expect((await s.service.list(actor, 'en1')).canApprove).toBe(false);
+    s = setup(access(), protocol({ examinerUserId: 'ex2' }));
+    await expect(s.service.approve(actor, 'p1')).rejects.toThrow(ForbiddenException);
+    expect(s.repo.approve).not.toHaveBeenCalled();
   });
 });

@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { type ChecklistForm } from '@repo/contracts/grading-checklists';
-import { and, asc, count, eq, inArray } from 'drizzle-orm';
+import { and, asc, count, eq, inArray, isNotNull, sql } from 'drizzle-orm';
 
 import {
   DRIZZLE,
@@ -31,6 +31,7 @@ export type ProtocolPatch = Partial<
     | 'writtenScore'
     | 'technicalScore'
     | 'lockedAt'
+    | 'approvedAt'
   >
 >;
 
@@ -118,14 +119,54 @@ export class GradingProtocolsRepository {
     protocolId: string,
     checkpointKey: string,
     points: number,
+    copiedFromProtocolId: string | null = null,
   ): Promise<void> {
     await tx
       .insert(gradingProtocolMarks)
-      .values({ protocolId, checkpointKey, points })
+      .values({ protocolId, checkpointKey, points, copiedFromProtocolId })
       .onConflictDoUpdate({
         target: [gradingProtocolMarks.protocolId, gradingProtocolMarks.checkpointKey],
-        set: { points, markedAt: new Date() },
+        set: { points, copiedFromProtocolId, markedAt: new Date() },
       });
+  }
+
+  /**
+   * Approves one protocol as the basis for the result and locks every
+   * protocol of its enrolment (plan 2026-12-10-grading-protocols §2
+   * "Approval"). The partial unique index allows one approved protocol per
+   * enrolment.
+   */
+  async approve(tx: DrizzleExecutor, enrolmentId: string, protocolId: string): Promise<void> {
+    const now = new Date();
+    await tx
+      .update(gradingProtocols)
+      .set({
+        lockedAt: sql`coalesce(${gradingProtocols.lockedAt}, ${now.toISOString()}::timestamptz)`,
+        updatedAt: now,
+      })
+      .where(eq(gradingProtocols.enrolmentId, enrolmentId));
+    await tx
+      .update(gradingProtocols)
+      .set({ approvedAt: now })
+      .where(eq(gradingProtocols.id, protocolId));
+  }
+
+  /** The approved protocols of the enrolments, with their marks. */
+  async approvedForEnrolments(
+    enrolmentIds: readonly string[],
+    tx: DrizzleExecutor = this.db,
+  ): Promise<ProtocolRow[]> {
+    if (enrolmentIds.length === 0) return [];
+    const rows = await tx
+      .select()
+      .from(gradingProtocols)
+      .where(
+        and(
+          inArray(gradingProtocols.enrolmentId, [...enrolmentIds]),
+          isNotNull(gradingProtocols.approvedAt),
+        ),
+      );
+    return this.withMarks(rows, tx);
   }
 
   async clearMark(tx: DrizzleExecutor, protocolId: string, checkpointKey: string): Promise<void> {

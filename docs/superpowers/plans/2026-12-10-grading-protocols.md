@@ -364,6 +364,18 @@ grading_protocol_mark
    - The taidoka's read view with explanations, "My data" and the account export.
    - Playwright flows for two examiners → head approves → taidoka reads, and for a result reported
      without a protocol.
+   - Shipped 2026-12-10, with these adaptations:
+     - The approval view is the head examiner's recording view: the other examiners' marks show
+       on the checklist as coloured initials (a toggle hides them), their notes and points are
+       listed below, and _Approve protocol_ sits at the end. A tap on a fault another examiner
+       marked takes it over (`copied_from_protocol_id`).
+     - There is no separate review endpoint: the protocol list already gives examiners and
+       organisers every protocol with its marks, and now also `isHead`, `canApprove` and
+       `approvedProtocolId`.
+     - The result row records the approved protocol (`grading_enrolment.protocol_id`, migration 0052) whenever one exists when the result is reported.
+     - The account export carries the approved protocol on each grading result; "My data" links
+       to it.
+     - Not yet: a sysadmin correcting an approved protocol (§2 "Who sees what").
 5. **Swedish and Finnish explanations.** Drafts for review by Stefan, and the three-language
    explanation test turned on. Labels are in all three languages from phase 1.
 

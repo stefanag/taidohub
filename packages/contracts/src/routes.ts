@@ -70,6 +70,7 @@ export const GradingProtocolRoutes = {
   mark: (id: string, checkpointKey: string) =>
     `/api/grading-protocols/${id}/marks/${encodeURIComponent(checkpointKey)}` as const,
   lock: (id: string) => `/api/grading-protocols/${id}/lock` as const,
+  approve: (id: string) => `/api/grading-protocols/${id}/approve` as const,
 } as const;
 
 export const GradingConditionRoutes = {

@@ -65,15 +65,30 @@ export function useMarkCheckpoint(enrolmentId: string, protocolId: string) {
     mutationKey: gradingProtocolKeys.marks(protocolId),
     scope: { id: `grading-protocol-${protocolId}` },
     retry: 3,
-    mutationFn: ({ checkpointKey, points }: { checkpointKey: string; points: number }) =>
+    mutationFn: ({
+      checkpointKey,
+      points,
+      copiedFrom,
+    }: {
+      checkpointKey: string;
+      points: number;
+      /** Another examiner's protocol the head examiner takes the mark over from. */
+      copiedFrom?: string;
+    }) =>
       points > 0
-        ? api.markCheckpoint(protocolId, checkpointKey, points)
+        ? api.markCheckpoint(protocolId, checkpointKey, points, copiedFrom)
         : api.clearCheckpoint(protocolId, checkpointKey),
-    onMutate: ({ checkpointKey, points }) => {
+    onMutate: ({ checkpointKey, points, copiedFrom }) => {
       client.setQueryData<GradingProtocolsResponse>(key, (data) =>
         patchProtocol(data, protocolId, (p) => {
           const marks = p.marks.filter((m) => m.checkpointKey !== checkpointKey);
-          return { ...p, marks: points > 0 ? [...marks, { checkpointKey, points }] : marks };
+          return {
+            ...p,
+            marks:
+              points > 0
+                ? [...marks, { checkpointKey, points, copiedFromProtocolId: copiedFrom ?? null }]
+                : marks,
+          };
         }),
       );
     },
@@ -108,4 +123,8 @@ export function useLockGradingProtocol(enrolmentId: string, protocolId: string) 
         (data) => patchProtocol(data, protocolId, () => protocol),
       ),
   });
+}
+
+export function useApproveGradingProtocol(enrolmentId: string, protocolId: string) {
+  return useProtocolsMutation(enrolmentId, () => api.approveGradingProtocol(protocolId));
 }

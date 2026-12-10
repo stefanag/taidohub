@@ -42,6 +42,7 @@ const ENROLMENT: GradingEnrolment = {
   condition: null,
   twoStepRank: null,
   twoSteps: false,
+  approvedProtocol: null,
 };
 
 function renderIt(enrolment: GradingEnrolment, thresholds = STF_GRADING_THRESHOLDS) {
@@ -64,6 +65,17 @@ beforeEach(async () => {
 });
 
 describe('<ReportGradingResult>', () => {
+  it('starts from the approved protocol’s score', () => {
+    renderIt({
+      ...ENROLMENT,
+      score: null,
+      approvedProtocol: { id: ENROLMENT.id, technicalScore: 93, writtenScore: null },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Report result' }));
+    expect(screen.getByLabelText('Score (0–100, optional)')).toHaveValue(93);
+    expect(screen.getByTestId('score-from-protocol')).toBeInTheDocument();
+  });
+
   it('suggests the result the score gives under the federation’s thresholds', () => {
     renderIt(ENROLMENT);
     fireEvent.click(screen.getByRole('button', { name: 'Report result' }));

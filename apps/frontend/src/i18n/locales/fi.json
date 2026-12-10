@@ -1163,6 +1163,7 @@
     "printable": "Tulostettava yhteenveto"
   },
   "myData": {
+    "protocol": "Pöytäkirja: {{name}}, {{score}} pistettä",
     "gradingResults": "Vyökoetulokset",
     "noGradingResults": "Ei ilmoittautumisia vyökokeisiin.",
     "grading": "Vyökoe",
@@ -1279,6 +1280,7 @@
     "network": "Palvelimeen ei saatu yhteyttä. Tarkista yhteys ja yritä uudelleen.",
     "generic": "Jokin meni vikaan. Yritä uudelleen.",
     "api": {
+      "PROTOCOL_ALREADY_APPROVED": "Tämän vyökokeen pöytäkirja on jo hyväksytty.",
       "PROTOCOL_LOCKED": "Pöytäkirja on merkitty valmiiksi, eikä sitä voi enää muuttaa.",
       "UNKNOWN_CHECKPOINT": "Tarkistuskohta ei ole tämän pöytäkirjan tarkistuslistalla.",
       "PROTOCOL_FORM_LOCKED": "Tarkistuslistaa ei voi enää vaihtaa: pöytäkirjassa on merkintöjä.",
@@ -1428,6 +1430,27 @@
   },
   "gradings": {
     "protocols": {
+      "otherMarks": "Muiden tarkastajien virheet",
+      "showOtherMarks": "Näytä tarkistuslistassa",
+      "takeOverHint": "Jokaisella tarkastajalla on oma värinsä. Napauta toisen tarkastajan merkitsemää kohtaa ottaaksesi virheen omaan pöytäkirjaasi.",
+      "othersNotes": "Muiden tarkastajien huomiot",
+      "noNotes": "Ei huomioita.",
+      "approve": "Hyväksy pöytäkirja",
+      "approveHint": "Hyväksy pöytäkirjasi tuloksen perustaksi. Kaikki tämän vyökokeen pöytäkirjat lukitaan.",
+      "approveTitle": "Hyväksytäänkö pöytäkirja?",
+      "approveDescription": "Pöytäkirjastasi, teknisellä pistemäärällä {{score}}, tulee tuloksen perusta, ja taidoka voi lukea sen. Kaikki tämän vyökokeen pöytäkirjat lukitaan.",
+      "reportNow": "Pöytäkirja on hyväksytty. Ilmoita tulos sen perusteella:",
+      "noneYet": "Hyväksyttyä pöytäkirjaa ei ole vielä.",
+      "approved": "Hyväksytty",
+      "read": "Lue",
+      "byExaminer": "Pöytäkirja: {{name}}",
+      "approvedOn": "Hyväksytty {{date}}",
+      "draft": "Luonnos",
+      "technicalScore": "Tekninen pistemäärä",
+      "faultCount": "Virheet",
+      "readHint": "Virheet on merkitty punaisella. Napauta tarkistuskohtaa nähdäksesi, mihin tarkastaja kiinnittää huomiota.",
+      "notes": "Huomiot",
+      "show": "Näytä pöytäkirja",
       "open": "Pöytäkirja",
       "notFound": "Pöytäkirjaa ei löytynyt.",
       "back": "Takaisin vyökokeeseen",
@@ -1467,6 +1490,7 @@
       "markDoneDescription": "Tekninen pistemäärä on {{score}}. Valmiiksi merkittyä pöytäkirjaa ei voi enää muuttaa."
     },
     "checklists": {
+      "markedBy": "merkinnyt {{names}}",
       "markedFault_one": "virhe, {{count}} piste",
       "markedFault_other": "virhe, {{count}} pistettä",
       "points_one": "{{count}} piste",
@@ -1553,6 +1577,7 @@
       "appointment": "{{federation}}: saa myöntää enintään {{rank}}"
     },
     "results": {
+      "scoreFromProtocol": "Pisteet ovat hyväksytyn pöytäkirjan tekninen pistemäärä.",
       "twoStepsTo": "Kaksi askelta, asteeseen {{rank}}",
       "passTwoSteps": "Hyväksytty kaksi askelta, asteeseen {{rank}}",
       "suggested": "Ehdotettu tulos: {{result}}",

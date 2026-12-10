@@ -270,3 +270,74 @@ test('an examiner records a protocol, which keeps its marks', async ({ browser }
     await api.dispose();
   }
 });
+
+test('the head examiner approves a protocol, and the taidoka reads it', async ({
+  browser,
+}, testInfo) => {
+  const w = world();
+  const today = new Date().toISOString().slice(0, 10);
+  const api = await Api.as(storageState.sysadmin);
+  const second = await Api.as(storageState.orgadmin);
+  try {
+    // Grading protocols phase 4: two examiners record, the head approves.
+    const club = (await api.gradingOrganisers()).find((o) => o.id === w.club.id)!;
+    const rank = club.ranks[3]!;
+    await api.appointExaminer(w.federation.id, w.users.instructor.id, rank.id);
+    await api.appointExaminer(w.federation.id, w.users.orgadmin.id, rank.id);
+    const event = await api.createGradingEvent({
+      organisationId: w.club.id,
+      date: today,
+      title: `E2E approval ${unique()}`,
+      status: 'published',
+      rankIds: [rank.id],
+    });
+    await api.setGradingExaminers(event.id, [
+      { userId: w.users.instructor.id, isHead: true },
+      { userId: w.users.orgadmin.id, isHead: false },
+    ]);
+    await api.enrolInGrading(event.id, w.users.student.id, rank.id);
+    const detail = await api.gradingEvent(event.id);
+    const enrolmentId = detail.enrolments.find((e) => e.userId === w.users.student.id)!.id;
+    const other = await second.startGradingProtocol(enrolmentId, w.users.orgadmin.id);
+    await second.markCheckpoint(other, 'kiso.rei.metsuke');
+    await second.updateGradingProtocol(other, { goodPoints: 'Calm breathing' });
+
+    const head = await pageAs(browser, 'instructor');
+    await head.goto(`/gradings/${event.id}/enrolments/${enrolmentId}/protocol`);
+    await head.getByRole('button', { name: 'Start protocol' }).click();
+    await expect(head.getByTestId('examiner-legend')).toContainText(w.users.orgadmin.name);
+    await expect(head.getByText('Calm breathing')).toBeVisible();
+    // Take the second examiner's fault over, mark one of one's own, and approve.
+    await head.locator('[data-checkpoint="kiso.rei.metsuke"]').click();
+    await head.locator('[data-checkpoint="kihon.keri.bui"]').click();
+    await expect(head.getByTestId('protocol-score')).toHaveText('98');
+    await expect(head.getByRole('status')).toHaveText('Saved');
+    await expectAccessible(head, testInfo, 'approval');
+    await head.getByRole('button', { name: 'Approve protocol' }).click();
+    await head.getByRole('dialog').getByRole('button', { name: 'Approve protocol' }).click();
+    // The result is reported from the approved protocol.
+    await head.getByRole('button', { name: 'Report result' }).click();
+    const dialog = head.getByRole('dialog');
+    await expect(dialog.getByLabel('Score (0–100, optional)')).toHaveValue('98');
+    await dialog.getByRole('button', { name: 'Passed', exact: true }).click();
+    await head.context().close();
+
+    const taidoka = await pageAs(browser, 'student');
+    await taidoka.goto(`/gradings/${event.id}`);
+    await taidoka.getByRole('link', { name: 'Show protocol' }).click();
+    await expect(
+      taidoka.getByRole('heading', { name: `Protocol by ${w.users.instructor.name}` }),
+    ).toBeVisible();
+    await expect(taidoka.locator('[data-checkpoint="kiso.rei.metsuke"]')).toHaveAttribute(
+      'data-points',
+      '1',
+    );
+    await taidoka.locator('[data-checkpoint="kiso.rei.metsuke"]').click();
+    await expect(taidoka.getByTestId('explanation-text')).toBeVisible();
+    await expectAccessible(taidoka, testInfo, 'read');
+    await taidoka.context().close();
+  } finally {
+    await api.dispose();
+    await second.dispose();
+  }
+});

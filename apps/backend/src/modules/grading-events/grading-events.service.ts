@@ -6,7 +6,11 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { ErrorCodes } from '@repo/contracts/errors';
-import { type ChecklistForm, DEFAULT_CHECKLIST_FORM } from '@repo/contracts/grading-checklists';
+import {
+  type ChecklistForm,
+  CURRENT_CHECKLIST_VERSION,
+  DEFAULT_CHECKLIST_FORM,
+} from '@repo/contracts/grading-checklists';
 import {
   type CreateGradingEnrolmentInput,
   type GradingEnrolment,
@@ -46,6 +50,7 @@ import {
   GradingEventsRepository,
   type Names,
 } from './grading-events.repository.js';
+import { GradingProtocolsRepository, type ProtocolRow } from './grading-protocols.repository.js';
 import {
   enrolmentOpen,
   heldOrBelow,
@@ -92,6 +97,7 @@ export class GradingEventsService {
     private readonly memberships: MembershipsService,
     private readonly ranks: BeltRanksService,
     private readonly beltSystems: BeltSystemsService,
+    private readonly protocols: GradingProtocolsRepository,
     private readonly rankHistory: RankHistoryService,
     private readonly abilities: AbilityFactory,
     private readonly audit: AuditLogService,
@@ -126,6 +132,12 @@ export class GradingEventsService {
     const conditions = await this.repo.conditionsForEnrolments(all.map((e) => e.id));
     const gradingThresholds = await this.organisations.gradingThresholdsFor(row.organisationId);
     const twoStep = await this.twoStepRanks();
+    const approved = new Map(
+      (await this.protocols.approvedForEnrolments(all.map((e) => e.id))).map((p) => [
+        p.enrolmentId,
+        { id: p.id, technicalScore: p.technicalScore, writtenScore: p.writtenScore },
+      ]),
+    );
     const enrolments: GradingEnrolment[] = [];
     for (const e of all) {
       if (
@@ -135,7 +147,11 @@ export class GradingEventsService {
         (e.userId && (await this.canEnrolUser(ctx, row, e.userId)))
       ) {
         const enrolment = await this.toApiEnrolment(ctx, row, e, conditions.get(e.id) ?? null);
-        enrolments.push({ ...enrolment, twoStepRank: await twoStep(row, e) });
+        enrolments.push({
+          ...enrolment,
+          twoStepRank: await twoStep(row, e),
+          approvedProtocol: approved.get(e.id) ?? null,
+        });
       }
     }
     const examiners = (await this.repo.examinersForEvents([id])).map((x) => ({
@@ -617,6 +633,7 @@ export class GradingEventsService {
         rankHistoryId,
         twoStepRankId,
         twoStepRankHistoryId,
+        protocolId: (await this.protocols.approvedForEnrolments([enrolmentId], tx))[0]?.id ?? null,
         taidokaName: snap.name,
         taidokaFirstName: snap.firstName,
         taidokaLastName: snap.lastName,
@@ -773,6 +790,12 @@ export class GradingEventsService {
    */
   async exportOwn(actor: AuthenticatedUser): Promise<GradingResultExport[]> {
     const rows = await this.repo.exportRowsForUser(actor.id);
+    const protocols = new Map(
+      (await this.protocols.approvedForEnrolments(rows.map((r) => r.enrolment.id))).map((p) => [
+        p.enrolmentId,
+        p,
+      ]),
+    );
     return rows.map(({ enrolment: e, event, organisation, rank, condition: c }) => ({
       enrolmentId: e.id,
       event: { ...event, organisation },
@@ -802,6 +825,7 @@ export class GradingEventsService {
             resolutionNote: c.resolutionNote,
           }
         : null,
+      protocol: exportProtocol(protocols.get(e.id), e.protocolForm, e.protocolFormVersion),
     }));
   }
 
@@ -1108,6 +1132,7 @@ export class GradingEventsService {
       condition: condition ? await this.toApiCondition(ctx, event, e, condition) : null,
       twoStepRank: null,
       twoSteps: e.twoStepRankId !== null,
+      approvedProtocol: null,
     };
   }
 
@@ -1290,5 +1315,27 @@ function eventColumns(input: SaveGradingEventInput) {
     notes: input.notes ?? null,
     enrolmentClosesOn: input.enrolmentClosesOn ?? null,
     status: input.status,
+  };
+}
+
+/** An approved protocol as the taidoka's own data export carries it. */
+function exportProtocol(
+  p: ProtocolRow | undefined,
+  form: ChecklistForm | null,
+  formVersion: string | null,
+): GradingResultExport['protocol'] {
+  if (!p?.approvedAt) return null;
+  return {
+    form: form ?? DEFAULT_CHECKLIST_FORM,
+    formVersion: formVersion ?? CURRENT_CHECKLIST_VERSION,
+    examinerName: p.examinerName,
+    technicalScore: p.technicalScore,
+    writtenScore: p.writtenScore,
+    marks: p.marks.map((m) => ({ checkpointKey: m.checkpointKey, points: m.points })),
+    notes: p.notes,
+    goodPoints: p.goodPoints,
+    badPoints: p.badPoints,
+    generalComment: p.generalComment,
+    approvedAt: p.approvedAt.toISOString(),
   };
 }

@@ -131,6 +131,7 @@ t_grading_condition ||--|| t_grading_enrolment
 t_grading_condition }o--o| t_user
 t_grading_enrolment }o--|| t_belt_ranks
 t_grading_enrolment }o--|| t_grading_event
+t_grading_enrolment }o--o| t_grading_protocol
 t_grading_enrolment }o--o| t_organisations
 t_grading_enrolment }o--o| t_rank_history
 t_grading_enrolment }o--o| t_user

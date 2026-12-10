@@ -33,6 +33,8 @@ export const ProtocolMarkSchema = z
     checkpointKey: z.string(),
     /** 1, or up to 2 on the -mei breathing methods. */
     points: z.number().int().min(1).max(2),
+    /** The head examiner took the mark over from this protocol. */
+    copiedFromProtocolId: z.uuid().nullable(),
   })
   .meta({ id: 'ProtocolMark', description: 'A marked check point on a protocol.' });
 export type ProtocolMark = z.infer<typeof ProtocolMarkSchema>;
@@ -75,7 +77,7 @@ export const GradingProtocolSchema = z
       examinerUserId: 'u-1',
       examinerName: 'Kenji Sato',
       isHead: true,
-      marks: [{ checkpointKey: 'kiso.rei.shui', points: 1 }],
+      marks: [{ checkpointKey: 'kiso.rei.shui', points: 1, copiedFromProtocolId: null }],
       score: { technical: 99, faults: 1, bySection: { kiso: 1, kihon: 0, hokei: 0, sotai: 0 } },
       notes: { 'kiso.rei': 'Hands drift forward in the bow.' },
       goodPoints: 'Strong kiai.',
@@ -109,6 +111,12 @@ export const GradingProtocolsResponseSchema = z
     canRecord: z.boolean(),
     /** The caller may change the form: the head examiner, while no protocol has a mark. */
     canChangeForm: z.boolean(),
+    /** The caller is the head examiner (or an examiner of a grading without one). */
+    isHead: z.boolean(),
+    /** The caller may approve their protocol as the basis for the result. */
+    canApprove: z.boolean(),
+    /** The approved protocol, once the head examiner approved one. */
+    approvedProtocolId: z.uuid().nullable(),
     /** The protocols the caller may read; the caller's own first. */
     protocols: z.array(GradingProtocolSchema),
   })
@@ -126,7 +134,11 @@ export const SetProtocolFormSchema = z.object({ form: ChecklistFormSchema }).met
 export type SetProtocolFormInput = z.infer<typeof SetProtocolFormSchema>;
 
 export const MarkCheckpointSchema = z
-  .object({ points: z.number().int().min(1).max(2).default(1) })
+  .object({
+    points: z.number().int().min(1).max(2).default(1),
+    /** Another protocol of the same enrolment the head examiner takes the mark over from. */
+    copiedFrom: z.uuid().optional(),
+  })
   .meta({
     id: 'MarkCheckpointInput',
     description: 'Mark a check point: 1 point, or 2 on a -mei breathing method.',

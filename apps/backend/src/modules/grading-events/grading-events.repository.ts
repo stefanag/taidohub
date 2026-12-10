@@ -92,6 +92,8 @@ export interface ResultPatch {
   rankHistoryId: string | null;
   twoStepRankId: string | null;
   twoStepRankHistoryId: string | null;
+  /** The approved protocol the result was reported on. */
+  protocolId: string | null;
   taidokaName: string | null;
   taidokaFirstName: string | null;
   taidokaLastName: string | null;

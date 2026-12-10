@@ -12,6 +12,14 @@ import type {
 
 import { cn } from '@/shared/lib/utils';
 
+/** Another examiner's mark on a check point. */
+export interface ChecklistOverlay {
+  /** A colour that carries white text (contrast at least 4.5:1). */
+  color: string;
+  initials: string;
+  name: string;
+}
+
 export interface ChecklistGridProps {
   form: ChecklistFormVersion;
   /** Called with a check point's key when it is tapped. */
@@ -27,6 +35,11 @@ export interface ChecklistGridProps {
   marks?: Readonly<Record<string, number>>;
   /** No tap does anything (a protocol that is done). */
   disabled?: boolean;
+  /**
+   * Other examiners' marks on each check point, shown as small coloured
+   * initials (plan 2026-12-10-grading-protocols §2 "Approval").
+   */
+  overlays?: Readonly<Record<string, readonly ChecklistOverlay[]>>;
   /** Something to show at the end of a section's header, such as a note button. */
   sectionAction?: (section: ChecklistSection) => React.ReactNode;
   /** Something to show under an item's name, such as a note button. */
@@ -47,6 +60,7 @@ export function ChecklistGrid({
   mode = 'explain',
   marks = {},
   disabled = false,
+  overlays = {},
   sectionAction,
   itemAction,
 }: ChecklistGridProps): React.ReactElement {
@@ -143,6 +157,27 @@ export function ChecklistGrid({
                           <span className="sr-only">
                             {' – '}
                             {t('gradings.checklists.markedFault', { count: points })}
+                          </span>
+                        ) : null}
+                        {overlays[cp.key]?.length ? (
+                          <span className="mt-1 flex flex-wrap gap-0.5" data-overlays={cp.key}>
+                            {overlays[cp.key]!.map((o) => (
+                              <span
+                                key={o.name}
+                                aria-hidden
+                                title={o.name}
+                                className="inline-flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold leading-none text-white ring-1 ring-white"
+                                style={{ backgroundColor: o.color }}
+                              >
+                                {o.initials}
+                              </span>
+                            ))}
+                            <span className="sr-only">
+                              {' – '}
+                              {t('gradings.checklists.markedBy', {
+                                names: overlays[cp.key]!.map((o) => o.name).join(', '),
+                              })}
+                            </span>
                           </span>
                         ) : null}
                         {points > 1 && mode === 'record' ? (
