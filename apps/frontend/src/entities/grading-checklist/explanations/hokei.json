@@ -1,0 +1,277 @@
+{
+  "section": "hokei",
+  "reviewed": {
+    "en": true,
+    "sv": false,
+    "fi": false
+  },
+  "items": {},
+  "checkpoints": {
+    "hokei.posture.tokaku": {
+      "text": {
+        "en": "Tōkaku (head angle): look at the head angle in relation to the body axis and the kidōsen (basic motion axis). Note that the chin is not pulled back too far, lifted too high or leaning, and the relation between the angle and the look. Also note the relation tō-shu-tai-yō-soku (head, hands, body, hip, legs/feet)."
+      },
+      "images": [
+        {
+          "id": "iii-photo-01",
+          "kind": "photo",
+          "number": 1,
+          "verdict": "fault",
+          "width": 270,
+          "height": 324,
+          "caption": {
+            "en": "chin pulled back too far"
+          }
+        },
+        {
+          "id": "iii-photo-02",
+          "kind": "photo",
+          "number": 2,
+          "verdict": "fault",
+          "width": 243,
+          "height": 319,
+          "caption": {
+            "en": "facing up"
+          }
+        },
+        {
+          "id": "iii-photo-03",
+          "kind": "photo",
+          "number": 3,
+          "verdict": "fault",
+          "width": 217,
+          "height": 322,
+          "caption": {
+            "en": "facing sideways"
+          }
+        }
+      ]
+    },
+    "hokei.posture.kyokaku": {
+      "text": {
+        "en": "Kyōkaku (chest angle): look at the chest angle in relation to the body axis and the kidōsen. Note the relation tō-shu-tai-yō-soku."
+      },
+      "images": [
+        {
+          "id": "iii-photo-04",
+          "kind": "photo",
+          "number": 4,
+          "verdict": "fault",
+          "width": 269,
+          "height": 312,
+          "caption": {
+            "en": "too stretched"
+          }
+        },
+        {
+          "id": "iii-photo-05",
+          "kind": "photo",
+          "number": 5,
+          "verdict": "fault",
+          "width": 313,
+          "height": 300,
+          "caption": {
+            "en": "too pulled back"
+          }
+        },
+        {
+          "id": "iii-photo-06",
+          "kind": "photo",
+          "number": 6,
+          "verdict": "fault",
+          "width": 247,
+          "height": 323,
+          "caption": {
+            "en": "leaning"
+          }
+        }
+      ]
+    },
+    "hokei.posture.jotai": {
+      "text": {
+        "en": "Jōtai (upper body): look at the balance of the upper body in relation to the body axis and the kidōsen. Note any sway of the upper body. Also note the relation tō-shu-tai-yō-soku (head, hands, body, hip, legs/feet)."
+      },
+      "images": []
+    },
+    "hokei.posture.katai": {
+      "text": {
+        "en": "Katai (lower body): look at the balance of the lower body in relation to the body axis and the kidōsen. Note any sway of the lower body. Also note the relation tō-shu-tai-yō-soku (head, hands, body, hip, legs/feet)."
+      },
+      "images": []
+    },
+    "hokei.posture.zentai": {
+      "text": {
+        "en": "Zentai (whole body): look at the balance of the whole body in relation to the body axis. Note any sway of the whole body. Also note the relation tō-shu-tai-yō-soku (head, hands, body, hip, legs/feet)."
+      },
+      "images": []
+    },
+    "hokei.rhythm.kando": {
+      "text": {
+        "en": "Kando (slowness): look at the degree of slowness in relation to strength, weakness and breathing. Note the degree of strength, and long inhalation and long exhalation (chōkyū chōto)."
+      },
+      "images": []
+    },
+    "hokei.rhythm.kyudo": {
+      "text": {
+        "en": "Kyūdo (fastness): look at the degree of quickness in relation to strength, weakness and breathing. Note the degree of strength, short inhalation and short exhalation (tankyū tanto), and kyūki shūhō (the eighth breathing method)."
+      },
+      "images": []
+    },
+    "hokei.rhythm.kyuki": {
+      "text": {
+        "en": "Kyūki (inhalation): look whether the method and timing of inhalation are appropriate. Note the condition of the body and the degree of long and short inhalation (chōkyū and tankyū)."
+      },
+      "images": []
+    },
+    "hokei.rhythm.toki": {
+      "text": {
+        "en": "Toki (exhalation): look whether the method and timing of exhalation are appropriate. Note the condition of the body and the degree of long and short exhalation (chōto and tanto)."
+      },
+      "images": []
+    },
+    "hokei.rhythm.kodo": {
+      "text": {
+        "en": "Kodō (breathing and movement): look for any disorder in the breathing. Note how the breathing is adjusted and the condition of the body."
+      },
+      "images": []
+    },
+    "hokei.strength.kyodo": {
+      "text": {
+        "en": "Kyōdo (hardness): look at the relation between breathing and the strength and power when a strong technique should be performed. Note any unnecessary use of strength."
+      },
+      "images": []
+    },
+    "hokei.strength.jakudo": {
+      "text": {
+        "en": "Jakudo (softness): look at the relation between breathing and how power is restrained and adjusted when a technique should be performed in a restrained manner. Note any apathy."
+      },
+      "images": []
+    },
+    "hokei.strength.kenko": {
+      "text": {
+        "en": "Kenko (shoulder stiffness): look at the relation between breathing and the upper body becoming stiff because of unnecessary strength in the shoulders, in seiza, kamae, tsuki and so on."
+      },
+      "images": []
+    },
+    "hokei.strength.jushin": {
+      "text": {
+        "en": "Jūshin (centre of gravity): look at the relation between breathing and keeping the centre of gravity low for better balance when moving. Note the height of the hip in kamae, movements, techniques and so on."
+      },
+      "images": []
+    },
+    "hokei.strength.iryoku": {
+      "text": {
+        "en": "Iryoku (power): look whether each technique is performed with proper power, in relation to breathing. Note the relation of mind, ki and technique (shin-ki-gi)."
+      },
+      "images": []
+    },
+    "hokei.kiai.kigi": {
+      "text": {
+        "en": "Kigi (kiai and technique): look whether the kiai and the decisive technique (kimegi) are in harmony, kigi ittai. Note the relation shin-ki-gi."
+      },
+      "images": []
+    },
+    "hokei.kiai.seiryo": {
+      "text": {
+        "en": "Seiryō (voice volume): look whether the voice is loud enough in the kiai. Note the relation shin-ki-gi."
+      },
+      "images": []
+    },
+    "hokei.kiai.tekiki": {
+      "text": {
+        "en": "Tekiki (timing): look whether the timing of the kiai is appropriate: in each hōkei, whether kiai is done at its fixed places, and in sōtai, whether it comes together with the kimegi (decisive technique). Note the relation shin-ki-gi."
+      },
+      "images": []
+    },
+    "hokei.kiai.kigo": {
+      "text": {
+        "en": "Kigo (after kiai): look at the remaining awareness, zanshin, after the kiai. Note the relation shin-ki-gi, the posture, and gentai (returning to the basic posture)."
+      },
+      "images": []
+    },
+    "hokei.kiai.koka": {
+      "text": {
+        "en": "Kōka (effect): look whether the effect of the kimegi builds on the use of kiai (breathing methods). Note the relation shin-ki-gi, and the harmony with seihō."
+      },
+      "images": []
+    },
+    "hokei.look.mokugi": {
+      "text": {
+        "en": "Mokugi (eyes and technique): look whether the attention (chakugan) and the direction of the technique are the same relative to the target. Note the look and the head angle."
+      },
+      "images": [
+        {
+          "id": "iii-photo-07",
+          "kind": "photo",
+          "number": 7,
+          "verdict": "fault",
+          "width": 333,
+          "height": 296,
+          "caption": {
+            "en": "not looking at target"
+          }
+        }
+      ]
+    },
+    "hokei.look.uwame": {
+      "text": {
+        "en": "Uwame (look up): in kamae and so on, look whether the look is above the target. Note the look and the head angle."
+      },
+      "images": [
+        {
+          "id": "iii-photo-08",
+          "kind": "photo",
+          "number": 8,
+          "verdict": "fault",
+          "width": 157,
+          "height": 324,
+          "caption": {
+            "en": "looking up"
+          }
+        }
+      ]
+    },
+    "hokei.look.shitame": {
+      "text": {
+        "en": "Shitame (look down): in kamae and so on, look whether the look is below the target. Note the look and the head angle."
+      },
+      "images": [
+        {
+          "id": "iii-photo-09",
+          "kind": "photo",
+          "number": 9,
+          "verdict": "fault",
+          "width": 177,
+          "height": 322,
+          "caption": {
+            "en": "looking down"
+          }
+        }
+      ]
+    },
+    "hokei.look.yokome": {
+      "text": {
+        "en": "Yokome (look sideways): in kamae and so on, look whether the look is to the side of the target. Note the look and the head angle."
+      },
+      "images": [
+        {
+          "id": "iii-photo-10",
+          "kind": "photo",
+          "number": 10,
+          "verdict": "fault",
+          "width": 176,
+          "height": 326,
+          "caption": {
+            "en": "looking sideway"
+          }
+        }
+      ]
+    },
+    "hokei.look.shundo": {
+      "text": {
+        "en": "Shundō (eye movements): look whether the eyes wander (blink) from the target during the performance. Note the unity of mind, ki and technique (shin-ki-gi)."
+      },
+      "images": []
+    }
+  }
+}

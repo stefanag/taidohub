@@ -1,0 +1,394 @@
+{
+  "section": "kihon",
+  "reviewed": {
+    "en": true,
+    "sv": false,
+    "fi": false
+  },
+  "items": {},
+  "checkpoints": {
+    "kihon.sentai.kihatsu": {
+      "text": {
+        "en": "Kihatsu (start-up): for each sen technique, look at the relation between the breathing method and the turning speed of the shoulders (torso = body axis), which forms the foundation of the speed and power of the technique. Note kihatsu seiken/seidō."
+      },
+      "images": []
+    },
+    "kihon.sentai.sotai": {
+      "text": {
+        "en": "Sōtai (body movement): for each sen technique, look whether the body moves in the way that characterises a sen technique: the motion of a spinning top. Note sentai fūrin."
+      },
+      "images": []
+    },
+    "kihon.untai.kihatsu": {
+      "text": {
+        "en": "Kihatsu (start-up): for each un technique, look at the relation between the breathing method and the forward-moving foot (kicking foot, etc.) and knee, which forms the foundation of the speed and power of the technique. Note kihatsu seisoku/seishitsu."
+      },
+      "images": []
+    },
+    "kihon.untai.sotai": {
+      "text": {
+        "en": "Sōtai (body movement): for each un technique, look whether the body moves in the way that characterises a un technique: an (up-)down motion. Note the speed in untai gekirō."
+      },
+      "images": []
+    },
+    "kihon.hentai.kihatsu": {
+      "text": {
+        "en": "Kihatsu (start-up): for each hen technique, look at the relation between the breathing method and the movement of the crotch or the heel of the pivot leg, which forms the foundation of the speed and power of the technique. Note kihatsu seiko/seishō."
+      },
+      "images": []
+    },
+    "kihon.hentai.sotai": {
+      "text": {
+        "en": "Sōtai (body movement): for each hen technique, look whether the body moves in the way that characterises a hen technique: the motion of a falling tree. Note hentai unpū."
+      },
+      "images": []
+    },
+    "kihon.nentai.kihatsu": {
+      "text": {
+        "en": "Kihatsu (start-up): for each nen technique, look at the relation between the breathing method and the turning speed of the back and chest, which forms the foundation of the speed and power of the technique. Note kihatsu seihai/seikyō."
+      },
+      "images": []
+    },
+    "kihon.nentai.sotai": {
+      "text": {
+        "en": "Sōtai (body movement): for each nen technique, look whether the body moves in the way that characterises a nen technique: a swirling motion. Note nentai kashō."
+      },
+      "images": []
+    },
+    "kihon.tentai.kihatsu": {
+      "text": {
+        "en": "Kihatsu (start-up): for each ten technique, look at the relation between the breathing method and the turning speed of the hip or buttocks, which forms the foundation of the speed and power of the technique. Note kihatsu seiyō/seiden."
+      },
+      "images": []
+    },
+    "kihon.tentai.sotai": {
+      "text": {
+        "en": "Sōtai (body movement): for each ten technique, look whether the body moves in the way that characterises a ten technique: the motion of a rolling ball. Note tentai raidō."
+      },
+      "images": []
+    },
+    "kihon.sentai.sando": {
+      "text": {
+        "en": "Sandō (three moves in one): look from the front and sides at the basic movements of sen techniques for sandō ittai: the inserting leg, the protecting hand and the turn of the hip start at the same time, and the blocking (harai) hand completes a perfect defence."
+      },
+      "images": [
+        {
+          "id": "ii-photo-01",
+          "kind": "photo",
+          "number": 1,
+          "verdict": "good",
+          "width": 239,
+          "height": 292
+        },
+        {
+          "id": "ii-photo-02",
+          "kind": "photo",
+          "number": 2,
+          "verdict": "fault",
+          "width": 252,
+          "height": 291,
+          "caption": {
+            "en": "protecting hand"
+          }
+        },
+        {
+          "id": "ii-photo-03",
+          "kind": "photo",
+          "number": 3,
+          "verdict": "fault",
+          "width": 294,
+          "height": 299,
+          "caption": {
+            "en": "low block"
+          }
+        }
+      ]
+    },
+    "kihon.sentai.koka": {
+      "text": {
+        "en": "Kōka (descent): check, mainly from the sides, that the attacking posture in the basic movements of sen techniques follows daen kōka."
+      },
+      "images": []
+    },
+    "kihon.sentai.mokuhyo": {
+      "text": {
+        "en": "Mokuhyō (target): look whether the target of the basic sen techniques is the target defined for sen: ganka. In the basic techniques the hand should be horizontal on the kidōsen. Look from the front and sides."
+      },
+      "images": []
+    },
+    "kihon.untai.sansetsu": {
+      "text": {
+        "en": "Sansetsu (three joints): look from the front and sides at the basic movements of un techniques for sansetsu ittai: the wrist of the punching hand, the elbow of the protecting hand and the knee of the forward-moving leg meet in front of the chest and so complete a perfect defence."
+      },
+      "images": [
+        {
+          "id": "ii-photo-04",
+          "kind": "photo",
+          "number": 4,
+          "verdict": "good",
+          "width": 243,
+          "height": 313
+        },
+        {
+          "id": "ii-photo-05",
+          "kind": "photo",
+          "number": 5,
+          "verdict": "fault",
+          "width": 239,
+          "height": 297,
+          "caption": {
+            "en": "no protection"
+          }
+        },
+        {
+          "id": "ii-photo-06",
+          "kind": "photo",
+          "number": 6,
+          "verdict": "fault",
+          "width": 236,
+          "height": 319,
+          "caption": {
+            "en": "knee – elbow"
+          }
+        }
+      ]
+    },
+    "kihon.untai.totetsu": {
+      "text": {
+        "en": "Tōtetsu (foot stamp): check that the attacking posture in the basic movements of un techniques follows sokkō tōtetsu: whether the foot of the kicking or protecting leg is used in the attack, stamping on and crushing the opponent's foot."
+      },
+      "images": []
+    },
+    "kihon.untai.mokuhyo": {
+      "text": {
+        "en": "Mokuhyō (target): look whether the target of the basic un techniques is the target defined for un: kangen."
+      },
+      "images": []
+    },
+    "kihon.hentai.santei": {
+      "text": {
+        "en": "Santei (three points of support): look at the basic movements of hen techniques for santei kyōgō: the balance is kept with the pivot leg and both hands (or one hand)."
+      },
+      "images": [
+        {
+          "id": "ii-photo-07",
+          "kind": "photo",
+          "number": 7,
+          "verdict": "good",
+          "width": 294,
+          "height": 267
+        },
+        {
+          "id": "ii-photo-08",
+          "kind": "photo",
+          "number": 8,
+          "verdict": "fault",
+          "width": 323,
+          "height": 271,
+          "caption": {
+            "en": "hands too far from feet"
+          }
+        }
+      ]
+    },
+    "kihon.hentai.fubi": {
+      "text": {
+        "en": "Fūbi (swaying): look whether the attacking postures in the basic movements of hen techniques follow ōhen fūbi: whether the movements follow the opponent rather than go against them, and whether the body falls forward, backward, left or right like a tree in the wind as it attacks. Note the speed of the movement."
+      },
+      "images": []
+    },
+    "kihon.hentai.mokuhyo": {
+      "text": {
+        "en": "Mokuhyō (target): look whether the target of the basic hen techniques is the target defined for hen: kikai. In general, from a low point upward at 45 degrees."
+      },
+      "images": []
+    },
+    "kihon.nentai.ryotai": {
+      "text": {
+        "en": "Ryōtai (both thighs): look at the basic movements of nen techniques for ryōtai kyōatsu: the part of the body that is the target is caught firmly between the thighs so that it cannot escape. Look mainly at the speed when inserting the leg in ashi-garami, hangetsu-ate and so on."
+      },
+      "images": []
+    },
+    "kihon.nentai.shokuhatsu": {
+      "text": {
+        "en": "Shokuhatsu (start twist at touch): look whether the attacking posture in the basic movements of nen techniques follows kokan shokuhatsu: the attack starts at the moment the target touches the crotch. Note the speed of the movement from the sides and the front."
+      },
+      "images": []
+    },
+    "kihon.nentai.mokuhyo": {
+      "text": {
+        "en": "Mokuhyō (target): look whether the target of the basic nen techniques is the target defined for nen: tenchi. If the attack on the neck misses, then the torso; if the torso is missed, aim for the legs. Also look at the target of hangetsu-ate, the height of the sweeping leg in ashi-garami (45 degrees or higher) and whether the techniques are done on the kidōsen."
+      },
+      "images": []
+    },
+    "kihon.tentai.sankyoku": {
+      "text": {
+        "en": "Sankyoku (three flexions): look at the basic movements of ten techniques for sankyoku dōsetsu: the neck, hip and knees bend at the same time, which gives a smooth roll."
+      },
+      "images": []
+    },
+    "kihon.tentai.raika": {
+      "text": {
+        "en": "Raika (stroke of lightning): look whether the attacking posture in the basic movements of ten techniques follows kyūten raika: whether, following the opponent's movements, the examinee tumbles while attacking, fast as a flash and without being held back. Note the level of difficulty of the ten techniques, and sōshu kisei in the forward roll."
+      },
+      "images": []
+    },
+    "kihon.tentai.mokuhyo": {
+      "text": {
+        "en": "Mokuhyō (target): look whether the target of the basic ten techniques is the target defined for ten: maai. Whether the distance of the tumble suits the maai; also note the use of ni no ashi."
+      },
+      "images": []
+    },
+    "kihon.tsuki.wansen": {
+      "text": {
+        "en": "Wansen (arm movement): check that the ulna of the punching arm does not leave the side of the body on its way from the start to the target and does not make a hook (an opening at the side or armpit). In sōshu sokuhō nukite sashi and similar techniques, note the track of the fingertips and/or the wrist and elbow."
+      },
+      "images": []
+    },
+    "kihon.tsuki.shui": {
+      "text": {
+        "en": "Shui (hand position): check that the height, position and direction of the punching (thrusting) hand are right (on the kidōsen). Note the flow of the shoulders and how far the arm extends and contracts."
+      },
+      "images": [
+        {
+          "id": "ii-photo-09",
+          "kind": "photo",
+          "number": 9,
+          "verdict": "fault",
+          "width": 319,
+          "height": 322,
+          "caption": {
+            "en": "high"
+          }
+        },
+        {
+          "id": "ii-photo-10",
+          "kind": "photo",
+          "number": 10,
+          "verdict": "fault",
+          "width": 329,
+          "height": 316,
+          "caption": {
+            "en": "low"
+          }
+        }
+      ]
+    },
+    "kihon.tsuki.boshu": {
+      "text": {
+        "en": "Bōshu / fusegite (protecting hand): look at the angle, position, direction and twist of the protecting hand when punching or thrusting. Also note the angle of the wrist, in sentai, untai and so on."
+      },
+      "images": [
+        {
+          "id": "ii-photo-11",
+          "kind": "photo",
+          "number": 11,
+          "verdict": "fault",
+          "width": 283,
+          "height": 369,
+          "caption": {
+            "en": "protection insufficient"
+          }
+        },
+        {
+          "id": "ii-photo-12",
+          "kind": "photo",
+          "number": 12,
+          "verdict": "fault",
+          "width": 288,
+          "height": 368,
+          "caption": {
+            "en": "block insufficient"
+          }
+        },
+        {
+          "id": "ii-photo-13",
+          "kind": "photo",
+          "number": 13,
+          "verdict": "fault",
+          "width": 270,
+          "height": 415,
+          "caption": {
+            "en": "protection insufficient"
+          }
+        }
+      ]
+    },
+    "kihon.tsuki.bui": {
+      "text": {
+        "en": "Bu-i (part): check whether the proper parts are used in punching (thrusting) attacks: the clenching of the fist, the fingertips of the nukite and the angle of the wrist."
+      },
+      "images": [
+        {
+          "id": "ii-photo-14",
+          "kind": "photo",
+          "number": 14,
+          "verdict": "fault",
+          "width": 270,
+          "height": 291,
+          "caption": {
+            "en": "wrist"
+          }
+        },
+        {
+          "id": "ii-photo-15",
+          "kind": "photo",
+          "number": 15,
+          "verdict": "fault",
+          "width": 304,
+          "height": 290,
+          "caption": {
+            "en": "finger tips"
+          }
+        },
+        {
+          "id": "ii-photo-16",
+          "kind": "photo",
+          "number": 16,
+          "verdict": "fault",
+          "width": 287,
+          "height": 290,
+          "caption": {
+            "en": "wrist"
+          }
+        }
+      ]
+    },
+    "kihon.tsuki.rengi": {
+      "text": {
+        "en": "Rengi (continuous movement): look at the continuity of punches (thrusts) in a sequence: sentai ni-ren-zuki, untai jō-gedan-zuki zenpō nukite sashi and so on."
+      },
+      "images": []
+    },
+    "kihon.keri.hikiashi": {
+      "text": {
+        "en": "Hiki ashi (pulling leg): look at the speed with which the kicking leg is pulled back."
+      },
+      "images": []
+    },
+    "kihon.keri.dangeri": {
+      "text": {
+        "en": "Dangeri (smoothness): look whether the movement of the kicking leg is smooth, focusing on the flexion and extension of the knee and the hip joint. Note whether the movement stops halfway and is done in two or more steps, for example in shōmen-geri or ebi-geri. Also note the flexion and height of the bent knee."
+      },
+      "images": []
+    },
+    "kihon.keri.botai": {
+      "text": {
+        "en": "Bōtai (protection): look whether the body is completely protected in each kick (sentai to tentai) by the protecting hand (fusegite), the blocking hand (haraite) and so on."
+      },
+      "images": []
+    },
+    "kihon.keri.bui": {
+      "text": {
+        "en": "Bu-i (part): check whether the proper parts are used in kicking attacks: koshi, enshō, sokutō and so on."
+      },
+      "images": []
+    },
+    "kihon.keri.rengi": {
+      "text": {
+        "en": "Rengi (continuous movement): look at the continuity of kicks in a sequence: untai and sentai no keri, nidan-geri and so on."
+      },
+      "images": []
+    }
+  }
+}

@@ -1431,6 +1431,26 @@
     "slugFormat": "Use only lowercase letters, digits and hyphens."
   },
   "gradings": {
+    "checklists": {
+      "title": "Grading checklists",
+      "description": "The Taido Hon'in grading checklists. Tap a check point to read what the examiner looks for.",
+      "forms": "Checklists",
+      "form": {
+        "tai_in": "-tai / -in hokei",
+        "sei": "-sei hokei",
+        "mei": "-mei hokei"
+      },
+      "explanation": "Explanation of the check point, with photos and figures.",
+      "englishOnly": "This explanation is not translated yet, so it is shown in English.",
+      "unreviewed": "This translation has not been reviewed yet.",
+      "photo": "Photo {{number}}",
+      "figure": "Figure {{number}}",
+      "good": "Good",
+      "fault": "Fault",
+      "gradedScoring": "1–{{max}} points per method, at most {{cap}} in total",
+      "unknownForm": "There is no such checklist.",
+      "open": "Grading checklists"
+    },
     "allRanksHeld": "You already hold every rank this grading offers, or a higher one.",
     "taidokaHoldsAllRanks": "The taidoka already holds every rank this grading offers, or a higher one.",
     "report": {

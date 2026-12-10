@@ -1414,6 +1414,26 @@
     "slugFormat": "Käytä vain pieniä kirjaimia, numeroita ja yhdysmerkkejä."
   },
   "gradings": {
+    "checklists": {
+      "title": "Vyökokeen tarkistuslistat",
+      "description": "Taido Hon'inin vyökokeen tarkistuslistat. Napauta tarkistuskohtaa nähdäksesi, mihin tarkastaja kiinnittää huomiota.",
+      "forms": "Tarkistuslistat",
+      "form": {
+        "tai_in": "-tai / -in hokei",
+        "sei": "-sei hokei",
+        "mei": "-mei hokei"
+      },
+      "explanation": "Tarkistuskohdan selitys kuvineen.",
+      "englishOnly": "Selitystä ei ole vielä käännetty, joten se näytetään englanniksi.",
+      "unreviewed": "Käännöstä ei ole vielä tarkistettu.",
+      "photo": "Kuva {{number}}",
+      "figure": "Kuvio {{number}}",
+      "good": "Oikein",
+      "fault": "Virhe",
+      "gradedScoring": "1–{{max}} pistettä per tapa, yhteensä enintään {{cap}}",
+      "unknownForm": "Tällaista tarkistuslistaa ei ole.",
+      "open": "Vyökokeen tarkistuslistat"
+    },
     "allRanksHeld": "Sinulla on jo kaikki arvot, joita tässä vyökokeessa voi suorittaa, tai korkeampi.",
     "taidokaHoldsAllRanks": "Taidokalla on jo kaikki arvot, joita tässä vyökokeessa voi suorittaa, tai korkeampi.",
     "report": {

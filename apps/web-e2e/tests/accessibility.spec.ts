@@ -37,6 +37,7 @@ const PAGES: Partial<Record<Role | 'anonymous', Check[]>> = {
     { path: '/progression', ready: heading('Progression') },
     { path: '/grading-history', ready: heading('Grading history') },
     { path: '/gradings', ready: heading('Gradings') },
+    { path: '/gradings/checklists/tai_in', ready: heading('Grading checklists') },
     { path: '/profile', ready: async (p) => expect(p.getByLabel('First name')).toBeVisible() },
   ],
   instructor: [
