@@ -1,4 +1,5 @@
-import { type AnyPgColumn, index, pgTable, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
+import { type GradingThresholds } from '@repo/contracts/grading-checklists';
+import { type AnyPgColumn, index, jsonb, pgTable, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
 
 import { user } from './users.js';
 
@@ -28,6 +29,12 @@ export const organisations = pgTable(
     gradingAgeBasis: text('grading_age_basis', {
       enum: ['age_on_grading_date', 'age_reached_in_grading_year'],
     }),
+    /**
+     * Federations only: the score thresholds behind the suggested grading
+     * result in gradings under it (`GradingThresholdsSchema`); null = the
+     * nearest federation above that has them, else STF's.
+     */
+    gradingThresholds: jsonb('grading_thresholds').$type<GradingThresholds>(),
     createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
   },

@@ -12,6 +12,7 @@ import {
   resolveDenial,
   suggestNextRank,
   todayIso,
+  twoStepRankId,
 } from './grading-events.rules.js';
 
 const KYU = 'kyu';
@@ -192,5 +193,34 @@ describe('heldOrBelow', () => {
     expect(heldOrBelow(ranks, 'g1', held)).toBe(false);
     expect(heldOrBelow(ranks, 'gd1', held)).toBe(false);
     expect(heldOrBelow(ranks, 'g3', new Set())).toBe(false);
+  });
+});
+
+describe('twoStepRankId', () => {
+  const ladder = [
+    { id: 'k6', beltColor: '#800080', nextRankId: 'k5', kyu: true },
+    { id: 'k5', beltColor: '#800080', nextRankId: 'k4', kyu: true },
+    { id: 'k4', beltColor: '#228B22', nextRankId: 'k3', kyu: true },
+    { id: 'k3', beltColor: '#228b22', nextRankId: 'k2', kyu: true },
+    { id: 'k1', beltColor: '#602902', nextRankId: 'd1', kyu: true },
+    { id: 'd1', beltColor: '#111827', nextRankId: 'd2', kyu: false },
+    { id: 'd2', beltColor: '#111827', nextRankId: null, kyu: false },
+  ];
+
+  it('reaches the next rank when it has the same colour', () => {
+    expect(twoStepRankId(ladder, 'k6', true)).toBe('k5');
+    expect(twoStepRankId(ladder, 'k4', true)).toBe('k3');
+  });
+
+  it('is null across a colour, at the top, or for an unknown rank', () => {
+    expect(twoStepRankId(ladder, 'k5', true)).toBeNull();
+    expect(twoStepRankId(ladder, 'k1', false)).toBeNull();
+    expect(twoStepRankId(ladder, 'd2', false)).toBeNull();
+    expect(twoStepRankId(ladder, 'nope', false)).toBeNull();
+  });
+
+  it('allows dan grades only when two steps are not kyu-only', () => {
+    expect(twoStepRankId(ladder, 'd1', true)).toBeNull();
+    expect(twoStepRankId(ladder, 'd1', false)).toBe('d2');
   });
 });

@@ -28,6 +28,7 @@ const VALID_CREATE = {
   slug: null,
   minAge: null,
   nextRankId: null,
+  defaultProtocolForm: null,
   organisationId: null,
 };
 
@@ -148,6 +149,7 @@ describe('PublicRankResponseSchema', () => {
     slug: 'jukyu',
     minAge: null,
     nextRankId: null,
+    defaultProtocolForm: null,
     createdAt: ISO,
     updatedAt: ISO,
   };

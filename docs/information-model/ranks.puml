@@ -37,6 +37,7 @@ entity "belt_ranks" as t_belt_ranks {
   slug : text
   min_age : integer
   next_rank_id : uuid <<FK>>
+  default_protocol_form : text
   * created_at : timestamp with time zone
   * updated_at : timestamp with time zone
 }

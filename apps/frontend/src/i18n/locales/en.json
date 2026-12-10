@@ -674,6 +674,7 @@
       }
     },
     "beltCatalog": {
+      "defaultProtocolFormHint": "The checklist a grading to this rank starts from. The head examiner can choose another one at the grading.",
       "title": "Belt catalog",
       "description": "Manage belt systems, ranks, and shogo titles.",
       "tabs": {
@@ -688,6 +689,7 @@
       "organisationGlobal": "Global (all organisations)",
       "noNextRank": "No next rank",
       "fields": {
+        "defaultProtocolForm": "Grading checklist",
         "code": "Code",
         "nameEn": "Name (English)",
         "nameSv": "Name (Swedish)",
@@ -1292,6 +1294,7 @@
     "network": "Couldn't reach the server. Check your connection and try again.",
     "generic": "Something went wrong. Try again.",
     "api": {
+      "GRADING_THRESHOLDS_FEDERATION_ONLY": "Only a federation sets the score thresholds for gradings.",
       "RANK_ALREADY_HELD": "The taidoka already holds that rank or a higher one.",
       "CONDITION_DEADLINE_BEFORE_GRADING": "The deadline must be on or after the grading day.",
       "CONDITION_RESOLVED": "The condition is already resolved, so the result is final.",
@@ -1411,6 +1414,8 @@
     }
   },
   "validation": {
+    "thresholdConditionalOrder": "Pass with conditions must start below pass.",
+    "thresholdDoubleOrder": "Two steps must start above pass.",
     "periodOrder": "The period must end on or after its start.",
     "conditionRequired": "A pass with conditions needs what must be shown and a deadline.",
     "duplicateExaminer": "An examiner can only be listed once.",
@@ -1514,6 +1519,13 @@
       "appointment": "{{federation}}: may grade up to {{rank}}"
     },
     "results": {
+      "suggested": "Suggested result: {{result}}",
+      "suggestion": {
+        "fail": "Failed",
+        "conditional": "Passed with conditions",
+        "pass": "Passed",
+        "double": "Passed, two steps within the same colour possible"
+      },
       "score": "Score (0–100, optional)",
       "scoreValue": "{{score}} p",
       "withConditions": "Passed with conditions…",
@@ -1584,5 +1596,18 @@
       "ranks": "Ranks that can be graded to",
       "missing": "Choose an organiser, a date and at least one rank."
     }
+  },
+  "gradingThresholds": {
+    "title": "Score thresholds for gradings",
+    "intro": "When an examiner enters a score, the result these thresholds give is suggested. The examiner still decides. They apply to gradings in the federation and every organisation under it.",
+    "own": "This federation has set its own thresholds.",
+    "inherited": "Not set here: gradings use the nearest federation above that has set them, or else Svenska Taidoförbundet’s, which are filled in below.",
+    "passFrom": "Pass from",
+    "conditionalFrom": "Pass with conditions from",
+    "doubleFrom": "Two steps from",
+    "none": "None",
+    "doubleKyuOnly": "Two steps only for kyu grades",
+    "reset": "Stop using own thresholds",
+    "saved": "Saved."
   }
 }

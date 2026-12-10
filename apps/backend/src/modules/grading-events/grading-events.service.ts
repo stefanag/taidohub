@@ -32,6 +32,7 @@ import { type AuthenticatedUser } from '../../infrastructure/auth/auth.types.js'
 import { type DrizzleExecutor } from '../../infrastructure/database/client.js';
 import { AuditLogService } from '../audit-log/audit-log.service.js';
 import { BeltRanksService } from '../belt-catalog/belt-ranks.service.js';
+import { BeltSystemsService } from '../belt-catalog/belt-systems.service.js';
 import { MembershipsService } from '../memberships/memberships.service.js';
 import { OrganisationsService } from '../organisations/organisations.service.js';
 import { RankHistoryService } from '../rank-history/rank-history.service.js';
@@ -54,6 +55,7 @@ import {
   resolveDenial,
   suggestNextRank,
   todayIso,
+  twoStepRankId,
 } from './grading-events.rules.js';
 import { GradingExaminersService } from './grading-examiners.service.js';
 import { toEventRank } from './grading-mapping.js';
@@ -86,6 +88,7 @@ export class GradingEventsService {
     private readonly organisations: OrganisationsService,
     private readonly memberships: MembershipsService,
     private readonly ranks: BeltRanksService,
+    private readonly beltSystems: BeltSystemsService,
     private readonly rankHistory: RankHistoryService,
     private readonly abilities: AbilityFactory,
     private readonly audit: AuditLogService,
@@ -118,6 +121,8 @@ export class GradingEventsService {
     const isExaminer = (await this.examinedEvents(ctx)).has(id);
     const all = await this.repo.activeEnrolmentsForEvent(id);
     const conditions = await this.repo.conditionsForEnrolments(all.map((e) => e.id));
+    const gradingThresholds = await this.organisations.gradingThresholdsFor(row.organisationId);
+    const twoStep = await this.twoStepRanks(gradingThresholds.doubleKyuOnly);
     const enrolments: GradingEnrolment[] = [];
     for (const e of all) {
       if (
@@ -126,7 +131,8 @@ export class GradingEventsService {
         e.userId === actor.id ||
         (e.userId && (await this.canEnrolUser(ctx, row, e.userId)))
       ) {
-        enrolments.push(await this.toApiEnrolment(ctx, row, e, conditions.get(e.id) ?? null));
+        const enrolment = await this.toApiEnrolment(ctx, row, e, conditions.get(e.id) ?? null);
+        enrolments.push({ ...enrolment, twoStepRankId: twoStep(e.rank.id) });
       }
     }
     const examiners = (await this.repo.examinersForEvents([id])).map((x) => ({
@@ -134,7 +140,7 @@ export class GradingEventsService {
       name: x.name,
       isHead: x.isHead,
     }));
-    return { ...event!, enrolments, examiners, isExaminer };
+    return { ...event!, enrolments, examiners, isExaminer, gradingThresholds };
   }
 
   /** Appointed examiners whose appointment covers the event, for its organisers to choose from. */
@@ -1007,7 +1013,25 @@ export class GradingEventsService {
         (condition === null || condition.status === 'active') &&
         (await this.reportDenialFor(ctx, event, e)) === null,
       condition: condition ? await this.toApiCondition(ctx, event, e, condition) : null,
+      twoStepRankId: null,
     };
+  }
+
+  /**
+   * For a suggested two-step result: which rank a grading to a rank would
+   * reach in two steps (see `twoStepRankId`), over every ladder.
+   */
+  private async twoStepRanks(kyuOnly: boolean): Promise<(rankId: string) => string | null> {
+    const kyuSystems = new Set(
+      (await this.beltSystems.list()).filter((s) => s.code === 'kyu').map((s) => s.id),
+    );
+    const ranks = (await this.ranks.list()).map((r) => ({
+      id: r.id,
+      beltColor: r.beltColor,
+      nextRankId: r.nextRankId,
+      kyu: kyuSystems.has(r.systemId),
+    }));
+    return (rankId) => twoStepRankId(ranks, rankId, kyuOnly);
   }
 
   private async toApiCondition(

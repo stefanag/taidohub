@@ -5,6 +5,7 @@ import {
   type ChecklistSection,
   type ChecklistSectionKey,
 } from './grading-checklist-sections.js';
+import { VALIDATION_MESSAGES } from './validation-messages.js';
 import { z } from './zod-openapi.js';
 
 /**
@@ -143,11 +144,11 @@ export const GradingThresholdsSchema = z
     doubleKyuOnly: z.boolean(),
   })
   .refine((v) => v.conditionalFrom === null || v.conditionalFrom < v.passFrom, {
-    message: 'conditionalFrom must be below passFrom',
+    message: VALIDATION_MESSAGES.thresholdConditionalOrder,
     path: ['conditionalFrom'],
   })
   .refine((v) => v.doubleFrom === null || v.doubleFrom > v.passFrom, {
-    message: 'doubleFrom must be above passFrom',
+    message: VALIDATION_MESSAGES.thresholdDoubleOrder,
     path: ['doubleFrom'],
   })
   .meta({

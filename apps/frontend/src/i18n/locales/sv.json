@@ -657,6 +657,7 @@
       }
     },
     "beltCatalog": {
+      "defaultProtocolFormHint": "Protokollet som en gradering till graden börjar med. Huvudexaminatorn kan välja ett annat vid graderingen.",
       "title": "Beltkatalog",
       "description": "Hantera beltsystem, grader och shogo-titlar.",
       "tabs": {
@@ -671,6 +672,7 @@
       "organisationGlobal": "Global (alla organisationer)",
       "noNextRank": "Ingen nästa grad",
       "fields": {
+        "defaultProtocolForm": "Graderingsprotokoll",
         "code": "Kod",
         "nameEn": "Namn (engelska)",
         "nameSv": "Namn (svenska)",
@@ -1275,6 +1277,7 @@
     "network": "Det gick inte att nå servern. Kontrollera anslutningen och försök igen.",
     "generic": "Något gick fel. Försök igen.",
     "api": {
+      "GRADING_THRESHOLDS_FEDERATION_ONLY": "Bara ett förbund sätter poänggränser för graderingar.",
       "RANK_ALREADY_HELD": "Taidokan har redan den graden eller en högre.",
       "CONDITION_DEADLINE_BEFORE_GRADING": "Deadline måste vara på eller efter graderingsdagen.",
       "CONDITION_RESOLVED": "Förbehållet är redan rapporterat, så resultatet är slutgiltigt.",
@@ -1394,6 +1397,8 @@
     }
   },
   "validation": {
+    "thresholdConditionalOrder": "Godkänd med förbehåll måste börja under godkänd.",
+    "thresholdDoubleOrder": "Två steg måste börja över godkänd.",
     "periodOrder": "Perioden måste sluta på eller efter startdatumet.",
     "conditionRequired": "Godkänt med förbehåll kräver vad som ska visas och en deadline.",
     "duplicateExaminer": "En förrättare kan bara anges en gång.",
@@ -1497,6 +1502,13 @@
       "appointment": "{{federation}}: får gradera upp till {{rank}}"
     },
     "results": {
+      "suggested": "Föreslaget resultat: {{result}}",
+      "suggestion": {
+        "fail": "Underkänd",
+        "conditional": "Godkänd med förbehåll",
+        "pass": "Godkänd",
+        "double": "Godkänd, två steg inom samma färg möjligt"
+      },
       "score": "Poäng (0–100, valfritt)",
       "scoreValue": "{{score}} p",
       "withConditions": "Godkänd med förbehåll…",
@@ -1567,5 +1579,18 @@
       "ranks": "Grader som går att gradera till",
       "missing": "Välj arrangör, datum och minst en grad."
     }
+  },
+  "gradingThresholds": {
+    "title": "Poänggränser för graderingar",
+    "intro": "När en examinator anger poäng föreslås det resultat som gränserna ger. Examinatorn bestämmer fortfarande. Gränserna gäller graderingar i förbundet och alla organisationer under det.",
+    "own": "Förbundet har egna gränser.",
+    "inherited": "Inte satt här: graderingar använder närmaste förbund ovanför som har satt gränser, annars Svenska Taidoförbundets, som är ifyllda nedan.",
+    "passFrom": "Godkänd från",
+    "conditionalFrom": "Godkänd med förbehåll från",
+    "doubleFrom": "Två steg från",
+    "none": "Inget",
+    "doubleKyuOnly": "Två steg bara för kyu-grader",
+    "reset": "Sluta använda egna gränser",
+    "saved": "Sparat."
   }
 }

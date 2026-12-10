@@ -51,6 +51,7 @@ const sample: BeltRank = {
   slug: null,
   minAge: null,
   nextRankId: null,
+  defaultProtocolForm: null,
   createdAt: '2026-01-01T00:00:00.000Z',
   updatedAt: '2026-01-01T00:00:00.000Z',
 };
@@ -119,6 +120,7 @@ describe('BeltRanksController', () => {
       slug: null,
       minAge: null,
       nextRankId: null,
+      defaultProtocolForm: null,
     };
     const out = await controller.create(body, sysadmin);
     expect(service.create).toHaveBeenCalledWith(body, sysadmin);

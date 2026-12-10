@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { GradingThresholdsSchema } from './grading-checklists.js';
 import { OrganisationTypeSchema } from './organisations.js';
 import { VALIDATION_MESSAGES } from './validation-messages.js';
 
@@ -120,6 +121,12 @@ export const GradingEnrolmentSchema = z
     canReport: z.boolean(),
     /** The condition of a conditional pass. */
     condition: GradingConditionSchema.nullable(),
+    /**
+     * The rank a two-step result would reach: the rank after the one graded
+     * for, when it has the same belt colour and, under thresholds that allow
+     * two steps for kyu grades only, is a kyu grade. Null otherwise.
+     */
+    twoStepRankId: z.uuid().nullable(),
   })
   .meta({
     id: 'GradingEnrolment',
@@ -140,6 +147,7 @@ export const GradingEnrolmentSchema = z
       resultByName: 'Kenji Sato',
       canReport: false,
       condition: null,
+      twoStepRankId: null,
     },
   });
 export type GradingEnrolment = z.infer<typeof GradingEnrolmentSchema>;
@@ -223,6 +231,8 @@ export const GradingEventDetailSchema = GradingEventSchema.extend({
   examiners: z.array(GradingEventExaminerSchema),
   /** The caller examines at this event. */
   isExaminer: z.boolean(),
+  /** The score thresholds behind the suggested result: the organiser's nearest federation's, else STF's. */
+  gradingThresholds: GradingThresholdsSchema,
 }).meta({
   id: 'GradingEventDetail',
   description: 'A grading event with its examiners and the enrolments the caller may see.',

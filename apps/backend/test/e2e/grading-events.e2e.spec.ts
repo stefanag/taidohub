@@ -10,6 +10,7 @@ import {
   GradingReportRowSchema,
   NextGradingEventResponseSchema,
 } from '@repo/contracts/grading-events';
+import { STF_GRADING_THRESHOLDS } from '@repo/contracts/grading-checklists';
 import { AccountExportSchema } from '@repo/contracts/account-export';
 import { GradingHistoryResponseSchema } from '@repo/contracts/rank-history';
 import { eq, inArray } from 'drizzle-orm';
@@ -375,6 +376,51 @@ describe.skipIf(!hasDatabase())('Grading events (integration)', () => {
       .from(gradingEnrolments)
       .where(eq(gradingEnrolments.id, enrolment.id));
     expect(kept[0]?.withdrawnAt).not.toBeNull();
+  });
+
+  it('gives the federation’s score thresholds and the two-step rank of each enrolment', async () => {
+    const event = await create('nfAdmin', org.nf, { date: future(45) });
+    const detail = GradingEventDetailSchema.parse(
+      (
+        await agents.instrA
+          .post(`/api/grading-events/${event.id}/enrolments`)
+          .send({ userId: ids.studA, rankId: kyu3 })
+          .expect(201)
+      ).body,
+    );
+    // STF's thresholds; two steps only for kyu grades, and this ladder's system is not `kyu`.
+    expect(detail.gradingThresholds).toEqual(STF_GRADING_THRESHOLDS);
+    const enrolment = detail.enrolments.find((e) => e.userId === ids.studA)!;
+    expect(enrolment.twoStepRankId).toBeNull();
+
+    // A club cannot set thresholds; the federation can, and its gradings use them.
+    const refused = await agents.sysadmin
+      .patch(`/api/admin/organisations/${org.clubA}`)
+      .send({ gradingThresholds: STF_GRADING_THRESHOLDS })
+      .expect(400);
+    expect(refused.body.error.code).toBe('GRADING_THRESHOLDS_FEDERATION_ONLY');
+    const own = { conditionalFrom: 75, passFrom: 80, doubleFrom: 95, doubleKyuOnly: false };
+    await agents.nfAdmin
+      .patch(`/api/admin/organisations/${org.nf}`)
+      .send({ gradingThresholds: { ...own, conditionalFrom: 85 } })
+      .expect(400);
+    await agents.nfAdmin
+      .patch(`/api/admin/organisations/${org.nf}`)
+      .send({ gradingThresholds: own })
+      .expect(200);
+    const after = GradingEventDetailSchema.parse(
+      (await agents.instrA.get(`/api/grading-events/${event.id}`).expect(200)).body,
+    );
+    expect(after.gradingThresholds).toEqual(own);
+    expect(after.enrolments.find((e) => e.id === enrolment.id)!.twoStepRankId).toBe(kyu2);
+
+    await agents.nfAdmin
+      .patch(`/api/admin/organisations/${org.nf}`)
+      .send({ gradingThresholds: null })
+      .expect(200);
+    await agents.instrA
+      .delete(`/api/grading-events/${event.id}/enrolments/${enrolment.id}`)
+      .expect(204);
   });
 
   it('closes enrolment on the closing date and when cancelled', async () => {

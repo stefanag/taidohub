@@ -344,6 +344,13 @@
       "when": 1796744619222,
       "tag": "0048_glamorous_legion",
       "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1796919077000,
+      "tag": "0049_wooden_gauntlet",
+      "breakpoints": true
     }
   ]
 }

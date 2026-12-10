@@ -197,3 +197,31 @@ export function gradeLabel(rank: {
 }): string {
   return rank.level === 0 ? rank.rankName : `${rank.level} ${rank.beltSystemName}`;
 }
+
+/** A rank with what a two-step result needs to know about it. */
+export interface TwoStepRank {
+  id: string;
+  beltColor: string;
+  nextRankId?: string | null | undefined;
+  /** The rank is a kyu grade. */
+  kyu: boolean;
+}
+
+/**
+ * The rank a two-step result would reach from a grading to `rankId`: the
+ * rank after it, when there is one with the same belt colour ("two steps
+ * within the same colour", STF dan/kyu rules §5.2) and, when two steps are
+ * for kyu grades only, it is a kyu grade. Null otherwise.
+ */
+export function twoStepRankId(
+  ranks: readonly TwoStepRank[],
+  rankId: string,
+  kyuOnly: boolean,
+): string | null {
+  const rank = ranks.find((r) => r.id === rankId);
+  const next = rank?.nextRankId ? ranks.find((r) => r.id === rank.nextRankId) : undefined;
+  if (!rank || !next) return null;
+  if (next.beltColor.toLowerCase() !== rank.beltColor.toLowerCase()) return null;
+  if (kyuOnly && !(rank.kyu && next.kyu)) return null;
+  return next.id;
+}

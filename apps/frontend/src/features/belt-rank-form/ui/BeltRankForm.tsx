@@ -1,5 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
+  CHECKLIST_FORMS,
+  DEFAULT_CHECKLIST_FORM,
+  type ChecklistForm,
+} from '@repo/contracts/grading-checklists';
+import {
   CreateBeltRankSchema,
   type BeltRank,
   type BeltVisuals,
@@ -77,6 +82,7 @@ export function BeltRankForm({
       slug: rank?.slug ?? null,
       minAge: rank?.minAge ?? null,
       nextRankId: rank?.nextRankId ?? null,
+      defaultProtocolForm: rank?.defaultProtocolForm ?? null,
     },
   });
 
@@ -324,6 +330,30 @@ export function BeltRankForm({
               ))}
           </SelectContent>
         </Select>
+      </FormField>
+
+      <FormField>
+        <Label htmlFor="br-protocol-form">
+          {t('admin.beltCatalog.fields.defaultProtocolForm')}
+        </Label>
+        <Select
+          value={form.watch('defaultProtocolForm') ?? DEFAULT_CHECKLIST_FORM}
+          onValueChange={(v) => form.setValue('defaultProtocolForm', v as ChecklistForm)}
+        >
+          <SelectTrigger id="br-protocol-form">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {CHECKLIST_FORMS.map((f) => (
+              <SelectItem key={f} value={f}>
+                {t(`gradings.checklists.form.${f}`)}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <p className="text-xs text-on-surface-variant">
+          {t('admin.beltCatalog.defaultProtocolFormHint')}
+        </p>
       </FormField>
 
       <FormField>

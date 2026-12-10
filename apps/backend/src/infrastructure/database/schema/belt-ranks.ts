@@ -60,6 +60,8 @@ export const beltRanks = pgTable(
     nextRankId: uuid('next_rank_id').references((): AnyPgColumn => beltRanks.id, {
       onDelete: 'set null',
     }),
+    /** The grading checklist a grading to this rank starts from; null = -tai/-in. */
+    defaultProtocolForm: text('default_protocol_form', { enum: ['tai_in', 'sei', 'mei'] }),
     createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' })
       .notNull()
       .defaultNow(),

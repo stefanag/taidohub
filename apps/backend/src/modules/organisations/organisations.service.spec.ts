@@ -1,6 +1,7 @@
 import { ConflictException, ForbiddenException, NotFoundException, BadRequestException } from '@nestjs/common';
 import { DiscoveryModule } from '@nestjs/core';
 import { Test } from '@nestjs/testing';
+import { STF_GRADING_THRESHOLDS } from '@repo/contracts/grading-checklists';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { AbilityFactory } from '../../infrastructure/ability/ability.factory.js';
@@ -219,6 +220,46 @@ describe('OrganisationsService — grading age basis', () => {
       service.update('club-1', { gradingAgeBasis: 'age_reached_in_grading_year' }, admin),
     ).rejects.toThrow(BadRequestException);
     expect(repo.update).not.toHaveBeenCalled();
+  });
+});
+
+describe('OrganisationsService — grading thresholds', () => {
+  let repo: ReturnType<typeof repoStub>;
+  let service: OrganisationsService;
+  const T = { conditionalFrom: 75, passFrom: 80, doubleFrom: 90, doubleKyuOnly: true };
+  beforeEach(async () => {
+    repo = repoStub();
+    ({ service } = await makeService(repo));
+  });
+
+  it('lets a federation set them, and refuses them on a club', async () => {
+    repo.findById.mockResolvedValue(NF_ROW);
+    repo.update.mockResolvedValue({ ...NF_ROW, gradingThresholds: T });
+    expect((await service.update('nf-1', { gradingThresholds: T }, admin)).gradingThresholds).toEqual(T);
+
+    repo.findById.mockResolvedValue(CLUB_ROW);
+    repo.update.mockClear();
+    await expect(service.update('club-1', { gradingThresholds: T }, admin)).rejects.toThrow(
+      BadRequestException,
+    );
+    expect(repo.update).not.toHaveBeenCalled();
+  });
+
+  it('resolves to the nearest federation that has them, else STF', async () => {
+    const rows: Record<string, unknown> = {
+      'club-1': { ...CLUB_ROW, gradingThresholds: T },
+      'nf-1': NF_ROW,
+      'if-1': { ...IF_ROW, gradingThresholds: { ...T, passFrom: 70 } },
+    };
+    repo.getAncestorIds.mockResolvedValue(['club-1', 'nf-1', 'if-1']);
+    repo.findById.mockImplementation(async (id: string) => rows[id] ?? null);
+    expect((await service.gradingThresholdsFor('club-1')).passFrom).toBe(70);
+
+    rows['nf-1'] = { ...NF_ROW, gradingThresholds: T };
+    expect(await service.gradingThresholdsFor('club-1')).toEqual(T);
+
+    repo.getAncestorIds.mockResolvedValue(['club-1']);
+    expect(await service.gradingThresholdsFor('club-1')).toEqual(STF_GRADING_THRESHOLDS);
   });
 });
 

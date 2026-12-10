@@ -23,6 +23,8 @@ export const VALIDATION_MESSAGES = {
   oneHeadExaminer: 'There can be only one head examiner.',
   periodOrder: 'The period must end on or after its start.',
   conditionRequired: 'A conditional pass needs what must be shown and a deadline.',
+  thresholdConditionalOrder: 'conditionalFrom must be below passFrom.',
+  thresholdDoubleOrder: 'doubleFrom must be above passFrom.',
 } as const;
 
 export type ValidationMessageKey = keyof typeof VALIDATION_MESSAGES;

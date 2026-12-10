@@ -273,7 +273,11 @@ function GradingEventView({ event }: { event: GradingEventDetail }): React.React
                     </td>
                     <td className="space-x-2 py-2 text-right">
                       {en.canReport ? (
-                        <ReportGradingResult enrolment={en} gradingDate={event.date} />
+                        <ReportGradingResult
+                          enrolment={en}
+                          gradingDate={event.date}
+                          thresholds={event.gradingThresholds}
+                        />
                       ) : null}
                       {en.condition?.canResolve ? (
                         <ResolveGradingCondition

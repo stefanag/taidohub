@@ -1,4 +1,5 @@
 import { GradingAgeBasisSchema } from './grading-age.js';
+import { GradingThresholdsSchema } from './grading-checklists.js';
 import { isIsoAlpha3 } from './iso-3166-alpha3.js';
 import { LabelFilterSchema } from './labels.js';
 import { VALIDATION_MESSAGES } from './validation-messages.js';
@@ -43,6 +44,9 @@ const OrganisationObject = z.object({
   headInstructorId: z.string().nullable(),
   gradingAgeBasis: GradingAgeBasisSchema.nullable().describe(
     'National federations only: how age is counted for grading requirements in its clubs. Null = exact age on the grading date.',
+  ),
+  gradingThresholds: GradingThresholdsSchema.nullable().describe(
+    "Federations only: the score thresholds behind the suggested grading result in gradings under it. Null = the nearest federation above that has them, else Svenska Taidoförbundet's (81 pass, 91 two steps for kyu grades).",
   ),
   createdAt: z.string().datetime(),
   updatedAt: z.string().datetime(),
@@ -90,6 +94,7 @@ export const OrganisationSchema = OrganisationObject.superRefine(enforceCountryB
     contactEmail: null,
     headInstructorId: null,
     gradingAgeBasis: null,
+    gradingThresholds: null,
     createdAt: ISO_DATETIME_EXAMPLE,
     updatedAt: ISO_DATETIME_EXAMPLE,
   },
@@ -100,7 +105,10 @@ export const CreateOrganisationSchema = OrganisationObject.omit({
   createdAt: true,
   updatedAt: true,
 })
-  .extend({ gradingAgeBasis: GradingAgeBasisSchema.nullable().optional() })
+  .extend({
+    gradingAgeBasis: GradingAgeBasisSchema.nullable().optional(),
+    gradingThresholds: GradingThresholdsSchema.nullable().optional(),
+  })
   .superRefine(enforceCountryByType)
   .meta({ id: 'CreateOrganisationInput' });
 

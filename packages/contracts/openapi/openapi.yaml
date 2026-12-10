@@ -5009,6 +5009,15 @@ components:
               example:
                 gradient: yellow
                 badge: true
+            ChecklistForm:
+              type: string
+              enum:
+                - tai_in
+                - sei
+                - mei
+              description: "Which grading checklist: -tai/-in hokei (and kyu grades), -sei
+                hokei or -mei hokei."
+              example: tai_in
           x-nestjs_zod-parent-id: BeltRank
           x-nestjs_zod-parent-metadata:
             description: A specific rank inside a belt system.
@@ -5034,6 +5043,7 @@ components:
               slug: null
               minAge: null
               nextRankId: null
+              defaultProtocolForm: null
               createdAt: 2026-05-24T08:00:00.000Z
               updatedAt: 2026-05-24T08:00:00.000Z
         organisationId:
@@ -5254,6 +5264,18 @@ components:
           x-nestjs_zod-parent-metadata:
             description: A specific rank inside a belt system.
             example: *a73
+        defaultProtocolForm:
+          anyOf:
+            - $ref: "#/$defs/ChecklistForm"
+            - type: "null"
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a72
+          x-nestjs_zod-parent-id: BeltRank
+          x-nestjs_zod-parent-metadata:
+            description: A specific rank inside a belt system.
+            example: *a73
         createdAt:
           type: string
           format: date-time
@@ -5297,6 +5319,7 @@ components:
         - slug
         - minAge
         - nextRankId
+        - defaultProtocolForm
         - createdAt
         - updatedAt
     CreateBeltRankDto:
@@ -5361,6 +5384,15 @@ components:
               example:
                 gradient: yellow
                 badge: true
+            ChecklistForm:
+              type: string
+              enum:
+                - tai_in
+                - sei
+                - mei
+              description: "Which grading checklist: -tai/-in hokei (and kyu grades), -sei
+                hokei or -mei hokei."
+              example: tai_in
           x-nestjs_zod-parent-id: CreateBeltRankInput
           x-nestjs_zod-parent-metadata:
             description: Create-belt-rank payload.
@@ -5567,6 +5599,17 @@ components:
           x-nestjs_zod-parent-id: CreateBeltRankInput
           x-nestjs_zod-parent-metadata:
             description: Create-belt-rank payload.
+        defaultProtocolForm:
+          anyOf:
+            - $ref: "#/$defs/ChecklistForm"
+            - type: "null"
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a74
+          x-nestjs_zod-parent-id: CreateBeltRankInput
+          x-nestjs_zod-parent-metadata:
+            description: Create-belt-rank payload.
       required:
         - systemId
         - level
@@ -5634,6 +5677,15 @@ components:
               example:
                 gradient: yellow
                 badge: true
+            ChecklistForm:
+              type: string
+              enum:
+                - tai_in
+                - sei
+                - mei
+              description: "Which grading checklist: -tai/-in hokei (and kyu grades), -sei
+                hokei or -mei hokei."
+              example: tai_in
           x-nestjs_zod-parent-id: UpdateBeltRankInput
           x-nestjs_zod-parent-metadata:
             description: Update-belt-rank patch — omit a field to leave it unchanged.
@@ -5821,6 +5873,17 @@ components:
             - type: string
               format: uuid
               pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+            - type: "null"
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a75
+          x-nestjs_zod-parent-id: UpdateBeltRankInput
+          x-nestjs_zod-parent-metadata:
+            description: Update-belt-rank patch — omit a field to leave it unchanged.
+        defaultProtocolForm:
+          anyOf:
+            - $ref: "#/$defs/ChecklistForm"
             - type: "null"
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
@@ -6345,6 +6408,10 @@ components:
                       format: uuid
                       pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
                     - type: "null"
+                defaultProtocolForm:
+                  anyOf:
+                    - $ref: "#/$defs/ChecklistForm"
+                    - type: "null"
                 createdAt:
                   type: string
                   format: date-time
@@ -6374,6 +6441,7 @@ components:
                 - slug
                 - minAge
                 - nextRankId
+                - defaultProtocolForm
                 - createdAt
                 - updatedAt
               description: A specific rank inside a belt system.
@@ -6399,6 +6467,7 @@ components:
                 slug: null
                 minAge: null
                 nextRankId: null
+                defaultProtocolForm: null
                 createdAt: 2026-05-24T08:00:00.000Z
                 updatedAt: 2026-05-24T08:00:00.000Z
             BeltVisuals:
@@ -6450,6 +6519,15 @@ components:
               example:
                 gradient: yellow
                 badge: true
+            ChecklistForm:
+              type: string
+              enum:
+                - tai_in
+                - sei
+                - mei
+              description: "Which grading checklist: -tai/-in hokei (and kyu grades), -sei
+                hokei or -mei hokei."
+              example: tai_in
             GradingRequirements:
               type: object
               properties:
@@ -8092,6 +8170,14 @@ components:
                   description: "National federations only: how age is counted for grading
                     requirements in its clubs. Null = exact age on the grading
                     date."
+                gradingThresholds:
+                  anyOf:
+                    - $ref: "#/$defs/GradingThresholds"
+                    - type: "null"
+                  description: "Federations only: the score thresholds behind the suggested
+                    grading result in gradings under it. Null = the nearest
+                    federation above that has them, else Svenska
+                    Taidoförbundet's (81 pass, 91 two steps for kyu grades)."
                 createdAt:
                   type: string
                   format: date-time
@@ -8115,6 +8201,7 @@ components:
                 - address
                 - headInstructorId
                 - gradingAgeBasis
+                - gradingThresholds
                 - createdAt
                 - updatedAt
               example:
@@ -8133,6 +8220,7 @@ components:
                 contactEmail: null
                 headInstructorId: null
                 gradingAgeBasis: null
+                gradingThresholds: null
                 createdAt: 2025-04-02T08:00:00.000Z
                 updatedAt: 2025-04-02T08:00:00.000Z
             OrganisationType:
@@ -8149,6 +8237,41 @@ components:
                 - age_reached_in_grading_year
               description: Exact age on the grading date, or the age reached during the
                 grading year.
+            GradingThresholds:
+              type: object
+              properties:
+                conditionalFrom:
+                  anyOf:
+                    - type: integer
+                      minimum: 0
+                      maximum: 100
+                    - type: "null"
+                passFrom:
+                  type: integer
+                  minimum: 0
+                  maximum: 100
+                doubleFrom:
+                  anyOf:
+                    - type: integer
+                      minimum: 0
+                      maximum: 100
+                    - type: "null"
+                doubleKyuOnly:
+                  type: boolean
+              required:
+                - conditionalFrom
+                - passFrom
+                - doubleFrom
+                - doubleKyuOnly
+              description: "Score thresholds for the suggested grading result: a conditional
+                pass from conditionalFrom (null: none), a pass from passFrom,
+                two steps from doubleFrom (null: never), only for kyu grades
+                when doubleKyuOnly."
+              example:
+                conditionalFrom: null
+                passFrom: 81
+                doubleFrom: 91
+                doubleKyuOnly: true
           x-nestjs_zod-parent-id: ListOrganisationsResponse
         total:
           type: integer
@@ -8185,6 +8308,41 @@ components:
                 - age_reached_in_grading_year
               description: Exact age on the grading date, or the age reached during the
                 grading year.
+            GradingThresholds:
+              type: object
+              properties:
+                conditionalFrom:
+                  anyOf:
+                    - type: integer
+                      minimum: 0
+                      maximum: 100
+                    - type: "null"
+                passFrom:
+                  type: integer
+                  minimum: 0
+                  maximum: 100
+                doubleFrom:
+                  anyOf:
+                    - type: integer
+                      minimum: 0
+                      maximum: 100
+                    - type: "null"
+                doubleKyuOnly:
+                  type: boolean
+              required:
+                - conditionalFrom
+                - passFrom
+                - doubleFrom
+                - doubleKyuOnly
+              description: "Score thresholds for the suggested grading result: a conditional
+                pass from conditionalFrom (null: none), a pass from passFrom,
+                two steps from doubleFrom (null: never), only for kyu grades
+                when doubleKyuOnly."
+              example:
+                conditionalFrom: null
+                passFrom: 81
+                doubleFrom: 91
+                doubleKyuOnly: true
           x-nestjs_zod-parent-id: Organisation
           x-nestjs_zod-parent-metadata:
             example: &a95
@@ -8203,6 +8361,7 @@ components:
               contactEmail: null
               headInstructorId: null
               gradingAgeBasis: null
+              gradingThresholds: null
               createdAt: 2025-04-02T08:00:00.000Z
               updatedAt: 2025-04-02T08:00:00.000Z
         parentId:
@@ -8371,6 +8530,21 @@ components:
           x-nestjs_zod-parent-id: Organisation
           x-nestjs_zod-parent-metadata:
             example: *a95
+        gradingThresholds:
+          anyOf:
+            - $ref: "#/$defs/GradingThresholds"
+            - type: "null"
+          description: "Federations only: the score thresholds behind the suggested
+            grading result in gradings under it. Null = the nearest federation
+            above that has them, else Svenska Taidoförbundet's (81 pass, 91 two
+            steps for kyu grades)."
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a94
+          x-nestjs_zod-parent-id: Organisation
+          x-nestjs_zod-parent-metadata:
+            example: *a95
         createdAt:
           type: string
           format: date-time
@@ -8406,6 +8580,7 @@ components:
         - address
         - headInstructorId
         - gradingAgeBasis
+        - gradingThresholds
         - createdAt
         - updatedAt
     CreateOrganisationDto:
@@ -8436,6 +8611,41 @@ components:
                 - age_reached_in_grading_year
               description: Exact age on the grading date, or the age reached during the
                 grading year.
+            GradingThresholds:
+              type: object
+              properties:
+                conditionalFrom:
+                  anyOf:
+                    - type: integer
+                      minimum: 0
+                      maximum: 100
+                    - type: "null"
+                passFrom:
+                  type: integer
+                  minimum: 0
+                  maximum: 100
+                doubleFrom:
+                  anyOf:
+                    - type: integer
+                      minimum: 0
+                      maximum: 100
+                    - type: "null"
+                doubleKyuOnly:
+                  type: boolean
+              required:
+                - conditionalFrom
+                - passFrom
+                - doubleFrom
+                - doubleKyuOnly
+              description: "Score thresholds for the suggested grading result: a conditional
+                pass from conditionalFrom (null: none), a pass from passFrom,
+                two steps from doubleFrom (null: never), only for kyu grades
+                when doubleKyuOnly."
+              example:
+                conditionalFrom: null
+                passFrom: 81
+                doubleFrom: 91
+                doubleKyuOnly: true
           x-nestjs_zod-parent-id: CreateOrganisationInput
         type:
           $ref: "#/$defs/OrganisationType"
@@ -8561,6 +8771,15 @@ components:
           x-nestjs_zod-empty-type: true
           x-nestjs_zod-$defs: *a96
           x-nestjs_zod-parent-id: CreateOrganisationInput
+        gradingThresholds:
+          anyOf:
+            - $ref: "#/$defs/GradingThresholds"
+            - type: "null"
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a96
+          x-nestjs_zod-parent-id: CreateOrganisationInput
       required:
         - parentId
         - type
@@ -8595,6 +8814,41 @@ components:
                 - age_reached_in_grading_year
               description: Exact age on the grading date, or the age reached during the
                 grading year.
+            GradingThresholds:
+              type: object
+              properties:
+                conditionalFrom:
+                  anyOf:
+                    - type: integer
+                      minimum: 0
+                      maximum: 100
+                    - type: "null"
+                passFrom:
+                  type: integer
+                  minimum: 0
+                  maximum: 100
+                doubleFrom:
+                  anyOf:
+                    - type: integer
+                      minimum: 0
+                      maximum: 100
+                    - type: "null"
+                doubleKyuOnly:
+                  type: boolean
+              required:
+                - conditionalFrom
+                - passFrom
+                - doubleFrom
+                - doubleKyuOnly
+              description: "Score thresholds for the suggested grading result: a conditional
+                pass from conditionalFrom (null: none), a pass from passFrom,
+                two steps from doubleFrom (null: never), only for kyu grades
+                when doubleKyuOnly."
+              example:
+                conditionalFrom: null
+                passFrom: 81
+                doubleFrom: 91
+                doubleKyuOnly: true
           x-nestjs_zod-parent-id: UpdateOrganisationInput
         shortCode:
           type: string
@@ -8709,6 +8963,19 @@ components:
             - type: "null"
           description: "National federations only: how age is counted for grading
             requirements in its clubs. Null = exact age on the grading date."
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a97
+          x-nestjs_zod-parent-id: UpdateOrganisationInput
+        gradingThresholds:
+          anyOf:
+            - $ref: "#/$defs/GradingThresholds"
+            - type: "null"
+          description: "Federations only: the score thresholds behind the suggested
+            grading result in gradings under it. Null = the nearest federation
+            above that has them, else Svenska Taidoförbundet's (81 pass, 91 two
+            steps for kyu grades)."
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
