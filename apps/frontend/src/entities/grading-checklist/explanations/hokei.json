@@ -9,7 +9,9 @@
   "checkpoints": {
     "hokei.posture.tokaku": {
       "text": {
-        "en": "Tōkaku (head angle): look at the head angle in relation to the body axis and the kidōsen (basic motion axis). Note that the chin is not pulled back too far, lifted too high or leaning, and the relation between the angle and the look. Also note the relation tō-shu-tai-yō-soku (head, hands, body, hip, legs/feet)."
+        "en": "Tōkaku (head angle): look at the head angle in relation to the body axis and the kidōsen (basic motion axis). Note that the chin is not pulled back too far, lifted too high or leaning, and the relation between the angle and the look. Also note the relation tō-shu-tai-yō-soku (head, hands, body, hip, legs/feet).",
+        "sv": "Tōkaku (huvudets vinkel): titta på huvudets vinkel i förhållande till kroppsaxeln och kidōsen (grundrörelseaxeln). Notera att hakan inte dras in för mycket, lyfts för högt eller lutar, och sambandet mellan vinkeln och blicken. Notera också sambandet tō-shu-tai-yō-soku (huvud, händer, kropp, höft, ben/fötter).",
+        "fi": "Tōkaku (pään kulma): katso pään kulmaa suhteessa vartalon akseliin ja kidōseniin (perusliikkeen akseliin). Huomioi, ettei leukaa vedetä liikaa sisään, nosteta liian ylös tai kallisteta, sekä kulman ja katseen suhde. Huomioi myös suhde tō-shu-tai-yō-soku (pää, kädet, vartalo, lantio, jalat)."
       },
       "images": [
         {
@@ -20,7 +22,9 @@
           "width": 270,
           "height": 324,
           "caption": {
-            "en": "chin pulled back too far"
+            "en": "chin pulled back too far",
+            "sv": "hakan för indragen",
+            "fi": "leuka liikaa sisään vedetty"
           }
         },
         {
@@ -31,7 +35,9 @@
           "width": 243,
           "height": 319,
           "caption": {
-            "en": "facing up"
+            "en": "facing up",
+            "sv": "vänd uppåt",
+            "fi": "kääntynyt ylös"
           }
         },
         {
@@ -42,14 +48,18 @@
           "width": 217,
           "height": 322,
           "caption": {
-            "en": "facing sideways"
+            "en": "facing sideways",
+            "sv": "vänd åt sidan",
+            "fi": "kääntynyt sivulle"
           }
         }
       ]
     },
     "hokei.posture.kyokaku": {
       "text": {
-        "en": "Kyōkaku (chest angle): look at the chest angle in relation to the body axis and the kidōsen. Note the relation tō-shu-tai-yō-soku."
+        "en": "Kyōkaku (chest angle): look at the chest angle in relation to the body axis and the kidōsen. Note the relation tō-shu-tai-yō-soku.",
+        "sv": "Kyōkaku (bröstets vinkel): titta på bröstets vinkel i förhållande till kroppsaxeln och kidōsen. Notera sambandet tō-shu-tai-yō-soku.",
+        "fi": "Kyōkaku (rinnan kulma): katso rinnan kulmaa suhteessa vartalon akseliin ja kidōseniin. Huomioi suhde tō-shu-tai-yō-soku."
       },
       "images": [
         {
@@ -60,7 +70,9 @@
           "width": 269,
           "height": 312,
           "caption": {
-            "en": "too stretched"
+            "en": "too stretched",
+            "sv": "för utsträckt",
+            "fi": "liikaa ojennettu"
           }
         },
         {
@@ -71,7 +83,9 @@
           "width": 313,
           "height": 300,
           "caption": {
-            "en": "too pulled back"
+            "en": "too pulled back",
+            "sv": "för indragen",
+            "fi": "liikaa taakse vedetty"
           }
         },
         {
@@ -82,122 +96,162 @@
           "width": 247,
           "height": 323,
           "caption": {
-            "en": "leaning"
+            "en": "leaning",
+            "sv": "lutar",
+            "fi": "kallistuu"
           }
         }
       ]
     },
     "hokei.posture.jotai": {
       "text": {
-        "en": "Jōtai (upper body): look at the balance of the upper body in relation to the body axis and the kidōsen. Note any sway of the upper body. Also note the relation tō-shu-tai-yō-soku (head, hands, body, hip, legs/feet)."
+        "en": "Jōtai (upper body): look at the balance of the upper body in relation to the body axis and the kidōsen. Note any sway of the upper body. Also note the relation tō-shu-tai-yō-soku (head, hands, body, hip, legs/feet).",
+        "sv": "Jōtai (överkropp): titta på överkroppens balans i förhållande till kroppsaxeln och kidōsen. Notera om överkroppen svajar. Notera också sambandet tō-shu-tai-yō-soku (huvud, händer, kropp, höft, ben/fötter).",
+        "fi": "Jōtai (ylävartalo): katso ylävartalon tasapainoa suhteessa vartalon akseliin ja kidōseniin. Huomioi ylävartalon huojunta. Huomioi myös suhde tō-shu-tai-yō-soku (pää, kädet, vartalo, lantio, jalat)."
       },
       "images": []
     },
     "hokei.posture.katai": {
       "text": {
-        "en": "Katai (lower body): look at the balance of the lower body in relation to the body axis and the kidōsen. Note any sway of the lower body. Also note the relation tō-shu-tai-yō-soku (head, hands, body, hip, legs/feet)."
+        "en": "Katai (lower body): look at the balance of the lower body in relation to the body axis and the kidōsen. Note any sway of the lower body. Also note the relation tō-shu-tai-yō-soku (head, hands, body, hip, legs/feet).",
+        "sv": "Katai (underkropp): titta på underkroppens balans i förhållande till kroppsaxeln och kidōsen. Notera om underkroppen svajar. Notera också sambandet tō-shu-tai-yō-soku (huvud, händer, kropp, höft, ben/fötter).",
+        "fi": "Katai (alavartalo): katso alavartalon tasapainoa suhteessa vartalon akseliin ja kidōseniin. Huomioi alavartalon huojunta. Huomioi myös suhde tō-shu-tai-yō-soku (pää, kädet, vartalo, lantio, jalat)."
       },
       "images": []
     },
     "hokei.posture.zentai": {
       "text": {
-        "en": "Zentai (whole body): look at the balance of the whole body in relation to the body axis. Note any sway of the whole body. Also note the relation tō-shu-tai-yō-soku (head, hands, body, hip, legs/feet)."
+        "en": "Zentai (whole body): look at the balance of the whole body in relation to the body axis. Note any sway of the whole body. Also note the relation tō-shu-tai-yō-soku (head, hands, body, hip, legs/feet).",
+        "sv": "Zentai (hela kroppen): titta på hela kroppens balans i förhållande till kroppsaxeln. Notera om hela kroppen svajar. Notera också sambandet tō-shu-tai-yō-soku (huvud, händer, kropp, höft, ben/fötter).",
+        "fi": "Zentai (koko vartalo): katso koko vartalon tasapainoa suhteessa vartalon akseliin. Huomioi koko vartalon huojunta. Huomioi myös suhde tō-shu-tai-yō-soku (pää, kädet, vartalo, lantio, jalat)."
       },
       "images": []
     },
     "hokei.rhythm.kando": {
       "text": {
-        "en": "Kando (slowness): look at the degree of slowness in relation to strength, weakness and breathing. Note the degree of strength, and long inhalation and long exhalation (chōkyū chōto)."
+        "en": "Kando (slowness): look at the degree of slowness in relation to strength, weakness and breathing. Note the degree of strength, and long inhalation and long exhalation (chōkyū chōto).",
+        "sv": "Kando (långsamhet): titta på graden av långsamhet i förhållande till styrka, svaghet och andning. Notera graden av styrka samt lång inandning och lång utandning (chōkyū chōto).",
+        "fi": "Kando (hitaus): katso hitauden astetta suhteessa voimaan, heikkouteen ja hengitykseen. Huomioi voiman aste sekä pitkä sisään- ja uloshengitys (chōkyū chōto)."
       },
       "images": []
     },
     "hokei.rhythm.kyudo": {
       "text": {
-        "en": "Kyūdo (fastness): look at the degree of quickness in relation to strength, weakness and breathing. Note the degree of strength, short inhalation and short exhalation (tankyū tanto), and kyūki shūhō (the eighth breathing method)."
+        "en": "Kyūdo (fastness): look at the degree of quickness in relation to strength, weakness and breathing. Note the degree of strength, short inhalation and short exhalation (tankyū tanto), and kyūki shūhō (the eighth breathing method).",
+        "sv": "Kyūdo (snabbhet): titta på graden av snabbhet i förhållande till styrka, svaghet och andning. Notera graden av styrka, kort inandning och kort utandning (tankyū tanto) samt kyūki shūhō (den åttonde andningsmetoden).",
+        "fi": "Kyūdo (nopeus): katso nopeuden astetta suhteessa voimaan, heikkouteen ja hengitykseen. Huomioi voiman aste, lyhyt sisään- ja uloshengitys (tankyū tanto) sekä kyūki shūhō (kahdeksas hengitystapa)."
       },
       "images": []
     },
     "hokei.rhythm.kyuki": {
       "text": {
-        "en": "Kyūki (inhalation): look whether the method and timing of inhalation are appropriate. Note the condition of the body and the degree of long and short inhalation (chōkyū and tankyū)."
+        "en": "Kyūki (inhalation): look whether the method and timing of inhalation are appropriate. Note the condition of the body and the degree of long and short inhalation (chōkyū and tankyū).",
+        "sv": "Kyūki (inandning): titta om inandningens metod och tajming är lämpliga. Notera kroppens tillstånd och graden av lång och kort inandning (chōkyū och tankyū).",
+        "fi": "Kyūki (sisäänhengitys): katso, ovatko sisäänhengityksen tapa ja ajoitus oikeat. Huomioi vartalon tila sekä pitkän ja lyhyen sisäänhengityksen aste (chōkyū ja tankyū)."
       },
       "images": []
     },
     "hokei.rhythm.toki": {
       "text": {
-        "en": "Toki (exhalation): look whether the method and timing of exhalation are appropriate. Note the condition of the body and the degree of long and short exhalation (chōto and tanto)."
+        "en": "Toki (exhalation): look whether the method and timing of exhalation are appropriate. Note the condition of the body and the degree of long and short exhalation (chōto and tanto).",
+        "sv": "Toki (utandning): titta om utandningens metod och tajming är lämpliga. Notera kroppens tillstånd och graden av lång och kort utandning (chōto och tanto).",
+        "fi": "Toki (uloshengitys): katso, ovatko uloshengityksen tapa ja ajoitus oikeat. Huomioi vartalon tila sekä pitkän ja lyhyen uloshengityksen aste (chōto ja tanto)."
       },
       "images": []
     },
     "hokei.rhythm.kodo": {
       "text": {
-        "en": "Kodō (breathing and movement): look for any disorder in the breathing. Note how the breathing is adjusted and the condition of the body."
+        "en": "Kodō (breathing and movement): look for any disorder in the breathing. Note how the breathing is adjusted and the condition of the body.",
+        "sv": "Kodō (andning och rörelse): titta efter oregelbundenheter i andningen. Notera hur andningen anpassas och kroppens tillstånd.",
+        "fi": "Kodō (hengitys ja liike): katso, onko hengityksessä epäsäännöllisyyksiä. Huomioi, miten hengitystä säädetään, sekä vartalon tila."
       },
       "images": []
     },
     "hokei.strength.kyodo": {
       "text": {
-        "en": "Kyōdo (hardness): look at the relation between breathing and the strength and power when a strong technique should be performed. Note any unnecessary use of strength."
+        "en": "Kyōdo (hardness): look at the relation between breathing and the strength and power when a strong technique should be performed. Note any unnecessary use of strength.",
+        "sv": "Kyōdo (hårdhet): titta på sambandet mellan andningen och styrkan och kraften när en stark teknik ska utföras. Notera onödig kraftanvändning.",
+        "fi": "Kyōdo (kovuus): katso hengityksen sekä voiman ja tehon suhdetta, kun tekniikka tehdään voimakkaasti. Huomioi tarpeeton voimankäyttö."
       },
       "images": []
     },
     "hokei.strength.jakudo": {
       "text": {
-        "en": "Jakudo (softness): look at the relation between breathing and how power is restrained and adjusted when a technique should be performed in a restrained manner. Note any apathy."
+        "en": "Jakudo (softness): look at the relation between breathing and how power is restrained and adjusted when a technique should be performed in a restrained manner. Note any apathy.",
+        "sv": "Jakudo (mjukhet): titta på sambandet mellan andningen och hur kraften hålls tillbaka och anpassas när en teknik ska utföras återhållsamt. Notera slapphet.",
+        "fi": "Jakudo (pehmeys): katso hengityksen suhdetta siihen, miten voimaa pidätetään ja säädetään, kun tekniikka tehdään hillitysti. Huomioi veltostuminen."
       },
       "images": []
     },
     "hokei.strength.kenko": {
       "text": {
-        "en": "Kenko (shoulder stiffness): look at the relation between breathing and the upper body becoming stiff because of unnecessary strength in the shoulders, in seiza, kamae, tsuki and so on."
+        "en": "Kenko (shoulder stiffness): look at the relation between breathing and the upper body becoming stiff because of unnecessary strength in the shoulders, in seiza, kamae, tsuki and so on.",
+        "sv": "Kenko (stela axlar): titta på sambandet mellan andningen och att överkroppen blir stel av onödig kraft i axlarna, i seiza, kamae, tsuki och så vidare.",
+        "fi": "Kenko (hartioiden jäykkyys): katso hengityksen suhdetta siihen, että ylävartalo jäykistyy hartioiden turhasta voimasta, seizassa, kamaessa, tsukissa ja niin edelleen."
       },
       "images": []
     },
     "hokei.strength.jushin": {
       "text": {
-        "en": "Jūshin (centre of gravity): look at the relation between breathing and keeping the centre of gravity low for better balance when moving. Note the height of the hip in kamae, movements, techniques and so on."
+        "en": "Jūshin (centre of gravity): look at the relation between breathing and keeping the centre of gravity low for better balance when moving. Note the height of the hip in kamae, movements, techniques and so on.",
+        "sv": "Jūshin (tyngdpunkt): titta på sambandet mellan andningen och att hålla tyngdpunkten låg för bättre balans i rörelse. Notera höftens höjd i kamae, rörelser, tekniker och så vidare.",
+        "fi": "Jūshin (painopiste): katso hengityksen suhdetta painopisteen pitämiseen matalalla paremman tasapainon vuoksi liikkeessä. Huomioi lantion korkeus kamaessa, liikkeissä, tekniikoissa ja niin edelleen."
       },
       "images": []
     },
     "hokei.strength.iryoku": {
       "text": {
-        "en": "Iryoku (power): look whether each technique is performed with proper power, in relation to breathing. Note the relation of mind, ki and technique (shin-ki-gi)."
+        "en": "Iryoku (power): look whether each technique is performed with proper power, in relation to breathing. Note the relation of mind, ki and technique (shin-ki-gi).",
+        "sv": "Iryoku (kraft): titta om varje teknik utförs med rätt kraft i förhållande till andningen. Notera sambandet mellan sinne, ki och teknik (shin-ki-gi).",
+        "fi": "Iryoku (voima): katso, tehdäänkö jokainen tekniikka oikealla voimalla suhteessa hengitykseen. Huomioi mielen, kin ja tekniikan suhde (shin-ki-gi)."
       },
       "images": []
     },
     "hokei.kiai.kigi": {
       "text": {
-        "en": "Kigi (kiai and technique): look whether the kiai and the decisive technique (kimegi) are in harmony, kigi ittai. Note the relation shin-ki-gi."
+        "en": "Kigi (kiai and technique): look whether the kiai and the decisive technique (kimegi) are in harmony, kigi ittai. Note the relation shin-ki-gi.",
+        "sv": "Kigi (kiai och teknik): titta om kiai och den avgörande tekniken (kimegi) är i harmoni, kigi ittai. Notera sambandet shin-ki-gi.",
+        "fi": "Kigi (kiai ja tekniikka): katso, ovatko kiai ja ratkaiseva tekniikka (kimegi) sopusoinnussa, kigi ittai. Huomioi suhde shin-ki-gi."
       },
       "images": []
     },
     "hokei.kiai.seiryo": {
       "text": {
-        "en": "Seiryō (voice volume): look whether the voice is loud enough in the kiai. Note the relation shin-ki-gi."
+        "en": "Seiryō (voice volume): look whether the voice is loud enough in the kiai. Note the relation shin-ki-gi.",
+        "sv": "Seiryō (röststyrka): titta om rösten är tillräckligt stark i kiai. Notera sambandet shin-ki-gi.",
+        "fi": "Seiryō (äänen voimakkuus): katso, onko ääni kiaissa riittävän voimakas. Huomioi suhde shin-ki-gi."
       },
       "images": []
     },
     "hokei.kiai.tekiki": {
       "text": {
-        "en": "Tekiki (timing): look whether the timing of the kiai is appropriate: in each hōkei, whether kiai is done at its fixed places, and in sōtai, whether it comes together with the kimegi (decisive technique). Note the relation shin-ki-gi."
+        "en": "Tekiki (timing): look whether the timing of the kiai is appropriate: in each hōkei, whether kiai is done at its fixed places, and in sōtai, whether it comes together with the kimegi (decisive technique). Note the relation shin-ki-gi.",
+        "sv": "Tekiki (tajming): titta om kiai görs i rätt ögonblick: i varje hōkei på de fasta platserna, och i sōtai samtidigt med kimegi (den avgörande tekniken). Notera sambandet shin-ki-gi.",
+        "fi": "Tekiki (ajoitus): katso, onko kiain ajoitus oikea: jokaisessa hōkeissa sille määrätyissä kohdissa ja sōtaissa yhtä aikaa kimegin (ratkaisevan tekniikan) kanssa. Huomioi suhde shin-ki-gi."
       },
       "images": []
     },
     "hokei.kiai.kigo": {
       "text": {
-        "en": "Kigo (after kiai): look at the remaining awareness, zanshin, after the kiai. Note the relation shin-ki-gi, the posture, and gentai (returning to the basic posture)."
+        "en": "Kigo (after kiai): look at the remaining awareness, zanshin, after the kiai. Note the relation shin-ki-gi, the posture, and gentai (returning to the basic posture).",
+        "sv": "Kigo (efter kiai): titta på den kvarvarande uppmärksamheten, zanshin, efter kiai. Notera sambandet shin-ki-gi, hållningen och gentai (återgång till grundställningen).",
+        "fi": "Kigo (kiain jälkeen): katso kiain jälkeen säilyvää valppautta, zanshinia. Huomioi suhde shin-ki-gi, ryhti ja gentai (paluu perusasentoon)."
       },
       "images": []
     },
     "hokei.kiai.koka": {
       "text": {
-        "en": "Kōka (effect): look whether the effect of the kimegi builds on the use of kiai (breathing methods). Note the relation shin-ki-gi, and the harmony with seihō."
+        "en": "Kōka (effect): look whether the effect of the kimegi builds on the use of kiai (breathing methods). Note the relation shin-ki-gi, and the harmony with seihō.",
+        "sv": "Kōka (effekt): titta om kimegis effekt bygger på användningen av kiai (andningsmetoderna). Notera sambandet shin-ki-gi och harmonin med seihō.",
+        "fi": "Kōka (vaikutus): katso, perustuuko kimegin vaikutus kiain (hengitystapojen) käyttöön. Huomioi suhde shin-ki-gi ja sopusointu seihōn kanssa."
       },
       "images": []
     },
     "hokei.look.mokugi": {
       "text": {
-        "en": "Mokugi (eyes and technique): look whether the attention (chakugan) and the direction of the technique are the same relative to the target. Note the look and the head angle."
+        "en": "Mokugi (eyes and technique): look whether the attention (chakugan) and the direction of the technique are the same relative to the target. Note the look and the head angle.",
+        "sv": "Mokugi (ögon och teknik): titta om uppmärksamheten (chakugan) och teknikens riktning är desamma i förhållande till målet. Notera blicken och huvudets vinkel.",
+        "fi": "Mokugi (silmät ja tekniikka): katso, ovatko huomio (chakugan) ja tekniikan suunta samat suhteessa kohteeseen. Huomioi katse ja pään kulma."
       },
       "images": [
         {
@@ -208,14 +262,18 @@
           "width": 333,
           "height": 296,
           "caption": {
-            "en": "not looking at target"
+            "en": "not looking at target",
+            "sv": "tittar inte på målet",
+            "fi": "ei katso kohdetta"
           }
         }
       ]
     },
     "hokei.look.uwame": {
       "text": {
-        "en": "Uwame (look up): in kamae and so on, look whether the look is above the target. Note the look and the head angle."
+        "en": "Uwame (look up): in kamae and so on, look whether the look is above the target. Note the look and the head angle.",
+        "sv": "Uwame (blick uppåt): i kamae och så vidare, titta om blicken är ovanför målet. Notera blicken och huvudets vinkel.",
+        "fi": "Uwame (katse ylös): kamaessa ja niin edelleen katso, onko katse kohteen yläpuolella. Huomioi katse ja pään kulma."
       },
       "images": [
         {
@@ -226,14 +284,18 @@
           "width": 157,
           "height": 324,
           "caption": {
-            "en": "looking up"
+            "en": "looking up",
+            "sv": "blick uppåt",
+            "fi": "katse ylös"
           }
         }
       ]
     },
     "hokei.look.shitame": {
       "text": {
-        "en": "Shitame (look down): in kamae and so on, look whether the look is below the target. Note the look and the head angle."
+        "en": "Shitame (look down): in kamae and so on, look whether the look is below the target. Note the look and the head angle.",
+        "sv": "Shitame (blick nedåt): i kamae och så vidare, titta om blicken är nedanför målet. Notera blicken och huvudets vinkel.",
+        "fi": "Shitame (katse alas): kamaessa ja niin edelleen katso, onko katse kohteen alapuolella. Huomioi katse ja pään kulma."
       },
       "images": [
         {
@@ -244,14 +306,18 @@
           "width": 177,
           "height": 322,
           "caption": {
-            "en": "looking down"
+            "en": "looking down",
+            "sv": "blick nedåt",
+            "fi": "katse alas"
           }
         }
       ]
     },
     "hokei.look.yokome": {
       "text": {
-        "en": "Yokome (look sideways): in kamae and so on, look whether the look is to the side of the target. Note the look and the head angle."
+        "en": "Yokome (look sideways): in kamae and so on, look whether the look is to the side of the target. Note the look and the head angle.",
+        "sv": "Yokome (sidoblick): i kamae och så vidare, titta om blicken är vid sidan av målet. Notera blicken och huvudets vinkel.",
+        "fi": "Yokome (katse sivulle): kamaessa ja niin edelleen katso, onko katse kohteen sivulla. Huomioi katse ja pään kulma."
       },
       "images": [
         {
@@ -262,14 +328,18 @@
           "width": 176,
           "height": 326,
           "caption": {
-            "en": "looking sideway"
+            "en": "looking sideway",
+            "sv": "blick åt sidan",
+            "fi": "katse sivulle"
           }
         }
       ]
     },
     "hokei.look.shundo": {
       "text": {
-        "en": "Shundō (eye movements): look whether the eyes wander (blink) from the target during the performance. Note the unity of mind, ki and technique (shin-ki-gi)."
+        "en": "Shundō (eye movements): look whether the eyes wander (blink) from the target during the performance. Note the unity of mind, ki and technique (shin-ki-gi).",
+        "sv": "Shundō (ögonrörelser): titta om ögonen vandrar (blinkar) bort från målet under utförandet. Notera enheten mellan sinne, ki och teknik (shin-ki-gi).",
+        "fi": "Shundō (silmien liikkeet): katso, harhaileeko (räpsyykö) katse pois kohteesta suorituksen aikana. Huomioi mielen, kin ja tekniikan yhtenäisyys (shin-ki-gi)."
       },
       "images": []
     }

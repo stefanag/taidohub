@@ -8,26 +8,34 @@
   "items": {
     "taiki.kyuho": {
       "text": {
-        "en": "For -mei hokei, each item can give 1–2 minus points, up to a total of minus 20 points."
+        "en": "For -mei hokei, each item can give 1–2 minus points, up to a total of minus 20 points.",
+        "sv": "För -mei hokei kan varje punkt ge 1–2 minuspoäng, högst minus 20 poäng totalt.",
+        "fi": "-mei hokeissa jokaisesta kohdasta voi tulla 1–2 miinuspistettä, yhteensä enintään miinus 20 pistettä."
       }
     }
   },
   "checkpoints": {
     "taiki.kyuho.muki_yutai": {
       "text": {
-        "en": "Muki yūtai is when movements are done holding the breath after exhalation. Look at how this is understood and expressed externally and internally, and the correlation between breathing and techniques."
+        "en": "Muki yūtai is when movements are done holding the breath after exhalation. Look at how this is understood and expressed externally and internally, and the correlation between breathing and techniques.",
+        "sv": "Muki yūtai är när rörelserna görs med andan hållen efter utandning. Titta på hur detta förstås och uttrycks yttre och inre, och sambandet mellan andning och tekniker.",
+        "fi": "Muki yūtai tarkoittaa, että liikkeet tehdään hengitystä pidättäen uloshengityksen jälkeen. Katso, miten tämä ymmärretään ja ilmaistaan ulkoisesti ja sisäisesti, sekä hengityksen ja tekniikoiden välistä yhteyttä."
       },
       "images": []
     },
     "taiki.kyuho.yuki_mutai": {
       "text": {
-        "en": "Yūki mutai is when movements are done holding the breath after inhalation. Look at how this is understood and expressed externally and internally, and the correlation between breathing and techniques."
+        "en": "Yūki mutai is when movements are done holding the breath after inhalation. Look at how this is understood and expressed externally and internally, and the correlation between breathing and techniques.",
+        "sv": "Yūki mutai är när rörelserna görs med andan hållen efter inandning. Titta på hur detta förstås och uttrycks yttre och inre, och sambandet mellan andning och tekniker.",
+        "fi": "Yūki mutai tarkoittaa, että liikkeet tehdään hengitystä pidättäen sisäänhengityksen jälkeen. Katso, miten tämä ymmärretään ja ilmaistaan ulkoisesti ja sisäisesti, sekä hengityksen ja tekniikoiden välistä yhteyttä."
       },
       "images": []
     },
     "taiki.kyuho.taiki_getan": {
       "text": {
-        "en": "Taiki getan is when movements are done after concentrating the breath in the lower abdomen (getan). Look at how this is understood and expressed externally and internally, and the correlation between breathing and techniques."
+        "en": "Taiki getan is when movements are done after concentrating the breath in the lower abdomen (getan). Look at how this is understood and expressed externally and internally, and the correlation between breathing and techniques.",
+        "sv": "Taiki getan är när rörelserna görs efter att andningen koncentrerats i nedre buken (getan). Titta på hur detta förstås och uttrycks yttre och inre, och sambandet mellan andning och tekniker.",
+        "fi": "Taiki getan tarkoittaa, että liikkeet tehdään hengityksen keskityttyä alavatsaan (getan). Katso, miten tämä ymmärretään ja ilmaistaan ulkoisesti ja sisäisesti, sekä hengityksen ja tekniikoiden välistä yhteyttä."
       },
       "images": [
         {
@@ -38,7 +46,9 @@
           "width": 296,
           "height": 323,
           "caption": {
-            "en": "angle incorrect"
+            "en": "angle incorrect",
+            "sv": "fel vinkel",
+            "fi": "väärä kulma"
           }
         },
         {
@@ -57,14 +67,18 @@
           "width": 385,
           "height": 316,
           "caption": {
-            "en": "angle incorrect"
+            "en": "angle incorrect",
+            "sv": "fel vinkel",
+            "fi": "väärä kulma"
           }
         }
       ]
     },
     "taiki.kyuho.taiki_chutan": {
       "text": {
-        "en": "Taiki chūtan is when movements are done after concentrating the breath in the chest region (chūtan). Look at how this is understood and expressed externally and internally, and the correlation between breathing and techniques."
+        "en": "Taiki chūtan is when movements are done after concentrating the breath in the chest region (chūtan). Look at how this is understood and expressed externally and internally, and the correlation between breathing and techniques.",
+        "sv": "Taiki chūtan är när rörelserna görs efter att andningen koncentrerats i bröstregionen (chūtan). Titta på hur detta förstås och uttrycks yttre och inre, och sambandet mellan andning och tekniker.",
+        "fi": "Taiki chūtan tarkoittaa, että liikkeet tehdään hengityksen keskityttyä rinnan alueelle (chūtan). Katso, miten tämä ymmärretään ja ilmaistaan ulkoisesti ja sisäisesti, sekä hengityksen ja tekniikoiden välistä yhteyttä."
       },
       "images": [
         {
@@ -75,7 +89,9 @@
           "width": 306,
           "height": 155,
           "caption": {
-            "en": "angle incorrect"
+            "en": "angle incorrect",
+            "sv": "fel vinkel",
+            "fi": "väärä kulma"
           }
         },
         {
@@ -94,14 +110,18 @@
           "width": 315,
           "height": 147,
           "caption": {
-            "en": "angle incorrect"
+            "en": "angle incorrect",
+            "sv": "fel vinkel",
+            "fi": "väärä kulma"
           }
         }
       ]
     },
     "taiki.kyuho.taiki_jotan": {
       "text": {
-        "en": "Taiki jōtan is when movements are done after concentrating the breath in the region of the back of the head (jōtan). Look at how this is understood and expressed externally and internally, and the correlation between breathing and techniques."
+        "en": "Taiki jōtan is when movements are done after concentrating the breath in the region of the back of the head (jōtan). Look at how this is understood and expressed externally and internally, and the correlation between breathing and techniques.",
+        "sv": "Taiki jōtan är när rörelserna görs efter att andningen koncentrerats i bakhuvudets region (jōtan). Titta på hur detta förstås och uttrycks yttre och inre, och sambandet mellan andning och tekniker.",
+        "fi": "Taiki jōtan tarkoittaa, että liikkeet tehdään hengityksen keskityttyä takaraivon alueelle (jōtan). Katso, miten tämä ymmärretään ja ilmaistaan ulkoisesti ja sisäisesti, sekä hengityksen ja tekniikoiden välistä yhteyttä."
       },
       "images": [
         {
@@ -112,7 +132,9 @@
           "width": 378,
           "height": 296,
           "caption": {
-            "en": "angle incorrect"
+            "en": "angle incorrect",
+            "sv": "fel vinkel",
+            "fi": "väärä kulma"
           }
         },
         {
@@ -131,38 +153,50 @@
           "width": 356,
           "height": 299,
           "caption": {
-            "en": "angle incorrect"
+            "en": "angle incorrect",
+            "sv": "fel vinkel",
+            "fi": "väärä kulma"
           }
         }
       ]
     },
     "taiki.kyuho.danki_tanun": {
       "text": {
-        "en": "Danki tanun is when the breath is moved from the chest region (chūtan) to the lower abdomen (getan) and held there. Look at how this is understood and expressed externally and internally, and the correlation between breathing and techniques."
+        "en": "Danki tanun is when the breath is moved from the chest region (chūtan) to the lower abdomen (getan) and held there. Look at how this is understood and expressed externally and internally, and the correlation between breathing and techniques.",
+        "sv": "Danki tanun är när andningen flyttas från bröstregionen (chūtan) till nedre buken (getan) och hålls där. Titta på hur detta förstås och uttrycks yttre och inre, och sambandet mellan andning och tekniker.",
+        "fi": "Danki tanun tarkoittaa, että hengitys siirretään rinnan alueelta (chūtan) alavatsaan (getan) ja pidätetään siellä. Katso, miten tämä ymmärretään ja ilmaistaan ulkoisesti ja sisäisesti, sekä hengityksen ja tekniikoiden välistä yhteyttä."
       },
       "images": []
     },
     "taiki.kyuho.tanki_danun": {
       "text": {
-        "en": "Tanki danun is when the breath is moved from the lower abdomen (getan) to the chest region (chūtan) and held there. Look at how this is understood and expressed externally and internally, and the correlation between breathing and techniques."
+        "en": "Tanki danun is when the breath is moved from the lower abdomen (getan) to the chest region (chūtan) and held there. Look at how this is understood and expressed externally and internally, and the correlation between breathing and techniques.",
+        "sv": "Tanki danun är när andningen flyttas från nedre buken (getan) till bröstregionen (chūtan) och hålls där. Titta på hur detta förstås och uttrycks yttre och inre, och sambandet mellan andning och tekniker.",
+        "fi": "Tanki danun tarkoittaa, että hengitys siirretään alavatsasta (getan) rinnan alueelle (chūtan) ja pidätetään siellä. Katso, miten tämä ymmärretään ja ilmaistaan ulkoisesti ja sisäisesti, sekä hengityksen ja tekniikoiden välistä yhteyttä."
       },
       "images": []
     },
     "taiki.kyuho.kyuki_shuho": {
       "text": {
-        "en": "Kyūki shūhō is the process from inhalation, to getan, to a strong exhalation with kiai. Look at how this is understood and expressed externally and internally, and the correlation between breathing and techniques."
+        "en": "Kyūki shūhō is the process from inhalation, to getan, to a strong exhalation with kiai. Look at how this is understood and expressed externally and internally, and the correlation between breathing and techniques.",
+        "sv": "Kyūki shūhō är förloppet från inandning, till getan, till en kraftig utandning med kiai. Titta på hur detta förstås och uttrycks yttre och inre, och sambandet mellan andning och tekniker.",
+        "fi": "Kyūki shūhō on kulku sisäänhengityksestä getaniin ja voimakkaaseen uloshengitykseen kiain kanssa. Katso, miten tämä ymmärretään ja ilmaistaan ulkoisesti ja sisäisesti, sekä hengityksen ja tekniikoiden välistä yhteyttä."
       },
       "images": []
     },
     "taiki.kyuho.kyuki_haibatsu": {
       "text": {
-        "en": "Kyūki haibatsu is letting the air that remains after a strong exhalation with kiai out from the back (backwards). Look at how this is understood and expressed externally and internally, and the correlation between breathing and techniques."
+        "en": "Kyūki haibatsu is letting the air that remains after a strong exhalation with kiai out from the back (backwards). Look at how this is understood and expressed externally and internally, and the correlation between breathing and techniques.",
+        "sv": "Kyūki haibatsu är att släppa ut den luft som finns kvar efter en kraftig utandning med kiai, ut bakåt (genom ryggen). Titta på hur detta förstås och uttrycks yttre och inre, och sambandet mellan andning och tekniker.",
+        "fi": "Kyūki haibatsu tarkoittaa voimakkaan kiai-uloshengityksen jälkeen jäljelle jääneen ilman vapauttamista taaksepäin (selän kautta). Katso, miten tämä ymmärretään ja ilmaistaan ulkoisesti ja sisäisesti, sekä hengityksen ja tekniikoiden välistä yhteyttä."
       },
       "images": []
     },
     "taiki.kyuho.rikaido": {
       "text": {
-        "en": "Hōkei no rikaido is the understanding of how the nine breathing methods (Taiki kyūhō) are used in each hōkei (Seimei, Katsumi and Enmei). Look at how breathing is understood and expressed externally and internally, and the correlation between breathing and techniques in the whole hōkei."
+        "en": "Hōkei no rikaido is the understanding of how the nine breathing methods (Taiki kyūhō) are used in each hōkei (Seimei, Katsumi and Enmei). Look at how breathing is understood and expressed externally and internally, and the correlation between breathing and techniques in the whole hōkei.",
+        "sv": "Hōkei no rikaido är förståelsen av hur de nio andningsmetoderna (Taiki kyūhō) används i varje hōkei (Seimei, Katsumi och Enmei). Titta på hur andningen förstås och uttrycks yttre och inre, och sambandet mellan andning och tekniker i hela hōkein.",
+        "fi": "Hōkei no rikaido on ymmärrys siitä, miten yhdeksää hengitystapaa (Taiki kyūhō) käytetään kussakin hōkeissa (Seimei, Katsumi ja Enmei). Katso, miten hengitys ymmärretään ja ilmaistaan ulkoisesti ja sisäisesti, sekä hengityksen ja tekniikoiden välistä yhteyttä koko hōkeissa."
       },
       "images": []
     }

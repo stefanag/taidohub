@@ -9,85 +9,113 @@
   "checkpoints": {
     "sotai.rendo.dosoku": {
       "text": {
-        "en": "Dōsoku (speed): look at the speed of unsoku and techniques in sōtai, that is, the speed of deployment."
+        "en": "Dōsoku (speed): look at the speed of unsoku and techniques in sōtai, that is, the speed of deployment.",
+        "sv": "Dōsoku (hastighet): titta på hastigheten i unsoku och tekniker i sōtai, det vill säga utvecklingens hastighet.",
+        "fi": "Dōsoku (nopeus): katso unsokun ja tekniikoiden nopeutta sōtaissa, eli kehittelyn nopeutta."
       },
       "images": []
     },
     "sotai.rendo.kotai": {
       "text": {
-        "en": "Kōtai (attack): look at the condition of the attack (upper, middle and lower attack and defence methods, and the use of continuous movements) in sōtai."
+        "en": "Kōtai (attack): look at the condition of the attack (upper, middle and lower attack and defence methods, and the use of continuous movements) in sōtai.",
+        "sv": "Kōtai (anfall): titta på anfallets kvalitet (övre, mellersta och nedre anfalls- och försvarsmetoder samt användningen av kontinuerliga rörelser) i sōtai.",
+        "fi": "Kōtai (hyökkäys): katso hyökkäyksen laatua (ylä-, keski- ja alatason hyökkäys- ja puolustustavat sekä jatkuvien liikkeiden käyttö) sōtaissa."
       },
       "images": []
     },
     "sotai.rendo.botai": {
       "text": {
-        "en": "Bōtai (defence): look at the condition of the defence (upper, middle and lower attack and defence methods, and the use of continuous movements) in sōtai."
+        "en": "Bōtai (defence): look at the condition of the defence (upper, middle and lower attack and defence methods, and the use of continuous movements) in sōtai.",
+        "sv": "Bōtai (försvar): titta på försvarets kvalitet (övre, mellersta och nedre anfalls- och försvarsmetoder samt användningen av kontinuerliga rörelser) i sōtai.",
+        "fi": "Bōtai (puolustus): katso puolustuksen laatua (ylä-, keski- ja alatason hyökkäys- ja puolustustavat sekä jatkuvien liikkeiden käyttö) sōtaissa."
       },
       "images": []
     },
     "sotai.rendo.taio": {
       "text": {
-        "en": "Taiō (adaptability): look at how the examinee responds to attacks and defences (upper, middle and lower attack and defence methods, and the use of continuous movements) in sōtai. Note the actual responding movements."
+        "en": "Taiō (adaptability): look at how the examinee responds to attacks and defences (upper, middle and lower attack and defence methods, and the use of continuous movements) in sōtai. Note the actual responding movements.",
+        "sv": "Taiō (anpassningsförmåga): titta på hur examinanden svarar på anfall och försvar (övre, mellersta och nedre anfalls- och försvarsmetoder samt användningen av kontinuerliga rörelser) i sōtai. Notera de faktiska svarsrörelserna.",
+        "fi": "Taiō (sopeutuminen): katso, miten kokelas vastaa hyökkäyksiin ja puolustuksiin (ylä-, keski- ja alatason hyökkäys- ja puolustustavat sekä jatkuvien liikkeiden käyttö) sōtaissa. Huomioi todelliset vastausliikkeet."
       },
       "images": []
     },
     "sotai.rendo.tenkai": {
       "text": {
-        "en": "Tenkai (deployment): look at the methods of deployment (upper, middle and lower attack and defence methods, and the use of continuous movements) in sōtai."
+        "en": "Tenkai (deployment): look at the methods of deployment (upper, middle and lower attack and defence methods, and the use of continuous movements) in sōtai.",
+        "sv": "Tenkai (utveckling): titta på utvecklingens metoder (övre, mellersta och nedre anfalls- och försvarsmetoder samt användningen av kontinuerliga rörelser) i sōtai.",
+        "fi": "Tenkai (kehittely): katso kehittelyn tapoja (ylä-, keski- ja alatason hyökkäys- ja puolustustavat sekä jatkuvien liikkeiden käyttö) sōtaissa."
       },
       "images": []
     },
     "sotai.maai.unsoku": {
       "text": {
-        "en": "Unsoku: look at how unsoku is used to create a proper distance to the opponent and to approach the target. Note the use of unsoku."
+        "en": "Unsoku: look at how unsoku is used to create a proper distance to the opponent and to approach the target. Note the use of unsoku.",
+        "sv": "Unsoku: titta på hur unsoku används för att skapa rätt avstånd till motståndaren och närma sig målet. Notera användningen av unsoku.",
+        "fi": "Unsoku: katso, miten unsokua käytetään oikean etäisyyden luomiseen vastustajaan ja kohteen lähestymiseen. Huomioi unsokun käyttö."
       },
       "images": []
     },
     "sotai.maai.ninoashi": {
       "text": {
-        "en": "Ni no ashi: look at how ni no ashi is used to create a proper distance to the opponent and to reach the target. Note the use of ni no ashi."
+        "en": "Ni no ashi: look at how ni no ashi is used to create a proper distance to the opponent and to reach the target. Note the use of ni no ashi.",
+        "sv": "Ni no ashi: titta på hur ni no ashi används för att skapa rätt avstånd till motståndaren och nå målet. Notera användningen av ni no ashi.",
+        "fi": "Ni no ashi: katso, miten ni no ashia käytetään oikean etäisyyden luomiseen vastustajaan ja kohteen saavuttamiseen. Huomioi ni no ashin käyttö."
       },
       "images": []
     },
     "sotai.maai.kyojitsu": {
       "text": {
-        "en": "Kyojitsu (feints): look at how the distance is used, and how kyo and jitsu (feints) are used to reach the target. Note hachi kyo go jitsu (eight opportunities and five openings)."
+        "en": "Kyojitsu (feints): look at how the distance is used, and how kyo and jitsu (feints) are used to reach the target. Note hachi kyo go jitsu (eight opportunities and five openings).",
+        "sv": "Kyojitsu (finter): titta på hur avståndet används och hur kyo och jitsu (finter) används för att nå målet. Notera hachi kyo go jitsu (åtta tillfällen och fem öppningar).",
+        "fi": "Kyojitsu (harhautukset): katso, miten etäisyyttä käytetään ja miten kyota ja jitsua (harhautuksia) käytetään kohteen saavuttamiseen. Huomioi hachi kyo go jitsu (kahdeksan tilaisuutta ja viisi aukkoa)."
       },
       "images": []
     },
     "sotai.maai.ohen": {
       "text": {
-        "en": "Ōhen (adaptability): look at how the distance is used, and how changes are used to reach the target. Note ōhen jitsudō (actual movement of change)."
+        "en": "Ōhen (adaptability): look at how the distance is used, and how changes are used to reach the target. Note ōhen jitsudō (actual movement of change).",
+        "sv": "Ōhen (anpassningsförmåga): titta på hur avståndet används och hur förändringar används för att nå målet. Notera ōhen jitsudō (förändringens faktiska rörelse).",
+        "fi": "Ōhen (sopeutuminen): katso, miten etäisyyttä käytetään ja miten muutoksia käytetään kohteen saavuttamiseen. Huomioi ōhen jitsudō (muutoksen todellinen liike)."
       },
       "images": []
     },
     "sotai.iso.unsoku": {
       "text": {
-        "en": "Unsoku: look at how unsoku is used to create a proper angle to the opponent and to approach the target. Note the use of unsoku."
+        "en": "Unsoku: look at how unsoku is used to create a proper angle to the opponent and to approach the target. Note the use of unsoku.",
+        "sv": "Unsoku: titta på hur unsoku används för att skapa rätt vinkel till motståndaren och närma sig målet. Notera användningen av unsoku.",
+        "fi": "Unsoku: katso, miten unsokua käytetään oikean kulman luomiseen vastustajaan ja kohteen lähestymiseen. Huomioi unsokun käyttö."
       },
       "images": []
     },
     "sotai.iso.ninoashi": {
       "text": {
-        "en": "Ni no ashi: look at how ni no ashi is used to create a proper angle to the opponent and to reach the target. Note the use of ni no ashi."
+        "en": "Ni no ashi: look at how ni no ashi is used to create a proper angle to the opponent and to reach the target. Note the use of ni no ashi.",
+        "sv": "Ni no ashi: titta på hur ni no ashi används för att skapa rätt vinkel till motståndaren och nå målet. Notera användningen av ni no ashi.",
+        "fi": "Ni no ashi: katso, miten ni no ashia käytetään oikean kulman luomiseen vastustajaan ja kohteen saavuttamiseen. Huomioi ni no ashin käyttö."
       },
       "images": []
     },
     "sotai.iso.kyojitsu": {
       "text": {
-        "en": "Kyojitsu (feints): look at how the angle is used, and how kyo and jitsu (feints) are used to reach the target. Note hachi kyo go jitsu (eight opportunities and five openings)."
+        "en": "Kyojitsu (feints): look at how the angle is used, and how kyo and jitsu (feints) are used to reach the target. Note hachi kyo go jitsu (eight opportunities and five openings).",
+        "sv": "Kyojitsu (finter): titta på hur vinkeln används och hur kyo och jitsu (finter) används för att nå målet. Notera hachi kyo go jitsu (åtta tillfällen och fem öppningar).",
+        "fi": "Kyojitsu (harhautukset): katso, miten kulmaa käytetään ja miten kyota ja jitsua (harhautuksia) käytetään kohteen saavuttamiseen. Huomioi hachi kyo go jitsu (kahdeksan tilaisuutta ja viisi aukkoa)."
       },
       "images": []
     },
     "sotai.iso.ohen": {
       "text": {
-        "en": "Ōhen (adaptability): look at how the angle is used, and how changes are used to reach the target. Note ōhen jitsudō (actual movement of change)."
+        "en": "Ōhen (adaptability): look at how the angle is used, and how changes are used to reach the target. Note ōhen jitsudō (actual movement of change).",
+        "sv": "Ōhen (anpassningsförmåga): titta på hur vinkeln används och hur förändringar används för att nå målet. Notera ōhen jitsudō (förändringens faktiska rörelse).",
+        "fi": "Ōhen (sopeutuminen): katso, miten kulmaa käytetään ja miten muutoksia käytetään kohteen saavuttamiseen. Huomioi ōhen jitsudō (muutoksen todellinen liike)."
       },
       "images": []
     },
     "sotai.maai.kyori": {
       "text": {
-        "en": "Kyori (distance): look at how the proper distance to the opponent is reached. Note the use of moving apart, closing in and maai. Before an attack, the maai should be close enough that the fingers can touch (photo 1): yūkō maai."
+        "en": "Kyori (distance): look at how the proper distance to the opponent is reached. Note the use of moving apart, closing in and maai. Before an attack, the maai should be close enough that the fingers can touch (photo 1): yūkō maai.",
+        "sv": "Kyori (avstånd): titta på hur rätt avstånd till motståndaren nås. Notera användningen av att gå isär, närma sig och maai. Före ett anfall ska maai vara så nära att fingrarna kan nudda (foto 1): yūkō maai.",
+        "fi": "Kyori (etäisyys): katso, miten oikea etäisyys vastustajaan saavutetaan. Huomioi loitontuminen, lähestyminen ja maai. Ennen hyökkäystä maai on niin lähellä, että sormet voivat koskettaa (kuva 1): yūkō maai."
       },
       "images": [
         {
@@ -98,7 +126,9 @@
           "width": 372,
           "height": 249,
           "caption": {
-            "en": "maai"
+            "en": "maai",
+            "sv": "maai",
+            "fi": "maai"
           }
         },
         {
@@ -109,44 +139,58 @@
           "width": 406,
           "height": 252,
           "caption": {
-            "en": "maai too far"
+            "en": "maai too far",
+            "sv": "för långt maai",
+            "fi": "liian pitkä maai"
           }
         }
       ]
     },
     "sotai.iso.hoko": {
       "text": {
-        "en": "Hōkō (direction): look at how the proper direction to the opponent is reached. Note the use of dodging, opposing and corresponding movements, and maai."
+        "en": "Hōkō (direction): look at how the proper direction to the opponent is reached. Note the use of dodging, opposing and corresponding movements, and maai.",
+        "sv": "Hōkō (riktning): titta på hur rätt riktning mot motståndaren nås. Notera användningen av undvikande, motsatta och motsvarande rörelser samt maai.",
+        "fi": "Hōkō (suunta): katso, miten oikea suunta vastustajaan saavutetaan. Huomioi väistävät, vastakkaiset ja vastaavat liikkeet sekä maai."
       },
       "images": []
     },
     "sotai.kimegi.dosoku": {
       "text": {
-        "en": "Dōsoku (speed): look at the speed of the kimegi (decisive technique), and the speed up to the start of the kimegi, in relation to power."
+        "en": "Dōsoku (speed): look at the speed of the kimegi (decisive technique), and the speed up to the start of the kimegi, in relation to power.",
+        "sv": "Dōsoku (hastighet): titta på kimegis (den avgörande teknikens) hastighet, och hastigheten fram till att kimegi startar, i förhållande till kraften.",
+        "fi": "Dōsoku (nopeus): katso kimegin (ratkaisevan tekniikan) nopeutta ja nopeutta kimegin alkuun asti suhteessa voimaan."
       },
       "images": []
     },
     "sotai.kimegi.iryoku": {
       "text": {
-        "en": "Iryoku (power): look at the power of the kimegi in relation to speed and accuracy."
+        "en": "Iryoku (power): look at the power of the kimegi in relation to speed and accuracy.",
+        "sv": "Iryoku (kraft): titta på kimegis kraft i förhållande till hastighet och precision.",
+        "fi": "Iryoku (voima): katso kimegin voimaa suhteessa nopeuteen ja tarkkuuteen."
       },
       "images": []
     },
     "sotai.kimegi.mokuhyo": {
       "text": {
-        "en": "Mokuhyō (target): look whether the appropriate targets are hit, in relation to power and effect."
+        "en": "Mokuhyō (target): look whether the appropriate targets are hit, in relation to power and effect.",
+        "sv": "Mokuhyō (mål): titta om rätt mål träffas, i förhållande till kraft och effekt.",
+        "fi": "Mokuhyō (kohde): katso, osutaanko oikeisiin kohteisiin suhteessa voimaan ja vaikutukseen."
       },
       "images": []
     },
     "sotai.kimegi.gentai": {
       "text": {
-        "en": "Gentai (back to origin): look whether the return to the starting position after the kimegi, gentai fukki, is done properly in relation to effect. Note zanshin and the next development."
+        "en": "Gentai (back to origin): look whether the return to the starting position after the kimegi, gentai fukki, is done properly in relation to effect. Note zanshin and the next development.",
+        "sv": "Gentai (återgång till utgångsläget): titta om återgången till utgångsläget efter kimegi, gentai fukki, görs rätt i förhållande till effekten. Notera zanshin och nästa utveckling.",
+        "fi": "Gentai (paluu lähtöasentoon): katso, tehdäänkö paluu lähtöasentoon kimegin jälkeen, gentai fukki, oikein suhteessa vaikutukseen. Huomioi zanshin ja seuraava kehittely."
       },
       "images": []
     },
     "sotai.kimegi.koka": {
       "text": {
-        "en": "Kōka (effect): look at how the effect relates to shin-ki-gi and follows the flow unsoku → sōtai → seihō → kimegi → gentai. Note zanshin and the next development."
+        "en": "Kōka (effect): look at how the effect relates to shin-ki-gi and follows the flow unsoku → sōtai → seihō → kimegi → gentai. Note zanshin and the next development.",
+        "sv": "Kōka (effekt): titta på hur effekten hänger ihop med shin-ki-gi och följer flödet unsoku → sōtai → seihō → kimegi → gentai. Notera zanshin och nästa utveckling.",
+        "fi": "Kōka (vaikutus): katso, miten vaikutus liittyy shin-ki-giin ja seuraa kulkua unsoku → sōtai → seihō → kimegi → gentai. Huomioi zanshin ja seuraava kehittely."
       },
       "images": []
     }

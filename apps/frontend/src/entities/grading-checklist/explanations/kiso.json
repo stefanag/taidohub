@@ -8,24 +8,32 @@
   "items": {
     "kiso.rei": {
       "text": {
-        "en": "There are five points to check under this section."
+        "en": "There are five points to check under this section.",
+        "sv": "Det finns fem punkter att kontrollera i det här avsnittet.",
+        "fi": "Tässä osiossa on viisi tarkistuskohtaa."
       }
     },
     "kiso.kamae": {
       "text": {
-        "en": "There are five points to check for the movements and positions of the arms."
+        "en": "There are five points to check for the movements and positions of the arms.",
+        "sv": "Det finns fem punkter att kontrollera för armarnas rörelser och positioner.",
+        "fi": "Käsivarsien liikkeissä ja asennoissa on viisi tarkistuskohtaa."
       }
     },
     "kiso.tachikata": {
       "text": {
-        "en": "Tachikata hattai, the eight stances, are heisoku-dachi, eji-dachi, kōkutsu-dachi, ryūnen-dachi, mae ashi-dachi, ushiro ashi-dachi, fudō-dachi and zenkutsu-dachi. The following are five points to check for stances."
+        "en": "Tachikata hattai, the eight stances, are heisoku-dachi, eji-dachi, kōkutsu-dachi, ryūnen-dachi, mae ashi-dachi, ushiro ashi-dachi, fudō-dachi and zenkutsu-dachi. The following are five points to check for stances.",
+        "sv": "Tachikata hattai, de åtta ställningarna, är heisoku-dachi, eji-dachi, kōkutsu-dachi, ryūnen-dachi, mae ashi-dachi, ushiro ashi-dachi, fudō-dachi och zenkutsu-dachi. Följande fem punkter kontrolleras för ställningarna.",
+        "fi": "Tachikata hattai, kahdeksan perusasentoa, ovat heisoku-dachi, eji-dachi, kōkutsu-dachi, ryūnen-dachi, mae ashi-dachi, ushiro ashi-dachi, fudō-dachi ja zenkutsu-dachi. Asennoissa tarkistetaan seuraavat viisi kohtaa."
       }
     }
   },
   "checkpoints": {
     "kiso.rei.shui": {
       "text": {
-        "en": "Shui (hand position) is the position of the hands when doing rei (greeting).\n\n(1) Stand at the kidōten in musubi-dachi. Until you change into heisoku-dachi, the hands should be on the side of the body with elbows, wrists and fingers straight, as in photos 1 and 2. Do not pull up your shoulders as in photo 3.\n\n(2) When moving into seiza, pull the right leg back and get into eji-dachi (photos 4 and 5) while you move both hands to the top (front) side of the thighs. Pull the left leg back to the right leg into seiza, as in photo 6.\n\n(3) When bowing (rei), the right hand should be one fist length in front of the right knee (photos 7 and 8). The direction of the fingers and the wrist should be the same as the forearm. Do not bend the wrist (photo 9) or flare out the elbow (photo 10)."
+        "en": "Shui (hand position) is the position of the hands when doing rei (greeting).\n\n(1) Stand at the kidōten in musubi-dachi. Until you change into heisoku-dachi, the hands should be on the side of the body with elbows, wrists and fingers straight, as in photos 1 and 2. Do not pull up your shoulders as in photo 3.\n\n(2) When moving into seiza, pull the right leg back and get into eji-dachi (photos 4 and 5) while you move both hands to the top (front) side of the thighs. Pull the left leg back to the right leg into seiza, as in photo 6.\n\n(3) When bowing (rei), the right hand should be one fist length in front of the right knee (photos 7 and 8). The direction of the fingers and the wrist should be the same as the forearm. Do not bend the wrist (photo 9) or flare out the elbow (photo 10).",
+        "sv": "Shui (handposition) är händernas position när man gör rei (hälsning).\n\n(1) Stå på kidōten i musubi-dachi. Tills du går över till heisoku-dachi ska händerna vara längs kroppens sidor med armbågar, handleder och fingrar raka, som på foto 1 och 2. Dra inte upp axlarna som på foto 3.\n\n(2) När du går ner i seiza, dra höger ben bakåt till eji-dachi (foto 4 och 5) samtidigt som du för båda händerna till lårens ovansida (framsida). Dra vänster ben bakåt till höger ben och sätt dig i seiza, som på foto 6.\n\n(3) Vid bugningen (rei) ska höger hand vara en knytnäve framför höger knä (foto 7 och 8). Fingrarnas och handledens riktning ska vara densamma som underarmens. Böj inte handleden (foto 9) och för inte ut armbågen (foto 10).",
+        "fi": "Shui (käsien asento) on käsien asento rein (tervehdyksen) aikana.\n\n(1) Seiso kidōtenillä musubi-dachissa. Kunnes siirryt heisoku-dachiin, kädet ovat vartalon sivuilla kyynärpäät, ranteet ja sormet suorina, kuten kuvissa 1 ja 2. Älä nosta hartioita kuten kuvassa 3.\n\n(2) Seizaan mennessä vedä oikea jalka taakse eji-dachiin (kuvat 4 ja 5) ja vie samalla molemmat kädet reisien päälle (etupuolelle). Vedä vasen jalka oikean viereen ja istu seizaan, kuten kuvassa 6.\n\n(3) Kumarruksessa (rei) oikea käsi on nyrkin verran oikean polven edessä (kuvat 7 ja 8). Sormien ja ranteen suunta on sama kuin kyynärvarren. Älä taivuta rannetta (kuva 9) äläkä työnnä kyynärpäätä ulos (kuva 10)."
       },
       "images": [
         {
@@ -52,7 +60,9 @@
           "width": 275,
           "height": 395,
           "caption": {
-            "en": "stiff shoulders"
+            "en": "stiff shoulders",
+            "sv": "spända axlar",
+            "fi": "jäykät hartiat"
           }
         },
         {
@@ -63,7 +73,9 @@
           "width": 174,
           "height": 243,
           "caption": {
-            "en": "Front eji-dachi"
+            "en": "Front eji-dachi",
+            "sv": "Eji-dachi framifrån",
+            "fi": "Eji-dachi edestä"
           }
         },
         {
@@ -74,7 +86,9 @@
           "width": 192,
           "height": 258,
           "caption": {
-            "en": "Front both knees"
+            "en": "Front both knees",
+            "sv": "Båda knäna framifrån",
+            "fi": "Molemmat polvet edestä"
           }
         },
         {
@@ -85,7 +99,9 @@
           "width": 190,
           "height": 255,
           "caption": {
-            "en": "Front seiza"
+            "en": "Front seiza",
+            "sv": "Seiza framifrån",
+            "fi": "Seiza edestä"
           }
         },
         {
@@ -112,7 +128,9 @@
           "width": 269,
           "height": 238,
           "caption": {
-            "en": "wrist"
+            "en": "wrist",
+            "sv": "handled",
+            "fi": "ranne"
           }
         },
         {
@@ -123,14 +141,18 @@
           "width": 287,
           "height": 239,
           "caption": {
-            "en": "elbow"
+            "en": "elbow",
+            "sv": "armbåge",
+            "fi": "kyynärpää"
           }
         }
       ]
     },
     "kiso.rei.sekaku": {
       "text": {
-        "en": "Sekaku (upper body angle) is the angle of the upper body (spine) when bowing (zarei). The upper body should be at 60 degrees. Note any rounded (photo 11) or arched back (photo 12)."
+        "en": "Sekaku (upper body angle) is the angle of the upper body (spine) when bowing (zarei). The upper body should be at 60 degrees. Note any rounded (photo 11) or arched back (photo 12).",
+        "sv": "Sekaku (överkroppens vinkel) är överkroppens (ryggradens) vinkel vid bugning i sittande (zarei). Överkroppen ska vara i 60 grader. Notera rundad (foto 11) eller svankad rygg (foto 12).",
+        "fi": "Sekaku (ylävartalon kulma) on ylävartalon (selkärangan) kulma istuen kumarrettaessa (zarei). Ylävartalon kulma on 60 astetta. Huomioi pyöristetty (kuva 11) tai notkolla oleva selkä (kuva 12)."
       },
       "images": [
         {
@@ -141,7 +163,9 @@
           "width": 297,
           "height": 255,
           "caption": {
-            "en": "rounded back"
+            "en": "rounded back",
+            "sv": "rundad rygg",
+            "fi": "pyöristetty selkä"
           }
         },
         {
@@ -152,14 +176,18 @@
           "width": 270,
           "height": 261,
           "caption": {
-            "en": "arched back"
+            "en": "arched back",
+            "sv": "svankad rygg",
+            "fi": "notkoselkä"
           }
         }
       ]
     },
     "kiso.rei.metsuke": {
       "text": {
-        "en": "Metsuke (look) is where to look (chakugan) when bowing (rei). When doing zarei (sitting bow), one should look 1 metre ahead (half the distance to the opponent). Note the neck angle (in a straight line with the back) and any downward or upward looks (photos 13–15)."
+        "en": "Metsuke (look) is where to look (chakugan) when bowing (rei). When doing zarei (sitting bow), one should look 1 metre ahead (half the distance to the opponent). Note the neck angle (in a straight line with the back) and any downward or upward looks (photos 13–15).",
+        "sv": "Metsuke (blick) är vart man tittar (chakugan) vid bugningen (rei). Vid zarei (bugning i sittande) ska man titta 1 meter framåt (halva avståndet till motståndaren). Notera nackens vinkel (i linje med ryggen) och om blicken går nedåt eller uppåt (foto 13–15).",
+        "fi": "Metsuke (katse) on se, mihin katsotaan (chakugan) kumarruksessa (rei). Istumakumarruksessa (zarei) katsotaan metri eteenpäin (puolet etäisyydestä vastustajaan). Huomioi niskan kulma (suorassa linjassa selän kanssa) ja katse alas tai ylös (kuvat 13–15)."
       },
       "images": [
         {
@@ -178,7 +206,9 @@
           "width": 303,
           "height": 266,
           "caption": {
-            "en": "Looking down"
+            "en": "Looking down",
+            "sv": "Blick nedåt",
+            "fi": "Katse alas"
           }
         },
         {
@@ -189,14 +219,18 @@
           "width": 294,
           "height": 267,
           "caption": {
-            "en": "Looking up"
+            "en": "Looking up",
+            "sv": "Blick uppåt",
+            "fi": "Katse ylös"
           }
         }
       ]
     },
     "kiso.rei.zai": {
       "text": {
-        "en": "Za-i (sitting) is the posture when sitting (seiza). The gap between the knees should be one fist width (photo 16). Note whether the back (body axis) is leaning (photo 17), the shoulders are stiff (photo 18) or the neck is bent (photo 19)."
+        "en": "Za-i (sitting) is the posture when sitting (seiza). The gap between the knees should be one fist width (photo 16). Note whether the back (body axis) is leaning (photo 17), the shoulders are stiff (photo 18) or the neck is bent (photo 19).",
+        "sv": "Za-i (sittande) är hållningen i seiza. Avståndet mellan knäna ska vara en knytnäve (foto 16). Notera om ryggen (kroppsaxeln) lutar (foto 17), om axlarna är spända (foto 18) eller om nacken är böjd (foto 19).",
+        "fi": "Za-i (istuminen) on asento seizassa. Polvien väli on nyrkin levyinen (kuva 16). Huomioi, kallistuuko selkä (vartalon akseli) (kuva 17), ovatko hartiat jäykät (kuva 18) tai onko niska taipunut (kuva 19)."
       },
       "images": [
         {
@@ -215,7 +249,9 @@
           "width": 259,
           "height": 286,
           "caption": {
-            "en": "Leaning"
+            "en": "Leaning",
+            "sv": "Lutar",
+            "fi": "Kallistuu"
           }
         },
         {
@@ -226,7 +262,9 @@
           "width": 244,
           "height": 281,
           "caption": {
-            "en": "stiff shoulders"
+            "en": "stiff shoulders",
+            "sv": "spända axlar",
+            "fi": "jäykät hartiat"
           }
         },
         {
@@ -237,26 +275,34 @@
           "width": 267,
           "height": 283,
           "caption": {
-            "en": "bent neck"
+            "en": "bent neck",
+            "sv": "böjd nacke",
+            "fi": "taipunut niska"
           }
         }
       ]
     },
     "kiso.rei.shosa": {
       "text": {
-        "en": "Shosa (carriage) is the check point for the movements when doing rei. When moving from musubi-dachi to heisoku-dachi, when sitting down (pull the right leg first) and when standing up (lift the left leg first), the body axis should be perpendicular and move parallel to the vertical line.\n\nLook at how the speed varies, and how the whole bow (rei) is related to the breathing. From normal breathing, stop breathing after inhalation and pull the right leg back; exhale while sitting down. Take one normal breath and hold it while slowly doing rei (bow); stop at 60 degrees, and move back up to the straight position a little faster than when bowing down."
+        "en": "Shosa (carriage) is the check point for the movements when doing rei. When moving from musubi-dachi to heisoku-dachi, when sitting down (pull the right leg first) and when standing up (lift the left leg first), the body axis should be perpendicular and move parallel to the vertical line.\n\nLook at how the speed varies, and how the whole bow (rei) is related to the breathing. From normal breathing, stop breathing after inhalation and pull the right leg back; exhale while sitting down. Take one normal breath and hold it while slowly doing rei (bow); stop at 60 degrees, and move back up to the straight position a little faster than when bowing down.",
+        "sv": "Shosa (hållning) är punkten för rörelserna vid rei. När man går från musubi-dachi till heisoku-dachi, när man sätter sig (höger ben först bakåt) och när man reser sig (vänster ben lyfts först) ska kroppsaxeln vara lodrät och röra sig parallellt med lodlinjen.\n\nTitta på hur hastigheten varierar och hur hela bugningen (rei) hänger ihop med andningen. Från normal andning: håll andan efter inandning och dra höger ben bakåt; andas ut medan du sätter dig. Ta ett normalt andetag och håll det medan du långsamt bugar; stanna vid 60 grader och res dig till upprätt läge lite snabbare än du bugade.",
+        "fi": "Shosa (ryhti) on tarkistuskohta rein liikkeille. Siirryttäessä musubi-dachista heisoku-dachiin, istuuduttaessa (oikea jalka ensin taakse) ja noustessa (vasen jalka nousee ensin) vartalon akseli on pystysuora ja liikkuu pystylinjan suuntaisesti.\n\nKatso, miten nopeus vaihtelee ja miten koko kumarrus (rei) liittyy hengitykseen. Normaalista hengityksestä: pidätä hengitys sisäänhengityksen jälkeen ja vedä oikea jalka taakse; hengitä ulos istuutuessa. Vedä yksi normaali henkäys ja pidätä se, kun kumarrat hitaasti; pysähdy 60 asteeseen ja nouse suoraan asentoon hieman kumarrusta nopeammin."
       },
       "images": []
     },
     "kiso.kamae.wancho": {
       "text": {
-        "en": "Wanchō (arm movements) is the check point for the opening of the armpit before or after a kamae or technique, that is, an extra movement with the elbow. This creates an unwanted opening in your guard.\n\nNote any superfluous or needless movements of the elbows or wrists (open armpits) when moving from seiza to gedan-gamae, and any play of the elbows or wrists in each kamae, especially when changing direction. Also note any open armpits before and after nidan-geri or ebi-geri."
+        "en": "Wanchō (arm movements) is the check point for the opening of the armpit before or after a kamae or technique, that is, an extra movement with the elbow. This creates an unwanted opening in your guard.\n\nNote any superfluous or needless movements of the elbows or wrists (open armpits) when moving from seiza to gedan-gamae, and any play of the elbows or wrists in each kamae, especially when changing direction. Also note any open armpits before and after nidan-geri or ebi-geri.",
+        "sv": "Wanchō (armrörelser) är punkten för öppningen av armhålan före eller efter en kamae eller teknik, det vill säga en extra rörelse med armbågen. Den skapar en oönskad öppning i garden.\n\nNotera överflödiga eller onödiga rörelser med armbågar eller handleder (öppna armhålor) när man går från seiza till gedan-gamae, och glapp i armbågar eller handleder i varje kamae, särskilt vid riktningsbyten. Notera också öppna armhålor före och efter nidan-geri eller ebi-geri.",
+        "fi": "Wanchō (käsivarsien liikkeet) on tarkistuskohta kainalon avautumiselle ennen kamaeta tai tekniikkaa tai sen jälkeen, eli ylimääräiselle kyynärpään liikkeelle. Se avaa suojaukseen ei-toivotun aukon.\n\nHuomioi ylimääräiset tai turhat kyynärpäiden tai ranteiden liikkeet (avoimet kainalot) siirryttäessä seizasta gedan-gamaeen sekä kyynärpäiden tai ranteiden välys kussakin kamaessa, erityisesti suuntaa vaihdettaessa. Huomioi myös avoimet kainalot ennen nidan-geriä tai ebi-geriä ja niiden jälkeen."
       },
       "images": []
     },
     "kiso.kamae.honte": {
       "text": {
-        "en": "Honte is the point where the main hand (honte) of each kamae is checked: the movement of honte from its position on the shoulder to its position in each kamae, and the condition of the hand in each position (the angle of the wrist and elbow, and the condition of the five fingers).\n\n(1) In gedan-gamae, the hand should rest between the top of the shoulder and the neck (photo 20), palm facing up, fingers in a straight line from the elbow. Check whether the elbow is low or the wrist is bent, and whether the hand is correctly positioned on the shoulder (photos 21 and 22). While soete moves into its set position for gedan-gamae (hikite shotei ichi), honte moves to its position in front of the knee, turning the arm so that the palm faces down, toward the knee (see figure 4 under Shitsukaku).\n\n(2) The position of honte is the same in chūdan-gamae as in gedan-gamae. Check how honte moves into its position in sync with soete, whether it moves straight out, and how the wrist turns so that the hand stands up (photo 28).\n\n(3) In jōdan-gamae, the hand that will become honte is first extended in the same way as soete in gedan- and chūdan-gamae, then moved back behind the head with the upper arm horizontal and the elbow at 90 degrees, fingers pointing straight up and palm facing the head on the kidōsen (left hand in photo 31)."
+        "en": "Honte is the point where the main hand (honte) of each kamae is checked: the movement of honte from its position on the shoulder to its position in each kamae, and the condition of the hand in each position (the angle of the wrist and elbow, and the condition of the five fingers).\n\n(1) In gedan-gamae, the hand should rest between the top of the shoulder and the neck (photo 20), palm facing up, fingers in a straight line from the elbow. Check whether the elbow is low or the wrist is bent, and whether the hand is correctly positioned on the shoulder (photos 21 and 22). While soete moves into its set position for gedan-gamae (hikite shotei ichi), honte moves to its position in front of the knee, turning the arm so that the palm faces down, toward the knee (see figure 4 under Shitsukaku).\n\n(2) The position of honte is the same in chūdan-gamae as in gedan-gamae. Check how honte moves into its position in sync with soete, whether it moves straight out, and how the wrist turns so that the hand stands up (photo 28).\n\n(3) In jōdan-gamae, the hand that will become honte is first extended in the same way as soete in gedan- and chūdan-gamae, then moved back behind the head with the upper arm horizontal and the elbow at 90 degrees, fingers pointing straight up and palm facing the head on the kidōsen (left hand in photo 31).",
+        "sv": "Honte är punkten där huvudhanden (honte) i varje kamae kontrolleras: hontes rörelse från positionen på axeln till positionen i varje kamae, och handens tillstånd i varje position (handledens och armbågens vinkel och de fem fingrarnas tillstånd).\n\n(1) I gedan-gamae ska handen vila mellan axelns topp och halsen (foto 20), handflatan uppåt och fingrarna i rak linje från armbågen. Kontrollera om armbågen är för låg eller handleden böjd, och om handen ligger rätt på axeln (foto 21 och 22). Medan soete går till sin position för gedan-gamae (hikite shotei ichi) går honte till sin position framför knät och armen vrids så att handflatan pekar nedåt, mot knät (se figur 4 under Shitsukaku).\n\n(2) Hontes position är densamma i chūdan-gamae som i gedan-gamae. Kontrollera hur honte går till sin position i takt med soete, om den går rakt ut och hur handleden vrids så att handen ställs upp (foto 28).\n\n(3) I jōdan-gamae sträcks den hand som blir honte först ut på samma sätt som soete i gedan- och chūdan-gamae, och förs sedan bakom huvudet med överarmen vågrät och armbågen i 90 grader, fingrarna rakt uppåt och handflatan mot huvudet på kidōsen (vänster hand på foto 31).",
+        "fi": "Honte on tarkistuskohta, jossa tarkistetaan kunkin kamaen pääkäsi (honte): honten liike olkapäältä sen paikalle kussakin kamaessa sekä käden tila kussakin asennossa (ranteen ja kyynärpään kulma sekä viiden sormen tila).\n\n(1) Gedan-gamaessa käsi lepää olkapään ja kaulan välissä (kuva 20) kämmen ylöspäin ja sormet suorassa linjassa kyynärpäästä. Tarkista, onko kyynärpää liian alhaalla tai ranne taipunut ja onko käsi oikein olkapäällä (kuvat 21 ja 22). Kun soete siirtyy gedan-gamaen paikalleen (hikite shotei ichi), honte siirtyy polven eteen ja käsivarsi kiertyy niin, että kämmen osoittaa alas polvea kohti (katso kuvio 4 kohdassa Shitsukaku).\n\n(2) Honten paikka on chūdan-gamaessa sama kuin gedan-gamaessa. Tarkista, miten honte siirtyy paikalleen samaan tahtiin soeten kanssa, liikkuuko se suoraan ulos ja miten ranne kiertyy niin, että käsi nousee pystyyn (kuva 28).\n\n(3) Jōdan-gamaessa hontesta tuleva käsi ojennetaan ensin samoin kuin soete gedan- ja chūdan-gamaessa ja viedään sitten pään taakse olkavarsi vaakasuorassa ja kyynärpää 90 asteessa, sormet suoraan ylöspäin ja kämmen päätä kohti kidōsenillä (vasen käsi kuvassa 31)."
       },
       "images": [
         {
@@ -275,7 +321,9 @@
           "width": 246,
           "height": 312,
           "caption": {
-            "en": "elbow / wrist"
+            "en": "elbow / wrist",
+            "sv": "armbåge / handled",
+            "fi": "kyynärpää / ranne"
           }
         },
         {
@@ -286,20 +334,26 @@
           "width": 257,
           "height": 299,
           "caption": {
-            "en": "hand position"
+            "en": "hand position",
+            "sv": "handposition",
+            "fi": "käden asento"
           }
         }
       ]
     },
     "kiso.kamae.soete": {
       "text": {
-        "en": "Soete is the point where the movement of soete from its position on the shoulder to its position in each kamae, and the condition of the hand in each position (angle of the wrist and elbow, condition of the fingers, and so on), is checked.\n\n(1) In gedan-gamae, soete is extended forward, palm up, with the middle finger on the centre line of the body. Getting into the kamae, soete is lowered to the hikite position while the hand makes a fist.\n\n(2) In chūdan-gamae, the first part is the same as in gedan. Then the hand is pulled back to the position of soete.\n\n(3) In jōdan-gamae, the hand that was soete in gedan- and chūdan-gamae sweeps in front of the face before being stretched down into a lower position (right hand in photo 31).\n\nFor each kamae, check the relation between honte and soete, and the stance, direction and carriage of the body (posture)."
+        "en": "Soete is the point where the movement of soete from its position on the shoulder to its position in each kamae, and the condition of the hand in each position (angle of the wrist and elbow, condition of the fingers, and so on), is checked.\n\n(1) In gedan-gamae, soete is extended forward, palm up, with the middle finger on the centre line of the body. Getting into the kamae, soete is lowered to the hikite position while the hand makes a fist.\n\n(2) In chūdan-gamae, the first part is the same as in gedan. Then the hand is pulled back to the position of soete.\n\n(3) In jōdan-gamae, the hand that was soete in gedan- and chūdan-gamae sweeps in front of the face before being stretched down into a lower position (right hand in photo 31).\n\nFor each kamae, check the relation between honte and soete, and the stance, direction and carriage of the body (posture).",
+        "sv": "Soete är punkten där soetes rörelse från positionen på axeln till positionen i varje kamae, och handens tillstånd i varje position (handledens och armbågens vinkel, fingrarnas tillstånd och så vidare), kontrolleras.\n\n(1) I gedan-gamae sträcks soete framåt med handflatan uppåt och långfingret på kroppens mittlinje. När kamaen intas sänks soete till hikite-positionen medan handen knyts.\n\n(2) I chūdan-gamae är första delen densamma som i gedan. Sedan dras handen tillbaka till soetes position.\n\n(3) I jōdan-gamae sveper den hand som var soete i gedan- och chūdan-gamae framför ansiktet innan den sträcks ned till en lägre position (höger hand på foto 31).\n\nKontrollera för varje kamae förhållandet mellan honte och soete samt ställningen, riktningen och kroppens hållning.",
+        "fi": "Soete on tarkistuskohta, jossa tarkistetaan soeten liike olkapäältä sen paikalle kussakin kamaessa sekä käden tila kussakin asennossa (ranteen ja kyynärpään kulma, sormien tila ja niin edelleen).\n\n(1) Gedan-gamaessa soete ojennetaan eteen kämmen ylöspäin ja keskisormi vartalon keskilinjalla. Kamaeen mentäessä soete lasketaan hikite-asentoon ja käsi puristetaan nyrkkiin.\n\n(2) Chūdan-gamaessa ensimmäinen vaihe on sama kuin gedanissa. Sen jälkeen käsi vedetään soeten paikalle.\n\n(3) Jōdan-gamaessa käsi, joka oli soete gedan- ja chūdan-gamaessa, pyyhkäisee kasvojen edestä ennen kuin se ojennetaan alas alempaan asentoon (oikea käsi kuvassa 31).\n\nTarkista kussakin kamaessa honten ja soeten suhde sekä asento, suunta ja vartalon ryhti."
       },
       "images": []
     },
     "kiso.kamae.santen": {
       "text": {
-        "en": "Santen is the point where santen-dōko in chūdan-gamae is checked, mainly in a frontal chūdan-gamae. With the direction of the nose in the centre, note the position and direction of honte and the knee of the front leg, as in figures 1 and 2."
+        "en": "Santen is the point where santen-dōko in chūdan-gamae is checked, mainly in a frontal chūdan-gamae. With the direction of the nose in the centre, note the position and direction of honte and the knee of the front leg, as in figures 1 and 2.",
+        "sv": "Santen är punkten där santen-dōko i chūdan-gamae kontrolleras, främst i chūdan-gamae framifrån. Med näsans riktning i mitten, notera hontes och det främre benets knäs position och riktning, som i figur 1 och 2.",
+        "fi": "Santen on tarkistuskohta, jossa tarkistetaan santen-dōko chūdan-gamaessa, lähinnä edestä katsottuna. Nenän suunta keskellä huomioi honten ja etujalan polven paikka ja suunta, kuten kuvioissa 1 ja 2."
       },
       "images": [
         {
@@ -326,14 +380,18 @@
           "width": 230,
           "height": 264,
           "caption": {
-            "en": "not on the line"
+            "en": "not on the line",
+            "sv": "inte på linjen",
+            "fi": "ei linjalla"
           }
         }
       ]
     },
     "kiso.kamae.sankatsu": {
       "text": {
-        "en": "Sankatsu is the point where taimen-sankatsu in chūdan-gamae is checked, mainly from the side (left or right). Note whether the fingertip of honte is at shoulder height, whether soete is midway between the fingertip of honte and the kneecap of the front leg, and the position and direction of each hand (figure 3).\n\nSeen from behind, note the position of the elbow. As in photo 26, the elbow should not be visible."
+        "en": "Sankatsu is the point where taimen-sankatsu in chūdan-gamae is checked, mainly from the side (left or right). Note whether the fingertip of honte is at shoulder height, whether soete is midway between the fingertip of honte and the kneecap of the front leg, and the position and direction of each hand (figure 3).\n\nSeen from behind, note the position of the elbow. As in photo 26, the elbow should not be visible.",
+        "sv": "Sankatsu är punkten där taimen-sankatsu i chūdan-gamae kontrolleras, främst från sidan (vänster eller höger). Notera om hontes fingertopp är i axelhöjd, om soete är mitt emellan hontes fingertopp och det främre benets knäskål, och varje hands position och riktning (figur 3).\n\nBakifrån, notera armbågens position. Som på foto 26 ska armbågen inte synas.",
+        "fi": "Sankatsu on tarkistuskohta, jossa tarkistetaan taimen-sankatsu chūdan-gamaessa, lähinnä sivulta (vasemmalta tai oikealta). Huomioi, onko honten sormenpää olkapään korkeudella, onko soete honten sormenpään ja etujalan polvilumpion puolivälissä sekä kummankin käden paikka ja suunta (kuvio 3).\n\nTakaa katsottuna huomioi kyynärpään paikka. Kuten kuvassa 26, kyynärpää ei saa näkyä."
       },
       "images": [
         {
@@ -352,14 +410,18 @@
           "width": 306,
           "height": 307,
           "caption": {
-            "en": "soete too low, honte high"
+            "en": "soete too low, honte high",
+            "sv": "soete för låg, honte hög",
+            "fi": "soete liian matala, honte korkea"
           }
         }
       ]
     },
     "kiso.tachikata.yoten": {
       "text": {
-        "en": "Yōten (hip position) is the position of the hip in a stance, as in a kamae. Look from the front, rear, left and right side to see whether the hip is out of position. Note the position, including the height, of the hip in each kamae in relation to the body axis and the basic motion (kidō) axis.\n\n(1) In gedan-gamae, eji-dachi, look whether the front knee is too bent (photo 27).\n\n(2) In chūdan-gamae, note shichigen sanka, and the angles of the knees (photos 28–30). Especially from behind, look whether the spine and hip are twisted.\n\n(3) In jōdan-gamae, look at the knee angles (90 degrees), whether the hip is too twisted, and whether the body axis is off or leaning (photos 31 and 32)."
+        "en": "Yōten (hip position) is the position of the hip in a stance, as in a kamae. Look from the front, rear, left and right side to see whether the hip is out of position. Note the position, including the height, of the hip in each kamae in relation to the body axis and the basic motion (kidō) axis.\n\n(1) In gedan-gamae, eji-dachi, look whether the front knee is too bent (photo 27).\n\n(2) In chūdan-gamae, note shichigen sanka, and the angles of the knees (photos 28–30). Especially from behind, look whether the spine and hip are twisted.\n\n(3) In jōdan-gamae, look at the knee angles (90 degrees), whether the hip is too twisted, and whether the body axis is off or leaning (photos 31 and 32).",
+        "sv": "Yōten (höftposition) är höftens position i en ställning, som i en kamae. Titta framifrån, bakifrån och från vänster och höger sida om höften är ur position. Notera höftens position, även höjden, i varje kamae i förhållande till kroppsaxeln och grundrörelseaxeln (kidō).\n\n(1) I gedan-gamae, eji-dachi, titta om det främre knät är för böjt (foto 27).\n\n(2) I chūdan-gamae, notera shichigen sanka och knänas vinklar (foto 28–30). Titta särskilt bakifrån om ryggraden och höften är vridna.\n\n(3) I jōdan-gamae, titta på knävinklarna (90 grader), om höften är för vriden och om kroppsaxeln är ur läge eller lutar (foto 31 och 32).",
+        "fi": "Yōten (lantion asento) on lantion asento asennossa, kuten kamaessa. Katso edestä, takaa ja kummaltakin sivulta, onko lantio väärässä asennossa. Huomioi lantion paikka ja korkeus kussakin kamaessa suhteessa vartalon akseliin ja perusliikkeen (kidō) akseliin.\n\n(1) Gedan-gamaessa (eji-dachi) katso, onko etupolvi liian koukussa (kuva 27).\n\n(2) Chūdan-gamaessa huomioi shichigen sanka ja polvien kulmat (kuvat 28–30). Katso erityisesti takaa, ovatko selkäranka ja lantio kiertyneet.\n\n(3) Jōdan-gamaessa katso polvien kulmat (90 astetta), onko lantio liian kiertynyt ja onko vartalon akseli sivussa tai kallistunut (kuvat 31 ja 32)."
       },
       "images": [
         {
@@ -370,7 +432,9 @@
           "width": 351,
           "height": 297,
           "caption": {
-            "en": "knee angle, hip position"
+            "en": "knee angle, hip position",
+            "sv": "knävinkel, höftposition",
+            "fi": "polven kulma, lantion asento"
           }
         },
         {
@@ -389,7 +453,9 @@
           "width": 266,
           "height": 297,
           "caption": {
-            "en": "hip position"
+            "en": "hip position",
+            "sv": "höftposition",
+            "fi": "lantion asento"
           }
         },
         {
@@ -400,7 +466,9 @@
           "width": 258,
           "height": 295,
           "caption": {
-            "en": "knee angle, hip position"
+            "en": "knee angle, hip position",
+            "sv": "knävinkel, höftposition",
+            "fi": "polven kulma, lantion asento"
           }
         },
         {
@@ -419,14 +487,18 @@
           "width": 241,
           "height": 301,
           "caption": {
-            "en": "hip position"
+            "en": "hip position",
+            "sv": "höftposition",
+            "fi": "lantion asento"
           }
         }
       ]
     },
     "kiso.tachikata.zenkei": {
       "text": {
-        "en": "Zenkei (leans forward) is the forward lean of the upper body. For each kamae, look from the left and right side to see how far the body inclines forward, in relation to the body axis and the basic motion (kidō) axis."
+        "en": "Zenkei (leans forward) is the forward lean of the upper body. For each kamae, look from the left and right side to see how far the body inclines forward, in relation to the body axis and the basic motion (kidō) axis.",
+        "sv": "Zenkei (framåtlutning) är överkroppens framåtlutning. Titta för varje kamae från vänster och höger sida hur mycket kroppen lutar framåt i förhållande till kroppsaxeln och grundrörelseaxeln (kidō).",
+        "fi": "Zenkei (etunojaus) on ylävartalon kallistuminen eteen. Katso kussakin kamaessa vasemmalta ja oikealta, kuinka paljon vartalo kallistuu eteen suhteessa vartalon akseliin ja perusliikkeen (kidō) akseliin."
       },
       "images": [
         {
@@ -437,7 +509,9 @@
           "width": 227,
           "height": 244,
           "caption": {
-            "en": "leaning forward"
+            "en": "leaning forward",
+            "sv": "lutar framåt",
+            "fi": "kallistuu eteen"
           }
         },
         {
@@ -448,7 +522,9 @@
           "width": 253,
           "height": 244,
           "caption": {
-            "en": "leaning forward"
+            "en": "leaning forward",
+            "sv": "lutar framåt",
+            "fi": "kallistuu eteen"
           }
         },
         {
@@ -459,14 +535,18 @@
           "width": 231,
           "height": 252,
           "caption": {
-            "en": "leaning forward"
+            "en": "leaning forward",
+            "sv": "lutar framåt",
+            "fi": "kallistuu eteen"
           }
         }
       ]
     },
     "kiso.tachikata.kokei": {
       "text": {
-        "en": "Kōkei (leans backward) is the backward lean of the upper body. For each kamae, look from the left and right side to see how far the body inclines backward, in relation to the body axis and the basic motion (kidō) axis."
+        "en": "Kōkei (leans backward) is the backward lean of the upper body. For each kamae, look from the left and right side to see how far the body inclines backward, in relation to the body axis and the basic motion (kidō) axis.",
+        "sv": "Kōkei (bakåtlutning) är överkroppens bakåtlutning. Titta för varje kamae från vänster och höger sida hur mycket kroppen lutar bakåt i förhållande till kroppsaxeln och grundrörelseaxeln (kidō).",
+        "fi": "Kōkei (takanojaus) on ylävartalon kallistuminen taakse. Katso kussakin kamaessa vasemmalta ja oikealta, kuinka paljon vartalo kallistuu taakse suhteessa vartalon akseliin ja perusliikkeen (kidō) akseliin."
       },
       "images": [
         {
@@ -477,7 +557,9 @@
           "width": 212,
           "height": 255,
           "caption": {
-            "en": "leaning backward"
+            "en": "leaning backward",
+            "sv": "lutar bakåt",
+            "fi": "kallistuu taakse"
           }
         },
         {
@@ -488,7 +570,9 @@
           "width": 234,
           "height": 258,
           "caption": {
-            "en": "leaning backward"
+            "en": "leaning backward",
+            "sv": "lutar bakåt",
+            "fi": "kallistuu taakse"
           }
         },
         {
@@ -499,14 +583,18 @@
           "width": 230,
           "height": 258,
           "caption": {
-            "en": "leaning backward"
+            "en": "leaning backward",
+            "sv": "lutar bakåt",
+            "fi": "kallistuu taakse"
           }
         }
       ]
     },
     "kiso.tachikata.shitsukaku": {
       "text": {
-        "en": "Shitsukaku (knee angle) is the angle of the knees in each stance. For each kamae, look at the angle of the knees: 90 degrees in gedan and jōdan, and 120 degrees in chūdan, on the front knee seen from the side and on the rear knee seen from behind."
+        "en": "Shitsukaku (knee angle) is the angle of the knees in each stance. For each kamae, look at the angle of the knees: 90 degrees in gedan and jōdan, and 120 degrees in chūdan, on the front knee seen from the side and on the rear knee seen from behind.",
+        "sv": "Shitsukaku (knävinkel) är knänas vinkel i varje ställning. Titta för varje kamae på knänas vinkel: 90 grader i gedan och jōdan och 120 grader i chūdan, på det främre knät sett från sidan och på det bakre knät sett bakifrån.",
+        "fi": "Shitsukaku (polven kulma) on polvien kulma kussakin asennossa. Katso kussakin kamaessa polvien kulma: gedanissa ja jōdanissa 90 astetta ja chūdanissa 120 astetta, etupolvi sivulta ja takapolvi takaa katsottuna."
       },
       "images": [
         {
@@ -537,7 +625,9 @@
     },
     "kiso.tachikata.sokuko": {
       "text": {
-        "en": "Soku-kō (foot direction) is the direction of the foot and leg in each stance. For each kamae, look at the direction of the toes of both feet.\n\nIn gedan, both feet point along the lengthwise basic motion line. In chūdan, the front foot points along the lengthwise line and the rear foot along the sideways line. In jōdan, the rear foot points along the lengthwise line and the front foot along the sideways line."
+        "en": "Soku-kō (foot direction) is the direction of the foot and leg in each stance. For each kamae, look at the direction of the toes of both feet.\n\nIn gedan, both feet point along the lengthwise basic motion line. In chūdan, the front foot points along the lengthwise line and the rear foot along the sideways line. In jōdan, the rear foot points along the lengthwise line and the front foot along the sideways line.",
+        "sv": "Soku-kō (fotens riktning) är fotens och benets riktning i varje ställning. Titta för varje kamae på båda fötternas tårriktning.\n\nI gedan pekar båda fötterna längs den längsgående grundrörelselinjen. I chūdan pekar den främre foten längs den längsgående linjen och den bakre längs tvärlinjen. I jōdan pekar den bakre foten längs den längsgående linjen och den främre längs tvärlinjen.",
+        "fi": "Soku-kō (jalkaterän suunta) on jalkaterän ja jalan suunta kussakin asennossa. Katso kussakin kamaessa molempien jalkojen varpaiden suunta.\n\nGedanissa molemmat jalat osoittavat pitkittäisen perusliikelinjan suuntaan. Chūdanissa etujalka osoittaa pitkittäisen linjan ja takajalka poikittaisen linjan suuntaan. Jōdanissa takajalka osoittaa pitkittäisen linjan ja etujalka poikittaisen linjan suuntaan."
       },
       "images": [
         {
@@ -568,7 +658,9 @@
     },
     "kiso.unsoku.kisen": {
       "text": {
-        "en": "Kisen (kidōsen) is the basic motion line. When moving in unsoku, look whether the movement is centred on the kidōten along the kidōsen: forward, backward, left, right, 45 degrees and so on. Note whether the examinee returns to the kidōten. In sōtai, look at how the examinees adjust the angle of their unsoku to the opponent's moves.\n\nFigure 10 shows an example of the kidōsen (Sentai no hokei)."
+        "en": "Kisen (kidōsen) is the basic motion line. When moving in unsoku, look whether the movement is centred on the kidōten along the kidōsen: forward, backward, left, right, 45 degrees and so on. Note whether the examinee returns to the kidōten. In sōtai, look at how the examinees adjust the angle of their unsoku to the opponent's moves.\n\nFigure 10 shows an example of the kidōsen (Sentai no hokei).",
+        "sv": "Kisen (kidōsen) är grundrörelselinjen. Vid unsoku, titta om rörelsen utgår från kidōten längs kidōsen: framåt, bakåt, vänster, höger, 45 grader och så vidare. Notera om examinanden återvänder till kidōten. I sōtai, titta på hur examinanderna anpassar vinkeln i sin unsoku till motståndarens rörelser.\n\nFigur 10 visar ett exempel på kidōsen (Sentai no hokei).",
+        "fi": "Kisen (kidōsen) on perusliikelinja. Unsokussa katso, lähteekö liike kidōtenistä kidōsenia pitkin: eteen, taakse, vasemmalle, oikealle, 45 asteen kulmaan ja niin edelleen. Huomioi, palaako kokelas kidōteniin. Sōtaissa katso, miten kokelaat sovittavat unsokunsa kulman vastustajan liikkeisiin.\n\nKuvio 10 näyttää esimerkin kidōsenistä (Sentai no hokei)."
       },
       "images": [
         {
@@ -583,25 +675,33 @@
     },
     "kiso.unsoku.taigi": {
       "text": {
-        "en": "Taigi (coordination of movements): during rei or unsoku, look whether the body and the hands move in coordination. Note the coordination of the decisive (kime) hand and foot in each technique, and of the body."
+        "en": "Taigi (coordination of movements): during rei or unsoku, look whether the body and the hands move in coordination. Note the coordination of the decisive (kime) hand and foot in each technique, and of the body.",
+        "sv": "Taigi (rörelsekoordination): vid rei eller unsoku, titta om kroppen och händerna rör sig samordnat. Notera samordningen av den avgörande (kime) handen och foten i varje teknik, och av kroppen.",
+        "fi": "Taigi (liikkeiden koordinaatio): reissä tai unsokussa katso, liikkuvatko vartalo ja kädet yhdessä. Huomioi ratkaisevan (kime) käden ja jalan sekä vartalon yhteispeli kussakin tekniikassa."
       },
       "images": []
     },
     "kiso.unsoku.shudo": {
       "text": {
-        "en": "Shudō (hand movements): when doing unsoku, look at the movements of the hands. Note any unneeded movements, and how far kamaete and soete expand and contract."
+        "en": "Shudō (hand movements): when doing unsoku, look at the movements of the hands. Note any unneeded movements, and how far kamaete and soete expand and contract.",
+        "sv": "Shudō (handrörelser): vid unsoku, titta på händernas rörelser. Notera onödiga rörelser och hur mycket kamaete och soete sträcks ut och dras ihop.",
+        "fi": "Shudō (käsien liikkeet): unsokussa katso käsien liikkeitä. Huomioi turhat liikkeet sekä se, kuinka paljon kamaete ja soete ojentuvat ja supistuvat."
       },
       "images": []
     },
     "kiso.unsoku.sokudo": {
       "text": {
-        "en": "Sokudō (foot movements): when doing unsoku, look for the three faults of unsoku: tobi ashi (jumping steps), uki ashi (lifting steps) and suri ashi (sliding steps). Also note the area the movement covers."
+        "en": "Sokudō (foot movements): when doing unsoku, look for the three faults of unsoku: tobi ashi (jumping steps), uki ashi (lifting steps) and suri ashi (sliding steps). Also note the area the movement covers.",
+        "sv": "Sokudō (fotrörelser): vid unsoku, titta efter unsokus tre fel: tobi ashi (hoppande steg), uki ashi (lyftande steg) och suri ashi (glidande steg). Notera också hur stort område rörelsen täcker.",
+        "fi": "Sokudō (jalkojen liikkeet): unsokussa katso unsokun kolmea virhettä: tobi ashi (hyppäävät askeleet), uki ashi (nousevat askeleet) ja suri ashi (liukuvat askeleet). Huomioi myös, kuinka laajan alueen liike kattaa."
       },
       "images": []
     },
     "kiso.unsoku.yodo": {
       "text": {
-        "en": "Yōdō (hip movements): when doing unsoku, kamae and after a move, look for any unstable hip movement, or hip movement where the foot movement is not coordinated with the body movement, in relation to the body axis and the basic motion (kidō) axis."
+        "en": "Yōdō (hip movements): when doing unsoku, kamae and after a move, look for any unstable hip movement, or hip movement where the foot movement is not coordinated with the body movement, in relation to the body axis and the basic motion (kidō) axis.",
+        "sv": "Yōdō (höftrörelser): vid unsoku, kamae och efter en rörelse, titta efter instabila höftrörelser, eller höftrörelser där fotrörelsen inte är samordnad med kroppsrörelsen, i förhållande till kroppsaxeln och grundrörelseaxeln (kidō).",
+        "fi": "Yōdō (lantion liikkeet): unsokussa, kamaessa ja liikkeen jälkeen katso epävakaita lantion liikkeitä tai lantion liikkeitä, joissa jalkojen liike ei ole sopusoinnussa vartalon liikkeen kanssa, suhteessa vartalon akseliin ja perusliikkeen (kidō) akseliin."
       },
       "images": []
     }

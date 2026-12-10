@@ -93,12 +93,19 @@ describe('<GradingChecklistPage>', () => {
     ).toHaveAttribute('src', '/checklists/i-photo-03.webp');
   });
 
-  it('labels check points in Swedish and says the explanation is in English', async () => {
+  it('explains in Swedish and says the translation is not reviewed yet', async () => {
     await i18n.changeLanguage('sv');
     renderIt();
     await userEvent.click(checkpoint('kiso.rei.shui', /^Handposition ?– ?Shui$/));
     const sheet = await screen.findByTestId('explanation-sheet');
-    expect(await within(sheet).findByText(/visas därför på engelska/)).toBeInTheDocument();
+    expect(await within(sheet).findByTestId('explanation-text')).toHaveTextContent(
+      'en knytnäve framför höger knä',
+    );
+    expect(within(sheet).getByText('Översättningen är inte granskad ännu.')).toBeInTheDocument();
+    expect(within(sheet).queryByText(/visas därför på engelska/)).not.toBeInTheDocument();
+    expect(
+      within(sheet).getByRole('img', { name: 'Foto 3 – Fel – spända axlar' }),
+    ).toBeInTheDocument();
   });
 
   it('says so for an unknown form, and when gradings are off', () => {

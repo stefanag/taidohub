@@ -378,6 +378,14 @@ grading_protocol_mark
      - Not yet: a sysadmin correcting an approved protocol (§2 "Who sees what").
 5. **Swedish and Finnish explanations.** Drafts for review by Stefan, and the three-language
    explanation test turned on. Labels are in all three languages from phase 1.
+   - Shipped 2026-12-10 as drafts, with these choices:
+     - Every explanation, item introduction and image caption has Swedish and Finnish text;
+       `reviewed` stays `{ en: true, sv: false, fi: false }` in every section, so the sheet shows
+       the "unreviewed translation" note until Stefan approves a language and the flag flips.
+     - Japanese terms stay in the romaji the English text uses (_unsoku_, _maai_, _kyojitsu_, ...);
+       only the surrounding prose is translated.
+     - The explanation test now requires `sv` and `fi` text for every check point and item and for
+       every caption, and that the review flags stay off until approval.
 
 ## 8. Later: admin-editable checklists (not in this plan)
 
