@@ -90,6 +90,8 @@ export interface ResultPatch {
   resultByUserId: string | null;
   resultAt: Date | null;
   rankHistoryId: string | null;
+  twoStepRankId: string | null;
+  twoStepRankHistoryId: string | null;
   taidokaName: string | null;
   taidokaFirstName: string | null;
   taidokaLastName: string | null;
@@ -583,6 +585,8 @@ export class GradingEventsRepository {
     userId: string | null,
     rankId: string,
     appliedRankId: string | null,
+    /** The rank the taidoka was graded to, when not `rankId` (a two-step pass). */
+    resultRankId: string = rankId,
   ): Promise<SnapshotSource> {
     const grade = async (id: string) => {
       const [r] = await tx
@@ -598,6 +602,7 @@ export class GradingEventsRepository {
       return r;
     };
     const rank = await grade(rankId);
+    const result = resultRankId === rankId ? rank : await grade(resultRankId);
     const applied = appliedRankId ? await grade(appliedRankId) : undefined;
     let person: {
       name: string | null;
@@ -635,7 +640,7 @@ export class GradingEventsRepository {
       club,
       rankName: rank?.rankName ?? '',
       beltSystemName: rank?.beltSystemName ?? '',
-      resultGrade: rank ? gradeLabel(rank) : '',
+      resultGrade: result ? gradeLabel(result) : '',
       appliedGrade: applied ? gradeLabel(applied) : null,
     };
   }

@@ -12,6 +12,7 @@ import {
   resolveDenial,
   suggestNextRank,
   todayIso,
+  twoStepRankId,
 } from './grading-events.rules.js';
 
 const KYU = 'kyu';
@@ -192,5 +193,51 @@ describe('heldOrBelow', () => {
     expect(heldOrBelow(ranks, 'g1', held)).toBe(false);
     expect(heldOrBelow(ranks, 'gd1', held)).toBe(false);
     expect(heldOrBelow(ranks, 'g3', new Set())).toBe(false);
+  });
+});
+
+describe('twoStepRankId', () => {
+  const k = (
+    id: string,
+    level: number,
+    nextRankId: string | null,
+    twoStepAllowed: boolean | null = null,
+  ) => ({
+    id,
+    level,
+    nextRankId,
+    system: 'kyu' as const,
+    twoStepAllowed,
+  });
+  const ladder = [
+    { id: 'm1', level: 1, nextRankId: 'm2', system: 'mon' as const, twoStepAllowed: null },
+    { id: 'm2', level: 2, nextRankId: 'k0', system: 'mon' as const, twoStepAllowed: false },
+    k('k0', 0, 'k6'),
+    k('k6', 6, 'k5'),
+    k('k5', 5, 'k4', false),
+    k('k4', 4, 'k3'),
+    k('k3', 3, 'k2'),
+    k('k2', 2, 'k1'),
+    k('k1', 1, 'd1'),
+    { id: 'd1', level: 1, nextRankId: 'd2', system: 'other' as const, twoStepAllowed: null },
+    { id: 'd2', level: 2, nextRankId: null, system: 'other' as const, twoStepAllowed: null },
+  ];
+
+  it('lets a taidoka holding up to 3 kyu pass two steps, whatever the colours', () => {
+    expect(twoStepRankId(ladder, 'k2', 'k3')).toBe('k1');
+    expect(twoStepRankId(ladder, 'k3', 'k4')).toBe('k2');
+    expect(twoStepRankId(ladder, 'k6', 'k0')).toBe('k5');
+    expect(twoStepRankId(ladder, 'k6', null)).toBe('k5');
+    expect(twoStepRankId(ladder, 'm2', 'm1')).toBe('k0');
+  });
+
+  it('never from 2 kyu or higher, into a dan grade, or where the held rank says no', () => {
+    expect(twoStepRankId(ladder, 'k1', 'k2')).toBeNull();
+    expect(twoStepRankId(ladder, 'k1', 'k3')).toBeNull();
+    expect(twoStepRankId(ladder, 'd1', 'k1')).toBeNull();
+    expect(twoStepRankId(ladder, 'k4', 'k5')).toBeNull();
+    expect(twoStepRankId(ladder, 'k0', 'm2')).toBeNull();
+    expect(twoStepRankId(ladder, 'd2', 'd1')).toBeNull();
+    expect(twoStepRankId(ladder, 'nope', null)).toBeNull();
   });
 });

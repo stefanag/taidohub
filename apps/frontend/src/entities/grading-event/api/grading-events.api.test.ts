@@ -1,3 +1,4 @@
+import { STF_GRADING_THRESHOLDS } from '@repo/contracts/grading-checklists';
 import { GradingEventSchema } from '@repo/contracts/grading-events';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -24,7 +25,13 @@ const mockedHttp = vi.mocked(httpClient);
 const EVENT = GradingEventSchema.meta()!.example as Record<string, unknown>;
 const ID = EVENT.id as string;
 const RANK = (EVENT.ranks as { id: string }[])[0]!.id;
-const DETAIL = { ...EVENT, enrolments: [], examiners: [], isExaminer: false };
+const DETAIL = {
+  ...EVENT,
+  enrolments: [],
+  examiners: [],
+  isExaminer: false,
+  gradingThresholds: STF_GRADING_THRESHOLDS,
+};
 const APPOINTMENT = {
   id: '9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d',
   organisation: EVENT.organisation,

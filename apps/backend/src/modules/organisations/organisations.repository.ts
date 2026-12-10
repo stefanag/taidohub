@@ -76,6 +76,7 @@ export class OrganisationsRepository {
         contactEmail: input.contactEmail ?? null,
         headInstructorId: input.headInstructorId,
         gradingAgeBasis: input.type === 'national_federation' ? (input.gradingAgeBasis ?? null) : null,
+        gradingThresholds: input.type === 'club' ? null : (input.gradingThresholds ?? null),
       })
       .returning();
     if (!rows[0]) throw new Error('Insert returned no rows.');
@@ -87,7 +88,7 @@ export class OrganisationsRepository {
     const patch: Record<string, unknown> = { updatedAt: new Date() };
     for (const key of [
       'parentId','shortCode','slug','country','nameEn','nameSv','nameFi','nameJa',
-      'logoUrl','address','contactEmail','headInstructorId','gradingAgeBasis',
+      'logoUrl','address','contactEmail','headInstructorId','gradingAgeBasis','gradingThresholds',
     ] as const) {
       if (input[key] !== undefined) patch[key] = input[key];
     }

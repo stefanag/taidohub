@@ -102,6 +102,8 @@ describe('<EnrolInGrading>', () => {
           resultByName: null,
           canReport: false,
           condition: null,
+          twoStepRank: null,
+          twoSteps: false,
         },
       },
       true,

@@ -344,6 +344,20 @@
       "when": 1796744619222,
       "tag": "0048_glamorous_legion",
       "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1796919077000,
+      "tag": "0049_wooden_gauntlet",
+      "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1796922399785,
+      "tag": "0050_typical_tigra",
+      "breakpoints": true
     }
   ]
 }

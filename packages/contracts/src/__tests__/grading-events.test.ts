@@ -70,6 +70,13 @@ describe('grading-events contracts', () => {
 
   it('reports pass or fail, and appoints with a rank cap', () => {
     expect(ReportGradingResultSchema.safeParse({ result: 'pass' }).success).toBe(true);
+    // Only a pass can be two steps.
+    expect(ReportGradingResultSchema.safeParse({ result: 'pass', twoSteps: true }).success).toBe(
+      true,
+    );
+    expect(ReportGradingResultSchema.safeParse({ result: 'fail', twoSteps: true }).success).toBe(
+      false,
+    );
     // A conditional pass needs its condition.
     expect(ReportGradingResultSchema.safeParse({ result: 'conditional_pass' }).success).toBe(false);
     expect(

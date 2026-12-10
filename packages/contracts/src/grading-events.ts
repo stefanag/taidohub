@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { GradingThresholdsSchema } from './grading-checklists.js';
 import { OrganisationTypeSchema } from './organisations.js';
 import { VALIDATION_MESSAGES } from './validation-messages.js';
 
@@ -120,6 +121,15 @@ export const GradingEnrolmentSchema = z
     canReport: z.boolean(),
     /** The condition of a conditional pass. */
     condition: GradingConditionSchema.nullable(),
+    /**
+     * The rank a two-step pass would also register: the rank after the one
+     * graded for, when the taidoka may pass two steps (a mon grade, or a kyu
+     * grade up to 3 kyu, held before the grading and allowing it). Null
+     * otherwise.
+     */
+    twoStepRank: GradingEventRankSchema.nullable(),
+    /** The examiner passed the taidoka two steps: `twoStepRank` was registered too. */
+    twoSteps: z.boolean(),
   })
   .meta({
     id: 'GradingEnrolment',
@@ -140,6 +150,8 @@ export const GradingEnrolmentSchema = z
       resultByName: 'Kenji Sato',
       canReport: false,
       condition: null,
+      twoStepRank: null,
+      twoSteps: false,
     },
   });
 export type GradingEnrolment = z.infer<typeof GradingEnrolmentSchema>;
@@ -223,6 +235,8 @@ export const GradingEventDetailSchema = GradingEventSchema.extend({
   examiners: z.array(GradingEventExaminerSchema),
   /** The caller examines at this event. */
   isExaminer: z.boolean(),
+  /** The score thresholds behind the suggested result: the organiser's nearest federation's, else STF's. */
+  gradingThresholds: GradingThresholdsSchema,
 }).meta({
   id: 'GradingEventDetail',
   description: 'A grading event with its examiners and the enrolments the caller may see.',
@@ -338,6 +352,11 @@ export const ReportGradingResultSchema = z
     result: GradingResultSchema,
     /** The examination score, 0–100, when the grading gives one. */
     score: z.number().int().min(0).max(100).nullable().optional(),
+    /**
+     * A pass two steps: also registers the enrolment's `twoStepRank`. Needs a
+     * score that reaches the federation's two-step threshold.
+     */
+    twoSteps: z.boolean().optional(),
     /** Required for `conditional_pass`, ignored otherwise. */
     condition: z
       .object({
@@ -349,6 +368,10 @@ export const ReportGradingResultSchema = z
   .refine((v) => v.result !== 'conditional_pass' || v.condition !== undefined, {
     path: ['condition'],
     message: VALIDATION_MESSAGES.conditionRequired,
+  })
+  .refine((v) => !v.twoSteps || v.result === 'pass', {
+    path: ['twoSteps'],
+    message: VALIDATION_MESSAGES.twoStepsPassOnly,
   })
   .meta({
     id: 'ReportGradingResultInput',

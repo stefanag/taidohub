@@ -1,5 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
+  CHECKLIST_FORMS,
+  DEFAULT_CHECKLIST_FORM,
+  type ChecklistForm,
+} from '@repo/contracts/grading-checklists';
+import {
   CreateBeltRankSchema,
   type BeltRank,
   type BeltVisuals,
@@ -77,6 +82,8 @@ export function BeltRankForm({
       slug: rank?.slug ?? null,
       minAge: rank?.minAge ?? null,
       nextRankId: rank?.nextRankId ?? null,
+      defaultProtocolForm: rank?.defaultProtocolForm ?? null,
+      twoStepAllowed: rank?.twoStepAllowed ?? null,
     },
   });
 
@@ -88,6 +95,11 @@ export function BeltRankForm({
   const systems = systemsQuery.data ?? [];
   const ranks = ranksQuery.data ?? [];
   const orgs = orgsQuery.data?.data ?? [];
+  // Only mon grades and kyu grades up to 3 kyu (mukyu included) can pass two steps.
+  const systemCode = systems.find((s) => s.id === form.watch('systemId'))?.code;
+  const level = Number(form.watch('level'));
+  const canPassTwoSteps =
+    systemCode === 'mon' || (systemCode === 'kyu' && (level === 0 || level >= 3));
 
   // Form-bound visuals — the user authors them via the visuals editor below,
   // so preview + submit both read directly from form state.
@@ -325,6 +337,46 @@ export function BeltRankForm({
           </SelectContent>
         </Select>
       </FormField>
+
+      <FormField>
+        <Label htmlFor="br-protocol-form">
+          {t('admin.beltCatalog.fields.defaultProtocolForm')}
+        </Label>
+        <Select
+          value={form.watch('defaultProtocolForm') ?? DEFAULT_CHECKLIST_FORM}
+          onValueChange={(v) => form.setValue('defaultProtocolForm', v as ChecklistForm)}
+        >
+          <SelectTrigger id="br-protocol-form">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {CHECKLIST_FORMS.map((f) => (
+              <SelectItem key={f} value={f}>
+                {t(`gradings.checklists.form.${f}`)}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <p className="text-xs text-on-surface-variant">
+          {t('admin.beltCatalog.defaultProtocolFormHint')}
+        </p>
+      </FormField>
+
+      {canPassTwoSteps ? (
+        <FormField>
+          <label className="inline-flex items-center gap-2 text-sm">
+            <input
+              type="checkbox"
+              checked={form.watch('twoStepAllowed') ?? true}
+              onChange={(e) => form.setValue('twoStepAllowed', e.target.checked)}
+            />
+            {t('admin.beltCatalog.fields.twoStepAllowed')}
+          </label>
+          <p className="text-xs text-on-surface-variant">
+            {t('admin.beltCatalog.twoStepAllowedHint')}
+          </p>
+        </FormField>
+      ) : null}
 
       <FormField>
         <Label htmlFor="br-org">{t('admin.beltCatalog.fields.organisation')}</Label>

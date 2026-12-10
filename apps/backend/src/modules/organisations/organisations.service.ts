@@ -8,6 +8,8 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import { ErrorCodes } from '@repo/contracts/errors';
+import { STF_GRADING_THRESHOLDS, type GradingThresholds } from '@repo/contracts/grading-checklists';
 
 import { AbilityFactory } from '../../infrastructure/ability/ability.factory.js';
 import { type AuthenticatedUser } from '../../infrastructure/auth/auth.types.js';
@@ -45,6 +47,20 @@ export class OrganisationsService {
    */
   async getAncestorIds(orgId: string): Promise<string[]> {
     return this.repo.getAncestorIds(orgId);
+  }
+
+  /**
+   * The score thresholds that apply to gradings organised by `orgId`: those
+   * of the nearest federation up its ancestor chain (itself included) that
+   * has set them, else STF's. No authorization check: the thresholds are
+   * not secret and the caller decides what to show.
+   */
+  async gradingThresholdsFor(orgId: string): Promise<GradingThresholds> {
+    for (const id of await this.repo.getAncestorIds(orgId)) {
+      const row = await this.repo.findById(id);
+      if (row && row.type !== 'club' && row.gradingThresholds) return row.gradingThresholds;
+    }
+    return STF_GRADING_THRESHOLDS;
   }
 
   /** National federations, for choosing one at self-registration. Public data. */
@@ -106,6 +122,7 @@ export class OrganisationsService {
     this.assertCan(user, 'create');
     await this.validateHierarchy(input.type, input.parentId);
     this.validateAgeBasisForType(input.type, input.gradingAgeBasis);
+    this.validateThresholdsForType(input.type, input.gradingThresholds);
     return this.db.transaction(async (tx) => {
       const row = await this.repo.create(input, tx);
       const after = this.toApi(row);
@@ -144,6 +161,7 @@ export class OrganisationsService {
     // immutable). Apply it here against the existing row's type.
     this.validateCountryForType(existing.type as OrganisationType, input.country);
     this.validateAgeBasisForType(existing.type as OrganisationType, input.gradingAgeBasis);
+    this.validateThresholdsForType(existing.type as OrganisationType, input.gradingThresholds);
 
     return this.db.transaction(async (tx) => {
       const row = await this.repo.update(id, input, tx);
@@ -375,6 +393,24 @@ export class OrganisationsService {
     }
   }
 
+  /**
+   * The score thresholds behind a grading's suggested result are a
+   * federation's choice (plan 2026-12-10-grading-protocols §3.2); a club
+   * cannot carry them. Who may change them is the usual `update` on the
+   * federation: its orgadmin or sysadmin.
+   */
+  private validateThresholdsForType(type: OrganisationType, thresholds: unknown): void {
+    if (thresholds !== undefined && thresholds !== null && type === 'club') {
+      throw new BadRequestException({
+        error: {
+          code: ErrorCodes.GRADING_THRESHOLDS_FEDERATION_ONLY,
+          message: 'Only a federation sets the score thresholds for grading results.',
+          details: { field: 'gradingThresholds' },
+        },
+      });
+    }
+  }
+
   private toApi(row: DbOrganisation): Organisation {
     return {
       id: row.id,
@@ -392,6 +428,7 @@ export class OrganisationsService {
       contactEmail: row.contactEmail,
       headInstructorId: row.headInstructorId,
       gradingAgeBasis: row.gradingAgeBasis,
+      gradingThresholds: row.gradingThresholds ?? null,
       createdAt: row.createdAt.toISOString(),
       updatedAt: row.updatedAt.toISOString(),
     };

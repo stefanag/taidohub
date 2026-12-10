@@ -1,3 +1,4 @@
+import { STF_GRADING_THRESHOLDS } from '@repo/contracts/grading-checklists';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { I18nextProvider } from 'react-i18next';
@@ -39,13 +40,19 @@ const ENROLMENT: GradingEnrolment = {
   resultByName: null,
   canReport: true,
   condition: null,
+  twoStepRank: null,
+  twoSteps: false,
 };
 
-function renderIt(enrolment: GradingEnrolment) {
+function renderIt(enrolment: GradingEnrolment, thresholds = STF_GRADING_THRESHOLDS) {
   return render(
     <QueryClientProvider client={new QueryClient()}>
       <I18nextProvider i18n={i18n}>
-        <ReportGradingResult enrolment={enrolment} gradingDate="2027-03-14" />
+        <ReportGradingResult
+          enrolment={enrolment}
+          gradingDate="2027-03-14"
+          thresholds={thresholds}
+        />
       </I18nextProvider>
     </QueryClientProvider>,
   );
@@ -57,6 +64,58 @@ beforeEach(async () => {
 });
 
 describe('<ReportGradingResult>', () => {
+  it('suggests the result the score gives under the federation’s thresholds', () => {
+    renderIt(ENROLMENT);
+    fireEvent.click(screen.getByRole('button', { name: 'Report result' }));
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    const score = screen.getByLabelText('Score (0–100, optional)');
+    fireEvent.change(score, { target: { value: '80' } });
+    expect(screen.getByRole('status')).toHaveTextContent('Suggested result: Failed');
+    fireEvent.change(score, { target: { value: '81' } });
+    expect(screen.getByRole('status')).toHaveTextContent('Suggested result: Passed');
+    // Two steps only where the taidoka may pass two steps.
+    fireEvent.change(score, { target: { value: '95' } });
+    expect(screen.getByRole('status')).toHaveAttribute('data-suggestion', 'pass');
+    fireEvent.change(score, { target: { value: '101' } });
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+  });
+
+  it('suggests two steps and lets the examiner pass the taidoka two steps', async () => {
+    renderIt(
+      {
+        ...ENROLMENT,
+        twoStepRank: {
+          id: '33333333-3333-4333-8333-333333333333',
+          systemId: ENROLMENT.rank.systemId,
+          level: 4,
+          nameRomaji: 'Yonkyu',
+          nameEn: '4th kyu',
+          nameSv: '4:e kyu',
+          nameFi: '4. kyu',
+        },
+      },
+      { ...STF_GRADING_THRESHOLDS, conditionalFrom: 75 },
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Report result' }));
+    const score = screen.getByLabelText('Score (0–100, optional)');
+    fireEvent.change(score, { target: { value: '76' } });
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Suggested result: Passed with conditions',
+    );
+    expect(screen.queryByRole('button', { name: /two steps/ })).not.toBeInTheDocument();
+    fireEvent.change(score, { target: { value: '95' } });
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Suggested result: Passed, two steps possible',
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Passed two steps, to Yonkyu — 4th kyu' }));
+    await waitFor(() =>
+      expect(report).toHaveBeenCalledWith({
+        enrolmentId: ENROLMENT.id,
+        input: { result: 'pass', score: 95, twoSteps: true },
+      }),
+    );
+  });
+
   it('says what a pass does, then reports it', async () => {
     renderIt(ENROLMENT);
     fireEvent.click(screen.getByRole('button', { name: 'Report result' }));

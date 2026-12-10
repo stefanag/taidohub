@@ -1,3 +1,4 @@
+import { ChecklistFormSchema } from './grading-checklists.js';
 import { GradingRequirementsSchema } from './grading-requirements.js';
 import { VALIDATION_MESSAGES } from './validation-messages.js';
 import { z } from './zod-openapi.js';
@@ -72,6 +73,8 @@ export const CreateBeltRankSchema = z
       .optional(),
     minAge: z.number().int().min(0).nullable().optional(),
     nextRankId: z.string().uuid().nullable().optional(),
+    defaultProtocolForm: ChecklistFormSchema.nullable().optional(),
+    twoStepAllowed: z.boolean().nullable().optional(),
   })
   .refine(slugRequiredWhenPublic, { path: ['slug'], message: SLUG_RULE_MSG })
   .meta({
@@ -109,6 +112,8 @@ export const UpdateBeltRankSchema = z
       .optional(),
     minAge: z.number().int().min(0).nullable().optional(),
     nextRankId: z.string().uuid().nullable().optional(),
+    defaultProtocolForm: ChecklistFormSchema.nullable().optional(),
+    twoStepAllowed: z.boolean().nullable().optional(),
   })
   .refine(slugRequiredWhenPublic, { path: ['slug'], message: SLUG_RULE_MSG })
   .meta({
@@ -140,6 +145,13 @@ export const BeltRankSchema = z
     slug: z.string().nullable(),
     minAge: z.number().int().nullable(),
     nextRankId: z.string().uuid().nullable(),
+    /** The grading checklist a grading to this rank starts from; null = -tai/-in. */
+    defaultProtocolForm: ChecklistFormSchema.nullable(),
+    /**
+     * Whether a taidoka holding this rank may pass two steps in one grading.
+     * Only mon grades and kyu grades up to 3 kyu can; null = yes for those.
+     */
+    twoStepAllowed: z.boolean().nullable(),
     createdAt: z.string().datetime(),
     updatedAt: z.string().datetime(),
   })
@@ -167,6 +179,8 @@ export const BeltRankSchema = z
       slug: null,
       minAge: null,
       nextRankId: null,
+      defaultProtocolForm: null,
+      twoStepAllowed: null,
       createdAt: ISO_DATETIME_EXAMPLE,
       updatedAt: ISO_DATETIME_EXAMPLE,
     },

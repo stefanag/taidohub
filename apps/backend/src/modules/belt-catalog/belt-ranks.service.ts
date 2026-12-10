@@ -231,6 +231,8 @@ export class BeltRanksService extends LookupTableService<
       slug: row.slug,
       minAge: row.minAge,
       nextRankId: row.nextRankId,
+      defaultProtocolForm: row.defaultProtocolForm ?? null,
+      twoStepAllowed: row.twoStepAllowed ?? null,
       createdAt: row.createdAt.toISOString(),
       updatedAt: row.updatedAt.toISOString(),
     };
@@ -257,6 +259,8 @@ export class BeltRanksService extends LookupTableService<
       slug: input.slug ?? null,
       minAge: input.minAge ?? null,
       nextRankId: input.nextRankId ?? null,
+      defaultProtocolForm: input.defaultProtocolForm ?? null,
+      twoStepAllowed: input.twoStepAllowed ?? null,
     };
   }
 
@@ -281,6 +285,8 @@ export class BeltRanksService extends LookupTableService<
     if ('slug' in input) patch.slug = input.slug ?? null;
     if ('minAge' in input) patch.minAge = input.minAge ?? null;
     if ('nextRankId' in input) patch.nextRankId = input.nextRankId ?? null;
+    if ('defaultProtocolForm' in input) patch.defaultProtocolForm = input.defaultProtocolForm ?? null;
+    if ('twoStepAllowed' in input) patch.twoStepAllowed = input.twoStepAllowed ?? null;
     return patch;
   }
 

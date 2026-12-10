@@ -60,6 +60,13 @@ export const beltRanks = pgTable(
     nextRankId: uuid('next_rank_id').references((): AnyPgColumn => beltRanks.id, {
       onDelete: 'set null',
     }),
+    /** The grading checklist a grading to this rank starts from; null = -tai/-in. */
+    defaultProtocolForm: text('default_protocol_form', { enum: ['tai_in', 'sei', 'mei'] }),
+    /**
+     * Whether a taidoka holding this rank may pass two steps in one grading.
+     * Only mon grades and kyu grades up to 3 kyu can; null = yes for those.
+     */
+    twoStepAllowed: boolean('two_step_allowed'),
     createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' })
       .notNull()
       .defaultNow(),

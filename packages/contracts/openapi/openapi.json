@@ -9176,6 +9176,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "BeltRank",
@@ -9204,6 +9214,8 @@
                 "slug": null,
                 "minAge": null,
                 "nextRankId": null,
+                "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -9286,6 +9298,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "BeltRank",
@@ -9314,6 +9336,8 @@
                 "slug": null,
                 "minAge": null,
                 "nextRankId": null,
+                "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -9388,6 +9412,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "BeltRank",
@@ -9416,6 +9450,8 @@
                 "slug": null,
                 "minAge": null,
                 "nextRankId": null,
+                "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -9490,6 +9526,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "BeltRank",
@@ -9518,6 +9564,8 @@
                 "slug": null,
                 "minAge": null,
                 "nextRankId": null,
+                "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -9592,6 +9640,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "BeltRank",
@@ -9620,6 +9678,8 @@
                 "slug": null,
                 "minAge": null,
                 "nextRankId": null,
+                "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -9697,6 +9757,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "BeltRank",
@@ -9725,6 +9795,8 @@
                 "slug": null,
                 "minAge": null,
                 "nextRankId": null,
+                "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -9797,6 +9869,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "BeltRank",
@@ -9825,6 +9907,8 @@
                 "slug": null,
                 "minAge": null,
                 "nextRankId": null,
+                "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -9897,6 +9981,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "BeltRank",
@@ -9925,6 +10019,8 @@
                 "slug": null,
                 "minAge": null,
                 "nextRankId": null,
+                "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -9997,6 +10093,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "BeltRank",
@@ -10025,6 +10131,8 @@
                 "slug": null,
                 "minAge": null,
                 "nextRankId": null,
+                "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -10097,6 +10205,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "BeltRank",
@@ -10125,6 +10243,8 @@
                 "slug": null,
                 "minAge": null,
                 "nextRankId": null,
+                "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -10197,6 +10317,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "BeltRank",
@@ -10225,6 +10355,8 @@
                 "slug": null,
                 "minAge": null,
                 "nextRankId": null,
+                "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -10299,6 +10431,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "BeltRank",
@@ -10327,6 +10469,8 @@
                 "slug": null,
                 "minAge": null,
                 "nextRankId": null,
+                "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -10404,6 +10548,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "BeltRank",
@@ -10432,6 +10586,8 @@
                 "slug": null,
                 "minAge": null,
                 "nextRankId": null,
+                "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -10509,6 +10665,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "BeltRank",
@@ -10537,6 +10703,8 @@
                 "slug": null,
                 "minAge": null,
                 "nextRankId": null,
+                "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -10614,6 +10782,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "BeltRank",
@@ -10642,6 +10820,8 @@
                 "slug": null,
                 "minAge": null,
                 "nextRankId": null,
+                "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -10719,6 +10899,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "BeltRank",
@@ -10747,6 +10937,8 @@
                 "slug": null,
                 "minAge": null,
                 "nextRankId": null,
+                "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -10819,6 +11011,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "BeltRank",
@@ -10847,6 +11049,8 @@
                 "slug": null,
                 "minAge": null,
                 "nextRankId": null,
+                "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -10924,6 +11128,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "BeltRank",
@@ -10952,6 +11166,8 @@
                 "slug": null,
                 "minAge": null,
                 "nextRankId": null,
+                "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -11034,6 +11250,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "BeltRank",
@@ -11062,6 +11288,8 @@
                 "slug": null,
                 "minAge": null,
                 "nextRankId": null,
+                "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -11144,6 +11372,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "BeltRank",
@@ -11172,6 +11410,245 @@
                 "slug": null,
                 "minAge": null,
                 "nextRankId": null,
+                "defaultProtocolForm": null,
+                "twoStepAllowed": null,
+                "createdAt": "2026-05-24T08:00:00.000Z",
+                "updatedAt": "2026-05-24T08:00:00.000Z"
+              }
+            }
+          },
+          "defaultProtocolForm": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ChecklistForm"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "BeltVisuals": {
+                "type": "object",
+                "properties": {
+                  "gradient": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  },
+                  "badge": {
+                    "type": "boolean"
+                  },
+                  "stripe": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  },
+                  "midLine": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  },
+                  "midLineGradient": {
+                    "type": "boolean"
+                  },
+                  "overlayTopHalf": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  }
+                },
+                "required": [
+                  "gradient"
+                ],
+                "description": "Visual specification for a belt rank graphic.",
+                "example": {
+                  "gradient": "yellow",
+                  "badge": true
+                }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
+              }
+            },
+            "x-nestjs_zod-parent-id": "BeltRank",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "A specific rank inside a belt system.",
+              "example": {
+                "id": "7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5",
+                "organisationId": null,
+                "systemId": "7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5",
+                "level": 1,
+                "sortOrder": 10,
+                "nameJa": null,
+                "nameRomaji": "Jukyu",
+                "nameEn": "10th Kyu",
+                "nameSv": "10 Kyu",
+                "nameFi": "10. Kyu",
+                "beltColor": "#FFFFFF",
+                "visuals": {
+                  "gradient": "white"
+                },
+                "imageUrl": null,
+                "descriptionEn": null,
+                "descriptionSv": null,
+                "descriptionFi": null,
+                "publiclyVisible": false,
+                "slug": null,
+                "minAge": null,
+                "nextRankId": null,
+                "defaultProtocolForm": null,
+                "twoStepAllowed": null,
+                "createdAt": "2026-05-24T08:00:00.000Z",
+                "updatedAt": "2026-05-24T08:00:00.000Z"
+              }
+            }
+          },
+          "twoStepAllowed": {
+            "type": "",
+            "x-nestjs_zod-type-array": [
+              "boolean",
+              "null"
+            ],
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "BeltVisuals": {
+                "type": "object",
+                "properties": {
+                  "gradient": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  },
+                  "badge": {
+                    "type": "boolean"
+                  },
+                  "stripe": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  },
+                  "midLine": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  },
+                  "midLineGradient": {
+                    "type": "boolean"
+                  },
+                  "overlayTopHalf": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  }
+                },
+                "required": [
+                  "gradient"
+                ],
+                "description": "Visual specification for a belt rank graphic.",
+                "example": {
+                  "gradient": "yellow",
+                  "badge": true
+                }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
+              }
+            },
+            "x-nestjs_zod-parent-id": "BeltRank",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "A specific rank inside a belt system.",
+              "example": {
+                "id": "7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5",
+                "organisationId": null,
+                "systemId": "7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5",
+                "level": 1,
+                "sortOrder": 10,
+                "nameJa": null,
+                "nameRomaji": "Jukyu",
+                "nameEn": "10th Kyu",
+                "nameSv": "10 Kyu",
+                "nameFi": "10. Kyu",
+                "beltColor": "#FFFFFF",
+                "visuals": {
+                  "gradient": "white"
+                },
+                "imageUrl": null,
+                "descriptionEn": null,
+                "descriptionSv": null,
+                "descriptionFi": null,
+                "publiclyVisible": false,
+                "slug": null,
+                "minAge": null,
+                "nextRankId": null,
+                "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -11246,6 +11723,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "BeltRank",
@@ -11274,6 +11761,8 @@
                 "slug": null,
                 "minAge": null,
                 "nextRankId": null,
+                "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -11348,6 +11837,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "BeltRank",
@@ -11376,6 +11875,8 @@
                 "slug": null,
                 "minAge": null,
                 "nextRankId": null,
+                "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -11403,6 +11904,8 @@
           "slug",
           "minAge",
           "nextRankId",
+          "defaultProtocolForm",
+          "twoStepAllowed",
           "createdAt",
           "updatedAt"
         ]
@@ -11487,6 +11990,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "CreateBeltRankInput",
@@ -11563,6 +12076,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "CreateBeltRankInput",
@@ -11639,6 +12162,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "CreateBeltRankInput",
@@ -11716,6 +12249,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "CreateBeltRankInput",
@@ -11800,6 +12343,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "CreateBeltRankInput",
@@ -11876,6 +12429,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "CreateBeltRankInput",
@@ -11952,6 +12515,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "CreateBeltRankInput",
@@ -12028,6 +12601,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "CreateBeltRankInput",
@@ -12104,6 +12687,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "CreateBeltRankInput",
@@ -12179,6 +12772,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "CreateBeltRankInput",
@@ -12258,6 +12861,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "CreateBeltRankInput",
@@ -12341,6 +12954,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "CreateBeltRankInput",
@@ -12421,6 +13044,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "CreateBeltRankInput",
@@ -12501,6 +13134,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "CreateBeltRankInput",
@@ -12581,6 +13224,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "CreateBeltRankInput",
@@ -12656,6 +13309,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "CreateBeltRankInput",
@@ -12739,6 +13402,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "CreateBeltRankInput",
@@ -12823,6 +13496,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "CreateBeltRankInput",
@@ -12907,6 +13590,197 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
+              }
+            },
+            "x-nestjs_zod-parent-id": "CreateBeltRankInput",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "Create-belt-rank payload."
+            }
+          },
+          "defaultProtocolForm": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ChecklistForm"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "BeltVisuals": {
+                "type": "object",
+                "properties": {
+                  "gradient": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  },
+                  "badge": {
+                    "type": "boolean"
+                  },
+                  "stripe": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  },
+                  "midLine": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  },
+                  "midLineGradient": {
+                    "type": "boolean"
+                  },
+                  "overlayTopHalf": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  }
+                },
+                "required": [
+                  "gradient"
+                ],
+                "description": "Visual specification for a belt rank graphic.",
+                "example": {
+                  "gradient": "yellow",
+                  "badge": true
+                }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
+              }
+            },
+            "x-nestjs_zod-parent-id": "CreateBeltRankInput",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "Create-belt-rank payload."
+            }
+          },
+          "twoStepAllowed": {
+            "type": "",
+            "x-nestjs_zod-type-array": [
+              "boolean",
+              "null"
+            ],
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "BeltVisuals": {
+                "type": "object",
+                "properties": {
+                  "gradient": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  },
+                  "badge": {
+                    "type": "boolean"
+                  },
+                  "stripe": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  },
+                  "midLine": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  },
+                  "midLineGradient": {
+                    "type": "boolean"
+                  },
+                  "overlayTopHalf": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  }
+                },
+                "required": [
+                  "gradient"
+                ],
+                "description": "Visual specification for a belt rank graphic.",
+                "example": {
+                  "gradient": "yellow",
+                  "badge": true
+                }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "CreateBeltRankInput",
@@ -13002,6 +13876,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "UpdateBeltRankInput",
@@ -13078,6 +13962,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "UpdateBeltRankInput",
@@ -13154,6 +14048,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "UpdateBeltRankInput",
@@ -13230,6 +14134,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "UpdateBeltRankInput",
@@ -13313,6 +14227,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "UpdateBeltRankInput",
@@ -13389,6 +14313,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "UpdateBeltRankInput",
@@ -13464,6 +14398,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "UpdateBeltRankInput",
@@ -13539,6 +14483,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "UpdateBeltRankInput",
@@ -13614,6 +14568,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "UpdateBeltRankInput",
@@ -13689,6 +14653,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "UpdateBeltRankInput",
@@ -13765,6 +14739,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "UpdateBeltRankInput",
@@ -13848,6 +14832,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "UpdateBeltRankInput",
@@ -13927,6 +14921,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "UpdateBeltRankInput",
@@ -14006,6 +15010,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "UpdateBeltRankInput",
@@ -14085,6 +15099,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "UpdateBeltRankInput",
@@ -14159,6 +15183,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "UpdateBeltRankInput",
@@ -14242,6 +15276,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "UpdateBeltRankInput",
@@ -14326,6 +15370,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "UpdateBeltRankInput",
@@ -14410,6 +15464,197 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
+              }
+            },
+            "x-nestjs_zod-parent-id": "UpdateBeltRankInput",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "Update-belt-rank patch — omit a field to leave it unchanged."
+            }
+          },
+          "defaultProtocolForm": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ChecklistForm"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "BeltVisuals": {
+                "type": "object",
+                "properties": {
+                  "gradient": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  },
+                  "badge": {
+                    "type": "boolean"
+                  },
+                  "stripe": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  },
+                  "midLine": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  },
+                  "midLineGradient": {
+                    "type": "boolean"
+                  },
+                  "overlayTopHalf": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  }
+                },
+                "required": [
+                  "gradient"
+                ],
+                "description": "Visual specification for a belt rank graphic.",
+                "example": {
+                  "gradient": "yellow",
+                  "badge": true
+                }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
+              }
+            },
+            "x-nestjs_zod-parent-id": "UpdateBeltRankInput",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "Update-belt-rank patch — omit a field to leave it unchanged."
+            }
+          },
+          "twoStepAllowed": {
+            "type": "",
+            "x-nestjs_zod-type-array": [
+              "boolean",
+              "null"
+            ],
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "BeltVisuals": {
+                "type": "object",
+                "properties": {
+                  "gradient": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  },
+                  "badge": {
+                    "type": "boolean"
+                  },
+                  "stripe": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  },
+                  "midLine": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  },
+                  "midLineGradient": {
+                    "type": "boolean"
+                  },
+                  "overlayTopHalf": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  }
+                },
+                "required": [
+                  "gradient"
+                ],
+                "description": "Visual specification for a belt rank graphic.",
+                "example": {
+                  "gradient": "yellow",
+                  "badge": true
+                }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               }
             },
             "x-nestjs_zod-parent-id": "UpdateBeltRankInput",
@@ -16457,6 +17702,22 @@
                       }
                     ]
                   },
+                  "defaultProtocolForm": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/ChecklistForm"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "twoStepAllowed": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
                   "createdAt": {
                     "type": "string",
                     "format": "date-time",
@@ -16489,6 +17750,8 @@
                   "slug",
                   "minAge",
                   "nextRankId",
+                  "defaultProtocolForm",
+                  "twoStepAllowed",
                   "createdAt",
                   "updatedAt"
                 ],
@@ -16516,6 +17779,8 @@
                   "slug": null,
                   "minAge": null,
                   "nextRankId": null,
+                  "defaultProtocolForm": null,
+                  "twoStepAllowed": null,
                   "createdAt": "2026-05-24T08:00:00.000Z",
                   "updatedAt": "2026-05-24T08:00:00.000Z"
                 }
@@ -16582,6 +17847,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               },
               "GradingRequirements": {
                 "type": "object",
@@ -17010,6 +18285,22 @@
                       }
                     ]
                   },
+                  "defaultProtocolForm": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/ChecklistForm"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "twoStepAllowed": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
                   "createdAt": {
                     "type": "string",
                     "format": "date-time",
@@ -17042,6 +18333,8 @@
                   "slug",
                   "minAge",
                   "nextRankId",
+                  "defaultProtocolForm",
+                  "twoStepAllowed",
                   "createdAt",
                   "updatedAt"
                 ],
@@ -17069,6 +18362,8 @@
                   "slug": null,
                   "minAge": null,
                   "nextRankId": null,
+                  "defaultProtocolForm": null,
+                  "twoStepAllowed": null,
                   "createdAt": "2026-05-24T08:00:00.000Z",
                   "updatedAt": "2026-05-24T08:00:00.000Z"
                 }
@@ -17135,6 +18430,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               },
               "GradingRequirements": {
                 "type": "object",
@@ -17570,6 +18875,22 @@
                       }
                     ]
                   },
+                  "defaultProtocolForm": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/ChecklistForm"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "twoStepAllowed": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
                   "createdAt": {
                     "type": "string",
                     "format": "date-time",
@@ -17602,6 +18923,8 @@
                   "slug",
                   "minAge",
                   "nextRankId",
+                  "defaultProtocolForm",
+                  "twoStepAllowed",
                   "createdAt",
                   "updatedAt"
                 ],
@@ -17629,6 +18952,8 @@
                   "slug": null,
                   "minAge": null,
                   "nextRankId": null,
+                  "defaultProtocolForm": null,
+                  "twoStepAllowed": null,
                   "createdAt": "2026-05-24T08:00:00.000Z",
                   "updatedAt": "2026-05-24T08:00:00.000Z"
                 }
@@ -17695,6 +19020,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               },
               "GradingRequirements": {
                 "type": "object",
@@ -18104,6 +19439,22 @@
                       }
                     ]
                   },
+                  "defaultProtocolForm": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/ChecklistForm"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "twoStepAllowed": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
                   "createdAt": {
                     "type": "string",
                     "format": "date-time",
@@ -18136,6 +19487,8 @@
                   "slug",
                   "minAge",
                   "nextRankId",
+                  "defaultProtocolForm",
+                  "twoStepAllowed",
                   "createdAt",
                   "updatedAt"
                 ],
@@ -18163,6 +19516,8 @@
                   "slug": null,
                   "minAge": null,
                   "nextRankId": null,
+                  "defaultProtocolForm": null,
+                  "twoStepAllowed": null,
                   "createdAt": "2026-05-24T08:00:00.000Z",
                   "updatedAt": "2026-05-24T08:00:00.000Z"
                 }
@@ -18229,6 +19584,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               },
               "GradingRequirements": {
                 "type": "object",
@@ -18634,6 +19999,22 @@
                       }
                     ]
                   },
+                  "defaultProtocolForm": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/ChecklistForm"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "twoStepAllowed": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
                   "createdAt": {
                     "type": "string",
                     "format": "date-time",
@@ -18666,6 +20047,8 @@
                   "slug",
                   "minAge",
                   "nextRankId",
+                  "defaultProtocolForm",
+                  "twoStepAllowed",
                   "createdAt",
                   "updatedAt"
                 ],
@@ -18693,6 +20076,8 @@
                   "slug": null,
                   "minAge": null,
                   "nextRankId": null,
+                  "defaultProtocolForm": null,
+                  "twoStepAllowed": null,
                   "createdAt": "2026-05-24T08:00:00.000Z",
                   "updatedAt": "2026-05-24T08:00:00.000Z"
                 }
@@ -18759,6 +20144,16 @@
                   "gradient": "yellow",
                   "badge": true
                 }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
               },
               "GradingRequirements": {
                 "type": "object",
@@ -24282,6 +25677,17 @@
                     ],
                     "description": "National federations only: how age is counted for grading requirements in its clubs. Null = exact age on the grading date."
                   },
+                  "gradingThresholds": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/GradingThresholds"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Federations only: the score thresholds behind the suggested grading result in gradings under it. Null = the nearest federation above that has them, else Svenska Taidoförbundet's (81 pass, 91 two steps)."
+                  },
                   "createdAt": {
                     "type": "string",
                     "format": "date-time",
@@ -24308,6 +25714,7 @@
                   "address",
                   "headInstructorId",
                   "gradingAgeBasis",
+                  "gradingThresholds",
                   "createdAt",
                   "updatedAt"
                 ],
@@ -24327,6 +25734,7 @@
                   "contactEmail": null,
                   "headInstructorId": null,
                   "gradingAgeBasis": null,
+                  "gradingThresholds": null,
                   "createdAt": "2025-04-02T08:00:00.000Z",
                   "updatedAt": "2025-04-02T08:00:00.000Z"
                 }
@@ -24347,6 +25755,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "ListOrganisationsResponse"
@@ -24485,6 +25938,17 @@
                     ],
                     "description": "National federations only: how age is counted for grading requirements in its clubs. Null = exact age on the grading date."
                   },
+                  "gradingThresholds": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/GradingThresholds"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Federations only: the score thresholds behind the suggested grading result in gradings under it. Null = the nearest federation above that has them, else Svenska Taidoförbundet's (81 pass, 91 two steps)."
+                  },
                   "createdAt": {
                     "type": "string",
                     "format": "date-time",
@@ -24511,6 +25975,7 @@
                   "address",
                   "headInstructorId",
                   "gradingAgeBasis",
+                  "gradingThresholds",
                   "createdAt",
                   "updatedAt"
                 ],
@@ -24530,6 +25995,7 @@
                   "contactEmail": null,
                   "headInstructorId": null,
                   "gradingAgeBasis": null,
+                  "gradingThresholds": null,
                   "createdAt": "2025-04-02T08:00:00.000Z",
                   "updatedAt": "2025-04-02T08:00:00.000Z"
                 }
@@ -24550,6 +26016,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "ListOrganisationsResponse"
@@ -24587,6 +26098,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "Organisation",
@@ -24607,6 +26163,7 @@
                 "contactEmail": null,
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
+                "gradingThresholds": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -24644,6 +26201,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "Organisation",
@@ -24664,6 +26266,7 @@
                 "contactEmail": null,
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
+                "gradingThresholds": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -24692,6 +26295,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "Organisation",
@@ -24712,6 +26360,7 @@
                 "contactEmail": null,
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
+                "gradingThresholds": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -24741,6 +26390,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "Organisation",
@@ -24761,6 +26455,7 @@
                 "contactEmail": null,
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
+                "gradingThresholds": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -24798,6 +26493,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "Organisation",
@@ -24818,6 +26558,7 @@
                 "contactEmail": null,
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
+                "gradingThresholds": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -24854,6 +26595,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "Organisation",
@@ -24874,6 +26660,7 @@
                 "contactEmail": null,
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
+                "gradingThresholds": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -24902,6 +26689,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "Organisation",
@@ -24922,6 +26754,7 @@
                 "contactEmail": null,
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
+                "gradingThresholds": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -24950,6 +26783,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "Organisation",
@@ -24970,6 +26848,7 @@
                 "contactEmail": null,
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
+                "gradingThresholds": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -24998,6 +26877,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "Organisation",
@@ -25018,6 +26942,7 @@
                 "contactEmail": null,
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
+                "gradingThresholds": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -25053,6 +26978,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "Organisation",
@@ -25073,6 +27043,7 @@
                 "contactEmail": null,
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
+                "gradingThresholds": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -25108,6 +27079,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "Organisation",
@@ -25128,6 +27144,7 @@
                 "contactEmail": null,
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
+                "gradingThresholds": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -25159,6 +27176,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "Organisation",
@@ -25179,6 +27241,7 @@
                 "contactEmail": null,
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
+                "gradingThresholds": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -25215,6 +27278,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "Organisation",
@@ -25235,6 +27343,7 @@
                 "contactEmail": null,
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
+                "gradingThresholds": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -25266,6 +27375,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "Organisation",
@@ -25286,6 +27440,7 @@
                 "contactEmail": null,
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
+                "gradingThresholds": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -25321,6 +27476,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "Organisation",
@@ -25341,6 +27541,108 @@
                 "contactEmail": null,
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
+                "gradingThresholds": null,
+                "createdAt": "2025-04-02T08:00:00.000Z",
+                "updatedAt": "2025-04-02T08:00:00.000Z"
+              }
+            }
+          },
+          "gradingThresholds": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/GradingThresholds"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Federations only: the score thresholds behind the suggested grading result in gradings under it. Null = the nearest federation above that has them, else Svenska Taidoförbundet's (81 pass, 91 two steps).",
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "OrganisationType": {
+                "type": "string",
+                "enum": [
+                  "international_federation",
+                  "national_federation",
+                  "club"
+                ],
+                "description": "Organisation type (immutable after create)."
+              },
+              "GradingAgeBasis": {
+                "type": "string",
+                "enum": [
+                  "age_on_grading_date",
+                  "age_reached_in_grading_year"
+                ],
+                "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
+              }
+            },
+            "x-nestjs_zod-parent-id": "Organisation",
+            "x-nestjs_zod-parent-metadata": {
+              "example": {
+                "id": "7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5",
+                "parentId": null,
+                "type": "international_federation",
+                "shortCode": "WTF",
+                "slug": "world-taido-federation",
+                "country": null,
+                "nameEn": "World Taido Federation",
+                "nameSv": "Världstaidoförbundet",
+                "nameFi": "Maailman Taidoliitto",
+                "nameJa": "世界躰道連盟",
+                "logoUrl": null,
+                "address": null,
+                "contactEmail": null,
+                "headInstructorId": null,
+                "gradingAgeBasis": null,
+                "gradingThresholds": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -25369,6 +27671,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "Organisation",
@@ -25389,6 +27736,7 @@
                 "contactEmail": null,
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
+                "gradingThresholds": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -25417,6 +27765,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "Organisation",
@@ -25437,6 +27830,7 @@
                 "contactEmail": null,
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
+                "gradingThresholds": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -25458,6 +27852,7 @@
           "address",
           "headInstructorId",
           "gradingAgeBasis",
+          "gradingThresholds",
           "createdAt",
           "updatedAt"
         ]
@@ -25497,6 +27892,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "CreateOrganisationInput"
@@ -25524,6 +27964,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "CreateOrganisationInput"
@@ -25552,6 +28037,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "CreateOrganisationInput"
@@ -25588,6 +28118,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "CreateOrganisationInput"
@@ -25623,6 +28198,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "CreateOrganisationInput"
@@ -25650,6 +28270,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "CreateOrganisationInput"
@@ -25677,6 +28342,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "CreateOrganisationInput"
@@ -25704,6 +28414,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "CreateOrganisationInput"
@@ -25738,6 +28493,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "CreateOrganisationInput"
@@ -25772,6 +28572,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "CreateOrganisationInput"
@@ -25802,6 +28647,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "CreateOrganisationInput"
@@ -25837,6 +28727,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "CreateOrganisationInput"
@@ -25867,6 +28802,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "CreateOrganisationInput"
@@ -25900,6 +28880,129 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
+              }
+            },
+            "x-nestjs_zod-parent-id": "CreateOrganisationInput"
+          },
+          "gradingThresholds": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/GradingThresholds"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "OrganisationType": {
+                "type": "string",
+                "enum": [
+                  "international_federation",
+                  "national_federation",
+                  "club"
+                ],
+                "description": "Organisation type (immutable after create)."
+              },
+              "GradingAgeBasis": {
+                "type": "string",
+                "enum": [
+                  "age_on_grading_date",
+                  "age_reached_in_grading_year"
+                ],
+                "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "CreateOrganisationInput"
@@ -25946,6 +29049,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "UpdateOrganisationInput"
@@ -25965,6 +29113,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "UpdateOrganisationInput"
@@ -25992,6 +29185,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "UpdateOrganisationInput"
@@ -26018,6 +29256,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "UpdateOrganisationInput"
@@ -26036,6 +29319,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "UpdateOrganisationInput"
@@ -26054,6 +29382,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "UpdateOrganisationInput"
@@ -26072,6 +29445,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "UpdateOrganisationInput"
@@ -26097,6 +29515,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "UpdateOrganisationInput"
@@ -26122,6 +29585,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "UpdateOrganisationInput"
@@ -26143,6 +29651,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "UpdateOrganisationInput"
@@ -26169,6 +29722,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "UpdateOrganisationInput"
@@ -26190,6 +29788,51 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "UpdateOrganisationInput"
@@ -26215,6 +29858,121 @@
                   "age_reached_in_grading_year"
                 ],
                 "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
+              }
+            },
+            "x-nestjs_zod-parent-id": "UpdateOrganisationInput"
+          },
+          "gradingThresholds": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/GradingThresholds"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Federations only: the score thresholds behind the suggested grading result in gradings under it. Null = the nearest federation above that has them, else Svenska Taidoförbundet's (81 pass, 91 two steps).",
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "GradingAgeBasis": {
+                "type": "string",
+                "enum": [
+                  "age_on_grading_date",
+                  "age_reached_in_grading_year"
+                ],
+                "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
               }
             },
             "x-nestjs_zod-parent-id": "UpdateOrganisationInput"

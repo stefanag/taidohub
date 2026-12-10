@@ -1,6 +1,7 @@
 # Plan: Digital grading protocols (checklists)
 
-Status: **agreed** 2026-12-10 (decisions in §9). Requested 2026-12-10.
+Status: **agreed** 2026-12-10 (decisions in §9). Requested 2026-12-10. Phase 1 shipped 2026-12-10;
+phase 2 adds two-step passes (§9 Q11).
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:subagent-driven-development`
 > (recommended) or `superpowers:executing-plans` to implement this plan task-by-task.
@@ -184,22 +185,21 @@ does not change it.
 ### 3.2 Federation thresholds (setting)
 
 A new nullable `grading_thresholds` jsonb column on `organisations`, set on a federation (national
-or international). It follows the same precedent as `grading_age_basis`.
+or international). It follows the same precedent as `grading_age_basis`: a field on the
+organisation, edited through the organisation update (phase 2 took this instead of separate
+endpoints).
 
 ```
 { conditionalFrom: number | null,  // null: no conditional band
   passFrom: number,                // STF default 81
-  doubleFrom: number | null,       // STF default 91; null: never two steps
-  doubleKyuOnly: boolean }         // STF default true
+  doubleFrom: number | null }      // STF default 91; null: never two steps
 ```
 
 - **Resolution.** An event uses the nearest federation in its organiser's ancestry that has the
-  setting, found with `getAncestorIds()`. Failing that, the STF defaults: no conditional band, 81,
-  91, kyu only.
+  setting, found with `getAncestorIds()`. Failing that, the STF defaults: no conditional band, 81, 91.
 - **Validation.**
   - The values must be ordered: `conditionalFrom < passFrom < doubleFrom ≤ 100`.
-  - A two-step suggestion is only made when the rank two steps up is the same colour and, with
-    `doubleKyuOnly`, a kyu rank.
+  - Who may pass two steps is a fixed rule, not a threshold (§9 Q11).
 - **Editing.** Federation admins edit the setting on the organisation's settings page. Editing it
   never changes earlier results or snapshots.
 
@@ -370,18 +370,19 @@ A later version moves checklists, explanations and images into tables that sysad
 
 ## 9. Decisions (2026-12-10)
 
-| #   | Question                            | Decision                                                                                                                                                                                                                                            |
-| --- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Q1  | Several examiners                   | Each has their own protocol. The head examiner's protocol is submitted as the basis for the result. When several record digitally, the head adjusts theirs in an approval view that shows every examiner's faults in its own colour, then approves. |
-| Q2  | Thresholds                          | STF's by default (81 pass, 91 two steps, kyu only). Fail, conditional pass, pass and two-step thresholds are a federation-level setting.                                                                                                            |
-| Q3  | -sei section V scoring              | 1 point per marked technique.                                                                                                                                                                                                                       |
-| Q4  | The same fault several times        | No: one mark per check point.                                                                                                                                                                                                                       |
-| Q5  | Which form                          | A default per rank, as a setting. The head examiner can change it at the grading.                                                                                                                                                                   |
-| Q6  | Hon'in texts and photos             | Permission granted; use both.                                                                                                                                                                                                                       |
-| Q7  | Review of Swedish and Finnish texts | Stefan Agnvall approves them.                                                                                                                                                                                                                       |
-| Q8  | Checklists in code or admin-edited  | In code first, built so a later version can be admin-edited, explanations and images included (§8).                                                                                                                                                 |
-| Q9  | When the taidoka sees it            | Only the approved protocol.                                                                                                                                                                                                                         |
-| Q10 | Protocols required?                 | No. A result can be reported with digital protocols **or** with only a score and a result, as before.                                                                                                                                               |
+| #   | Question                            | Decision                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| --- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Q1  | Several examiners                   | Each has their own protocol. The head examiner's protocol is submitted as the basis for the result. When several record digitally, the head adjusts theirs in an approval view that shows every examiner's faults in its own colour, then approves.                                                                                                                                                                                                   |
+| Q2  | Thresholds                          | STF's by default (81 pass, 91 two steps, kyu only). Fail, conditional pass, pass and two-step thresholds are a federation-level setting.                                                                                                                                                                                                                                                                                                              |
+| Q3  | -sei section V scoring              | 1 point per marked technique.                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Q4  | The same fault several times        | No: one mark per check point.                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Q5  | Which form                          | A default per rank, as a setting. The head examiner can change it at the grading.                                                                                                                                                                                                                                                                                                                                                                     |
+| Q6  | Hon'in texts and photos             | Permission granted; use both.                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Q7  | Review of Swedish and Finnish texts | Stefan Agnvall approves them.                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Q8  | Checklists in code or admin-edited  | In code first, built so a later version can be admin-edited, explanations and images included (§8).                                                                                                                                                                                                                                                                                                                                                   |
+| Q9  | When the taidoka sees it            | Only the approved protocol.                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Q10 | Protocols required?                 | No. A result can be reported with digital protocols **or** with only a score and a result, as before.                                                                                                                                                                                                                                                                                                                                                 |
+| Q11 | Two steps                           | A score reaching the two-step threshold lets the examiner pass the taidoka two steps: both ranks are registered on the grading date. Only mon and kyu grades, and only a taidoka holding at most 3 kyu before the grading (never from 2 kyu or higher). Each mon grade and kyu grade up to 3 kyu has a setting saying whether a taidoka holding it may pass two steps; the colour of the belts does not matter. Fixed rule, not a federation setting. |
 
 **Assumptions taken while writing this up** (open for correction before the phase that needs
 them):

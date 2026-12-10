@@ -10,6 +10,7 @@ import {
   GradingReportRowSchema,
   NextGradingEventResponseSchema,
 } from '@repo/contracts/grading-events';
+import { STF_GRADING_THRESHOLDS } from '@repo/contracts/grading-checklists';
 import { AccountExportSchema } from '@repo/contracts/account-export';
 import { GradingHistoryResponseSchema } from '@repo/contracts/rank-history';
 import { eq, inArray } from 'drizzle-orm';
@@ -75,6 +76,7 @@ describe.skipIf(!hasDatabase())('Grading events (integration)', () => {
   const orgIds: string[] = [];
   const rankIds: string[] = [];
   let systemId: string | null = null;
+  let createdSystem = false;
   const agents = {} as Record<Person, request.Agent>;
   const ids = {} as Record<Person, string>;
   const org = {} as Record<'int' | 'nf' | 'nf2' | 'clubA' | 'clubB' | 'clubC', string>;
@@ -135,11 +137,21 @@ describe.skipIf(!hasDatabase())('Grading events (integration)', () => {
     await addOrg('clubB', 'club', org.nf);
     await addOrg('clubC', 'club', org.nf2);
 
-    const [sys] = await db
-      .insert(beltSystems)
-      .values({ code: `gkyu${stamp}`, nameEn: 'Kyu', nameSv: 'Kyu', nameFi: 'Kyu' })
-      .returning({ id: beltSystems.id });
-    systemId = sys!.id;
+    // The kyu system (code `kyu`): only kyu and mon grades can pass two steps.
+    const [existing] = await db
+      .select({ id: beltSystems.id })
+      .from(beltSystems)
+      .where(eq(beltSystems.code, 'kyu'));
+    if (existing) {
+      systemId = existing.id;
+    } else {
+      const [sys] = await db
+        .insert(beltSystems)
+        .values({ code: 'kyu', nameEn: 'Kyu', nameSv: 'Kyu', nameFi: 'Kyu' })
+        .returning({ id: beltSystems.id });
+      systemId = sys!.id;
+      createdSystem = true;
+    }
     // As in the kyu system, the higher rank has the lower level; the order is the next-rank chain.
     kyu3 = await rank(3, `3 kyu ${stamp}`);
     kyu2 = await rank(2, `2 kyu ${stamp}`);
@@ -206,7 +218,7 @@ describe.skipIf(!hasDatabase())('Grading events (integration)', () => {
       await db.update(beltRanks).set({ nextRankId: null }).where(inArray(beltRanks.id, rankIds));
       await db.delete(beltRanks).where(inArray(beltRanks.id, rankIds));
     }
-    if (systemId) await db.delete(beltSystems).where(eq(beltSystems.id, systemId));
+    if (systemId && createdSystem) await db.delete(beltSystems).where(eq(beltSystems.id, systemId));
     await db.delete(userTable).where(inArray(userTable.id, userIds));
     for (const id of orgIds) await db.delete(organisations).where(eq(organisations.id, id));
     await close();
@@ -375,6 +387,52 @@ describe.skipIf(!hasDatabase())('Grading events (integration)', () => {
       .from(gradingEnrolments)
       .where(eq(gradingEnrolments.id, enrolment.id));
     expect(kept[0]?.withdrawnAt).not.toBeNull();
+  });
+
+  it('gives the federation’s score thresholds and the two-step rank of each enrolment', async () => {
+    const event = await create('nfAdmin', org.nf, { date: future(45) });
+    const detail = GradingEventDetailSchema.parse(
+      (
+        await agents.instrA
+          .post(`/api/grading-events/${event.id}/enrolments`)
+          .send({ userId: ids.studA, rankId: kyu3 })
+          .expect(201)
+      ).body,
+    );
+    // STF's thresholds. The taidoka holds no grade (as mukyu), so a pass to
+    // 3 kyu may also register 2 kyu.
+    expect(detail.gradingThresholds).toEqual(STF_GRADING_THRESHOLDS);
+    const enrolment = detail.enrolments.find((e) => e.userId === ids.studA)!;
+    expect(enrolment.twoStepRank?.id).toBe(kyu2);
+    expect(enrolment.twoSteps).toBe(false);
+
+    // A club cannot set thresholds; the federation can, and its gradings use them.
+    const refused = await agents.sysadmin
+      .patch(`/api/admin/organisations/${org.clubA}`)
+      .send({ gradingThresholds: STF_GRADING_THRESHOLDS })
+      .expect(400);
+    expect(refused.body.error.code).toBe('GRADING_THRESHOLDS_FEDERATION_ONLY');
+    const own = { conditionalFrom: 75, passFrom: 80, doubleFrom: 95 };
+    await agents.nfAdmin
+      .patch(`/api/admin/organisations/${org.nf}`)
+      .send({ gradingThresholds: { ...own, conditionalFrom: 85 } })
+      .expect(400);
+    await agents.nfAdmin
+      .patch(`/api/admin/organisations/${org.nf}`)
+      .send({ gradingThresholds: own })
+      .expect(200);
+    const after = GradingEventDetailSchema.parse(
+      (await agents.instrA.get(`/api/grading-events/${event.id}`).expect(200)).body,
+    );
+    expect(after.gradingThresholds).toEqual(own);
+
+    await agents.nfAdmin
+      .patch(`/api/admin/organisations/${org.nf}`)
+      .send({ gradingThresholds: null })
+      .expect(200);
+    await agents.instrA
+      .delete(`/api/grading-events/${event.id}/enrolments/${enrolment.id}`)
+      .expect(204);
   });
 
   it('closes enrolment on the closing date and when cancelled', async () => {
@@ -868,6 +926,57 @@ describe.skipIf(!hasDatabase())('Grading events (integration)', () => {
       .array(GradingExaminerAppointmentSchema)
       .parse((await agents.lowExaminer.get('/api/grading-examiners/mine').expect(200)).body);
     expect(after).toEqual([]);
+  });
+
+  it('lets the examiner pass a taidoka two steps when the score allows it', async () => {
+    const event = await create('nfAdmin', org.nf, { date: future(0) });
+    await agents.nfAdmin
+      .put(`/api/grading-events/${event.id}/examiners`)
+      .send({ examiners: [{ userId: ids.examiner, isHead: true }] })
+      .expect(200);
+    const enrolled = GradingEventDetailSchema.parse(
+      (
+        await agents.studB
+          .post(`/api/grading-events/${event.id}/enrolments`)
+          .send({ rankId: kyu3 })
+          .expect(201)
+      ).body,
+    );
+    const id = enrolled.myEnrolment!.id;
+    const report = (body: Record<string, unknown>) =>
+      agents.examiner.put(`/api/grading-enrolments/${id}/result`).send(body);
+    const history = async () =>
+      GradingHistoryResponseSchema.parse(
+        (await agents.studB.get(`/api/grading-events/history/${ids.studB}`).expect(200)).body,
+      )
+        .data.filter((r) => r.source === 'event' && r.date === event.date)
+        .map((r) => r.rankId)
+        .sort();
+
+    // Only a pass, and only with a score that reaches the two-step threshold (91).
+    await report({ result: 'fail', twoSteps: true }).expect(400);
+    const low = await report({ result: 'pass', score: 90, twoSteps: true }).expect(400);
+    expect(low.body.error.code).toBe('TWO_STEPS_NOT_ALLOWED');
+    expect(await history()).toEqual([]);
+
+    const passed = GradingEventDetailSchema.parse(
+      (await report({ result: 'pass', score: 92, twoSteps: true }).expect(200)).body,
+    );
+    expect(passed.enrolments.find((e) => e.id === id)).toMatchObject({
+      result: 'pass',
+      twoSteps: true,
+      twoStepRank: { id: kyu2 },
+    });
+    expect(await history()).toEqual([kyu2, kyu3].sort());
+    const [row] = await db
+      .select({ resultGrade: gradingEnrolments.resultGrade })
+      .from(gradingEnrolments)
+      .where(eq(gradingEnrolments.id, id));
+    expect(row?.resultGrade).toBe('2 Kyu');
+
+    // Corrected to one step: the second grading goes again.
+    await report({ result: 'pass', score: 92 }).expect(200);
+    expect(await history()).toEqual([kyu3]);
   });
 
   it('refuses to delete an organisation whose gradings are kept', async () => {

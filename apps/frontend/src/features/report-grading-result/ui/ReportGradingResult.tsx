@@ -1,3 +1,4 @@
+import { suggestGradingResult, type GradingThresholds } from '@repo/contracts/grading-checklists';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -24,6 +25,8 @@ export interface ReportGradingResultProps {
   enrolment: GradingEnrolment;
   /** The grading day, the earliest deadline for a condition. */
   gradingDate: string;
+  /** The score thresholds behind the suggested result. */
+  thresholds: GradingThresholds;
 }
 
 const textareaClass =
@@ -35,11 +38,15 @@ const textareaClass =
  * examiner; a fail is kept with the grading only; a pass with conditions
  * asks what must still be shown or redone and by when, and registers the rank
  * once the condition is resolved as fulfilled. The dialog says so before the
- * examiner chooses.
+ * examiner chooses. With a score, it suggests the result the federation's
+ * thresholds give; the examiner still decides. When the score reaches the
+ * two-step threshold and the taidoka may pass two steps, the examiner can
+ * pass them two steps, registering the next rank too.
  */
 export function ReportGradingResult({
   enrolment,
   gradingDate,
+  thresholds,
 }: ReportGradingResultProps): React.ReactElement {
   const { t, i18n } = useTranslation();
   const errorText = useErrorMessage();
@@ -52,6 +59,10 @@ export function ReportGradingResult({
   const scoreValue = score.trim() === '' ? null : Number(score);
   const scoreValid =
     scoreValue === null || (Number.isInteger(scoreValue) && scoreValue >= 0 && scoreValue <= 100);
+  const suggestion =
+    scoreValue !== null && scoreValid
+      ? suggestGradingResult(scoreValue, thresholds, enrolment.twoStepRank !== null)
+      : null;
   const rank = rankLabel(enrolment.rank, i18n.language);
   const name = enrolment.userName ?? t('gradings.deletedAccount');
 
@@ -67,11 +78,15 @@ export function ReportGradingResult({
     setOpen(next);
   };
 
-  const choose = (result: 'pass' | 'fail') =>
+  const choose = (result: 'pass' | 'fail', twoSteps = false) =>
     report.mutate(
-      { enrolmentId: enrolment.id, input: { result, score: scoreValue } },
+      {
+        enrolmentId: enrolment.id,
+        input: twoSteps ? { result, score: scoreValue, twoSteps } : { result, score: scoreValue },
+      },
       { onSuccess: close },
     );
+  const twoStepRank = enrolment.twoStepRank ? rankLabel(enrolment.twoStepRank, i18n.language) : '';
 
   const onSubmitConditional = (e: React.FormEvent) => {
     e.preventDefault();
@@ -114,8 +129,21 @@ export function ReportGradingResult({
               value={score}
               onChange={(e) => setScore(e.target.value)}
               aria-invalid={!scoreValid}
+              aria-describedby={suggestion ? `result-suggestion-${enrolment.id}` : undefined}
             />
           </div>
+          {suggestion ? (
+            <p
+              id={`result-suggestion-${enrolment.id}`}
+              role="status"
+              data-suggestion={suggestion}
+              className="text-sm text-on-surface-variant"
+            >
+              {t('gradings.results.suggested', {
+                result: t(`gradings.results.suggestion.${suggestion}`),
+              })}
+            </p>
+          ) : null}
           {withConditions ? (
             <form onSubmit={onSubmitConditional} className="space-y-4" noValidate>
               <div className="space-y-1">
@@ -195,12 +223,28 @@ export function ReportGradingResult({
                   disabled={
                     report.isPending ||
                     !scoreValid ||
-                    (enrolment.result === 'pass' && enrolment.score === scoreValue)
+                    (enrolment.result === 'pass' &&
+                      !enrolment.twoSteps &&
+                      enrolment.score === scoreValue)
                   }
                   onClick={() => choose('pass')}
                 >
                   {t('gradings.results.pass')}
                 </Button>
+                {suggestion === 'double' ? (
+                  <Button
+                    type="button"
+                    disabled={
+                      report.isPending ||
+                      (enrolment.result === 'pass' &&
+                        enrolment.twoSteps &&
+                        enrolment.score === scoreValue)
+                    }
+                    onClick={() => choose('pass', true)}
+                  >
+                    {t('gradings.results.passTwoSteps', { rank: twoStepRank })}
+                  </Button>
+                ) : null}
               </DialogFooter>
             </>
           )}

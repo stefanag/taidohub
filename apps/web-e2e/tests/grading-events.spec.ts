@@ -13,7 +13,8 @@ import type { Browser, Page } from '@playwright/test';
  * student of another club does not see it. Phase 2: an appointed examiner
  * reports a pass, which the taidoka sees at once. Phase 3: a pass with
  * conditions, followed up until the examiner resolves it. Phase 4: the
- * club's admin downloads the federation report.
+ * club's admin downloads the federation report. Grading protocols phase 2:
+ * the result dialog suggests a result from the score.
  */
 test.use({ storageState: storageState.student });
 // Serial: the phase 2 test adds a grading today in the same club, which would
@@ -102,10 +103,13 @@ test('an appointed examiner reports a pass, which the taidoka sees', async ({ pa
         .getByTestId('grading-enrolment')
         .filter({ hasText: w.users.student.name });
       await row.getByRole('button', { name: 'Report result' }).click();
-      await examiner
-        .getByRole('dialog')
-        .getByRole('button', { name: 'Passed', exact: true })
-        .click();
+      const dialog = examiner.getByRole('dialog');
+      // A score suggests the result the federation's thresholds give (STF's by default).
+      await dialog.getByLabel('Score (0–100, optional)').fill('80');
+      await expect(dialog.getByRole('status')).toHaveText('Suggested result: Failed');
+      await dialog.getByLabel('Score (0–100, optional)').fill('86');
+      await expect(dialog.getByRole('status')).toHaveText('Suggested result: Passed');
+      await dialog.getByRole('button', { name: 'Passed', exact: true }).click();
       await expect(row.getByTestId('grading-result')).toHaveText('Passed');
       await examiner.goto('/profile');
       await expect(examiner.getByTestId('examiner-appointments')).toBeVisible();

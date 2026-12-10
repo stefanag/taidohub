@@ -27,6 +27,7 @@ function makeOrg(overrides: Partial<Organisation> & { id: string }): Organisatio
     contactEmail: null,
     headInstructorId: null,
     gradingAgeBasis: null,
+    gradingThresholds: null,
     createdAt: '2026-01-01T00:00:00.000Z',
     updatedAt: '2026-01-01T00:00:00.000Z',
     ...overrides,

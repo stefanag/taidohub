@@ -5,6 +5,7 @@ import {
   type ChecklistSection,
   type ChecklistSectionKey,
 } from './grading-checklist-sections.js';
+import { VALIDATION_MESSAGES } from './validation-messages.js';
 import { z } from './zod-openapi.js';
 
 /**
@@ -140,21 +141,20 @@ export const GradingThresholdsSchema = z
     conditionalFrom: z.int().min(0).max(100).nullable(),
     passFrom: z.int().min(0).max(100),
     doubleFrom: z.int().min(0).max(100).nullable(),
-    doubleKyuOnly: z.boolean(),
   })
   .refine((v) => v.conditionalFrom === null || v.conditionalFrom < v.passFrom, {
-    message: 'conditionalFrom must be below passFrom',
+    message: VALIDATION_MESSAGES.thresholdConditionalOrder,
     path: ['conditionalFrom'],
   })
   .refine((v) => v.doubleFrom === null || v.doubleFrom > v.passFrom, {
-    message: 'doubleFrom must be above passFrom',
+    message: VALIDATION_MESSAGES.thresholdDoubleOrder,
     path: ['doubleFrom'],
   })
   .meta({
     id: 'GradingThresholds',
     description:
-      'Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.',
-    example: { conditionalFrom: null, passFrom: 81, doubleFrom: 91, doubleKyuOnly: true },
+      'Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.',
+    example: { conditionalFrom: null, passFrom: 81, doubleFrom: 91 },
   });
 export type GradingThresholds = z.infer<typeof GradingThresholdsSchema>;
 
@@ -163,16 +163,15 @@ export const STF_GRADING_THRESHOLDS: GradingThresholds = {
   conditionalFrom: null,
   passFrom: 81,
   doubleFrom: 91,
-  doubleKyuOnly: true,
 };
 
 export type SuggestedGradingResult = 'fail' | 'conditional' | 'pass' | 'double';
 
 /**
- * The result a score suggests. `doubleAllowed` says whether the grading can
- * grant two steps at all (the caller knows the rank: the next-but-one rank
- * exists, is the same colour and, with `doubleKyuOnly`, is a kyu grade).
- * The examiner always decides the result; this is only a suggestion.
+ * The result a score suggests. `doubleAllowed` says whether this taidoka can
+ * pass two steps at all (the caller knows their grade: a mon grade, or a kyu
+ * grade up to 3 kyu, whose rank allows it). The examiner always decides the
+ * result; this is only a suggestion.
  */
 export function suggestGradingResult(
   score: number,
