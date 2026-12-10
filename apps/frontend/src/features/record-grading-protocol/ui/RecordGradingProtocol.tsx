@@ -4,6 +4,7 @@ import {
   scoreChecklist,
   suggestGradingResult,
   type ChecklistForm,
+  type ChecklistFormVersion,
   type ChecklistItem,
   type ChecklistSection,
   type GradingThresholds,
@@ -12,8 +13,13 @@ import { Pencil } from 'lucide-react';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ChecklistGrid, ExplanationSheet } from '@/entities/grading-checklist';
 import {
+  ChecklistGrid,
+  ExplanationSheet,
+  type ChecklistOverlay,
+} from '@/entities/grading-checklist';
+import {
+  useApproveGradingProtocol,
   useLockGradingProtocol,
   useMarkCheckpoint,
   usePendingMarks,
@@ -48,7 +54,24 @@ export interface RecordGradingProtocolProps {
   thresholds: GradingThresholds;
   /** The taidoka may pass two steps (the enrolment has a two-step rank). */
   twoStepsPossible: boolean;
+  /**
+   * The other examiners' protocols. The head examiner sees their marks on the
+   * checklist, each examiner in their own colour, and their notes, and
+   * approves (plan 2026-12-10-grading-protocols §2 "Approval").
+   */
+  others?: readonly GradingProtocol[];
 }
+
+/** Colours that carry white text (contrast ≥ 4.5:1), one per other examiner. */
+const EXAMINER_COLOURS = ['#1d4ed8', '#047857', '#7e22ce', '#b45309', '#0e7490', '#be123c'];
+
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]!.toUpperCase())
+    .join('');
 
 const textareaClass =
   'w-full rounded-sm border border-outline-variant/40 bg-surface px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-secondary disabled:opacity-70';
@@ -68,6 +91,7 @@ export function RecordGradingProtocol({
   protocol,
   thresholds,
   twoStepsPossible,
+  others = [],
 }: RecordGradingProtocolProps): React.ReactElement {
   const { t } = useTranslation();
   const errorText = useErrorMessage();
@@ -86,6 +110,27 @@ export function RecordGradingProtocol({
   const [explained, setExplained] = React.useState<string | null>(null);
   const [note, setNote] = React.useState<NoteTarget | null>(null);
   const [confirmDone, setConfirmDone] = React.useState(false);
+  const [confirmApprove, setConfirmApprove] = React.useState(false);
+  const approve = useApproveGradingProtocol(data.enrolmentId, protocol.id);
+  const showOthers = data.isHead && others.length > 0;
+  const [allMarks, setAllMarks] = React.useState(true);
+  const colours = new Map(
+    [...others]
+      .sort((a, b) => a.examinerName.localeCompare(b.examinerName))
+      .map((p, i) => [p.id, EXAMINER_COLOURS[i % EXAMINER_COLOURS.length]!]),
+  );
+  const overlays: Record<string, ChecklistOverlay[]> = {};
+  if (showOthers && allMarks) {
+    for (const other of others) {
+      for (const m of other.marks) {
+        (overlays[m.checkpointKey] ??= []).push({
+          color: colours.get(other.id)!,
+          initials: initials(other.examinerName),
+          name: other.examinerName,
+        });
+      }
+    }
+  }
 
   const graded = (key: string) =>
     form.sections.find((s) => s.items.some((i) => i.checkpoints.some((c) => c.key === key)))
@@ -101,7 +146,16 @@ export function RecordGradingProtocol({
     const max = scoring?.kind === 'graded' ? scoring.max : 1;
     const current = marks[key] ?? 0;
     // Tap: mark; on a graded point, tap again for more; past the max, clear.
-    mark.mutate({ checkpointKey: key, points: current >= max ? 0 : current + 1 });
+    // A fault another examiner marked is taken over from their protocol.
+    const source =
+      current === 0 && data.isHead
+        ? others.find((o) => o.marks.some((m) => m.checkpointKey === key))
+        : undefined;
+    mark.mutate({
+      checkpointKey: key,
+      points: current >= max ? 0 : current + 1,
+      ...(source ? { copiedFrom: source.id } : {}),
+    });
   };
 
   const noteButton = (key: string, title: string) => {
@@ -203,11 +257,51 @@ export function RecordGradingProtocol({
       {editable && !explain ? (
         <p className="text-xs text-on-surface-variant">{t('gradings.protocols.tapHint')}</p>
       ) : null}
+      {showOthers ? (
+        <div
+          className="space-y-2 rounded-lg border border-outline-variant p-3"
+          data-testid="examiner-legend"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-sm font-semibold">{t('gradings.protocols.otherMarks')}</h2>
+            <label className="inline-flex items-center gap-2 text-sm">
+              <input
+                type="checkbox"
+                checked={allMarks}
+                onChange={(e) => setAllMarks(e.target.checked)}
+              />
+              {t('gradings.protocols.showOtherMarks')}
+            </label>
+          </div>
+          <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+            {others.map((o) => (
+              <li key={o.id} className="inline-flex items-center gap-1.5">
+                <span
+                  aria-hidden
+                  className="inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[11px] font-bold text-white"
+                  style={{ backgroundColor: colours.get(o.id) }}
+                >
+                  {initials(o.examinerName)}
+                </span>
+                <span>{o.examinerName}</span>
+                <span className="text-on-surface-variant">
+                  {t('gradings.protocols.scoreLine', {
+                    score: o.score.technical,
+                    count: o.score.faults,
+                  })}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="text-xs text-on-surface-variant">{t('gradings.protocols.takeOverHint')}</p>
+        </div>
+      ) : null}
 
       <ChecklistGrid
         form={form}
         mode={explain ? 'explain' : 'record'}
         marks={marks}
+        overlays={overlays}
         disabled={!editable && !explain}
         selectedKey={explain ? explained : null}
         onSelect={onTap}
@@ -268,6 +362,47 @@ export function RecordGradingProtocol({
         </div>
       ) : null}
 
+      {showOthers ? <OthersNotes others={others} form={form} /> : null}
+
+      {data.canApprove ? (
+        <div className="flex flex-wrap items-center justify-end gap-3 border-t border-outline-variant pt-4">
+          <p className="text-sm text-on-surface-variant">{t('gradings.protocols.approveHint')}</p>
+          <Button type="button" onClick={() => setConfirmApprove(true)} disabled={pending > 0}>
+            {t('gradings.protocols.approve')}
+          </Button>
+        </div>
+      ) : null}
+
+      <Dialog open={confirmApprove} onOpenChange={setConfirmApprove}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t('gradings.protocols.approveTitle')}</DialogTitle>
+            <DialogDescription>
+              {t('gradings.protocols.approveDescription', { score: score.technical })}
+            </DialogDescription>
+          </DialogHeader>
+          {approve.isError ? (
+            <p role="alert" className="text-sm text-error">
+              {errorText(approve.error)}
+            </p>
+          ) : null}
+          <DialogFooter className="gap-2">
+            <Button type="button" variant="outline" onClick={() => setConfirmApprove(false)}>
+              {t('common.cancel')}
+            </Button>
+            <Button
+              type="button"
+              disabled={approve.isPending}
+              onClick={() =>
+                approve.mutate(undefined, { onSuccess: () => setConfirmApprove(false) })
+              }
+            >
+              {t('gradings.protocols.approve')}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
       <NoteDialog
         key={note ? `${note.key}-${protocol.notes[note.key] ?? ''}` : 'none'}
         target={note}
@@ -308,6 +443,70 @@ export function RecordGradingProtocol({
         </DialogContent>
       </Dialog>
     </div>
+  );
+}
+
+/** The other examiners' notes, good and bad points and comments, for the head examiner. */
+function OthersNotes({
+  others,
+  form,
+}: {
+  others: readonly GradingProtocol[];
+  form: ChecklistFormVersion;
+}): React.ReactElement {
+  const { t } = useTranslation();
+  const names = new Map(
+    form.sections.flatMap((s) => [
+      [s.key, `${s.numeral} ${s.romaji}`] as const,
+      ...s.items.map((i) => [i.key, i.romaji] as const),
+    ]),
+  );
+  return (
+    <section className="space-y-3" aria-labelledby="others-notes">
+      <h2 id="others-notes" className="text-base font-semibold">
+        {t('gradings.protocols.othersNotes')}
+      </h2>
+      <div className="grid gap-3 md:grid-cols-2">
+        {others.map((o) => {
+          const notes = Object.entries(o.notes);
+          const texts = [
+            ['goodPoints', o.goodPoints],
+            ['badPoints', o.badPoints],
+            ['generalComment', o.generalComment],
+          ] as const;
+          return (
+            <div
+              key={o.id}
+              className="space-y-2 rounded-lg border border-outline-variant p-3 text-sm"
+            >
+              <p className="font-medium">{o.examinerName}</p>
+              {texts.map(([key, value]) =>
+                value ? (
+                  <p key={key}>
+                    <span className="text-on-surface-variant">
+                      {t(`gradings.protocols.${key}`)}:{' '}
+                    </span>
+                    {value}
+                  </p>
+                ) : null,
+              )}
+              {notes.length > 0 ? (
+                <ul className="space-y-1">
+                  {notes.map(([key, note]) => (
+                    <li key={key}>
+                      <span className="font-mono text-xs">{names.get(key) ?? key}</span>: {note}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              {notes.length === 0 && texts.every(([, v]) => !v) ? (
+                <p className="text-on-surface-variant">{t('gradings.protocols.noNotes')}</p>
+              ) : null}
+            </div>
+          );
+        })}
+      </div>
+    </section>
   );
 }
 

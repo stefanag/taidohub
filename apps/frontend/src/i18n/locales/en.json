@@ -1180,6 +1180,7 @@
     "printable": "Printable summary"
   },
   "myData": {
+    "protocol": "Protocol by {{name}}, {{score}} points",
     "gradingResults": "Grading results",
     "noGradingResults": "No enrolments in gradings.",
     "grading": "Grading",
@@ -1296,6 +1297,7 @@
     "network": "Couldn't reach the server. Check your connection and try again.",
     "generic": "Something went wrong. Try again.",
     "api": {
+      "PROTOCOL_ALREADY_APPROVED": "A protocol of this grading is already approved.",
       "PROTOCOL_LOCKED": "The protocol is marked done and can no longer change.",
       "UNKNOWN_CHECKPOINT": "That check point is not on this protocol’s checklist.",
       "PROTOCOL_FORM_LOCKED": "The checklist can no longer change: a protocol has marks.",
@@ -1445,6 +1447,27 @@
   },
   "gradings": {
     "protocols": {
+      "otherMarks": "The other examiners’ faults",
+      "showOtherMarks": "Show on the checklist",
+      "takeOverHint": "Each examiner has their own colour. Tap a check point another examiner marked to take the fault into your protocol.",
+      "othersNotes": "The other examiners’ notes",
+      "noNotes": "No notes.",
+      "approve": "Approve protocol",
+      "approveHint": "Approve your protocol as the basis for the result. Every protocol of this grading is then locked.",
+      "approveTitle": "Approve the protocol?",
+      "approveDescription": "Your protocol, with the technical score {{score}}, becomes the basis for the result and the taidoka can read it. Every protocol of this grading is locked.",
+      "reportNow": "The protocol is approved. Report the result from it:",
+      "noneYet": "There is no approved protocol yet.",
+      "approved": "Approved",
+      "read": "Read",
+      "byExaminer": "Protocol by {{name}}",
+      "approvedOn": "Approved {{date}}",
+      "draft": "Draft",
+      "technicalScore": "Technical score",
+      "faultCount": "Faults",
+      "readHint": "Faults are marked in red. Tap any check point to read what the examiner looks for.",
+      "notes": "Notes",
+      "show": "Show protocol",
       "open": "Protocol",
       "notFound": "The protocol was not found.",
       "back": "Back to the grading",
@@ -1484,6 +1507,7 @@
       "markDoneDescription": "The technical score is {{score}}. A protocol marked done can no longer be changed."
     },
     "checklists": {
+      "markedBy": "marked by {{names}}",
       "markedFault_one": "fault, {{count}} point",
       "markedFault_other": "fault, {{count}} points",
       "points_one": "{{count}} point",
@@ -1570,6 +1594,7 @@
       "appointment": "{{federation}}: may grade up to {{rank}}"
     },
     "results": {
+      "scoreFromProtocol": "The score is the approved protocol’s technical score.",
       "twoStepsTo": "Two steps, to {{rank}}",
       "passTwoSteps": "Passed two steps, to {{rank}}",
       "suggested": "Suggested result: {{result}}",

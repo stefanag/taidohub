@@ -85,7 +85,7 @@ export class GradingProtocolsController {
     @Param('key') key: string,
     @Body(new ZodValidationPipe(MarkCheckpointSchema)) input: MarkCheckpointInput,
   ): Promise<ProtocolScore> {
-    return this.service.mark(user, id, key, input.points);
+    return this.service.mark(user, id, key, input.points, input.copiedFrom);
   }
 
   @Delete('grading-protocols/:id/marks/:key')
@@ -119,5 +119,16 @@ export class GradingProtocolsController {
     @Param('id', ParseUUIDPipe) id: string,
   ): Promise<GradingProtocol> {
     return this.service.lock(user, id);
+  }
+
+  @Post('grading-protocols/:id/approve')
+  @HttpCode(200)
+  @RequireFeatureFlag('grading-events')
+  @CheckAbility('update', 'GradingProtocol')
+  approve(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id', ParseUUIDPipe) id: string,
+  ): Promise<GradingProtocolsResponse> {
+    return this.service.approve(user, id);
   }
 }

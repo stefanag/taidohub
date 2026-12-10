@@ -1,0 +1,2 @@
+ALTER TABLE "grading_enrolment" ADD COLUMN "protocol_id" uuid;--> statement-breakpoint
+ALTER TABLE "grading_enrolment" ADD CONSTRAINT "grading_enrolment_protocol_id_grading_protocol_id_fk" FOREIGN KEY ("protocol_id") REFERENCES "public"."grading_protocol"("id") ON DELETE set null ON UPDATE no action;

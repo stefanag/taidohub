@@ -133,6 +133,10 @@ export const gradingEnrolments = pgTable(
     // (plan 2026-12-10-grading-protocols); set with the first protocol.
     protocolForm: text('protocol_form', { enum: ['tai_in', 'sei', 'mei'] }),
     protocolFormVersion: text('protocol_form_version'),
+    // The approved protocol the result was reported on, when there was one.
+    protocolId: uuid('protocol_id').references((): AnyPgColumn => gradingProtocols.id, {
+      onDelete: 'set null',
+    }),
   },
   (table) => ({
     oneActivePerUser: uniqueIndex('grading_enrolment_one_active_per_user')

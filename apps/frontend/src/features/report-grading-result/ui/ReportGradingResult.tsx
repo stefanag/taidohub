@@ -73,7 +73,9 @@ export function ReportGradingResult({
       setWithConditions(enrolment.result === 'conditional_pass');
       setDescription(enrolment.condition?.description ?? '');
       setDeadline(enrolment.condition?.deadline ?? '');
-      setScore(enrolment.score === null ? '' : String(enrolment.score));
+      // A reported score stays; otherwise the approved protocol's score is the start.
+      const start = enrolment.score ?? enrolment.approvedProtocol?.technicalScore ?? null;
+      setScore(start === null ? '' : String(start));
     }
     setOpen(next);
   };
@@ -132,6 +134,11 @@ export function ReportGradingResult({
               aria-describedby={suggestion ? `result-suggestion-${enrolment.id}` : undefined}
             />
           </div>
+          {enrolment.approvedProtocol && enrolment.score === null ? (
+            <p className="text-xs text-on-surface-variant" data-testid="score-from-protocol">
+              {t('gradings.results.scoreFromProtocol')}
+            </p>
+          ) : null}
           {suggestion ? (
             <p
               id={`result-suggestion-${enrolment.id}`}

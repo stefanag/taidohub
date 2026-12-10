@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { GradingThresholdsSchema } from './grading-checklists.js';
+import { ChecklistFormSchema, GradingThresholdsSchema } from './grading-checklists.js';
 import { OrganisationTypeSchema } from './organisations.js';
 import { VALIDATION_MESSAGES } from './validation-messages.js';
 
@@ -130,6 +130,17 @@ export const GradingEnrolmentSchema = z
     twoStepRank: GradingEventRankSchema.nullable(),
     /** The examiner passed the taidoka two steps: `twoStepRank` was registered too. */
     twoSteps: z.boolean(),
+    /**
+     * The head examiner's approved grading protocol, the basis for the result
+     * (plan 2026-12-10-grading-protocols): its technical and written scores.
+     */
+    approvedProtocol: z
+      .object({
+        id: z.uuid(),
+        technicalScore: z.number().int().min(0).max(100),
+        writtenScore: z.number().int().min(0).max(100).nullable(),
+      })
+      .nullable(),
   })
   .meta({
     id: 'GradingEnrolment',
@@ -152,6 +163,7 @@ export const GradingEnrolmentSchema = z
       condition: null,
       twoStepRank: null,
       twoSteps: false,
+      approvedProtocol: null,
     },
   });
 export type GradingEnrolment = z.infer<typeof GradingEnrolmentSchema>;
@@ -518,6 +530,24 @@ export const GradingResultExportSchema = z
         status: GradingConditionStatusSchema,
         resolvedAt: z.iso.datetime().nullable(),
         resolutionNote: z.string().nullable(),
+      })
+      .nullable(),
+    /** The approved grading protocol of the enrolment, when there is one. */
+    protocol: z
+      .object({
+        form: ChecklistFormSchema,
+        formVersion: z.string(),
+        examinerName: z.string(),
+        technicalScore: z.number().int().min(0).max(100),
+        writtenScore: z.number().int().min(0).max(100).nullable(),
+        /** The marked check points, by key, with the points each took. */
+        marks: z.array(z.object({ checkpointKey: z.string(), points: z.number().int() })),
+        /** Notes per item or section key. */
+        notes: z.record(z.string(), z.string()),
+        goodPoints: z.string().nullable(),
+        badPoints: z.string().nullable(),
+        generalComment: z.string().nullable(),
+        approvedAt: z.iso.datetime(),
       })
       .nullable(),
   })

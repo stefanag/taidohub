@@ -45,6 +45,9 @@ function response(
     formVersion: 'honin-2024.1',
     canRecord: true,
     canChangeForm: true,
+    isHead: true,
+    canApprove: false,
+    approvedProtocolId: null,
     protocols: [
       {
         id: PROTOCOL_ID,
@@ -79,6 +82,7 @@ function Harness(): React.ReactElement | null {
       protocol={data.protocols[0]!}
       thresholds={STF_GRADING_THRESHOLDS}
       twoStepsPossible={false}
+      others={data.protocols.slice(1)}
     />
   );
 }
@@ -169,7 +173,7 @@ describe('<RecordGradingProtocol>', () => {
               (c) => `kiso.tachikata.${c}`,
             ),
             ...['kisen', 'taigi', 'shudo', 'sokudo'].map((c) => `kiso.unsoku.${c}`),
-          ].map((checkpointKey) => ({ checkpointKey, points: 1 })),
+          ].map((checkpointKey) => ({ checkpointKey, points: 1, copiedFromProtocolId: null })),
         },
       ),
     );
@@ -200,5 +204,46 @@ describe('<RecordGradingProtocol>', () => {
     expect(screen.queryByRole('button', { name: 'Mark protocol done' })).not.toBeInTheDocument();
     expect(screen.getByLabelText('Good points')).toBeDisabled();
     expect(screen.getByRole('status')).toHaveTextContent('Done');
+  });
+
+  it('shows the head examiner the other examiners’ faults, takes one over and approves', async () => {
+    const OTHER = '33333333-3333-4333-8333-333333333333';
+    const data = response({ canApprove: true });
+    data.protocols.push({
+      ...data.protocols[0]!,
+      id: OTHER,
+      examinerUserId: 'ex2',
+      examinerName: 'Kenji Sato',
+      isHead: false,
+      canEdit: false,
+      marks: [{ checkpointKey: 'kiso.rei.metsuke', points: 1, copiedFromProtocolId: null }],
+      score: { technical: 99, faults: 1, bySection: {} },
+      goodPoints: 'Good stances',
+    });
+    renderIt(data);
+    expect(screen.getByTestId('examiner-legend')).toHaveTextContent('Kenji Sato');
+    expect(document.querySelector('[data-overlays="kiso.rei.metsuke"]')).toHaveTextContent('KS');
+    expect(screen.getByText('Good stances')).toBeInTheDocument();
+
+    await userEvent.click(box('kiso.rei.metsuke'));
+    await waitFor(() =>
+      expect(http).toHaveBeenCalledWith(
+        `/api/grading-protocols/${PROTOCOL_ID}/marks/kiso.rei.metsuke`,
+        { method: 'PUT', body: { points: 1, copiedFrom: OTHER } },
+      ),
+    );
+    await userEvent.click(screen.getByLabelText('Show on the checklist'));
+    expect(document.querySelector('[data-overlays]')).toBeNull();
+
+    http.mockResolvedValue({ ...data, canApprove: false, approvedProtocolId: PROTOCOL_ID });
+    await userEvent.click(screen.getByRole('button', { name: 'Approve protocol' }));
+    await userEvent.click(
+      within(screen.getByRole('dialog')).getByRole('button', { name: 'Approve protocol' }),
+    );
+    await waitFor(() =>
+      expect(http).toHaveBeenLastCalledWith(`/api/grading-protocols/${PROTOCOL_ID}/approve`, {
+        method: 'POST',
+      }),
+    );
   });
 });

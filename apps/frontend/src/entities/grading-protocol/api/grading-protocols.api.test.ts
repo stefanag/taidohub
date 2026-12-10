@@ -7,6 +7,7 @@ vi.mock('@/shared/api', async (orig) => {
 });
 
 import {
+  approveGradingProtocol,
   clearCheckpoint,
   getGradingProtocols,
   lockGradingProtocol,
@@ -43,6 +44,9 @@ const RESPONSE = {
   formVersion: 'honin-2024.1',
   canRecord: true,
   canChangeForm: true,
+  isHead: true,
+  canApprove: true,
+  approvedProtocolId: null,
   protocols: [PROTOCOL],
 };
 
@@ -74,6 +78,20 @@ describe('grading protocols api', () => {
       `/api/grading-protocols/${ID}/marks/kiso.rei.shui`,
       { method: 'DELETE' },
     );
+  });
+
+  it('takes a mark over from another protocol, and approves', async () => {
+    mockedHttp.mockResolvedValue(SCORE);
+    await markCheckpoint(ID, 'kiso.rei.shui', 1, ID);
+    expect(mockedHttp).toHaveBeenLastCalledWith(
+      `/api/grading-protocols/${ID}/marks/kiso.rei.shui`,
+      { method: 'PUT', body: { points: 1, copiedFrom: ID } },
+    );
+    mockedHttp.mockResolvedValue(RESPONSE);
+    await approveGradingProtocol(ID);
+    expect(mockedHttp).toHaveBeenLastCalledWith(`/api/grading-protocols/${ID}/approve`, {
+      method: 'POST',
+    });
   });
 
   it('updates and locks a protocol', async () => {

@@ -3,7 +3,9 @@ import { Link, useParams } from '@tanstack/react-router';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { localName, useGradingEventQuery } from '@/entities/grading-event';
+import { ProtocolReadView } from './ProtocolReadView.js';
+
+import { localName, useGradingEventQuery, type GradingEnrolment } from '@/entities/grading-event';
 import {
   useGradingProtocolsQuery,
   useStartGradingProtocol,
@@ -11,16 +13,19 @@ import {
 } from '@/entities/grading-protocol';
 import { useSession } from '@/features/auth-by-email';
 import { RecordGradingProtocol } from '@/features/record-grading-protocol';
+import { ReportGradingResult } from '@/features/report-grading-result';
 import { useErrorMessage } from '@/shared/api';
 import { useFeatureFlag } from '@/shared/lib/feature-flags';
 import { rankLabel } from '@/shared/lib/rank-label';
 import { Badge, Button, Card, CardContent } from '@/shared/ui';
 
 /**
- * `/gradings/$eventId/enrolments/$enrolmentId/protocol`: an examiner records
- * their protocol of one enrolment (plan 2026-12-10-grading-protocols, phase
- * 3). The header comes from the enrolment; the other examiners' protocols
- * are listed with their scores.
+ * `/gradings/$eventId/enrolments/$enrolmentId/protocol` (plan
+ * 2026-12-10-grading-protocols, phases 3–4). An examiner records their
+ * protocol; the head examiner sees the other examiners' marks and approves
+ * theirs, then reports the result from it. Once approved, the taidoka and
+ * the organisers read the protocol with explanations. The header comes from
+ * the enrolment.
  */
 export function GradingProtocolPage(): React.ReactElement {
   const { t } = useTranslation();
@@ -30,6 +35,13 @@ export function GradingProtocolPage(): React.ReactElement {
   });
   const protocols = useGradingProtocolsQuery(enrolmentId, { enabled });
   const event = useGradingEventQuery(eventId, { enabled });
+  // Approval changes the enrolment (the result dialog starts from the
+  // approved protocol's score): reload the grading when it happens.
+  const approvedId = protocols.data?.approvedProtocolId ?? null;
+  const refetchEvent = event.refetch;
+  React.useEffect(() => {
+    if (approvedId) void refetchEvent();
+  }, [approvedId, refetchEvent]);
 
   if (!enabled) {
     return (
@@ -60,6 +72,8 @@ export function GradingProtocolPage(): React.ReactElement {
       data={protocols.data}
       thresholds={event.data.gradingThresholds}
       twoStepsPossible={Boolean(enrolment?.twoStepRank)}
+      enrolment={enrolment}
+      gradingDate={event.data.date}
     />
   );
 }
@@ -68,10 +82,14 @@ function ProtocolView({
   data,
   thresholds,
   twoStepsPossible,
+  enrolment,
+  gradingDate,
 }: {
   data: GradingProtocolsResponse;
   thresholds: GradingThresholds;
   twoStepsPossible: boolean;
+  enrolment: GradingEnrolment | undefined;
+  gradingDate: string;
 }): React.ReactElement {
   const { t, i18n } = useTranslation();
   const errorText = useErrorMessage();
@@ -79,6 +97,18 @@ function ProtocolView({
   const start = useStartGradingProtocol(data.enrolmentId);
   const own = data.protocols.find((p) => p.examinerUserId === meId);
   const others = data.protocols.filter((p) => p !== own);
+  const approved = data.protocols.find((p) => p.id === data.approvedProtocolId);
+  // Recording while the caller's own protocol is open, or the head examiner
+  // has yet to approve; otherwise a protocol to read: the one picked, else
+  // the approved one, else the caller's own.
+  const recording = own !== undefined && (own.canEdit || data.canApprove);
+  const [picked, setPicked] = React.useState<string | null>(null);
+  const reading = recording
+    ? undefined
+    : (data.protocols.find((p) => p.id === picked) ?? approved ?? own);
+  // Examiners and organisers see the protocols that are not approved too.
+  const listed = others.filter((p) => p.id !== reading?.id);
+  const showList = data.protocols.some((p) => p.id !== data.approvedProtocolId);
   const name = data.userName ?? t('gradings.deletedAccount');
 
   return (
@@ -117,13 +147,28 @@ function ProtocolView({
         </dl>
       </div>
 
-      {own ? (
+      {recording ? (
         <RecordGradingProtocol
           data={data}
           protocol={own}
           thresholds={thresholds}
           twoStepsPossible={twoStepsPossible}
+          others={data.isHead ? others : []}
         />
+      ) : reading ? (
+        <>
+          {reading.approvedAt && enrolment?.canReport ? (
+            <div className="flex flex-wrap items-center gap-3 rounded-lg border border-outline-variant p-3">
+              <p className="text-sm">{t('gradings.protocols.reportNow')}</p>
+              <ReportGradingResult
+                enrolment={enrolment}
+                gradingDate={gradingDate}
+                thresholds={thresholds}
+              />
+            </div>
+          ) : null}
+          <ProtocolReadView key={reading.id} data={data} protocol={reading} />
+        </>
       ) : data.canRecord ? (
         <Card>
           <CardContent className="space-y-3 pt-6">
@@ -139,16 +184,20 @@ function ProtocolView({
           </CardContent>
         </Card>
       ) : (
-        <p className="text-sm text-on-surface-variant">{t('gradings.protocols.cannotRecord')}</p>
+        <p className="text-sm text-on-surface-variant">
+          {data.protocols.length === 0
+            ? t('gradings.protocols.noneYet')
+            : t('gradings.protocols.cannotRecord')}
+        </p>
       )}
 
-      {others.length > 0 ? (
+      {showList && (recording ? others.length > 0 : listed.length > 0) ? (
         <section className="space-y-2" aria-labelledby="other-protocols">
           <h2 id="other-protocols" className="text-lg font-semibold">
             {t('gradings.protocols.others')}
           </h2>
           <ul className="space-y-1" data-testid="other-protocols">
-            {others.map((p) => (
+            {(recording ? others : listed).map((p) => (
               <li key={p.id} className="flex flex-wrap items-center gap-2 text-sm">
                 <span className="font-medium">{p.examinerName}</span>
                 {p.isHead ? <Badge variant="outline">{t('gradings.protocols.head')}</Badge> : null}
@@ -158,7 +207,16 @@ function ProtocolView({
                     count: p.score.faults,
                   })}
                 </span>
-                {p.lockedAt ? <Badge>{t('gradings.protocols.done')}</Badge> : null}
+                {p.approvedAt ? (
+                  <Badge>{t('gradings.protocols.approved')}</Badge>
+                ) : p.lockedAt ? (
+                  <Badge>{t('gradings.protocols.done')}</Badge>
+                ) : null}
+                {recording ? null : (
+                  <Button type="button" variant="ghost" size="sm" onClick={() => setPicked(p.id)}>
+                    {t('gradings.protocols.read')}
+                  </Button>
+                )}
               </li>
             ))}
           </ul>

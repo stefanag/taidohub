@@ -39,11 +39,12 @@ export async function markCheckpoint(
   protocolId: string,
   checkpointKey: string,
   points: number,
+  copiedFrom?: string,
 ): Promise<ProtocolScore> {
   return ProtocolScoreSchema.parse(
     await httpClient(GradingProtocolRoutes.mark(protocolId, checkpointKey), {
       method: 'PUT',
-      body: { points },
+      body: copiedFrom ? { points, copiedFrom } : { points },
     }),
   );
 }
@@ -69,5 +70,14 @@ export async function updateGradingProtocol(
 export async function lockGradingProtocol(protocolId: string): Promise<GradingProtocol> {
   return GradingProtocolSchema.parse(
     await httpClient(GradingProtocolRoutes.lock(protocolId), { method: 'POST' }),
+  );
+}
+
+/** The head examiner approves their protocol as the basis for the result. */
+export async function approveGradingProtocol(
+  protocolId: string,
+): Promise<GradingProtocolsResponse> {
+  return GradingProtocolsResponseSchema.parse(
+    await httpClient(GradingProtocolRoutes.approve(protocolId), { method: 'POST' }),
   );
 }

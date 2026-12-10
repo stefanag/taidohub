@@ -6,6 +6,7 @@ export type {
 } from '@repo/contracts/grading-protocols';
 
 export {
+  approveGradingProtocol,
   clearCheckpoint,
   getGradingProtocols,
   lockGradingProtocol,
@@ -16,6 +17,7 @@ export {
 } from './api/grading-protocols.api.js';
 export {
   gradingProtocolKeys,
+  useApproveGradingProtocol,
   useGradingProtocolsQuery,
   useLockGradingProtocol,
   useMarkCheckpoint,

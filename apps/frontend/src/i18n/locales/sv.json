@@ -1163,6 +1163,7 @@
     "printable": "Utskriftsvänlig sammanställning"
   },
   "myData": {
+    "protocol": "Protokoll av {{name}}, {{score}} poäng",
     "gradingResults": "Graderingsresultat",
     "noGradingResults": "Inga anmälningar till graderingar.",
     "grading": "Gradering",
@@ -1279,6 +1280,7 @@
     "network": "Det gick inte att nå servern. Kontrollera anslutningen och försök igen.",
     "generic": "Något gick fel. Försök igen.",
     "api": {
+      "PROTOCOL_ALREADY_APPROVED": "Ett protokoll för den här graderingen är redan godkänt.",
       "PROTOCOL_LOCKED": "Protokollet är markerat klart och kan inte längre ändras.",
       "UNKNOWN_CHECKPOINT": "Punkten finns inte i det här protokollet.",
       "PROTOCOL_FORM_LOCKED": "Protokollet kan inte längre bytas: ett protokoll har markeringar.",
@@ -1428,6 +1430,27 @@
   },
   "gradings": {
     "protocols": {
+      "otherMarks": "De andra examinatorernas fel",
+      "showOtherMarks": "Visa i protokollet",
+      "takeOverHint": "Varje examinator har en egen färg. Tryck på en punkt som en annan examinator markerat för att ta över felet till ditt protokoll.",
+      "othersNotes": "De andra examinatorernas kommentarer",
+      "noNotes": "Inga kommentarer.",
+      "approve": "Godkänn protokoll",
+      "approveHint": "Godkänn ditt protokoll som underlag för resultatet. Alla protokoll för graderingen låses då.",
+      "approveTitle": "Godkänna protokollet?",
+      "approveDescription": "Ditt protokoll, med den tekniska poängen {{score}}, blir underlag för resultatet och taidokan kan läsa det. Alla protokoll för graderingen låses.",
+      "reportNow": "Protokollet är godkänt. Rapportera resultatet utifrån det:",
+      "noneYet": "Det finns inget godkänt protokoll ännu.",
+      "approved": "Godkänt",
+      "read": "Läs",
+      "byExaminer": "Protokoll av {{name}}",
+      "approvedOn": "Godkänt {{date}}",
+      "draft": "Utkast",
+      "technicalScore": "Teknisk poäng",
+      "faultCount": "Fel",
+      "readHint": "Felen är markerade i rött. Tryck på en punkt för att läsa vad examinatorn tittar efter.",
+      "notes": "Kommentarer",
+      "show": "Visa protokoll",
       "open": "Protokoll",
       "notFound": "Protokollet hittades inte.",
       "back": "Tillbaka till graderingen",
@@ -1467,6 +1490,7 @@
       "markDoneDescription": "Den tekniska poängen är {{score}}. Ett protokoll som är klart kan inte längre ändras."
     },
     "checklists": {
+      "markedBy": "markerat av {{names}}",
       "markedFault_one": "fel, {{count}} poäng",
       "markedFault_other": "fel, {{count}} poäng",
       "points_one": "{{count}} poäng",
@@ -1553,6 +1577,7 @@
       "appointment": "{{federation}}: får gradera upp till {{rank}}"
     },
     "results": {
+      "scoreFromProtocol": "Poängen är det godkända protokollets tekniska poäng.",
       "twoStepsTo": "Två steg, till {{rank}}",
       "passTwoSteps": "Godkänd två steg, till {{rank}}",
       "suggested": "Föreslaget resultat: {{result}}",

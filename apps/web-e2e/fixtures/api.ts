@@ -10,6 +10,7 @@ import {
   type GradingExaminerAppointment,
   type SaveGradingEventInput,
 } from '@repo/contracts/grading-events';
+import { GradingProtocolsResponseSchema } from '@repo/contracts/grading-protocols';
 import {
   GradingRequirementsSchema,
   RequirementSetSchema,
@@ -30,6 +31,7 @@ import {
   ClubJoinRequestRoutes,
   GradingEventRoutes,
   GradingExaminerRoutes,
+  GradingProtocolRoutes,
   LegalRoutes,
   MembershipsRoutes,
   OrganisationsRoutes,
@@ -267,6 +269,10 @@ export class Api {
     );
   }
 
+  async gradingEvent(eventId: string): Promise<GradingEventDetail> {
+    return GradingEventDetailSchema.parse(await ok(this.ctx.get(GradingEventRoutes.one(eventId))));
+  }
+
   async setGradingExaminers(
     eventId: string,
     examiners: { userId: string; isHead: boolean }[],
@@ -278,6 +284,22 @@ export class Api {
 
   async enrolInGrading(eventId: string, userId: string, rankId: string): Promise<void> {
     await ok(this.ctx.post(GradingEventRoutes.enrolments(eventId), { data: { userId, rankId } }));
+  }
+
+  /** Starts the caller's grading protocol of an enrolment; returns the protocol's id. */
+  async startGradingProtocol(enrolmentId: string, userId: string): Promise<string> {
+    const res = GradingProtocolsResponseSchema.parse(
+      await ok(this.ctx.post(GradingProtocolRoutes.forEnrolment(enrolmentId))),
+    );
+    return res.protocols.find((p) => p.examinerUserId === userId)!.id;
+  }
+
+  async markCheckpoint(protocolId: string, checkpointKey: string): Promise<void> {
+    await ok(this.ctx.put(GradingProtocolRoutes.mark(protocolId, checkpointKey), { data: {} }));
+  }
+
+  async updateGradingProtocol(protocolId: string, data: { goodPoints?: string }): Promise<void> {
+    await ok(this.ctx.patch(GradingProtocolRoutes.one(protocolId), { data }));
   }
 
   // ── Club join requests ────────────────────────────────────────────────────

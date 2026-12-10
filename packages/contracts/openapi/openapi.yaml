@@ -3961,6 +3961,20 @@ paths:
           description: ""
       security: *a53
       tags: *a54
+  /api/grading-protocols/{id}/approve:
+    post:
+      operationId: GradingProtocolsController_approve
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ""
+      security: *a53
+      tags: *a54
   /api/club-join-requests/clubs:
     get:
       operationId: ClubJoinRequestsController_clubs

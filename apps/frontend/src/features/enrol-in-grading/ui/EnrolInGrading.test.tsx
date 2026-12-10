@@ -104,6 +104,7 @@ describe('<EnrolInGrading>', () => {
           condition: null,
           twoStepRank: null,
           twoSteps: false,
+          approvedProtocol: null,
         },
       },
       true,
