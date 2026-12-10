@@ -1,0 +1,646 @@
+{
+  "section": "seiho",
+  "reviewed": {
+    "en": true,
+    "sv": false,
+    "fi": false
+  },
+  "items": {
+    "seiho.shugi": {
+      "text": {
+        "en": "For -sei no hokei. Five blocks for hand techniques."
+      }
+    },
+    "seiho.sokugi": {
+      "text": {
+        "en": "For -sei no hokei. Five blocks for kicks."
+      }
+    },
+    "seiho.hijigi": {
+      "text": {
+        "en": "For -sei no hokei. Five elbow techniques."
+      }
+    }
+  },
+  "checkpoints": {
+    "seiho.shugi.age_uke": {
+      "text": {
+        "en": "Age uke refers to jōdan age uke. For jōdan age uke or morote jōdan age uke, look at the movement, position, part and angle of the hand and arm, and how the technique is effectively combined with unsoku and the combination of moves."
+      },
+      "images": [
+        {
+          "id": "v-photo-01",
+          "kind": "photo",
+          "number": 1,
+          "verdict": "fault",
+          "width": 247,
+          "height": 280,
+          "caption": {
+            "en": "wrong position"
+          }
+        },
+        {
+          "id": "v-photo-02",
+          "kind": "photo",
+          "number": 2,
+          "verdict": "fault",
+          "width": 239,
+          "height": 286,
+          "caption": {
+            "en": "wrong part"
+          }
+        },
+        {
+          "id": "v-photo-03",
+          "kind": "photo",
+          "number": 3,
+          "verdict": "fault",
+          "width": 238,
+          "height": 285,
+          "caption": {
+            "en": "wrong angle"
+          }
+        }
+      ]
+    },
+    "seiho.shugi.harai_uke": {
+      "text": {
+        "en": "Harai uke refers to gedan harai uke. For gedan harai uke or morote gedan harai uke, look at the movement, position, part and angle of the hand and arm, and how the technique is effectively combined with unsoku and the combination of moves."
+      },
+      "images": [
+        {
+          "id": "v-photo-04",
+          "kind": "photo",
+          "number": 4,
+          "verdict": "fault",
+          "width": 238,
+          "height": 326,
+          "caption": {
+            "en": "wrong position"
+          }
+        },
+        {
+          "id": "v-photo-05",
+          "kind": "photo",
+          "number": 5,
+          "verdict": "fault",
+          "width": 222,
+          "height": 326,
+          "caption": {
+            "en": "wrong part"
+          }
+        },
+        {
+          "id": "v-photo-06",
+          "kind": "photo",
+          "number": 6,
+          "verdict": "fault",
+          "width": 205,
+          "height": 316,
+          "caption": {
+            "en": "wrong angle"
+          }
+        }
+      ]
+    },
+    "seiho.shugi.soto_uke": {
+      "text": {
+        "en": "Soto uke refers to chūdan soto uke. For chūdan soto uke or morote chūdan soto uke, look at the movement, position, part and angle of the hand and arm, and how the technique is effectively combined with unsoku and the combination of moves."
+      },
+      "images": [
+        {
+          "id": "v-photo-07",
+          "kind": "photo",
+          "number": 7,
+          "verdict": "fault",
+          "width": 212,
+          "height": 268,
+          "caption": {
+            "en": "wrong position"
+          }
+        },
+        {
+          "id": "v-photo-08",
+          "kind": "photo",
+          "number": 8,
+          "verdict": "fault",
+          "width": 241,
+          "height": 274,
+          "caption": {
+            "en": "wrong part"
+          }
+        },
+        {
+          "id": "v-photo-09",
+          "kind": "photo",
+          "number": 9,
+          "verdict": "fault",
+          "width": 214,
+          "height": 261,
+          "caption": {
+            "en": "wrong angle"
+          }
+        }
+      ]
+    },
+    "seiho.shugi.uchi_uke": {
+      "text": {
+        "en": "Uchi uke refers to chūdan uchi uke. For chūdan uchi uke, look at the movement, position, part and angle of the hand and arm, and how the technique is effectively combined with unsoku and the combination of moves."
+      },
+      "images": [
+        {
+          "id": "v-photo-10",
+          "kind": "photo",
+          "number": 10,
+          "verdict": "fault",
+          "width": 189,
+          "height": 321,
+          "caption": {
+            "en": "wrong position"
+          }
+        },
+        {
+          "id": "v-photo-11",
+          "kind": "photo",
+          "number": 11,
+          "verdict": "fault",
+          "width": 189,
+          "height": 321,
+          "caption": {
+            "en": "wrong part"
+          }
+        },
+        {
+          "id": "v-photo-12",
+          "kind": "photo",
+          "number": 12,
+          "verdict": "fault",
+          "width": 189,
+          "height": 324,
+          "caption": {
+            "en": "wrong angle"
+          }
+        }
+      ]
+    },
+    "seiho.shugi.tori_uke": {
+      "text": {
+        "en": "Tori uke refers to chūdan torite uke. For chūdan torite uke, look at the movement, position, part and angle of the hand and arm, and how the technique is effectively combined with unsoku and the combination of moves."
+      },
+      "images": [
+        {
+          "id": "v-photo-13",
+          "kind": "photo",
+          "number": 13,
+          "verdict": "fault",
+          "width": 188,
+          "height": 324,
+          "caption": {
+            "en": "wrong position"
+          }
+        },
+        {
+          "id": "v-photo-14",
+          "kind": "photo",
+          "number": 14,
+          "verdict": "fault",
+          "width": 188,
+          "height": 329,
+          "caption": {
+            "en": "wrong part"
+          }
+        },
+        {
+          "id": "v-photo-15",
+          "kind": "photo",
+          "number": 15,
+          "verdict": "fault",
+          "width": 190,
+          "height": 339,
+          "caption": {
+            "en": "wrong angle"
+          }
+        }
+      ]
+    },
+    "seiho.sokugi.ue_tome": {
+      "text": {
+        "en": "Ue tome refers to jōdan morote hasami uke. For jōdan morote hasami uke, look at the movement, position, part and angle of the hand and arm, and how the technique is effectively combined with unsoku and the combination of moves."
+      },
+      "images": [
+        {
+          "id": "v-photo-16",
+          "kind": "photo",
+          "number": 16,
+          "verdict": "fault",
+          "width": 182,
+          "height": 261,
+          "caption": {
+            "en": "wrong position"
+          }
+        },
+        {
+          "id": "v-photo-17",
+          "kind": "photo",
+          "number": 17,
+          "verdict": "fault",
+          "width": 184,
+          "height": 270,
+          "caption": {
+            "en": "wrong part"
+          }
+        },
+        {
+          "id": "v-photo-18",
+          "kind": "photo",
+          "number": 18,
+          "verdict": "fault",
+          "width": 159,
+          "height": 265,
+          "caption": {
+            "en": "wrong angle"
+          }
+        }
+      ]
+    },
+    "seiho.sokugi.shita_tome": {
+      "text": {
+        "en": "Shita tome refers to gedan morote osae tome uke. For gedan morote osae tome uke, look at the movement, position, part and angle of the hand and arm, and how the technique is effectively combined with unsoku and the combination of moves."
+      },
+      "images": [
+        {
+          "id": "v-photo-19",
+          "kind": "photo",
+          "number": 19,
+          "verdict": "fault",
+          "width": 216,
+          "height": 323,
+          "caption": {
+            "en": "wrong position"
+          }
+        },
+        {
+          "id": "v-photo-20",
+          "kind": "photo",
+          "number": 20,
+          "verdict": "fault",
+          "width": 217,
+          "height": 324,
+          "caption": {
+            "en": "wrong part"
+          }
+        },
+        {
+          "id": "v-photo-21",
+          "kind": "photo",
+          "number": 21,
+          "verdict": "fault",
+          "width": 216,
+          "height": 326,
+          "caption": {
+            "en": "wrong angle"
+          }
+        }
+      ]
+    },
+    "seiho.sokugi.sho_uke": {
+      "text": {
+        "en": "Shō uke refers to shōtei harai uchi uke. For shōtei harai uchi uke, look at the movement, position, part and angle of the hand and arm, and how the technique is effectively combined with unsoku and the combination of moves."
+      },
+      "images": [
+        {
+          "id": "v-photo-22",
+          "kind": "photo",
+          "number": 22,
+          "verdict": "fault",
+          "width": 216,
+          "height": 327,
+          "caption": {
+            "en": "wrong position"
+          }
+        },
+        {
+          "id": "v-photo-23",
+          "kind": "photo",
+          "number": 23,
+          "verdict": "fault",
+          "width": 216,
+          "height": 331,
+          "caption": {
+            "en": "wrong part"
+          }
+        },
+        {
+          "id": "v-photo-24",
+          "kind": "photo",
+          "number": 24,
+          "verdict": "fault",
+          "width": 216,
+          "height": 326,
+          "caption": {
+            "en": "wrong angle"
+          }
+        }
+      ]
+    },
+    "seiho.sokugi.ura_tome": {
+      "text": {
+        "en": "Ura tome refers to uraken tome uke. For uraken tome uke, look at the movement, position, part and angle of the hand and arm, and how the technique is effectively combined with unsoku and the combination of moves."
+      },
+      "images": [
+        {
+          "id": "v-photo-25",
+          "kind": "photo",
+          "number": 25,
+          "verdict": "fault",
+          "width": 216,
+          "height": 322,
+          "caption": {
+            "en": "wrong position"
+          }
+        },
+        {
+          "id": "v-photo-26",
+          "kind": "photo",
+          "number": 26,
+          "verdict": "fault",
+          "width": 190,
+          "height": 322,
+          "caption": {
+            "en": "wrong part"
+          }
+        },
+        {
+          "id": "v-photo-27",
+          "kind": "photo",
+          "number": 27,
+          "verdict": "fault",
+          "width": 188,
+          "height": 322,
+          "caption": {
+            "en": "wrong angle"
+          }
+        }
+      ]
+    },
+    "seiho.sokugi.nagashi_uke": {
+      "text": {
+        "en": "Nagashi uke refers to senagashi uke. For senagashi uke, look at the movement, position, part and angle of the hand and arm, and how the technique is effectively combined with unsoku and the combination of moves."
+      },
+      "images": [
+        {
+          "id": "v-photo-28",
+          "kind": "photo",
+          "number": 28,
+          "verdict": "fault",
+          "width": 242,
+          "height": 322,
+          "caption": {
+            "en": "wrong position"
+          }
+        },
+        {
+          "id": "v-photo-29",
+          "kind": "photo",
+          "number": 29,
+          "verdict": "fault",
+          "width": 242,
+          "height": 323,
+          "caption": {
+            "en": "wrong part"
+          }
+        },
+        {
+          "id": "v-photo-30",
+          "kind": "photo",
+          "number": 30,
+          "verdict": "fault",
+          "width": 215,
+          "height": 324,
+          "caption": {
+            "en": "wrong angle"
+          }
+        }
+      ]
+    },
+    "seiho.hijigi.mae_ate": {
+      "text": {
+        "en": "Mae ate refers to mae ate. For mae ate, look at the movement, position, part and angle of the elbow, and how the technique is effectively combined with unsoku and the combination of moves."
+      },
+      "images": [
+        {
+          "id": "v-photo-31",
+          "kind": "photo",
+          "number": 31,
+          "verdict": "fault",
+          "width": 236,
+          "height": 321,
+          "caption": {
+            "en": "wrong position"
+          }
+        },
+        {
+          "id": "v-photo-32",
+          "kind": "photo",
+          "number": 32,
+          "verdict": "fault",
+          "width": 237,
+          "height": 327,
+          "caption": {
+            "en": "wrong part"
+          }
+        },
+        {
+          "id": "v-photo-33",
+          "kind": "photo",
+          "number": 33,
+          "verdict": "fault",
+          "width": 216,
+          "height": 321,
+          "caption": {
+            "en": "wrong angle"
+          }
+        }
+      ]
+    },
+    "seiho.hijigi.yoko_ate": {
+      "text": {
+        "en": "Yoko ate refers to yoko ate. For yoko ate, look at the movement, position, part and angle of the elbow, and how the technique is effectively combined with unsoku, sentai and the combination of moves."
+      },
+      "images": [
+        {
+          "id": "v-photo-34",
+          "kind": "photo",
+          "number": 34,
+          "verdict": "fault",
+          "width": 322,
+          "height": 349,
+          "caption": {
+            "en": "wrong position"
+          }
+        },
+        {
+          "id": "v-photo-35",
+          "kind": "photo",
+          "number": 35,
+          "verdict": "fault",
+          "width": 297,
+          "height": 350,
+          "caption": {
+            "en": "wrong part"
+          }
+        }
+      ]
+    },
+    "seiho.hijigi.mawashi_ate": {
+      "text": {
+        "en": "Mawashi ate refers to mawashi ate. For mawashi ate, look at the movement, position, part and angle of the elbow, and how the technique is effectively combined with unsoku, sentai and the combination of moves."
+      },
+      "images": [
+        {
+          "id": "v-photo-36",
+          "kind": "photo",
+          "number": 36,
+          "verdict": "fault",
+          "width": 246,
+          "height": 322,
+          "caption": {
+            "en": "wrong position"
+          }
+        },
+        {
+          "id": "v-photo-37",
+          "kind": "photo",
+          "number": 37,
+          "verdict": "fault",
+          "width": 242,
+          "height": 321,
+          "caption": {
+            "en": "wrong part"
+          }
+        },
+        {
+          "id": "v-photo-38",
+          "kind": "photo",
+          "number": 38,
+          "verdict": "fault",
+          "width": 216,
+          "height": 324,
+          "caption": {
+            "en": "wrong angle"
+          }
+        }
+      ]
+    },
+    "seiho.hijigi.ushiro_ate": {
+      "text": {
+        "en": "Ushiro ate refers to ushiro ate. For ushiro ate, look at the movement, position, part and angle of the elbow, and how the technique is effectively combined with unsoku, sentai and the combination of moves."
+      },
+      "images": [
+        {
+          "id": "v-photo-39",
+          "kind": "photo",
+          "number": 39,
+          "verdict": "fault",
+          "width": 323,
+          "height": 327,
+          "caption": {
+            "en": "wrong position"
+          }
+        },
+        {
+          "id": "v-photo-40",
+          "kind": "photo",
+          "number": 40,
+          "verdict": "fault",
+          "width": 324,
+          "height": 324,
+          "caption": {
+            "en": "wrong part"
+          }
+        },
+        {
+          "id": "v-photo-41",
+          "kind": "photo",
+          "number": 41,
+          "verdict": "fault",
+          "width": 325,
+          "height": 324,
+          "caption": {
+            "en": "wrong angle"
+          }
+        }
+      ]
+    },
+    "seiho.hijigi.shita_ate": {
+      "text": {
+        "en": "Shita ate refers to shita ate. For shita ate, look at the movement, position, part and angle of the elbow, and how the technique is effectively combined with unsoku and the combination of moves."
+      },
+      "images": [
+        {
+          "id": "v-photo-42",
+          "kind": "photo",
+          "number": 42,
+          "verdict": "fault",
+          "width": 298,
+          "height": 323,
+          "caption": {
+            "en": "wrong position"
+          }
+        },
+        {
+          "id": "v-photo-43",
+          "kind": "photo",
+          "number": 43,
+          "verdict": "fault",
+          "width": 319,
+          "height": 322,
+          "caption": {
+            "en": "wrong part"
+          }
+        },
+        {
+          "id": "v-photo-44",
+          "kind": "photo",
+          "number": 44,
+          "verdict": "fault",
+          "width": 309,
+          "height": 322,
+          "caption": {
+            "en": "wrong angle"
+          }
+        }
+      ]
+    },
+    "seiho.rikaido.tai_sen": {
+      "text": {
+        "en": "Tai sen: look at the expression and understanding of tai no sen in relation to go no sen and sen no sen in the development of techniques: unsoku → sōtai → seihō → kimegi → gentai."
+      },
+      "images": []
+    },
+    "seiho.rikaido.go_sen": {
+      "text": {
+        "en": "Go sen: look at the expression and understanding of go no sen in relation to tai no sen and sen no sen in the development of techniques: unsoku → sōtai → seihō → kimegi → gentai."
+      },
+      "images": []
+    },
+    "seiho.rikaido.sen_sen": {
+      "text": {
+        "en": "Sen sen: look at the expression and understanding of sen no sen in relation to tai no sen and go no sen in the development of techniques: unsoku → sōtai → seihō → kimegi → gentai."
+      },
+      "images": []
+    },
+    "seiho.rikaido.seigyo": {
+      "text": {
+        "en": "Seigyo refers to the five methods of control in -sei no hokei. Look at how tai no sen, go no sen and sen no sen, and their relations to kō-ō kōtai, kihatsu kitai, hanshi hantai, unsoku unshin and rendō rentai, are expressed and understood."
+      },
+      "images": []
+    },
+    "seiho.rikaido.rendo": {
+      "text": {
+        "en": "Rendō is the continuation or flow of moves from unsoku or unshin to the blocks (uke) of hand techniques and kicks, and the elbow (ate) techniques. Look at how the combination and flow of uke and/or ate with other Taido techniques is expressed in -sei no hokei."
+      },
+      "images": []
+    }
+  }
+}

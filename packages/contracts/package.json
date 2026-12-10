@@ -349,6 +349,16 @@
         "default": "./dist/grading-age.cjs"
       }
     },
+    "./grading-checklists": {
+      "import": {
+        "types": "./dist/grading-checklists.d.ts",
+        "default": "./dist/grading-checklists.js"
+      },
+      "require": {
+        "types": "./dist/grading-checklists.d.cts",
+        "default": "./dist/grading-checklists.cjs"
+      }
+    },
     "./grading-events": {
       "import": {
         "types": "./dist/grading-events.d.ts",

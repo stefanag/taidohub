@@ -70,6 +70,7 @@ import { Route as AppAdminTechniquesTechniqueIdRouteImport } from './routes/_app
 import { Route as AppAdminTechniquesNewRouteImport } from './routes/_app.admin.techniques.new'
 import { Route as AppGradingsEventIdIndexRouteImport } from './routes/_app.gradings.$eventId.index'
 import { Route as AppGradingsEventIdEditRouteImport } from './routes/_app.gradings.$eventId.edit'
+import { Route as AppGradingsChecklistsFormRouteImport } from './routes/_app.gradings.checklists.$form'
 import { Route as AppOrganisationIdStatisticsRouteImport } from './routes/_app.organisation.$id.statistics'
 import { Route as PublicLegalOwnerKindRouteImport } from './routes/_public.legal.$owner.$kind'
 import { Route as AppAdminOrganisationsOrganisationIdIndexRouteImport } from './routes/_app.admin.organisations.$organisationId.index'
@@ -391,6 +392,12 @@ const AppGradingsEventIdEditRoute = AppGradingsEventIdEditRouteImport.update({
   path: '/edit',
   getParentRoute: () => AppGradingsEventIdRoute,
 } as any)
+const AppGradingsChecklistsFormRoute =
+  AppGradingsChecklistsFormRouteImport.update({
+    id: '/checklists/$form',
+    path: '/checklists/$form',
+    getParentRoute: () => AppGradingsRoute,
+  } as any)
 const AppOrganisationIdStatisticsRoute =
   AppOrganisationIdStatisticsRouteImport.update({
     id: '/organisation/$id/statistics',
@@ -493,6 +500,7 @@ export interface FileRoutesByFullPath {
   '/admin/techniques/$techniqueId': typeof AppAdminTechniquesTechniqueIdRouteWithChildren
   '/admin/techniques/new': typeof AppAdminTechniquesNewRoute
   '/gradings/$eventId/edit': typeof AppGradingsEventIdEditRoute
+  '/gradings/checklists/$form': typeof AppGradingsChecklistsFormRoute
   '/organisation/$id/statistics': typeof AppOrganisationIdStatisticsRoute
   '/legal/$owner/$kind': typeof PublicLegalOwnerKindRoute
   '/admin/organisations/': typeof AppAdminOrganisationsIndexRoute
@@ -550,6 +558,7 @@ export interface FileRoutesByTo {
   '/admin/patterns/new': typeof AppAdminPatternsNewRoute
   '/admin/techniques/new': typeof AppAdminTechniquesNewRoute
   '/gradings/$eventId/edit': typeof AppGradingsEventIdEditRoute
+  '/gradings/checklists/$form': typeof AppGradingsChecklistsFormRoute
   '/organisation/$id/statistics': typeof AppOrganisationIdStatisticsRoute
   '/legal/$owner/$kind': typeof PublicLegalOwnerKindRoute
   '/admin/organisations': typeof AppAdminOrganisationsIndexRoute
@@ -622,6 +631,7 @@ export interface FileRoutesById {
   '/_app/admin/techniques/$techniqueId': typeof AppAdminTechniquesTechniqueIdRouteWithChildren
   '/_app/admin/techniques/new': typeof AppAdminTechniquesNewRoute
   '/_app/gradings/$eventId/edit': typeof AppGradingsEventIdEditRoute
+  '/_app/gradings/checklists/$form': typeof AppGradingsChecklistsFormRoute
   '/_app/organisation/$id/statistics': typeof AppOrganisationIdStatisticsRoute
   '/_public/legal/$owner/$kind': typeof PublicLegalOwnerKindRoute
   '/_app/admin/organisations/': typeof AppAdminOrganisationsIndexRoute
@@ -693,6 +703,7 @@ export interface FileRouteTypes {
     | '/admin/techniques/$techniqueId'
     | '/admin/techniques/new'
     | '/gradings/$eventId/edit'
+    | '/gradings/checklists/$form'
     | '/organisation/$id/statistics'
     | '/legal/$owner/$kind'
     | '/admin/organisations/'
@@ -750,6 +761,7 @@ export interface FileRouteTypes {
     | '/admin/patterns/new'
     | '/admin/techniques/new'
     | '/gradings/$eventId/edit'
+    | '/gradings/checklists/$form'
     | '/organisation/$id/statistics'
     | '/legal/$owner/$kind'
     | '/admin/organisations'
@@ -821,6 +833,7 @@ export interface FileRouteTypes {
     | '/_app/admin/techniques/$techniqueId'
     | '/_app/admin/techniques/new'
     | '/_app/gradings/$eventId/edit'
+    | '/_app/gradings/checklists/$form'
     | '/_app/organisation/$id/statistics'
     | '/_public/legal/$owner/$kind'
     | '/_app/admin/organisations/'
@@ -1271,6 +1284,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppGradingsEventIdEditRouteImport
       parentRoute: typeof AppGradingsEventIdRoute
     }
+    '/_app/gradings/checklists/$form': {
+      id: '/_app/gradings/checklists/$form'
+      path: '/checklists/$form'
+      fullPath: '/gradings/checklists/$form'
+      preLoaderRoute: typeof AppGradingsChecklistsFormRouteImport
+      parentRoute: typeof AppGradingsRoute
+    }
     '/_app/organisation/$id/statistics': {
       id: '/_app/organisation/$id/statistics'
       path: '/organisation/$id/statistics'
@@ -1348,6 +1368,7 @@ interface AppGradingsRouteChildren {
   AppGradingsConditionsRoute: typeof AppGradingsConditionsRoute
   AppGradingsNewRoute: typeof AppGradingsNewRoute
   AppGradingsIndexRoute: typeof AppGradingsIndexRoute
+  AppGradingsChecklistsFormRoute: typeof AppGradingsChecklistsFormRoute
 }
 
 const AppGradingsRouteChildren: AppGradingsRouteChildren = {
@@ -1355,6 +1376,7 @@ const AppGradingsRouteChildren: AppGradingsRouteChildren = {
   AppGradingsConditionsRoute: AppGradingsConditionsRoute,
   AppGradingsNewRoute: AppGradingsNewRoute,
   AppGradingsIndexRoute: AppGradingsIndexRoute,
+  AppGradingsChecklistsFormRoute: AppGradingsChecklistsFormRoute,
 }
 
 const AppGradingsRouteWithChildren = AppGradingsRoute._addFileChildren(

@@ -1414,6 +1414,26 @@
     "slugFormat": "Använd bara små bokstäver, siffror och bindestreck."
   },
   "gradings": {
+    "checklists": {
+      "title": "Graderingsprotokoll",
+      "description": "Taido Hon'ins graderingsprotokoll. Tryck på en punkt för att läsa vad examinatorn tittar efter.",
+      "forms": "Protokoll",
+      "form": {
+        "tai_in": "-tai / -in hokei",
+        "sei": "-sei hokei",
+        "mei": "-mei hokei"
+      },
+      "explanation": "Förklaring av punkten, med foton och figurer.",
+      "englishOnly": "Förklaringen är inte översatt ännu och visas därför på engelska.",
+      "unreviewed": "Översättningen är inte granskad ännu.",
+      "photo": "Foto {{number}}",
+      "figure": "Figur {{number}}",
+      "good": "Rätt",
+      "fault": "Fel",
+      "gradedScoring": "1–{{max}} poäng per metod, högst {{cap}} totalt",
+      "unknownForm": "Det finns inget sådant protokoll.",
+      "open": "Graderingsprotokoll"
+    },
     "allRanksHeld": "Du har redan alla grader som graderingen erbjuder, eller en högre.",
     "taidokaHoldsAllRanks": "Taidokan har redan alla grader som graderingen erbjuder, eller en högre.",
     "report": {

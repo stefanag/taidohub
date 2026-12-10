@@ -54,11 +54,20 @@ export function GradingsPage(): React.ReactElement {
     <main className="container py-8">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold tracking-tight">{t('gradings.title')}</h1>
-        {canCreate ? (
-          <Link to="/gradings/new" className={buttonVariants()}>
-            {t('gradings.new')}
+        <div className="flex flex-wrap gap-2">
+          <Link
+            to="/gradings/checklists/$form"
+            params={{ form: 'tai_in' }}
+            className={buttonVariants({ variant: 'outline' })}
+          >
+            {t('gradings.checklists.open')}
           </Link>
-        ) : null}
+          {canCreate ? (
+            <Link to="/gradings/new" className={buttonVariants()}>
+              {t('gradings.new')}
+            </Link>
+          ) : null}
+        </div>
       </div>
       <OwnConditions />
       <Tabs value={when} onValueChange={(v) => setWhen(v as When)}>

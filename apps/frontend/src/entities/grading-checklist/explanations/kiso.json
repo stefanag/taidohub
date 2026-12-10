@@ -1,0 +1,609 @@
+{
+  "section": "kiso",
+  "reviewed": {
+    "en": true,
+    "sv": false,
+    "fi": false
+  },
+  "items": {
+    "kiso.rei": {
+      "text": {
+        "en": "There are five points to check under this section."
+      }
+    },
+    "kiso.kamae": {
+      "text": {
+        "en": "There are five points to check for the movements and positions of the arms."
+      }
+    },
+    "kiso.tachikata": {
+      "text": {
+        "en": "Tachikata hattai, the eight stances, are heisoku-dachi, eji-dachi, kōkutsu-dachi, ryūnen-dachi, mae ashi-dachi, ushiro ashi-dachi, fudō-dachi and zenkutsu-dachi. The following are five points to check for stances."
+      }
+    }
+  },
+  "checkpoints": {
+    "kiso.rei.shui": {
+      "text": {
+        "en": "Shui (hand position) is the position of the hands when doing rei (greeting).\n\n(1) Stand at the kidōten in musubi-dachi. Until you change into heisoku-dachi, the hands should be on the side of the body with elbows, wrists and fingers straight, as in photos 1 and 2. Do not pull up your shoulders as in photo 3.\n\n(2) When moving into seiza, pull the right leg back and get into eji-dachi (photos 4 and 5) while you move both hands to the top (front) side of the thighs. Pull the left leg back to the right leg into seiza, as in photo 6.\n\n(3) When bowing (rei), the right hand should be one fist length in front of the right knee (photos 7 and 8). The direction of the fingers and the wrist should be the same as the forearm. Do not bend the wrist (photo 9) or flare out the elbow (photo 10)."
+      },
+      "images": [
+        {
+          "id": "i-photo-01",
+          "kind": "photo",
+          "number": 1,
+          "verdict": "good",
+          "width": 264,
+          "height": 402
+        },
+        {
+          "id": "i-photo-02",
+          "kind": "photo",
+          "number": 2,
+          "verdict": "good",
+          "width": 270,
+          "height": 402
+        },
+        {
+          "id": "i-photo-03",
+          "kind": "photo",
+          "number": 3,
+          "verdict": "fault",
+          "width": 275,
+          "height": 395,
+          "caption": {
+            "en": "stiff shoulders"
+          }
+        },
+        {
+          "id": "i-photo-04",
+          "kind": "photo",
+          "number": 4,
+          "verdict": null,
+          "width": 174,
+          "height": 243,
+          "caption": {
+            "en": "Front eji-dachi"
+          }
+        },
+        {
+          "id": "i-photo-05",
+          "kind": "photo",
+          "number": 5,
+          "verdict": null,
+          "width": 192,
+          "height": 258,
+          "caption": {
+            "en": "Front both knees"
+          }
+        },
+        {
+          "id": "i-photo-06",
+          "kind": "photo",
+          "number": 6,
+          "verdict": null,
+          "width": 190,
+          "height": 255,
+          "caption": {
+            "en": "Front seiza"
+          }
+        },
+        {
+          "id": "i-photo-07",
+          "kind": "photo",
+          "number": 7,
+          "verdict": "good",
+          "width": 252,
+          "height": 242
+        },
+        {
+          "id": "i-photo-08",
+          "kind": "photo",
+          "number": 8,
+          "verdict": "good",
+          "width": 246,
+          "height": 242
+        },
+        {
+          "id": "i-photo-09",
+          "kind": "photo",
+          "number": 9,
+          "verdict": "fault",
+          "width": 269,
+          "height": 238,
+          "caption": {
+            "en": "wrist"
+          }
+        },
+        {
+          "id": "i-photo-10",
+          "kind": "photo",
+          "number": 10,
+          "verdict": "fault",
+          "width": 287,
+          "height": 239,
+          "caption": {
+            "en": "elbow"
+          }
+        }
+      ]
+    },
+    "kiso.rei.sekaku": {
+      "text": {
+        "en": "Sekaku (upper body angle) is the angle of the upper body (spine) when bowing (zarei). The upper body should be at 60 degrees. Note any rounded (photo 11) or arched back (photo 12)."
+      },
+      "images": [
+        {
+          "id": "i-photo-11",
+          "kind": "photo",
+          "number": 11,
+          "verdict": "fault",
+          "width": 297,
+          "height": 255,
+          "caption": {
+            "en": "rounded back"
+          }
+        },
+        {
+          "id": "i-photo-12",
+          "kind": "photo",
+          "number": 12,
+          "verdict": "fault",
+          "width": 270,
+          "height": 261,
+          "caption": {
+            "en": "arched back"
+          }
+        }
+      ]
+    },
+    "kiso.rei.metsuke": {
+      "text": {
+        "en": "Metsuke (look) is where to look (chakugan) when bowing (rei). When doing zarei (sitting bow), one should look 1 metre ahead (half the distance to the opponent). Note the neck angle (in a straight line with the back) and any downward or upward looks (photos 13–15)."
+      },
+      "images": [
+        {
+          "id": "i-photo-13",
+          "kind": "photo",
+          "number": 13,
+          "verdict": "good",
+          "width": 298,
+          "height": 268
+        },
+        {
+          "id": "i-photo-14",
+          "kind": "photo",
+          "number": 14,
+          "verdict": "fault",
+          "width": 303,
+          "height": 266,
+          "caption": {
+            "en": "Looking down"
+          }
+        },
+        {
+          "id": "i-photo-15",
+          "kind": "photo",
+          "number": 15,
+          "verdict": "fault",
+          "width": 294,
+          "height": 267,
+          "caption": {
+            "en": "Looking up"
+          }
+        }
+      ]
+    },
+    "kiso.rei.zai": {
+      "text": {
+        "en": "Za-i (sitting) is the posture when sitting (seiza). The gap between the knees should be one fist width (photo 16). Note whether the back (body axis) is leaning (photo 17), the shoulders are stiff (photo 18) or the neck is bent (photo 19)."
+      },
+      "images": [
+        {
+          "id": "i-photo-16",
+          "kind": "photo",
+          "number": 16,
+          "verdict": null,
+          "width": 266,
+          "height": 136
+        },
+        {
+          "id": "i-photo-17",
+          "kind": "photo",
+          "number": 17,
+          "verdict": "fault",
+          "width": 259,
+          "height": 286,
+          "caption": {
+            "en": "Leaning"
+          }
+        },
+        {
+          "id": "i-photo-18",
+          "kind": "photo",
+          "number": 18,
+          "verdict": "fault",
+          "width": 244,
+          "height": 281,
+          "caption": {
+            "en": "stiff shoulders"
+          }
+        },
+        {
+          "id": "i-photo-19",
+          "kind": "photo",
+          "number": 19,
+          "verdict": "fault",
+          "width": 267,
+          "height": 283,
+          "caption": {
+            "en": "bent neck"
+          }
+        }
+      ]
+    },
+    "kiso.rei.shosa": {
+      "text": {
+        "en": "Shosa (carriage) is the check point for the movements when doing rei. When moving from musubi-dachi to heisoku-dachi, when sitting down (pull the right leg first) and when standing up (lift the left leg first), the body axis should be perpendicular and move parallel to the vertical line.\n\nLook at how the speed varies, and how the whole bow (rei) is related to the breathing. From normal breathing, stop breathing after inhalation and pull the right leg back; exhale while sitting down. Take one normal breath and hold it while slowly doing rei (bow); stop at 60 degrees, and move back up to the straight position a little faster than when bowing down."
+      },
+      "images": []
+    },
+    "kiso.kamae.wancho": {
+      "text": {
+        "en": "Wanchō (arm movements) is the check point for the opening of the armpit before or after a kamae or technique, that is, an extra movement with the elbow. This creates an unwanted opening in your guard.\n\nNote any superfluous or needless movements of the elbows or wrists (open armpits) when moving from seiza to gedan-gamae, and any play of the elbows or wrists in each kamae, especially when changing direction. Also note any open armpits before and after nidan-geri or ebi-geri."
+      },
+      "images": []
+    },
+    "kiso.kamae.honte": {
+      "text": {
+        "en": "Honte is the point where the main hand (honte) of each kamae is checked: the movement of honte from its position on the shoulder to its position in each kamae, and the condition of the hand in each position (the angle of the wrist and elbow, and the condition of the five fingers).\n\n(1) In gedan-gamae, the hand should rest between the top of the shoulder and the neck (photo 20), palm facing up, fingers in a straight line from the elbow. Check whether the elbow is low or the wrist is bent, and whether the hand is correctly positioned on the shoulder (photos 21 and 22). While soete moves into its set position for gedan-gamae (hikite shotei ichi), honte moves to its position in front of the knee, turning the arm so that the palm faces down, toward the knee (see figure 4 under Shitsukaku).\n\n(2) The position of honte is the same in chūdan-gamae as in gedan-gamae. Check how honte moves into its position in sync with soete, whether it moves straight out, and how the wrist turns so that the hand stands up (photo 28).\n\n(3) In jōdan-gamae, the hand that will become honte is first extended in the same way as soete in gedan- and chūdan-gamae, then moved back behind the head with the upper arm horizontal and the elbow at 90 degrees, fingers pointing straight up and palm facing the head on the kidōsen (left hand in photo 31)."
+      },
+      "images": [
+        {
+          "id": "i-photo-20",
+          "kind": "photo",
+          "number": 20,
+          "verdict": "good",
+          "width": 286,
+          "height": 313
+        },
+        {
+          "id": "i-photo-21",
+          "kind": "photo",
+          "number": 21,
+          "verdict": "fault",
+          "width": 246,
+          "height": 312,
+          "caption": {
+            "en": "elbow / wrist"
+          }
+        },
+        {
+          "id": "i-photo-22",
+          "kind": "photo",
+          "number": 22,
+          "verdict": "fault",
+          "width": 257,
+          "height": 299,
+          "caption": {
+            "en": "hand position"
+          }
+        }
+      ]
+    },
+    "kiso.kamae.soete": {
+      "text": {
+        "en": "Soete is the point where the movement of soete from its position on the shoulder to its position in each kamae, and the condition of the hand in each position (angle of the wrist and elbow, condition of the fingers, and so on), is checked.\n\n(1) In gedan-gamae, soete is extended forward, palm up, with the middle finger on the centre line of the body. Getting into the kamae, soete is lowered to the hikite position while the hand makes a fist.\n\n(2) In chūdan-gamae, the first part is the same as in gedan. Then the hand is pulled back to the position of soete.\n\n(3) In jōdan-gamae, the hand that was soete in gedan- and chūdan-gamae sweeps in front of the face before being stretched down into a lower position (right hand in photo 31).\n\nFor each kamae, check the relation between honte and soete, and the stance, direction and carriage of the body (posture)."
+      },
+      "images": []
+    },
+    "kiso.kamae.santen": {
+      "text": {
+        "en": "Santen is the point where santen-dōko in chūdan-gamae is checked, mainly in a frontal chūdan-gamae. With the direction of the nose in the centre, note the position and direction of honte and the knee of the front leg, as in figures 1 and 2."
+      },
+      "images": [
+        {
+          "id": "i-figure-01",
+          "kind": "figure",
+          "number": 1,
+          "verdict": null,
+          "width": 171,
+          "height": 284
+        },
+        {
+          "id": "i-figure-02",
+          "kind": "figure",
+          "number": 2,
+          "verdict": null,
+          "width": 94,
+          "height": 268
+        },
+        {
+          "id": "i-photo-25",
+          "kind": "photo",
+          "number": 25,
+          "verdict": "fault",
+          "width": 230,
+          "height": 264,
+          "caption": {
+            "en": "not on the line"
+          }
+        }
+      ]
+    },
+    "kiso.kamae.sankatsu": {
+      "text": {
+        "en": "Sankatsu is the point where taimen-sankatsu in chūdan-gamae is checked, mainly from the side (left or right). Note whether the fingertip of honte is at shoulder height, whether soete is midway between the fingertip of honte and the kneecap of the front leg, and the position and direction of each hand (figure 3).\n\nSeen from behind, note the position of the elbow. As in photo 26, the elbow should not be visible."
+      },
+      "images": [
+        {
+          "id": "i-figure-03",
+          "kind": "figure",
+          "number": 3,
+          "verdict": null,
+          "width": 302,
+          "height": 310
+        },
+        {
+          "id": "i-photo-26",
+          "kind": "photo",
+          "number": 26,
+          "verdict": "fault",
+          "width": 306,
+          "height": 307,
+          "caption": {
+            "en": "soete too low, honte high"
+          }
+        }
+      ]
+    },
+    "kiso.tachikata.yoten": {
+      "text": {
+        "en": "Yōten (hip position) is the position of the hip in a stance, as in a kamae. Look from the front, rear, left and right side to see whether the hip is out of position. Note the position, including the height, of the hip in each kamae in relation to the body axis and the basic motion (kidō) axis.\n\n(1) In gedan-gamae, eji-dachi, look whether the front knee is too bent (photo 27).\n\n(2) In chūdan-gamae, note shichigen sanka, and the angles of the knees (photos 28–30). Especially from behind, look whether the spine and hip are twisted.\n\n(3) In jōdan-gamae, look at the knee angles (90 degrees), whether the hip is too twisted, and whether the body axis is off or leaning (photos 31 and 32)."
+      },
+      "images": [
+        {
+          "id": "i-photo-27",
+          "kind": "photo",
+          "number": 27,
+          "verdict": "fault",
+          "width": 351,
+          "height": 297,
+          "caption": {
+            "en": "knee angle, hip position"
+          }
+        },
+        {
+          "id": "i-photo-28",
+          "kind": "photo",
+          "number": 28,
+          "verdict": "good",
+          "width": 268,
+          "height": 297
+        },
+        {
+          "id": "i-photo-29",
+          "kind": "photo",
+          "number": 29,
+          "verdict": "fault",
+          "width": 266,
+          "height": 297,
+          "caption": {
+            "en": "hip position"
+          }
+        },
+        {
+          "id": "i-photo-30",
+          "kind": "photo",
+          "number": 30,
+          "verdict": "fault",
+          "width": 258,
+          "height": 295,
+          "caption": {
+            "en": "knee angle, hip position"
+          }
+        },
+        {
+          "id": "i-photo-31",
+          "kind": "photo",
+          "number": 31,
+          "verdict": "good",
+          "width": 299,
+          "height": 301
+        },
+        {
+          "id": "i-photo-32",
+          "kind": "photo",
+          "number": 32,
+          "verdict": "fault",
+          "width": 241,
+          "height": 301,
+          "caption": {
+            "en": "hip position"
+          }
+        }
+      ]
+    },
+    "kiso.tachikata.zenkei": {
+      "text": {
+        "en": "Zenkei (leans forward) is the forward lean of the upper body. For each kamae, look from the left and right side to see how far the body inclines forward, in relation to the body axis and the basic motion (kidō) axis."
+      },
+      "images": [
+        {
+          "id": "i-photo-33",
+          "kind": "photo",
+          "number": 33,
+          "verdict": "fault",
+          "width": 227,
+          "height": 244,
+          "caption": {
+            "en": "leaning forward"
+          }
+        },
+        {
+          "id": "i-photo-34",
+          "kind": "photo",
+          "number": 34,
+          "verdict": "fault",
+          "width": 253,
+          "height": 244,
+          "caption": {
+            "en": "leaning forward"
+          }
+        },
+        {
+          "id": "i-photo-35",
+          "kind": "photo",
+          "number": 35,
+          "verdict": "fault",
+          "width": 231,
+          "height": 252,
+          "caption": {
+            "en": "leaning forward"
+          }
+        }
+      ]
+    },
+    "kiso.tachikata.kokei": {
+      "text": {
+        "en": "Kōkei (leans backward) is the backward lean of the upper body. For each kamae, look from the left and right side to see how far the body inclines backward, in relation to the body axis and the basic motion (kidō) axis."
+      },
+      "images": [
+        {
+          "id": "i-photo-36",
+          "kind": "photo",
+          "number": 36,
+          "verdict": "fault",
+          "width": 212,
+          "height": 255,
+          "caption": {
+            "en": "leaning backward"
+          }
+        },
+        {
+          "id": "i-photo-37",
+          "kind": "photo",
+          "number": 37,
+          "verdict": "fault",
+          "width": 234,
+          "height": 258,
+          "caption": {
+            "en": "leaning backward"
+          }
+        },
+        {
+          "id": "i-photo-38",
+          "kind": "photo",
+          "number": 38,
+          "verdict": "fault",
+          "width": 230,
+          "height": 258,
+          "caption": {
+            "en": "leaning backward"
+          }
+        }
+      ]
+    },
+    "kiso.tachikata.shitsukaku": {
+      "text": {
+        "en": "Shitsukaku (knee angle) is the angle of the knees in each stance. For each kamae, look at the angle of the knees: 90 degrees in gedan and jōdan, and 120 degrees in chūdan, on the front knee seen from the side and on the rear knee seen from behind."
+      },
+      "images": [
+        {
+          "id": "i-figure-04",
+          "kind": "figure",
+          "number": 4,
+          "verdict": null,
+          "width": 263,
+          "height": 288
+        },
+        {
+          "id": "i-figure-05",
+          "kind": "figure",
+          "number": 5,
+          "verdict": null,
+          "width": 312,
+          "height": 319
+        },
+        {
+          "id": "i-figure-06",
+          "kind": "figure",
+          "number": 6,
+          "verdict": null,
+          "width": 507,
+          "height": 298
+        }
+      ]
+    },
+    "kiso.tachikata.sokuko": {
+      "text": {
+        "en": "Soku-kō (foot direction) is the direction of the foot and leg in each stance. For each kamae, look at the direction of the toes of both feet.\n\nIn gedan, both feet point along the lengthwise basic motion line. In chūdan, the front foot points along the lengthwise line and the rear foot along the sideways line. In jōdan, the rear foot points along the lengthwise line and the front foot along the sideways line."
+      },
+      "images": [
+        {
+          "id": "i-figure-07",
+          "kind": "figure",
+          "number": 7,
+          "verdict": null,
+          "width": 384,
+          "height": 301
+        },
+        {
+          "id": "i-figure-08",
+          "kind": "figure",
+          "number": 8,
+          "verdict": null,
+          "width": 351,
+          "height": 324
+        },
+        {
+          "id": "i-figure-09",
+          "kind": "figure",
+          "number": 9,
+          "verdict": null,
+          "width": 514,
+          "height": 257
+        }
+      ]
+    },
+    "kiso.unsoku.kisen": {
+      "text": {
+        "en": "Kisen (kidōsen) is the basic motion line. When moving in unsoku, look whether the movement is centred on the kidōten along the kidōsen: forward, backward, left, right, 45 degrees and so on. Note whether the examinee returns to the kidōten. In sōtai, look at how the examinees adjust the angle of their unsoku to the opponent's moves.\n\nFigure 10 shows an example of the kidōsen (Sentai no hokei)."
+      },
+      "images": [
+        {
+          "id": "i-figure-10",
+          "kind": "figure",
+          "number": 10,
+          "verdict": null,
+          "width": 288,
+          "height": 474
+        }
+      ]
+    },
+    "kiso.unsoku.taigi": {
+      "text": {
+        "en": "Taigi (coordination of movements): during rei or unsoku, look whether the body and the hands move in coordination. Note the coordination of the decisive (kime) hand and foot in each technique, and of the body."
+      },
+      "images": []
+    },
+    "kiso.unsoku.shudo": {
+      "text": {
+        "en": "Shudō (hand movements): when doing unsoku, look at the movements of the hands. Note any unneeded movements, and how far kamaete and soete expand and contract."
+      },
+      "images": []
+    },
+    "kiso.unsoku.sokudo": {
+      "text": {
+        "en": "Sokudō (foot movements): when doing unsoku, look for the three faults of unsoku: tobi ashi (jumping steps), uki ashi (lifting steps) and suri ashi (sliding steps). Also note the area the movement covers."
+      },
+      "images": []
+    },
+    "kiso.unsoku.yodo": {
+      "text": {
+        "en": "Yōdō (hip movements): when doing unsoku, kamae and after a move, look for any unstable hip movement, or hip movement where the foot movement is not coordinated with the body movement, in relation to the body axis and the basic motion (kidō) axis."
+      },
+      "images": []
+    }
+  }
+}

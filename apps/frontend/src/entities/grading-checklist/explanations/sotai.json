@@ -1,0 +1,154 @@
+{
+  "section": "sotai",
+  "reviewed": {
+    "en": true,
+    "sv": false,
+    "fi": false
+  },
+  "items": {},
+  "checkpoints": {
+    "sotai.rendo.dosoku": {
+      "text": {
+        "en": "Dōsoku (speed): look at the speed of unsoku and techniques in sōtai, that is, the speed of deployment."
+      },
+      "images": []
+    },
+    "sotai.rendo.kotai": {
+      "text": {
+        "en": "Kōtai (attack): look at the condition of the attack (upper, middle and lower attack and defence methods, and the use of continuous movements) in sōtai."
+      },
+      "images": []
+    },
+    "sotai.rendo.botai": {
+      "text": {
+        "en": "Bōtai (defence): look at the condition of the defence (upper, middle and lower attack and defence methods, and the use of continuous movements) in sōtai."
+      },
+      "images": []
+    },
+    "sotai.rendo.taio": {
+      "text": {
+        "en": "Taiō (adaptability): look at how the examinee responds to attacks and defences (upper, middle and lower attack and defence methods, and the use of continuous movements) in sōtai. Note the actual responding movements."
+      },
+      "images": []
+    },
+    "sotai.rendo.tenkai": {
+      "text": {
+        "en": "Tenkai (deployment): look at the methods of deployment (upper, middle and lower attack and defence methods, and the use of continuous movements) in sōtai."
+      },
+      "images": []
+    },
+    "sotai.maai.unsoku": {
+      "text": {
+        "en": "Unsoku: look at how unsoku is used to create a proper distance to the opponent and to approach the target. Note the use of unsoku."
+      },
+      "images": []
+    },
+    "sotai.maai.ninoashi": {
+      "text": {
+        "en": "Ni no ashi: look at how ni no ashi is used to create a proper distance to the opponent and to reach the target. Note the use of ni no ashi."
+      },
+      "images": []
+    },
+    "sotai.maai.kyojitsu": {
+      "text": {
+        "en": "Kyojitsu (feints): look at how the distance is used, and how kyo and jitsu (feints) are used to reach the target. Note hachi kyo go jitsu (eight opportunities and five openings)."
+      },
+      "images": []
+    },
+    "sotai.maai.ohen": {
+      "text": {
+        "en": "Ōhen (adaptability): look at how the distance is used, and how changes are used to reach the target. Note ōhen jitsudō (actual movement of change)."
+      },
+      "images": []
+    },
+    "sotai.iso.unsoku": {
+      "text": {
+        "en": "Unsoku: look at how unsoku is used to create a proper angle to the opponent and to approach the target. Note the use of unsoku."
+      },
+      "images": []
+    },
+    "sotai.iso.ninoashi": {
+      "text": {
+        "en": "Ni no ashi: look at how ni no ashi is used to create a proper angle to the opponent and to reach the target. Note the use of ni no ashi."
+      },
+      "images": []
+    },
+    "sotai.iso.kyojitsu": {
+      "text": {
+        "en": "Kyojitsu (feints): look at how the angle is used, and how kyo and jitsu (feints) are used to reach the target. Note hachi kyo go jitsu (eight opportunities and five openings)."
+      },
+      "images": []
+    },
+    "sotai.iso.ohen": {
+      "text": {
+        "en": "Ōhen (adaptability): look at how the angle is used, and how changes are used to reach the target. Note ōhen jitsudō (actual movement of change)."
+      },
+      "images": []
+    },
+    "sotai.maai.kyori": {
+      "text": {
+        "en": "Kyori (distance): look at how the proper distance to the opponent is reached. Note the use of moving apart, closing in and maai. Before an attack, the maai should be close enough that the fingers can touch (photo 1): yūkō maai."
+      },
+      "images": [
+        {
+          "id": "iv-photo-01",
+          "kind": "photo",
+          "number": 1,
+          "verdict": "good",
+          "width": 372,
+          "height": 249,
+          "caption": {
+            "en": "maai"
+          }
+        },
+        {
+          "id": "iv-photo-02",
+          "kind": "photo",
+          "number": 2,
+          "verdict": "fault",
+          "width": 406,
+          "height": 252,
+          "caption": {
+            "en": "maai too far"
+          }
+        }
+      ]
+    },
+    "sotai.iso.hoko": {
+      "text": {
+        "en": "Hōkō (direction): look at how the proper direction to the opponent is reached. Note the use of dodging, opposing and corresponding movements, and maai."
+      },
+      "images": []
+    },
+    "sotai.kimegi.dosoku": {
+      "text": {
+        "en": "Dōsoku (speed): look at the speed of the kimegi (decisive technique), and the speed up to the start of the kimegi, in relation to power."
+      },
+      "images": []
+    },
+    "sotai.kimegi.iryoku": {
+      "text": {
+        "en": "Iryoku (power): look at the power of the kimegi in relation to speed and accuracy."
+      },
+      "images": []
+    },
+    "sotai.kimegi.mokuhyo": {
+      "text": {
+        "en": "Mokuhyō (target): look whether the appropriate targets are hit, in relation to power and effect."
+      },
+      "images": []
+    },
+    "sotai.kimegi.gentai": {
+      "text": {
+        "en": "Gentai (back to origin): look whether the return to the starting position after the kimegi, gentai fukki, is done properly in relation to effect. Note zanshin and the next development."
+      },
+      "images": []
+    },
+    "sotai.kimegi.koka": {
+      "text": {
+        "en": "Kōka (effect): look at how the effect relates to shin-ki-gi and follows the flow unsoku → sōtai → seihō → kimegi → gentai. Note zanshin and the next development."
+      },
+      "images": []
+    }
+  }
+}

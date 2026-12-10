@@ -28,6 +28,7 @@ export default defineConfig({
     feedback: 'src/feedback.ts',
     'grading-requirements': 'src/grading-requirements.ts',
     'grading-age': 'src/grading-age.ts',
+    'grading-checklists': 'src/grading-checklists.ts',
     statistics: 'src/statistics.ts',
     'legal-documents': 'src/legal-documents.ts',
     registration: 'src/registration.ts',

@@ -1,0 +1,170 @@
+{
+  "section": "taiki",
+  "reviewed": {
+    "en": true,
+    "sv": false,
+    "fi": false
+  },
+  "items": {
+    "taiki.kyuho": {
+      "text": {
+        "en": "For -mei hokei, each item can give 1–2 minus points, up to a total of minus 20 points."
+      }
+    }
+  },
+  "checkpoints": {
+    "taiki.kyuho.muki_yutai": {
+      "text": {
+        "en": "Muki yūtai is when movements are done holding the breath after exhalation. Look at how this is understood and expressed externally and internally, and the correlation between breathing and techniques."
+      },
+      "images": []
+    },
+    "taiki.kyuho.yuki_mutai": {
+      "text": {
+        "en": "Yūki mutai is when movements are done holding the breath after inhalation. Look at how this is understood and expressed externally and internally, and the correlation between breathing and techniques."
+      },
+      "images": []
+    },
+    "taiki.kyuho.taiki_getan": {
+      "text": {
+        "en": "Taiki getan is when movements are done after concentrating the breath in the lower abdomen (getan). Look at how this is understood and expressed externally and internally, and the correlation between breathing and techniques."
+      },
+      "images": [
+        {
+          "id": "vi-photo-01",
+          "kind": "photo",
+          "number": 1,
+          "verdict": "fault",
+          "width": 296,
+          "height": 323,
+          "caption": {
+            "en": "angle incorrect"
+          }
+        },
+        {
+          "id": "vi-photo-02",
+          "kind": "photo",
+          "number": 2,
+          "verdict": "good",
+          "width": 362,
+          "height": 317
+        },
+        {
+          "id": "vi-photo-03",
+          "kind": "photo",
+          "number": 3,
+          "verdict": "fault",
+          "width": 385,
+          "height": 316,
+          "caption": {
+            "en": "angle incorrect"
+          }
+        }
+      ]
+    },
+    "taiki.kyuho.taiki_chutan": {
+      "text": {
+        "en": "Taiki chūtan is when movements are done after concentrating the breath in the chest region (chūtan). Look at how this is understood and expressed externally and internally, and the correlation between breathing and techniques."
+      },
+      "images": [
+        {
+          "id": "vi-photo-04",
+          "kind": "photo",
+          "number": 4,
+          "verdict": "fault",
+          "width": 306,
+          "height": 155,
+          "caption": {
+            "en": "angle incorrect"
+          }
+        },
+        {
+          "id": "vi-photo-05",
+          "kind": "photo",
+          "number": 5,
+          "verdict": "good",
+          "width": 331,
+          "height": 150
+        },
+        {
+          "id": "vi-photo-06",
+          "kind": "photo",
+          "number": 6,
+          "verdict": "fault",
+          "width": 315,
+          "height": 147,
+          "caption": {
+            "en": "angle incorrect"
+          }
+        }
+      ]
+    },
+    "taiki.kyuho.taiki_jotan": {
+      "text": {
+        "en": "Taiki jōtan is when movements are done after concentrating the breath in the region of the back of the head (jōtan). Look at how this is understood and expressed externally and internally, and the correlation between breathing and techniques."
+      },
+      "images": [
+        {
+          "id": "vi-photo-07",
+          "kind": "photo",
+          "number": 7,
+          "verdict": "fault",
+          "width": 378,
+          "height": 296,
+          "caption": {
+            "en": "angle incorrect"
+          }
+        },
+        {
+          "id": "vi-photo-08",
+          "kind": "photo",
+          "number": 8,
+          "verdict": "good",
+          "width": 376,
+          "height": 293
+        },
+        {
+          "id": "vi-photo-09",
+          "kind": "photo",
+          "number": 9,
+          "verdict": "fault",
+          "width": 356,
+          "height": 299,
+          "caption": {
+            "en": "angle incorrect"
+          }
+        }
+      ]
+    },
+    "taiki.kyuho.danki_tanun": {
+      "text": {
+        "en": "Danki tanun is when the breath is moved from the chest region (chūtan) to the lower abdomen (getan) and held there. Look at how this is understood and expressed externally and internally, and the correlation between breathing and techniques."
+      },
+      "images": []
+    },
+    "taiki.kyuho.tanki_danun": {
+      "text": {
+        "en": "Tanki danun is when the breath is moved from the lower abdomen (getan) to the chest region (chūtan) and held there. Look at how this is understood and expressed externally and internally, and the correlation between breathing and techniques."
+      },
+      "images": []
+    },
+    "taiki.kyuho.kyuki_shuho": {
+      "text": {
+        "en": "Kyūki shūhō is the process from inhalation, to getan, to a strong exhalation with kiai. Look at how this is understood and expressed externally and internally, and the correlation between breathing and techniques."
+      },
+      "images": []
+    },
+    "taiki.kyuho.kyuki_haibatsu": {
+      "text": {
+        "en": "Kyūki haibatsu is letting the air that remains after a strong exhalation with kiai out from the back (backwards). Look at how this is understood and expressed externally and internally, and the correlation between breathing and techniques."
+      },
+      "images": []
+    },
+    "taiki.kyuho.rikaido": {
+      "text": {
+        "en": "Hōkei no rikaido is the understanding of how the nine breathing methods (Taiki kyūhō) are used in each hōkei (Seimei, Katsumi and Enmei). Look at how breathing is understood and expressed externally and internally, and the correlation between breathing and techniques in the whole hōkei."
+      },
+      "images": []
+    }
+  }
+}
