@@ -29,15 +29,24 @@ describe('explanations', () => {
       expect(Object.keys(data.checkpoints).sort()).toEqual([...keys].sort());
       for (const k of keys) {
         const e = data.checkpoints[k]!;
-        expect(e.text.en.length).toBeGreaterThan(20);
+        // Every explanation and caption in all three languages (plan phase 5).
+        for (const lang of ['en', 'sv', 'fi'] as const) {
+          expect(e.text[lang]?.length ?? 0, `${k} ${lang}`).toBeGreaterThan(20);
+        }
         for (const image of e.images) {
           expect(existsSync(join(PUBLIC, `${image.id}.webp`)), image.id).toBe(true);
           expect(['good', 'fault', null]).toContain(image.verdict);
+          if (image.caption) {
+            expect(image.caption.sv && image.caption.fi, `${image.id} caption`).toBeTruthy();
+          }
         }
       }
-      for (const itemKey of Object.keys(data.items)) {
+      for (const [itemKey, item] of Object.entries(data.items)) {
         expect(section.items.map((i) => i.key)).toContain(itemKey);
+        expect(item.text.sv && item.text.fi, itemKey).toBeTruthy();
       }
+      // Swedish and Finnish wait for the federation's review.
+      expect(data.reviewed).toEqual({ en: true, sv: false, fi: false });
     });
   }
 });

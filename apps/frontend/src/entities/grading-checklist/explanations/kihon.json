@@ -9,67 +9,89 @@
   "checkpoints": {
     "kihon.sentai.kihatsu": {
       "text": {
-        "en": "Kihatsu (start-up): for each sen technique, look at the relation between the breathing method and the turning speed of the shoulders (torso = body axis), which forms the foundation of the speed and power of the technique. Note kihatsu seiken/seidō."
+        "en": "Kihatsu (start-up): for each sen technique, look at the relation between the breathing method and the turning speed of the shoulders (torso = body axis), which forms the foundation of the speed and power of the technique. Note kihatsu seiken/seidō.",
+        "sv": "Kihatsu (startrörelse): titta för varje sen-teknik på förhållandet mellan andningsmetoden och axlarnas vridningshastighet (bålen = kroppsaxeln), som är grunden för teknikens hastighet och kraft. Notera kihatsu seiken/seidō.",
+        "fi": "Kihatsu (liikkeelle lähtö): katso jokaisessa sen-tekniikassa hengitystavan ja hartioiden kiertonopeuden (vartalo = vartalon akseli) suhdetta; se on tekniikan nopeuden ja voiman perusta. Huomioi kihatsu seiken/seidō."
       },
       "images": []
     },
     "kihon.sentai.sotai": {
       "text": {
-        "en": "Sōtai (body movement): for each sen technique, look whether the body moves in the way that characterises a sen technique: the motion of a spinning top. Note sentai fūrin."
+        "en": "Sōtai (body movement): for each sen technique, look whether the body moves in the way that characterises a sen technique: the motion of a spinning top. Note sentai fūrin.",
+        "sv": "Sōtai (kroppsrörelse): titta för varje sen-teknik om kroppen rör sig på det sätt som kännetecknar en sen-teknik: en snurrande snurras rörelse. Notera sentai fūrin.",
+        "fi": "Sōtai (vartalon liike): katso jokaisessa sen-tekniikassa, liikkuuko vartalo sen-tekniikalle ominaisella tavalla: hyrrän pyörivä liike. Huomioi sentai fūrin."
       },
       "images": []
     },
     "kihon.untai.kihatsu": {
       "text": {
-        "en": "Kihatsu (start-up): for each un technique, look at the relation between the breathing method and the forward-moving foot (kicking foot, etc.) and knee, which forms the foundation of the speed and power of the technique. Note kihatsu seisoku/seishitsu."
+        "en": "Kihatsu (start-up): for each un technique, look at the relation between the breathing method and the forward-moving foot (kicking foot, etc.) and knee, which forms the foundation of the speed and power of the technique. Note kihatsu seisoku/seishitsu.",
+        "sv": "Kihatsu (startrörelse): titta för varje un-teknik på förhållandet mellan andningsmetoden och den framåtgående foten (sparkfoten m.m.) och knät, som är grunden för teknikens hastighet och kraft. Notera kihatsu seisoku/seishitsu.",
+        "fi": "Kihatsu (liikkeelle lähtö): katso jokaisessa un-tekniikassa hengitystavan ja eteen liikkuvan jalan (potkaisevan jalan ym.) ja polven suhdetta; se on tekniikan nopeuden ja voiman perusta. Huomioi kihatsu seisoku/seishitsu."
       },
       "images": []
     },
     "kihon.untai.sotai": {
       "text": {
-        "en": "Sōtai (body movement): for each un technique, look whether the body moves in the way that characterises a un technique: an (up-)down motion. Note the speed in untai gekirō."
+        "en": "Sōtai (body movement): for each un technique, look whether the body moves in the way that characterises a un technique: an (up-)down motion. Note the speed in untai gekirō.",
+        "sv": "Sōtai (kroppsrörelse): titta för varje un-teknik om kroppen rör sig på det sätt som kännetecknar en un-teknik: en rörelse (upp och) ned. Notera hastigheten i untai gekirō.",
+        "fi": "Sōtai (vartalon liike): katso jokaisessa un-tekniikassa, liikkuuko vartalo un-tekniikalle ominaisella tavalla: liike (ylös ja) alas. Huomioi nopeus untai gekirōssa."
       },
       "images": []
     },
     "kihon.hentai.kihatsu": {
       "text": {
-        "en": "Kihatsu (start-up): for each hen technique, look at the relation between the breathing method and the movement of the crotch or the heel of the pivot leg, which forms the foundation of the speed and power of the technique. Note kihatsu seiko/seishō."
+        "en": "Kihatsu (start-up): for each hen technique, look at the relation between the breathing method and the movement of the crotch or the heel of the pivot leg, which forms the foundation of the speed and power of the technique. Note kihatsu seiko/seishō.",
+        "sv": "Kihatsu (startrörelse): titta för varje hen-teknik på förhållandet mellan andningsmetoden och skrevets eller stödbenets hälrörelse, som är grunden för teknikens hastighet och kraft. Notera kihatsu seiko/seishō.",
+        "fi": "Kihatsu (liikkeelle lähtö): katso jokaisessa hen-tekniikassa hengitystavan ja haaran tai tukijalan kantapään liikkeen suhdetta; se on tekniikan nopeuden ja voiman perusta. Huomioi kihatsu seiko/seishō."
       },
       "images": []
     },
     "kihon.hentai.sotai": {
       "text": {
-        "en": "Sōtai (body movement): for each hen technique, look whether the body moves in the way that characterises a hen technique: the motion of a falling tree. Note hentai unpū."
+        "en": "Sōtai (body movement): for each hen technique, look whether the body moves in the way that characterises a hen technique: the motion of a falling tree. Note hentai unpū.",
+        "sv": "Sōtai (kroppsrörelse): titta för varje hen-teknik om kroppen rör sig på det sätt som kännetecknar en hen-teknik: ett fallande träds rörelse. Notera hentai unpū.",
+        "fi": "Sōtai (vartalon liike): katso jokaisessa hen-tekniikassa, liikkuuko vartalo hen-tekniikalle ominaisella tavalla: kaatuvan puun liike. Huomioi hentai unpū."
       },
       "images": []
     },
     "kihon.nentai.kihatsu": {
       "text": {
-        "en": "Kihatsu (start-up): for each nen technique, look at the relation between the breathing method and the turning speed of the back and chest, which forms the foundation of the speed and power of the technique. Note kihatsu seihai/seikyō."
+        "en": "Kihatsu (start-up): for each nen technique, look at the relation between the breathing method and the turning speed of the back and chest, which forms the foundation of the speed and power of the technique. Note kihatsu seihai/seikyō.",
+        "sv": "Kihatsu (startrörelse): titta för varje nen-teknik på förhållandet mellan andningsmetoden och ryggens och bröstets vridningshastighet, som är grunden för teknikens hastighet och kraft. Notera kihatsu seihai/seikyō.",
+        "fi": "Kihatsu (liikkeelle lähtö): katso jokaisessa nen-tekniikassa hengitystavan ja selän ja rinnan kiertonopeuden suhdetta; se on tekniikan nopeuden ja voiman perusta. Huomioi kihatsu seihai/seikyō."
       },
       "images": []
     },
     "kihon.nentai.sotai": {
       "text": {
-        "en": "Sōtai (body movement): for each nen technique, look whether the body moves in the way that characterises a nen technique: a swirling motion. Note nentai kashō."
+        "en": "Sōtai (body movement): for each nen technique, look whether the body moves in the way that characterises a nen technique: a swirling motion. Note nentai kashō.",
+        "sv": "Sōtai (kroppsrörelse): titta för varje nen-teknik om kroppen rör sig på det sätt som kännetecknar en nen-teknik: en virvlande rörelse. Notera nentai kashō.",
+        "fi": "Sōtai (vartalon liike): katso jokaisessa nen-tekniikassa, liikkuuko vartalo nen-tekniikalle ominaisella tavalla: pyörteinen liike. Huomioi nentai kashō."
       },
       "images": []
     },
     "kihon.tentai.kihatsu": {
       "text": {
-        "en": "Kihatsu (start-up): for each ten technique, look at the relation between the breathing method and the turning speed of the hip or buttocks, which forms the foundation of the speed and power of the technique. Note kihatsu seiyō/seiden."
+        "en": "Kihatsu (start-up): for each ten technique, look at the relation between the breathing method and the turning speed of the hip or buttocks, which forms the foundation of the speed and power of the technique. Note kihatsu seiyō/seiden.",
+        "sv": "Kihatsu (startrörelse): titta för varje ten-teknik på förhållandet mellan andningsmetoden och höftens eller sätets vridningshastighet, som är grunden för teknikens hastighet och kraft. Notera kihatsu seiyō/seiden.",
+        "fi": "Kihatsu (liikkeelle lähtö): katso jokaisessa ten-tekniikassa hengitystavan ja lantion tai pakaroiden kiertonopeuden suhdetta; se on tekniikan nopeuden ja voiman perusta. Huomioi kihatsu seiyō/seiden."
       },
       "images": []
     },
     "kihon.tentai.sotai": {
       "text": {
-        "en": "Sōtai (body movement): for each ten technique, look whether the body moves in the way that characterises a ten technique: the motion of a rolling ball. Note tentai raidō."
+        "en": "Sōtai (body movement): for each ten technique, look whether the body moves in the way that characterises a ten technique: the motion of a rolling ball. Note tentai raidō.",
+        "sv": "Sōtai (kroppsrörelse): titta för varje ten-teknik om kroppen rör sig på det sätt som kännetecknar en ten-teknik: en rullande bolls rörelse. Notera tentai raidō.",
+        "fi": "Sōtai (vartalon liike): katso jokaisessa ten-tekniikassa, liikkuuko vartalo ten-tekniikalle ominaisella tavalla: vierivän pallon liike. Huomioi tentai raidō."
       },
       "images": []
     },
     "kihon.sentai.sando": {
       "text": {
-        "en": "Sandō (three moves in one): look from the front and sides at the basic movements of sen techniques for sandō ittai: the inserting leg, the protecting hand and the turn of the hip start at the same time, and the blocking (harai) hand completes a perfect defence."
+        "en": "Sandō (three moves in one): look from the front and sides at the basic movements of sen techniques for sandō ittai: the inserting leg, the protecting hand and the turn of the hip start at the same time, and the blocking (harai) hand completes a perfect defence.",
+        "sv": "Sandō (tre rörelser i en): titta framifrån och från sidorna på sen-teknikernas grundrörelser efter sandō ittai: det insättande benet, den skyddande handen och höftens vridning startar samtidigt, och den blockerande (harai) handen fullbordar ett fullständigt försvar.",
+        "fi": "Sandō (kolme liikettä yhtenä): katso edestä ja sivuilta sen-tekniikoiden perusliikkeistä sandō ittai: sisään vietävä jalka, suojaava käsi ja lantion kierto alkavat yhtä aikaa, ja torjuva (harai) käsi viimeistelee täydellisen puolustuksen."
       },
       "images": [
         {
@@ -88,7 +110,9 @@
           "width": 252,
           "height": 291,
           "caption": {
-            "en": "protecting hand"
+            "en": "protecting hand",
+            "sv": "skyddande hand",
+            "fi": "suojaava käsi"
           }
         },
         {
@@ -99,26 +123,34 @@
           "width": 294,
           "height": 299,
           "caption": {
-            "en": "low block"
+            "en": "low block",
+            "sv": "låg blockering",
+            "fi": "matala torjunta"
           }
         }
       ]
     },
     "kihon.sentai.koka": {
       "text": {
-        "en": "Kōka (descent): check, mainly from the sides, that the attacking posture in the basic movements of sen techniques follows daen kōka."
+        "en": "Kōka (descent): check, mainly from the sides, that the attacking posture in the basic movements of sen techniques follows daen kōka.",
+        "sv": "Kōka (nedåtgående rörelse): kontrollera, främst från sidorna, att anfallsställningen i sen-teknikernas grundrörelser följer daen kōka.",
+        "fi": "Kōka (laskeutuminen): tarkista lähinnä sivuilta, että sen-tekniikoiden perusliikkeiden hyökkäysasento noudattaa daen kōkaa."
       },
       "images": []
     },
     "kihon.sentai.mokuhyo": {
       "text": {
-        "en": "Mokuhyō (target): look whether the target of the basic sen techniques is the target defined for sen: ganka. In the basic techniques the hand should be horizontal on the kidōsen. Look from the front and sides."
+        "en": "Mokuhyō (target): look whether the target of the basic sen techniques is the target defined for sen: ganka. In the basic techniques the hand should be horizontal on the kidōsen. Look from the front and sides.",
+        "sv": "Mokuhyō (mål): titta om målet för sen-teknikernas grundformer är det mål som gäller för sen: ganka. I grundteknikerna ska handen vara vågrät på kidōsen. Titta framifrån och från sidorna.",
+        "fi": "Mokuhyō (kohde): katso, onko sen-perustekniikoiden kohde sen-tekniikoille määrätty kohde: ganka. Perustekniikoissa käsi on vaakasuorassa kidōsenillä. Katso edestä ja sivuilta."
       },
       "images": []
     },
     "kihon.untai.sansetsu": {
       "text": {
-        "en": "Sansetsu (three joints): look from the front and sides at the basic movements of un techniques for sansetsu ittai: the wrist of the punching hand, the elbow of the protecting hand and the knee of the forward-moving leg meet in front of the chest and so complete a perfect defence."
+        "en": "Sansetsu (three joints): look from the front and sides at the basic movements of un techniques for sansetsu ittai: the wrist of the punching hand, the elbow of the protecting hand and the knee of the forward-moving leg meet in front of the chest and so complete a perfect defence.",
+        "sv": "Sansetsu (tre leder): titta framifrån och från sidorna på un-teknikernas grundrörelser efter sansetsu ittai: den stötande handens handled, den skyddande handens armbåge och det framåtgående benets knä möts framför bröstet och fullbordar så ett fullständigt försvar.",
+        "fi": "Sansetsu (kolme niveltä): katso edestä ja sivuilta un-tekniikoiden perusliikkeistä sansetsu ittai: lyövän käden ranne, suojaavan käden kyynärpää ja eteen liikkuvan jalan polvi kohtaavat rinnan edessä ja muodostavat näin täydellisen puolustuksen."
       },
       "images": [
         {
@@ -137,7 +169,9 @@
           "width": 239,
           "height": 297,
           "caption": {
-            "en": "no protection"
+            "en": "no protection",
+            "sv": "inget skydd",
+            "fi": "ei suojausta"
           }
         },
         {
@@ -148,26 +182,34 @@
           "width": 236,
           "height": 319,
           "caption": {
-            "en": "knee – elbow"
+            "en": "knee – elbow",
+            "sv": "knä – armbåge",
+            "fi": "polvi – kyynärpää"
           }
         }
       ]
     },
     "kihon.untai.totetsu": {
       "text": {
-        "en": "Tōtetsu (foot stamp): check that the attacking posture in the basic movements of un techniques follows sokkō tōtetsu: whether the foot of the kicking or protecting leg is used in the attack, stamping on and crushing the opponent's foot."
+        "en": "Tōtetsu (foot stamp): check that the attacking posture in the basic movements of un techniques follows sokkō tōtetsu: whether the foot of the kicking or protecting leg is used in the attack, stamping on and crushing the opponent's foot.",
+        "sv": "Tōtetsu (stampande fot): kontrollera att anfallsställningen i un-teknikernas grundrörelser följer sokkō tōtetsu: om den sparkande eller skyddande benets fot används i anfallet och trampar på och krossar motståndarens fot.",
+        "fi": "Tōtetsu (jalan polkaisu): tarkista, että un-tekniikoiden perusliikkeiden hyökkäysasento noudattaa sokkō tōtetsua: käytetäänkö potkaisevan tai suojaavan jalan jalkaterää hyökkäyksessä polkemaan ja murskaamaan vastustajan jalka."
       },
       "images": []
     },
     "kihon.untai.mokuhyo": {
       "text": {
-        "en": "Mokuhyō (target): look whether the target of the basic un techniques is the target defined for un: kangen."
+        "en": "Mokuhyō (target): look whether the target of the basic un techniques is the target defined for un: kangen.",
+        "sv": "Mokuhyō (mål): titta om målet för un-teknikernas grundformer är det mål som gäller för un: kangen.",
+        "fi": "Mokuhyō (kohde): katso, onko un-perustekniikoiden kohde un-tekniikoille määrätty kohde: kangen."
       },
       "images": []
     },
     "kihon.hentai.santei": {
       "text": {
-        "en": "Santei (three points of support): look at the basic movements of hen techniques for santei kyōgō: the balance is kept with the pivot leg and both hands (or one hand)."
+        "en": "Santei (three points of support): look at the basic movements of hen techniques for santei kyōgō: the balance is kept with the pivot leg and both hands (or one hand).",
+        "sv": "Santei (tre stödpunkter): titta på hen-teknikernas grundrörelser efter santei kyōgō: balansen hålls med stödbenet och båda händerna (eller en hand).",
+        "fi": "Santei (kolme tukipistettä): katso hen-tekniikoiden perusliikkeistä santei kyōgō: tasapaino pidetään tukijalalla ja molemmilla käsillä (tai yhdellä kädellä)."
       },
       "images": [
         {
@@ -186,68 +228,90 @@
           "width": 323,
           "height": 271,
           "caption": {
-            "en": "hands too far from feet"
+            "en": "hands too far from feet",
+            "sv": "händerna för långt från fötterna",
+            "fi": "kädet liian kaukana jaloista"
           }
         }
       ]
     },
     "kihon.hentai.fubi": {
       "text": {
-        "en": "Fūbi (swaying): look whether the attacking postures in the basic movements of hen techniques follow ōhen fūbi: whether the movements follow the opponent rather than go against them, and whether the body falls forward, backward, left or right like a tree in the wind as it attacks. Note the speed of the movement."
+        "en": "Fūbi (swaying): look whether the attacking postures in the basic movements of hen techniques follow ōhen fūbi: whether the movements follow the opponent rather than go against them, and whether the body falls forward, backward, left or right like a tree in the wind as it attacks. Note the speed of the movement.",
+        "sv": "Fūbi (svajning): titta om anfallsställningarna i hen-teknikernas grundrörelser följer ōhen fūbi: om rörelserna följer motståndaren i stället för att gå emot, och om kroppen faller framåt, bakåt, åt vänster eller höger som ett träd i vinden medan den anfaller. Notera rörelsens hastighet.",
+        "fi": "Fūbi (huojunta): katso, noudattavatko hen-tekniikoiden perusliikkeiden hyökkäysasennot ōhen fūbia: myötäilevätkö liikkeet vastustajaa vastustamisen sijaan ja kaatuuko vartalo eteen, taakse, vasemmalle tai oikealle kuin puu tuulessa hyökätessään. Huomioi liikkeen nopeus."
       },
       "images": []
     },
     "kihon.hentai.mokuhyo": {
       "text": {
-        "en": "Mokuhyō (target): look whether the target of the basic hen techniques is the target defined for hen: kikai. In general, from a low point upward at 45 degrees."
+        "en": "Mokuhyō (target): look whether the target of the basic hen techniques is the target defined for hen: kikai. In general, from a low point upward at 45 degrees.",
+        "sv": "Mokuhyō (mål): titta om målet för hen-teknikernas grundformer är det mål som gäller för hen: kikai. Vanligen från en låg punkt uppåt i 45 grader.",
+        "fi": "Mokuhyō (kohde): katso, onko hen-perustekniikoiden kohde hen-tekniikoille määrätty kohde: kikai. Yleensä matalalta ylöspäin 45 asteen kulmassa."
       },
       "images": []
     },
     "kihon.nentai.ryotai": {
       "text": {
-        "en": "Ryōtai (both thighs): look at the basic movements of nen techniques for ryōtai kyōatsu: the part of the body that is the target is caught firmly between the thighs so that it cannot escape. Look mainly at the speed when inserting the leg in ashi-garami, hangetsu-ate and so on."
+        "en": "Ryōtai (both thighs): look at the basic movements of nen techniques for ryōtai kyōatsu: the part of the body that is the target is caught firmly between the thighs so that it cannot escape. Look mainly at the speed when inserting the leg in ashi-garami, hangetsu-ate and so on.",
+        "sv": "Ryōtai (båda låren): titta på nen-teknikernas grundrörelser efter ryōtai kyōatsu: den kroppsdel som är målet fångas stadigt mellan låren så att den inte kan komma loss. Titta främst på hastigheten när benet sätts in i ashi-garami, hangetsu-ate och så vidare.",
+        "fi": "Ryōtai (molemmat reidet): katso nen-tekniikoiden perusliikkeistä ryōtai kyōatsu: kohteena oleva ruumiinosa otetaan tiukasti reisien väliin, niin ettei se pääse irti. Katso lähinnä nopeutta, kun jalka viedään sisään ashi-garamissa, hangetsu-atessa ja niin edelleen."
       },
       "images": []
     },
     "kihon.nentai.shokuhatsu": {
       "text": {
-        "en": "Shokuhatsu (start twist at touch): look whether the attacking posture in the basic movements of nen techniques follows kokan shokuhatsu: the attack starts at the moment the target touches the crotch. Note the speed of the movement from the sides and the front."
+        "en": "Shokuhatsu (start twist at touch): look whether the attacking posture in the basic movements of nen techniques follows kokan shokuhatsu: the attack starts at the moment the target touches the crotch. Note the speed of the movement from the sides and the front.",
+        "sv": "Shokuhatsu (vridning vid beröring): titta om anfallsställningen i nen-teknikernas grundrörelser följer kokan shokuhatsu: anfallet startar i det ögonblick målet rör vid skrevet. Notera rörelsens hastighet från sidorna och framifrån.",
+        "fi": "Shokuhatsu (kierto kosketuksesta): katso, noudattaako nen-tekniikoiden perusliikkeiden hyökkäysasento kokan shokuhatsua: hyökkäys alkaa sillä hetkellä, kun kohde koskettaa haaraa. Huomioi liikkeen nopeus sivuilta ja edestä."
       },
       "images": []
     },
     "kihon.nentai.mokuhyo": {
       "text": {
-        "en": "Mokuhyō (target): look whether the target of the basic nen techniques is the target defined for nen: tenchi. If the attack on the neck misses, then the torso; if the torso is missed, aim for the legs. Also look at the target of hangetsu-ate, the height of the sweeping leg in ashi-garami (45 degrees or higher) and whether the techniques are done on the kidōsen."
+        "en": "Mokuhyō (target): look whether the target of the basic nen techniques is the target defined for nen: tenchi. If the attack on the neck misses, then the torso; if the torso is missed, aim for the legs. Also look at the target of hangetsu-ate, the height of the sweeping leg in ashi-garami (45 degrees or higher) and whether the techniques are done on the kidōsen.",
+        "sv": "Mokuhyō (mål): titta om målet för nen-teknikernas grundformer är det mål som gäller för nen: tenchi. Missar anfallet mot nacken, sikta på bålen; missas bålen, sikta på benen. Titta också på målet för hangetsu-ate, det svepande benets höjd i ashi-garami (45 grader eller högre) och om teknikerna görs på kidōsen.",
+        "fi": "Mokuhyō (kohde): katso, onko nen-perustekniikoiden kohde nen-tekniikoille määrätty kohde: tenchi. Jos hyökkäys niskaan menee ohi, tähdätään vartaloon; jos vartalo menee ohi, jalkoihin. Katso myös hangetsu-aten kohde, pyyhkäisevän jalan korkeus ashi-garamissa (45 astetta tai enemmän) ja tehdäänkö tekniikat kidōsenillä."
       },
       "images": []
     },
     "kihon.tentai.sankyoku": {
       "text": {
-        "en": "Sankyoku (three flexions): look at the basic movements of ten techniques for sankyoku dōsetsu: the neck, hip and knees bend at the same time, which gives a smooth roll."
+        "en": "Sankyoku (three flexions): look at the basic movements of ten techniques for sankyoku dōsetsu: the neck, hip and knees bend at the same time, which gives a smooth roll.",
+        "sv": "Sankyoku (tre böjningar): titta på ten-teknikernas grundrörelser efter sankyoku dōsetsu: nacke, höft och knän böjs samtidigt, vilket ger en mjuk rullning.",
+        "fi": "Sankyoku (kolme koukistusta): katso ten-tekniikoiden perusliikkeistä sankyoku dōsetsu: niska, lantio ja polvet koukistuvat yhtä aikaa, mikä antaa pehmeän pyörähdyksen."
       },
       "images": []
     },
     "kihon.tentai.raika": {
       "text": {
-        "en": "Raika (stroke of lightning): look whether the attacking posture in the basic movements of ten techniques follows kyūten raika: whether, following the opponent's movements, the examinee tumbles while attacking, fast as a flash and without being held back. Note the level of difficulty of the ten techniques, and sōshu kisei in the forward roll."
+        "en": "Raika (stroke of lightning): look whether the attacking posture in the basic movements of ten techniques follows kyūten raika: whether, following the opponent's movements, the examinee tumbles while attacking, fast as a flash and without being held back. Note the level of difficulty of the ten techniques, and sōshu kisei in the forward roll.",
+        "sv": "Raika (blixtnedslag): titta om anfallsställningen i ten-teknikernas grundrörelser följer kyūten raika: om examinanden, med motståndarens rörelser, rullar medan den anfaller, snabbt som blixten och utan att hållas tillbaka. Notera svårighetsgraden i ten-teknikerna och sōshu kisei i framåtrullningen.",
+        "fi": "Raika (salamanisku): katso, noudattaako ten-tekniikoiden perusliikkeiden hyökkäysasento kyūten raikaa: kieriikö kokelas vastustajan liikkeitä myötäillen hyökätessään, salamannopeasti ja pidättelemättä. Huomioi ten-tekniikoiden vaikeustaso ja sōshu kisei eteenkierähdyksessä."
       },
       "images": []
     },
     "kihon.tentai.mokuhyo": {
       "text": {
-        "en": "Mokuhyō (target): look whether the target of the basic ten techniques is the target defined for ten: maai. Whether the distance of the tumble suits the maai; also note the use of ni no ashi."
+        "en": "Mokuhyō (target): look whether the target of the basic ten techniques is the target defined for ten: maai. Whether the distance of the tumble suits the maai; also note the use of ni no ashi.",
+        "sv": "Mokuhyō (mål): titta om målet för ten-teknikernas grundformer är det mål som gäller för ten: maai. Om rullningens längd passar maai; notera också användningen av ni no ashi.",
+        "fi": "Mokuhyō (kohde): katso, onko ten-perustekniikoiden kohde ten-tekniikoille määrätty kohde: maai. Sopiiko kierähdyksen pituus maaihin; huomioi myös ni no ashin käyttö."
       },
       "images": []
     },
     "kihon.tsuki.wansen": {
       "text": {
-        "en": "Wansen (arm movement): check that the ulna of the punching arm does not leave the side of the body on its way from the start to the target and does not make a hook (an opening at the side or armpit). In sōshu sokuhō nukite sashi and similar techniques, note the track of the fingertips and/or the wrist and elbow."
+        "en": "Wansen (arm movement): check that the ulna of the punching arm does not leave the side of the body on its way from the start to the target and does not make a hook (an opening at the side or armpit). In sōshu sokuhō nukite sashi and similar techniques, note the track of the fingertips and/or the wrist and elbow.",
+        "sv": "Wansen (armrörelse): kontrollera att den stötande armens armbågsben inte lämnar kroppens sida på väg från start till mål och inte gör en krok (en öppning vid sidan eller armhålan). I sōshu sokuhō nukite sashi och liknande tekniker, notera fingertopparnas och/eller handledens och armbågens bana.",
+        "fi": "Wansen (käsivarren liike): tarkista, ettei lyövän käden kyynärluu irtoa vartalon sivulta matkalla lähdöstä kohteeseen eikä tee koukkua (aukkoa kylkeen tai kainaloon). Sōshu sokuhō nukite sashissa ja vastaavissa tekniikoissa huomioi sormenpäiden ja/tai ranteen ja kyynärpään rata."
       },
       "images": []
     },
     "kihon.tsuki.shui": {
       "text": {
-        "en": "Shui (hand position): check that the height, position and direction of the punching (thrusting) hand are right (on the kidōsen). Note the flow of the shoulders and how far the arm extends and contracts."
+        "en": "Shui (hand position): check that the height, position and direction of the punching (thrusting) hand are right (on the kidōsen). Note the flow of the shoulders and how far the arm extends and contracts.",
+        "sv": "Shui (handposition): kontrollera att den stötande handens höjd, position och riktning är rätt (på kidōsen). Notera axlarnas rörelse och hur mycket armen sträcks ut och dras ihop.",
+        "fi": "Shui (käden asento): tarkista, että lyövän käden korkeus, paikka ja suunta ovat oikeat (kidōsenillä). Huomioi hartioiden liike ja se, kuinka paljon käsivarsi ojentuu ja supistuu."
       },
       "images": [
         {
@@ -258,7 +322,9 @@
           "width": 319,
           "height": 322,
           "caption": {
-            "en": "high"
+            "en": "high",
+            "sv": "hög",
+            "fi": "korkea"
           }
         },
         {
@@ -269,14 +335,18 @@
           "width": 329,
           "height": 316,
           "caption": {
-            "en": "low"
+            "en": "low",
+            "sv": "låg",
+            "fi": "matala"
           }
         }
       ]
     },
     "kihon.tsuki.boshu": {
       "text": {
-        "en": "Bōshu / fusegite (protecting hand): look at the angle, position, direction and twist of the protecting hand when punching or thrusting. Also note the angle of the wrist, in sentai, untai and so on."
+        "en": "Bōshu / fusegite (protecting hand): look at the angle, position, direction and twist of the protecting hand when punching or thrusting. Also note the angle of the wrist, in sentai, untai and so on.",
+        "sv": "Bōshu / fusegite (skyddande hand): titta på den skyddande handens vinkel, position, riktning och vridning vid stötar. Notera också handledens vinkel i sentai, untai och så vidare.",
+        "fi": "Bōshu / fusegite (suojaava käsi): katso suojaavan käden kulma, paikka, suunta ja kierto lyönneissä. Huomioi myös ranteen kulma sentaissa, untaissa ja niin edelleen."
       },
       "images": [
         {
@@ -287,7 +357,9 @@
           "width": 283,
           "height": 369,
           "caption": {
-            "en": "protection insufficient"
+            "en": "protection insufficient",
+            "sv": "otillräckligt skydd",
+            "fi": "riittämätön suojaus"
           }
         },
         {
@@ -298,7 +370,9 @@
           "width": 288,
           "height": 368,
           "caption": {
-            "en": "block insufficient"
+            "en": "block insufficient",
+            "sv": "otillräcklig blockering",
+            "fi": "riittämätön torjunta"
           }
         },
         {
@@ -309,14 +383,18 @@
           "width": 270,
           "height": 415,
           "caption": {
-            "en": "protection insufficient"
+            "en": "protection insufficient",
+            "sv": "otillräckligt skydd",
+            "fi": "riittämätön suojaus"
           }
         }
       ]
     },
     "kihon.tsuki.bui": {
       "text": {
-        "en": "Bu-i (part): check whether the proper parts are used in punching (thrusting) attacks: the clenching of the fist, the fingertips of the nukite and the angle of the wrist."
+        "en": "Bu-i (part): check whether the proper parts are used in punching (thrusting) attacks: the clenching of the fist, the fingertips of the nukite and the angle of the wrist.",
+        "sv": "Bu-i (träffyta): kontrollera att rätt träffytor används i stötar: knytnävens slutning, nukitens fingertoppar och handledens vinkel.",
+        "fi": "Bu-i (osuma-alue): tarkista, että lyönneissä käytetään oikeita osuma-alueita: nyrkin puristus, nukiten sormenpäät ja ranteen kulma."
       },
       "images": [
         {
@@ -327,7 +405,9 @@
           "width": 270,
           "height": 291,
           "caption": {
-            "en": "wrist"
+            "en": "wrist",
+            "sv": "handled",
+            "fi": "ranne"
           }
         },
         {
@@ -338,7 +418,9 @@
           "width": 304,
           "height": 290,
           "caption": {
-            "en": "finger tips"
+            "en": "finger tips",
+            "sv": "fingertoppar",
+            "fi": "sormenpäät"
           }
         },
         {
@@ -349,44 +431,58 @@
           "width": 287,
           "height": 290,
           "caption": {
-            "en": "wrist"
+            "en": "wrist",
+            "sv": "handled",
+            "fi": "ranne"
           }
         }
       ]
     },
     "kihon.tsuki.rengi": {
       "text": {
-        "en": "Rengi (continuous movement): look at the continuity of punches (thrusts) in a sequence: sentai ni-ren-zuki, untai jō-gedan-zuki zenpō nukite sashi and so on."
+        "en": "Rengi (continuous movement): look at the continuity of punches (thrusts) in a sequence: sentai ni-ren-zuki, untai jō-gedan-zuki zenpō nukite sashi and so on.",
+        "sv": "Rengi (kontinuerlig rörelse): titta på stötarnas kontinuitet i en serie: sentai ni-ren-zuki, untai jō-gedan-zuki zenpō nukite sashi och så vidare.",
+        "fi": "Rengi (jatkuva liike): katso lyöntien jatkuvuutta sarjassa: sentai ni-ren-zuki, untai jō-gedan-zuki zenpō nukite sashi ja niin edelleen."
       },
       "images": []
     },
     "kihon.keri.hikiashi": {
       "text": {
-        "en": "Hiki ashi (pulling leg): look at the speed with which the kicking leg is pulled back."
+        "en": "Hiki ashi (pulling leg): look at the speed with which the kicking leg is pulled back.",
+        "sv": "Hiki ashi (indragning): titta på hur snabbt det sparkande benet dras tillbaka.",
+        "fi": "Hiki ashi (veto): katso, kuinka nopeasti potkaiseva jalka vedetään takaisin."
       },
       "images": []
     },
     "kihon.keri.dangeri": {
       "text": {
-        "en": "Dangeri (smoothness): look whether the movement of the kicking leg is smooth, focusing on the flexion and extension of the knee and the hip joint. Note whether the movement stops halfway and is done in two or more steps, for example in shōmen-geri or ebi-geri. Also note the flexion and height of the bent knee."
+        "en": "Dangeri (smoothness): look whether the movement of the kicking leg is smooth, focusing on the flexion and extension of the knee and the hip joint. Note whether the movement stops halfway and is done in two or more steps, for example in shōmen-geri or ebi-geri. Also note the flexion and height of the bent knee.",
+        "sv": "Dangeri (jämnhet): titta om det sparkande benets rörelse är jämn, med fokus på böjning och sträckning i knä- och höftleden. Notera om rörelsen stannar halvvägs och görs i två eller fler steg, till exempel i shōmen-geri eller ebi-geri. Notera också det böjda knäts böjning och höjd.",
+        "fi": "Dangeri (sujuvuus): katso, onko potkaisevan jalan liike sujuva, keskittyen polven ja lonkkanivelen koukistukseen ja ojennukseen. Huomioi, pysähtyykö liike puolivälissä ja tehdäänkö se kahdessa tai useammassa vaiheessa, esimerkiksi shōmen-gerissä tai ebi-gerissä. Huomioi myös koukistetun polven koukistus ja korkeus."
       },
       "images": []
     },
     "kihon.keri.botai": {
       "text": {
-        "en": "Bōtai (protection): look whether the body is completely protected in each kick (sentai to tentai) by the protecting hand (fusegite), the blocking hand (haraite) and so on."
+        "en": "Bōtai (protection): look whether the body is completely protected in each kick (sentai to tentai) by the protecting hand (fusegite), the blocking hand (haraite) and so on.",
+        "sv": "Bōtai (skydd): titta om kroppen är fullständigt skyddad i varje spark (sentai till tentai) av den skyddande handen (fusegite), den blockerande handen (haraite) och så vidare.",
+        "fi": "Bōtai (suojaus): katso, onko vartalo täysin suojattu jokaisessa potkussa (sentaista tentaihin) suojaavalla kädellä (fusegite), torjuvalla kädellä (haraite) ja niin edelleen."
       },
       "images": []
     },
     "kihon.keri.bui": {
       "text": {
-        "en": "Bu-i (part): check whether the proper parts are used in kicking attacks: koshi, enshō, sokutō and so on."
+        "en": "Bu-i (part): check whether the proper parts are used in kicking attacks: koshi, enshō, sokutō and so on.",
+        "sv": "Bu-i (träffyta): kontrollera att rätt träffytor används i sparkar: koshi, enshō, sokutō och så vidare.",
+        "fi": "Bu-i (osuma-alue): tarkista, että potkuissa käytetään oikeita osuma-alueita: koshi, enshō, sokutō ja niin edelleen."
       },
       "images": []
     },
     "kihon.keri.rengi": {
       "text": {
-        "en": "Rengi (continuous movement): look at the continuity of kicks in a sequence: untai and sentai no keri, nidan-geri and so on."
+        "en": "Rengi (continuous movement): look at the continuity of kicks in a sequence: untai and sentai no keri, nidan-geri and so on.",
+        "sv": "Rengi (kontinuerlig rörelse): titta på sparkarnas kontinuitet i en serie: untai och sentai no keri, nidan-geri och så vidare.",
+        "fi": "Rengi (jatkuva liike): katso potkujen jatkuvuutta sarjassa: untai ja sentai no keri, nidan-geri ja niin edelleen."
       },
       "images": []
     }

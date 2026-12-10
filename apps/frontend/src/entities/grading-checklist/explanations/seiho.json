@@ -8,24 +8,32 @@
   "items": {
     "seiho.shugi": {
       "text": {
-        "en": "For -sei no hokei. Five blocks for hand techniques."
+        "en": "For -sei no hokei. Five blocks for hand techniques.",
+        "sv": "För -sei no hokei. Fem blockeringar mot handtekniker.",
+        "fi": "-sei no hokeihin. Viisi torjuntaa käsitekniikoita vastaan."
       }
     },
     "seiho.sokugi": {
       "text": {
-        "en": "For -sei no hokei. Five blocks for kicks."
+        "en": "For -sei no hokei. Five blocks for kicks.",
+        "sv": "För -sei no hokei. Fem blockeringar mot sparkar.",
+        "fi": "-sei no hokeihin. Viisi torjuntaa potkuja vastaan."
       }
     },
     "seiho.hijigi": {
       "text": {
-        "en": "For -sei no hokei. Five elbow techniques."
+        "en": "For -sei no hokei. Five elbow techniques.",
+        "sv": "För -sei no hokei. Fem armbågstekniker.",
+        "fi": "-sei no hokeihin. Viisi kyynärpäätekniikkaa."
       }
     }
   },
   "checkpoints": {
     "seiho.shugi.age_uke": {
       "text": {
-        "en": "Age uke refers to jōdan age uke. For jōdan age uke or morote jōdan age uke, look at the movement, position, part and angle of the hand and arm, and how the technique is effectively combined with unsoku and the combination of moves."
+        "en": "Age uke refers to jōdan age uke. For jōdan age uke or morote jōdan age uke, look at the movement, position, part and angle of the hand and arm, and how the technique is effectively combined with unsoku and the combination of moves.",
+        "sv": "Age uke avser jōdan age uke. För jōdan age uke eller morote jōdan age uke, titta på handens och armens rörelse, position, träffyta och vinkel, och hur tekniken effektivt kombineras med unsoku och kombinationen av rörelser.",
+        "fi": "Age uke tarkoittaa tekniikkaa jōdan age uke. Katso jōdan age ukessa tai morote jōdan age ukessa käden ja käsivarren liikettä, asentoa, osuma-aluetta ja kulmaa sekä sitä, miten tekniikka yhdistyy tehokkaasti unsokuun ja liikeyhdistelmiin."
       },
       "images": [
         {
@@ -36,7 +44,9 @@
           "width": 247,
           "height": 280,
           "caption": {
-            "en": "wrong position"
+            "en": "wrong position",
+            "sv": "fel position",
+            "fi": "väärä asento"
           }
         },
         {
@@ -47,7 +57,9 @@
           "width": 239,
           "height": 286,
           "caption": {
-            "en": "wrong part"
+            "en": "wrong part",
+            "sv": "fel träffyta",
+            "fi": "väärä osuma-alue"
           }
         },
         {
@@ -58,14 +70,18 @@
           "width": 238,
           "height": 285,
           "caption": {
-            "en": "wrong angle"
+            "en": "wrong angle",
+            "sv": "fel vinkel",
+            "fi": "väärä kulma"
           }
         }
       ]
     },
     "seiho.shugi.harai_uke": {
       "text": {
-        "en": "Harai uke refers to gedan harai uke. For gedan harai uke or morote gedan harai uke, look at the movement, position, part and angle of the hand and arm, and how the technique is effectively combined with unsoku and the combination of moves."
+        "en": "Harai uke refers to gedan harai uke. For gedan harai uke or morote gedan harai uke, look at the movement, position, part and angle of the hand and arm, and how the technique is effectively combined with unsoku and the combination of moves.",
+        "sv": "Harai uke avser gedan harai uke. För gedan harai uke eller morote gedan harai uke, titta på handens och armens rörelse, position, träffyta och vinkel, och hur tekniken effektivt kombineras med unsoku och kombinationen av rörelser.",
+        "fi": "Harai uke tarkoittaa tekniikkaa gedan harai uke. Katso gedan harai ukessa tai morote gedan harai ukessa käden ja käsivarren liikettä, asentoa, osuma-aluetta ja kulmaa sekä sitä, miten tekniikka yhdistyy tehokkaasti unsokuun ja liikeyhdistelmiin."
       },
       "images": [
         {
@@ -76,7 +92,9 @@
           "width": 238,
           "height": 326,
           "caption": {
-            "en": "wrong position"
+            "en": "wrong position",
+            "sv": "fel position",
+            "fi": "väärä asento"
           }
         },
         {
@@ -87,7 +105,9 @@
           "width": 222,
           "height": 326,
           "caption": {
-            "en": "wrong part"
+            "en": "wrong part",
+            "sv": "fel träffyta",
+            "fi": "väärä osuma-alue"
           }
         },
         {
@@ -98,14 +118,18 @@
           "width": 205,
           "height": 316,
           "caption": {
-            "en": "wrong angle"
+            "en": "wrong angle",
+            "sv": "fel vinkel",
+            "fi": "väärä kulma"
           }
         }
       ]
     },
     "seiho.shugi.soto_uke": {
       "text": {
-        "en": "Soto uke refers to chūdan soto uke. For chūdan soto uke or morote chūdan soto uke, look at the movement, position, part and angle of the hand and arm, and how the technique is effectively combined with unsoku and the combination of moves."
+        "en": "Soto uke refers to chūdan soto uke. For chūdan soto uke or morote chūdan soto uke, look at the movement, position, part and angle of the hand and arm, and how the technique is effectively combined with unsoku and the combination of moves.",
+        "sv": "Soto uke avser chūdan soto uke. För chūdan soto uke eller morote chūdan soto uke, titta på handens och armens rörelse, position, träffyta och vinkel, och hur tekniken effektivt kombineras med unsoku och kombinationen av rörelser.",
+        "fi": "Soto uke tarkoittaa tekniikkaa chūdan soto uke. Katso chūdan soto ukessa tai morote chūdan soto ukessa käden ja käsivarren liikettä, asentoa, osuma-aluetta ja kulmaa sekä sitä, miten tekniikka yhdistyy tehokkaasti unsokuun ja liikeyhdistelmiin."
       },
       "images": [
         {
@@ -116,7 +140,9 @@
           "width": 212,
           "height": 268,
           "caption": {
-            "en": "wrong position"
+            "en": "wrong position",
+            "sv": "fel position",
+            "fi": "väärä asento"
           }
         },
         {
@@ -127,7 +153,9 @@
           "width": 241,
           "height": 274,
           "caption": {
-            "en": "wrong part"
+            "en": "wrong part",
+            "sv": "fel träffyta",
+            "fi": "väärä osuma-alue"
           }
         },
         {
@@ -138,14 +166,18 @@
           "width": 214,
           "height": 261,
           "caption": {
-            "en": "wrong angle"
+            "en": "wrong angle",
+            "sv": "fel vinkel",
+            "fi": "väärä kulma"
           }
         }
       ]
     },
     "seiho.shugi.uchi_uke": {
       "text": {
-        "en": "Uchi uke refers to chūdan uchi uke. For chūdan uchi uke, look at the movement, position, part and angle of the hand and arm, and how the technique is effectively combined with unsoku and the combination of moves."
+        "en": "Uchi uke refers to chūdan uchi uke. For chūdan uchi uke, look at the movement, position, part and angle of the hand and arm, and how the technique is effectively combined with unsoku and the combination of moves.",
+        "sv": "Uchi uke avser chūdan uchi uke. För chūdan uchi uke, titta på handens och armens rörelse, position, träffyta och vinkel, och hur tekniken effektivt kombineras med unsoku och kombinationen av rörelser.",
+        "fi": "Uchi uke tarkoittaa tekniikkaa chūdan uchi uke. Katso chūdan uchi ukessa käden ja käsivarren liikettä, asentoa, osuma-aluetta ja kulmaa sekä sitä, miten tekniikka yhdistyy tehokkaasti unsokuun ja liikeyhdistelmiin."
       },
       "images": [
         {
@@ -156,7 +188,9 @@
           "width": 189,
           "height": 321,
           "caption": {
-            "en": "wrong position"
+            "en": "wrong position",
+            "sv": "fel position",
+            "fi": "väärä asento"
           }
         },
         {
@@ -167,7 +201,9 @@
           "width": 189,
           "height": 321,
           "caption": {
-            "en": "wrong part"
+            "en": "wrong part",
+            "sv": "fel träffyta",
+            "fi": "väärä osuma-alue"
           }
         },
         {
@@ -178,14 +214,18 @@
           "width": 189,
           "height": 324,
           "caption": {
-            "en": "wrong angle"
+            "en": "wrong angle",
+            "sv": "fel vinkel",
+            "fi": "väärä kulma"
           }
         }
       ]
     },
     "seiho.shugi.tori_uke": {
       "text": {
-        "en": "Tori uke refers to chūdan torite uke. For chūdan torite uke, look at the movement, position, part and angle of the hand and arm, and how the technique is effectively combined with unsoku and the combination of moves."
+        "en": "Tori uke refers to chūdan torite uke. For chūdan torite uke, look at the movement, position, part and angle of the hand and arm, and how the technique is effectively combined with unsoku and the combination of moves.",
+        "sv": "Tori uke avser chūdan torite uke. För chūdan torite uke, titta på handens och armens rörelse, position, träffyta och vinkel, och hur tekniken effektivt kombineras med unsoku och kombinationen av rörelser.",
+        "fi": "Tori uke tarkoittaa tekniikkaa chūdan torite uke. Katso chūdan torite ukessa käden ja käsivarren liikettä, asentoa, osuma-aluetta ja kulmaa sekä sitä, miten tekniikka yhdistyy tehokkaasti unsokuun ja liikeyhdistelmiin."
       },
       "images": [
         {
@@ -196,7 +236,9 @@
           "width": 188,
           "height": 324,
           "caption": {
-            "en": "wrong position"
+            "en": "wrong position",
+            "sv": "fel position",
+            "fi": "väärä asento"
           }
         },
         {
@@ -207,7 +249,9 @@
           "width": 188,
           "height": 329,
           "caption": {
-            "en": "wrong part"
+            "en": "wrong part",
+            "sv": "fel träffyta",
+            "fi": "väärä osuma-alue"
           }
         },
         {
@@ -218,14 +262,18 @@
           "width": 190,
           "height": 339,
           "caption": {
-            "en": "wrong angle"
+            "en": "wrong angle",
+            "sv": "fel vinkel",
+            "fi": "väärä kulma"
           }
         }
       ]
     },
     "seiho.sokugi.ue_tome": {
       "text": {
-        "en": "Ue tome refers to jōdan morote hasami uke. For jōdan morote hasami uke, look at the movement, position, part and angle of the hand and arm, and how the technique is effectively combined with unsoku and the combination of moves."
+        "en": "Ue tome refers to jōdan morote hasami uke. For jōdan morote hasami uke, look at the movement, position, part and angle of the hand and arm, and how the technique is effectively combined with unsoku and the combination of moves.",
+        "sv": "Ue tome avser jōdan morote hasami uke. För jōdan morote hasami uke, titta på handens och armens rörelse, position, träffyta och vinkel, och hur tekniken effektivt kombineras med unsoku och kombinationen av rörelser.",
+        "fi": "Ue tome tarkoittaa tekniikkaa jōdan morote hasami uke. Katso jōdan morote hasami ukessa käden ja käsivarren liikettä, asentoa, osuma-aluetta ja kulmaa sekä sitä, miten tekniikka yhdistyy tehokkaasti unsokuun ja liikeyhdistelmiin."
       },
       "images": [
         {
@@ -236,7 +284,9 @@
           "width": 182,
           "height": 261,
           "caption": {
-            "en": "wrong position"
+            "en": "wrong position",
+            "sv": "fel position",
+            "fi": "väärä asento"
           }
         },
         {
@@ -247,7 +297,9 @@
           "width": 184,
           "height": 270,
           "caption": {
-            "en": "wrong part"
+            "en": "wrong part",
+            "sv": "fel träffyta",
+            "fi": "väärä osuma-alue"
           }
         },
         {
@@ -258,14 +310,18 @@
           "width": 159,
           "height": 265,
           "caption": {
-            "en": "wrong angle"
+            "en": "wrong angle",
+            "sv": "fel vinkel",
+            "fi": "väärä kulma"
           }
         }
       ]
     },
     "seiho.sokugi.shita_tome": {
       "text": {
-        "en": "Shita tome refers to gedan morote osae tome uke. For gedan morote osae tome uke, look at the movement, position, part and angle of the hand and arm, and how the technique is effectively combined with unsoku and the combination of moves."
+        "en": "Shita tome refers to gedan morote osae tome uke. For gedan morote osae tome uke, look at the movement, position, part and angle of the hand and arm, and how the technique is effectively combined with unsoku and the combination of moves.",
+        "sv": "Shita tome avser gedan morote osae tome uke. För gedan morote osae tome uke, titta på handens och armens rörelse, position, träffyta och vinkel, och hur tekniken effektivt kombineras med unsoku och kombinationen av rörelser.",
+        "fi": "Shita tome tarkoittaa tekniikkaa gedan morote osae tome uke. Katso gedan morote osae tome ukessa käden ja käsivarren liikettä, asentoa, osuma-aluetta ja kulmaa sekä sitä, miten tekniikka yhdistyy tehokkaasti unsokuun ja liikeyhdistelmiin."
       },
       "images": [
         {
@@ -276,7 +332,9 @@
           "width": 216,
           "height": 323,
           "caption": {
-            "en": "wrong position"
+            "en": "wrong position",
+            "sv": "fel position",
+            "fi": "väärä asento"
           }
         },
         {
@@ -287,7 +345,9 @@
           "width": 217,
           "height": 324,
           "caption": {
-            "en": "wrong part"
+            "en": "wrong part",
+            "sv": "fel träffyta",
+            "fi": "väärä osuma-alue"
           }
         },
         {
@@ -298,14 +358,18 @@
           "width": 216,
           "height": 326,
           "caption": {
-            "en": "wrong angle"
+            "en": "wrong angle",
+            "sv": "fel vinkel",
+            "fi": "väärä kulma"
           }
         }
       ]
     },
     "seiho.sokugi.sho_uke": {
       "text": {
-        "en": "Shō uke refers to shōtei harai uchi uke. For shōtei harai uchi uke, look at the movement, position, part and angle of the hand and arm, and how the technique is effectively combined with unsoku and the combination of moves."
+        "en": "Shō uke refers to shōtei harai uchi uke. For shōtei harai uchi uke, look at the movement, position, part and angle of the hand and arm, and how the technique is effectively combined with unsoku and the combination of moves.",
+        "sv": "Shō uke avser shōtei harai uchi uke. För shōtei harai uchi uke, titta på handens och armens rörelse, position, träffyta och vinkel, och hur tekniken effektivt kombineras med unsoku och kombinationen av rörelser.",
+        "fi": "Shō uke tarkoittaa tekniikkaa shōtei harai uchi uke. Katso shōtei harai uchi ukessa käden ja käsivarren liikettä, asentoa, osuma-aluetta ja kulmaa sekä sitä, miten tekniikka yhdistyy tehokkaasti unsokuun ja liikeyhdistelmiin."
       },
       "images": [
         {
@@ -316,7 +380,9 @@
           "width": 216,
           "height": 327,
           "caption": {
-            "en": "wrong position"
+            "en": "wrong position",
+            "sv": "fel position",
+            "fi": "väärä asento"
           }
         },
         {
@@ -327,7 +393,9 @@
           "width": 216,
           "height": 331,
           "caption": {
-            "en": "wrong part"
+            "en": "wrong part",
+            "sv": "fel träffyta",
+            "fi": "väärä osuma-alue"
           }
         },
         {
@@ -338,14 +406,18 @@
           "width": 216,
           "height": 326,
           "caption": {
-            "en": "wrong angle"
+            "en": "wrong angle",
+            "sv": "fel vinkel",
+            "fi": "väärä kulma"
           }
         }
       ]
     },
     "seiho.sokugi.ura_tome": {
       "text": {
-        "en": "Ura tome refers to uraken tome uke. For uraken tome uke, look at the movement, position, part and angle of the hand and arm, and how the technique is effectively combined with unsoku and the combination of moves."
+        "en": "Ura tome refers to uraken tome uke. For uraken tome uke, look at the movement, position, part and angle of the hand and arm, and how the technique is effectively combined with unsoku and the combination of moves.",
+        "sv": "Ura tome avser uraken tome uke. För uraken tome uke, titta på handens och armens rörelse, position, träffyta och vinkel, och hur tekniken effektivt kombineras med unsoku och kombinationen av rörelser.",
+        "fi": "Ura tome tarkoittaa tekniikkaa uraken tome uke. Katso uraken tome ukessa käden ja käsivarren liikettä, asentoa, osuma-aluetta ja kulmaa sekä sitä, miten tekniikka yhdistyy tehokkaasti unsokuun ja liikeyhdistelmiin."
       },
       "images": [
         {
@@ -356,7 +428,9 @@
           "width": 216,
           "height": 322,
           "caption": {
-            "en": "wrong position"
+            "en": "wrong position",
+            "sv": "fel position",
+            "fi": "väärä asento"
           }
         },
         {
@@ -367,7 +441,9 @@
           "width": 190,
           "height": 322,
           "caption": {
-            "en": "wrong part"
+            "en": "wrong part",
+            "sv": "fel träffyta",
+            "fi": "väärä osuma-alue"
           }
         },
         {
@@ -378,14 +454,18 @@
           "width": 188,
           "height": 322,
           "caption": {
-            "en": "wrong angle"
+            "en": "wrong angle",
+            "sv": "fel vinkel",
+            "fi": "väärä kulma"
           }
         }
       ]
     },
     "seiho.sokugi.nagashi_uke": {
       "text": {
-        "en": "Nagashi uke refers to senagashi uke. For senagashi uke, look at the movement, position, part and angle of the hand and arm, and how the technique is effectively combined with unsoku and the combination of moves."
+        "en": "Nagashi uke refers to senagashi uke. For senagashi uke, look at the movement, position, part and angle of the hand and arm, and how the technique is effectively combined with unsoku and the combination of moves.",
+        "sv": "Nagashi uke avser senagashi uke. För senagashi uke, titta på handens och armens rörelse, position, träffyta och vinkel, och hur tekniken effektivt kombineras med unsoku och kombinationen av rörelser.",
+        "fi": "Nagashi uke tarkoittaa tekniikkaa senagashi uke. Katso senagashi ukessa käden ja käsivarren liikettä, asentoa, osuma-aluetta ja kulmaa sekä sitä, miten tekniikka yhdistyy tehokkaasti unsokuun ja liikeyhdistelmiin."
       },
       "images": [
         {
@@ -396,7 +476,9 @@
           "width": 242,
           "height": 322,
           "caption": {
-            "en": "wrong position"
+            "en": "wrong position",
+            "sv": "fel position",
+            "fi": "väärä asento"
           }
         },
         {
@@ -407,7 +489,9 @@
           "width": 242,
           "height": 323,
           "caption": {
-            "en": "wrong part"
+            "en": "wrong part",
+            "sv": "fel träffyta",
+            "fi": "väärä osuma-alue"
           }
         },
         {
@@ -418,14 +502,18 @@
           "width": 215,
           "height": 324,
           "caption": {
-            "en": "wrong angle"
+            "en": "wrong angle",
+            "sv": "fel vinkel",
+            "fi": "väärä kulma"
           }
         }
       ]
     },
     "seiho.hijigi.mae_ate": {
       "text": {
-        "en": "Mae ate refers to mae ate. For mae ate, look at the movement, position, part and angle of the elbow, and how the technique is effectively combined with unsoku and the combination of moves."
+        "en": "Mae ate refers to mae ate. For mae ate, look at the movement, position, part and angle of the elbow, and how the technique is effectively combined with unsoku and the combination of moves.",
+        "sv": "För mae ate, titta på armbågens rörelse, position, träffyta och vinkel, och hur tekniken effektivt kombineras med unsoku och kombinationen av rörelser.",
+        "fi": "Katso mae atessa kyynärpään liikettä, asentoa, osuma-aluetta ja kulmaa sekä sitä, miten tekniikka yhdistyy tehokkaasti unsokuun ja liikeyhdistelmiin."
       },
       "images": [
         {
@@ -436,7 +524,9 @@
           "width": 236,
           "height": 321,
           "caption": {
-            "en": "wrong position"
+            "en": "wrong position",
+            "sv": "fel position",
+            "fi": "väärä asento"
           }
         },
         {
@@ -447,7 +537,9 @@
           "width": 237,
           "height": 327,
           "caption": {
-            "en": "wrong part"
+            "en": "wrong part",
+            "sv": "fel träffyta",
+            "fi": "väärä osuma-alue"
           }
         },
         {
@@ -458,14 +550,18 @@
           "width": 216,
           "height": 321,
           "caption": {
-            "en": "wrong angle"
+            "en": "wrong angle",
+            "sv": "fel vinkel",
+            "fi": "väärä kulma"
           }
         }
       ]
     },
     "seiho.hijigi.yoko_ate": {
       "text": {
-        "en": "Yoko ate refers to yoko ate. For yoko ate, look at the movement, position, part and angle of the elbow, and how the technique is effectively combined with unsoku, sentai and the combination of moves."
+        "en": "Yoko ate refers to yoko ate. For yoko ate, look at the movement, position, part and angle of the elbow, and how the technique is effectively combined with unsoku, sentai and the combination of moves.",
+        "sv": "För yoko ate, titta på armbågens rörelse, position, träffyta och vinkel, och hur tekniken effektivt kombineras med unsoku, sentai och kombinationen av rörelser.",
+        "fi": "Katso yoko atessa kyynärpään liikettä, asentoa, osuma-aluetta ja kulmaa sekä sitä, miten tekniikka yhdistyy tehokkaasti unsokuun, sentaihin ja liikeyhdistelmiin."
       },
       "images": [
         {
@@ -476,7 +572,9 @@
           "width": 322,
           "height": 349,
           "caption": {
-            "en": "wrong position"
+            "en": "wrong position",
+            "sv": "fel position",
+            "fi": "väärä asento"
           }
         },
         {
@@ -487,14 +585,18 @@
           "width": 297,
           "height": 350,
           "caption": {
-            "en": "wrong part"
+            "en": "wrong part",
+            "sv": "fel träffyta",
+            "fi": "väärä osuma-alue"
           }
         }
       ]
     },
     "seiho.hijigi.mawashi_ate": {
       "text": {
-        "en": "Mawashi ate refers to mawashi ate. For mawashi ate, look at the movement, position, part and angle of the elbow, and how the technique is effectively combined with unsoku, sentai and the combination of moves."
+        "en": "Mawashi ate refers to mawashi ate. For mawashi ate, look at the movement, position, part and angle of the elbow, and how the technique is effectively combined with unsoku, sentai and the combination of moves.",
+        "sv": "För mawashi ate, titta på armbågens rörelse, position, träffyta och vinkel, och hur tekniken effektivt kombineras med unsoku, sentai och kombinationen av rörelser.",
+        "fi": "Katso mawashi atessa kyynärpään liikettä, asentoa, osuma-aluetta ja kulmaa sekä sitä, miten tekniikka yhdistyy tehokkaasti unsokuun, sentaihin ja liikeyhdistelmiin."
       },
       "images": [
         {
@@ -505,7 +607,9 @@
           "width": 246,
           "height": 322,
           "caption": {
-            "en": "wrong position"
+            "en": "wrong position",
+            "sv": "fel position",
+            "fi": "väärä asento"
           }
         },
         {
@@ -516,7 +620,9 @@
           "width": 242,
           "height": 321,
           "caption": {
-            "en": "wrong part"
+            "en": "wrong part",
+            "sv": "fel träffyta",
+            "fi": "väärä osuma-alue"
           }
         },
         {
@@ -527,14 +633,18 @@
           "width": 216,
           "height": 324,
           "caption": {
-            "en": "wrong angle"
+            "en": "wrong angle",
+            "sv": "fel vinkel",
+            "fi": "väärä kulma"
           }
         }
       ]
     },
     "seiho.hijigi.ushiro_ate": {
       "text": {
-        "en": "Ushiro ate refers to ushiro ate. For ushiro ate, look at the movement, position, part and angle of the elbow, and how the technique is effectively combined with unsoku, sentai and the combination of moves."
+        "en": "Ushiro ate refers to ushiro ate. For ushiro ate, look at the movement, position, part and angle of the elbow, and how the technique is effectively combined with unsoku, sentai and the combination of moves.",
+        "sv": "För ushiro ate, titta på armbågens rörelse, position, träffyta och vinkel, och hur tekniken effektivt kombineras med unsoku, sentai och kombinationen av rörelser.",
+        "fi": "Katso ushiro atessa kyynärpään liikettä, asentoa, osuma-aluetta ja kulmaa sekä sitä, miten tekniikka yhdistyy tehokkaasti unsokuun, sentaihin ja liikeyhdistelmiin."
       },
       "images": [
         {
@@ -545,7 +655,9 @@
           "width": 323,
           "height": 327,
           "caption": {
-            "en": "wrong position"
+            "en": "wrong position",
+            "sv": "fel position",
+            "fi": "väärä asento"
           }
         },
         {
@@ -556,7 +668,9 @@
           "width": 324,
           "height": 324,
           "caption": {
-            "en": "wrong part"
+            "en": "wrong part",
+            "sv": "fel träffyta",
+            "fi": "väärä osuma-alue"
           }
         },
         {
@@ -567,14 +681,18 @@
           "width": 325,
           "height": 324,
           "caption": {
-            "en": "wrong angle"
+            "en": "wrong angle",
+            "sv": "fel vinkel",
+            "fi": "väärä kulma"
           }
         }
       ]
     },
     "seiho.hijigi.shita_ate": {
       "text": {
-        "en": "Shita ate refers to shita ate. For shita ate, look at the movement, position, part and angle of the elbow, and how the technique is effectively combined with unsoku and the combination of moves."
+        "en": "Shita ate refers to shita ate. For shita ate, look at the movement, position, part and angle of the elbow, and how the technique is effectively combined with unsoku and the combination of moves.",
+        "sv": "För shita ate, titta på armbågens rörelse, position, träffyta och vinkel, och hur tekniken effektivt kombineras med unsoku och kombinationen av rörelser.",
+        "fi": "Katso shita atessa kyynärpään liikettä, asentoa, osuma-aluetta ja kulmaa sekä sitä, miten tekniikka yhdistyy tehokkaasti unsokuun ja liikeyhdistelmiin."
       },
       "images": [
         {
@@ -585,7 +703,9 @@
           "width": 298,
           "height": 323,
           "caption": {
-            "en": "wrong position"
+            "en": "wrong position",
+            "sv": "fel position",
+            "fi": "väärä asento"
           }
         },
         {
@@ -596,7 +716,9 @@
           "width": 319,
           "height": 322,
           "caption": {
-            "en": "wrong part"
+            "en": "wrong part",
+            "sv": "fel träffyta",
+            "fi": "väärä osuma-alue"
           }
         },
         {
@@ -607,38 +729,50 @@
           "width": 309,
           "height": 322,
           "caption": {
-            "en": "wrong angle"
+            "en": "wrong angle",
+            "sv": "fel vinkel",
+            "fi": "väärä kulma"
           }
         }
       ]
     },
     "seiho.rikaido.tai_sen": {
       "text": {
-        "en": "Tai sen: look at the expression and understanding of tai no sen in relation to go no sen and sen no sen in the development of techniques: unsoku → sōtai → seihō → kimegi → gentai."
+        "en": "Tai sen: look at the expression and understanding of tai no sen in relation to go no sen and sen no sen in the development of techniques: unsoku → sōtai → seihō → kimegi → gentai.",
+        "sv": "Tai sen: titta på hur tai no sen uttrycks och förstås i förhållande till go no sen och sen no sen i teknikernas utveckling: unsoku → sōtai → seihō → kimegi → gentai.",
+        "fi": "Tai sen: katso, miten tai no sen ilmaistaan ja ymmärretään suhteessa go no seniin ja sen no seniin tekniikoiden kehittelyssä: unsoku → sōtai → seihō → kimegi → gentai."
       },
       "images": []
     },
     "seiho.rikaido.go_sen": {
       "text": {
-        "en": "Go sen: look at the expression and understanding of go no sen in relation to tai no sen and sen no sen in the development of techniques: unsoku → sōtai → seihō → kimegi → gentai."
+        "en": "Go sen: look at the expression and understanding of go no sen in relation to tai no sen and sen no sen in the development of techniques: unsoku → sōtai → seihō → kimegi → gentai.",
+        "sv": "Go sen: titta på hur go no sen uttrycks och förstås i förhållande till tai no sen och sen no sen i teknikernas utveckling: unsoku → sōtai → seihō → kimegi → gentai.",
+        "fi": "Go sen: katso, miten go no sen ilmaistaan ja ymmärretään suhteessa tai no seniin ja sen no seniin tekniikoiden kehittelyssä: unsoku → sōtai → seihō → kimegi → gentai."
       },
       "images": []
     },
     "seiho.rikaido.sen_sen": {
       "text": {
-        "en": "Sen sen: look at the expression and understanding of sen no sen in relation to tai no sen and go no sen in the development of techniques: unsoku → sōtai → seihō → kimegi → gentai."
+        "en": "Sen sen: look at the expression and understanding of sen no sen in relation to tai no sen and go no sen in the development of techniques: unsoku → sōtai → seihō → kimegi → gentai.",
+        "sv": "Sen sen: titta på hur sen no sen uttrycks och förstås i förhållande till tai no sen och go no sen i teknikernas utveckling: unsoku → sōtai → seihō → kimegi → gentai.",
+        "fi": "Sen sen: katso, miten sen no sen ilmaistaan ja ymmärretään suhteessa tai no seniin ja go no seniin tekniikoiden kehittelyssä: unsoku → sōtai → seihō → kimegi → gentai."
       },
       "images": []
     },
     "seiho.rikaido.seigyo": {
       "text": {
-        "en": "Seigyo refers to the five methods of control in -sei no hokei. Look at how tai no sen, go no sen and sen no sen, and their relations to kō-ō kōtai, kihatsu kitai, hanshi hantai, unsoku unshin and rendō rentai, are expressed and understood."
+        "en": "Seigyo refers to the five methods of control in -sei no hokei. Look at how tai no sen, go no sen and sen no sen, and their relations to kō-ō kōtai, kihatsu kitai, hanshi hantai, unsoku unshin and rendō rentai, are expressed and understood.",
+        "sv": "Seigyo avser de fem kontrollmetoderna i -sei no hokei. Titta på hur tai no sen, go no sen och sen no sen, och deras förhållande till kō-ō kōtai, kihatsu kitai, hanshi hantai, unsoku unshin och rendō rentai, uttrycks och förstås.",
+        "fi": "Seigyo tarkoittaa -sei no hokein viittä hallintatapaa. Katso, miten tai no sen, go no sen ja sen no sen sekä niiden suhde kō-ō kōtaihin, kihatsu kitaihin, hanshi hantaihin, unsoku unshiniin ja rendō rentaihin ilmaistaan ja ymmärretään."
       },
       "images": []
     },
     "seiho.rikaido.rendo": {
       "text": {
-        "en": "Rendō is the continuation or flow of moves from unsoku or unshin to the blocks (uke) of hand techniques and kicks, and the elbow (ate) techniques. Look at how the combination and flow of uke and/or ate with other Taido techniques is expressed in -sei no hokei."
+        "en": "Rendō is the continuation or flow of moves from unsoku or unshin to the blocks (uke) of hand techniques and kicks, and the elbow (ate) techniques. Look at how the combination and flow of uke and/or ate with other Taido techniques is expressed in -sei no hokei.",
+        "sv": "Rendō är fortsättningen eller flödet av rörelser från unsoku eller unshin till blockeringarna (uke) mot handtekniker och sparkar, och armbågsteknikerna (ate). Titta på hur kombinationen och flödet av uke och/eller ate med andra taidotekniker uttrycks i -sei no hokei.",
+        "fi": "Rendō on liikkeiden jatkuvuus tai virtaus unsokusta tai unshinistä käsitekniikoiden ja potkujen torjuntoihin (uke) ja kyynärpäätekniikoihin (ate). Katso, miten uken ja/tai aten yhdistäminen ja virtaus muihin taidotekniikoihin ilmaistaan -sei no hokeissa."
       },
       "images": []
     }
