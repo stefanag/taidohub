@@ -226,7 +226,7 @@ describe('OrganisationsService — grading age basis', () => {
 describe('OrganisationsService — grading thresholds', () => {
   let repo: ReturnType<typeof repoStub>;
   let service: OrganisationsService;
-  const T = { conditionalFrom: 75, passFrom: 80, doubleFrom: 90, doubleKyuOnly: true };
+  const T = { conditionalFrom: 75, passFrom: 80, doubleFrom: 90 };
   beforeEach(async () => {
     repo = repoStub();
     ({ service } = await makeService(repo));

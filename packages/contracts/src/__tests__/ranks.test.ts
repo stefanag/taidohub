@@ -29,6 +29,7 @@ const VALID_CREATE = {
   minAge: null,
   nextRankId: null,
   defaultProtocolForm: null,
+  twoStepAllowed: null,
   organisationId: null,
 };
 
@@ -150,6 +151,7 @@ describe('PublicRankResponseSchema', () => {
     minAge: null,
     nextRankId: null,
     defaultProtocolForm: null,
+    twoStepAllowed: null,
     createdAt: ISO,
     updatedAt: ISO,
   };

@@ -56,6 +56,7 @@ import {
   suggestNextRank,
   todayIso,
   twoStepRankId,
+  type TwoStepRank,
 } from './grading-events.rules.js';
 import { GradingExaminersService } from './grading-examiners.service.js';
 import { toEventRank } from './grading-mapping.js';
@@ -122,7 +123,7 @@ export class GradingEventsService {
     const all = await this.repo.activeEnrolmentsForEvent(id);
     const conditions = await this.repo.conditionsForEnrolments(all.map((e) => e.id));
     const gradingThresholds = await this.organisations.gradingThresholdsFor(row.organisationId);
-    const twoStep = await this.twoStepRanks(gradingThresholds.doubleKyuOnly);
+    const twoStep = await this.twoStepRanks();
     const enrolments: GradingEnrolment[] = [];
     for (const e of all) {
       if (
@@ -132,7 +133,7 @@ export class GradingEventsService {
         (e.userId && (await this.canEnrolUser(ctx, row, e.userId)))
       ) {
         const enrolment = await this.toApiEnrolment(ctx, row, e, conditions.get(e.id) ?? null);
-        enrolments.push({ ...enrolment, twoStepRankId: twoStep(e.rank.id) });
+        enrolments.push({ ...enrolment, twoStepRank: await twoStep(row, e) });
       }
     }
     const examiners = (await this.repo.examinersForEvents([id])).map((x) => ({
@@ -536,7 +537,13 @@ export class GradingEventsService {
       });
     }
     const score = input.score ?? null;
-    if (enrolment.result === input.result && enrolment.score === score && !newCondition) {
+    const twoStepRankId = input.twoSteps ? await this.twoStepTarget(event, enrolment, score) : null;
+    if (
+      enrolment.result === input.result &&
+      enrolment.score === score &&
+      enrolment.twoStepRankId === twoStepRankId &&
+      !newCondition
+    ) {
       return this.findOne(actor, event.id);
     }
     // The grade held before the grading, for the federation reports.
@@ -547,6 +554,9 @@ export class GradingEventsService {
     await this.repo.transaction(async (tx) => {
       if (enrolment.rankHistoryId) {
         await this.rankHistory.removeEventGrading(enrolment.rankHistoryId, tx);
+      }
+      if (enrolment.twoStepRankHistoryId) {
+        await this.rankHistory.removeEventGrading(enrolment.twoStepRankHistoryId, tx);
       }
       if (condition) await this.repo.deleteActiveCondition(tx, enrolmentId);
       if (newCondition) {
@@ -563,6 +573,7 @@ export class GradingEventsService {
         enrolment.userId,
         enrolment.rankId,
         appliedRankId,
+        twoStepRankId ?? enrolment.rankId,
       );
       const examinerName = actor.name;
       const organisationName = event.organisation.nameEn;
@@ -581,11 +592,29 @@ export class GradingEventsService {
               tx,
             )
           : null;
+      // A two-step pass registers the next rank too, on the same day.
+      const twoStepRankHistoryId =
+        twoStepRankId && enrolment.userId
+          ? await this.rankHistory.recordEventPass(
+              {
+                userId: enrolment.userId,
+                rankId: twoStepRankId,
+                date: event.date,
+                eventId: event.id,
+                examinerUserId: actor.id,
+                examinerName,
+                organisationName,
+              },
+              tx,
+            )
+          : null;
       await this.repo.setResult(tx, enrolmentId, {
         result: input.result,
         resultByUserId: actor.id,
         resultAt: new Date(),
         rankHistoryId,
+        twoStepRankId,
+        twoStepRankHistoryId,
         taidokaName: snap.name,
         taidokaFirstName: snap.firstName,
         taidokaLastName: snap.lastName,
@@ -606,8 +635,13 @@ export class GradingEventsService {
         'grading_enrolment',
         enrolmentId,
         'update',
-        { result: enrolment.result, resultByUserId: enrolment.resultByUserId, condition },
-        { result: input.result, score, rankHistoryId, condition: newCondition },
+        {
+          result: enrolment.result,
+          resultByUserId: enrolment.resultByUserId,
+          twoStepRankId: enrolment.twoStepRankId,
+          condition,
+        },
+        { result: input.result, score, rankHistoryId, twoStepRankId, condition: newCondition },
       );
     });
     return this.findOne(actor, event.id);
@@ -1013,25 +1047,71 @@ export class GradingEventsService {
         (condition === null || condition.status === 'active') &&
         (await this.reportDenialFor(ctx, event, e)) === null,
       condition: condition ? await this.toApiCondition(ctx, event, e, condition) : null,
-      twoStepRankId: null,
+      twoStepRank: null,
+      twoSteps: e.twoStepRankId !== null,
     };
   }
 
   /**
-   * For a suggested two-step result: which rank a grading to a rank would
-   * reach in two steps (see `twoStepRankId`), over every ladder.
+   * The rank a two-step pass registers, when the examiner asks for one: the
+   * taidoka may pass two steps (see `twoStepRankId`) and the score reaches
+   * the federation's two-step threshold. Refused otherwise.
    */
-  private async twoStepRanks(kyuOnly: boolean): Promise<(rankId: string) => string | null> {
-    const kyuSystems = new Set(
-      (await this.beltSystems.list()).filter((s) => s.code === 'kyu').map((s) => s.id),
-    );
-    const ranks = (await this.ranks.list()).map((r) => ({
-      id: r.id,
-      beltColor: r.beltColor,
-      nextRankId: r.nextRankId,
-      kyu: kyuSystems.has(r.systemId),
-    }));
-    return (rankId) => twoStepRankId(ranks, rankId, kyuOnly);
+  private async twoStepTarget(
+    event: EventRow,
+    enrolment: EnrolmentRow,
+    score: number | null,
+  ): Promise<string> {
+    const thresholds = await this.organisations.gradingThresholdsFor(event.organisationId);
+    const target = await (await this.twoStepRanks())(event, { ...enrolment, twoStepRankId: null });
+    if (
+      !target ||
+      score === null ||
+      thresholds.doubleFrom === null ||
+      score < thresholds.doubleFrom
+    ) {
+      throw new BadRequestException({
+        error: {
+          code: ErrorCodes.TWO_STEPS_NOT_ALLOWED,
+          message:
+            'Two steps need a taidoka holding a mon grade or at most 3 kyu, and a score that reaches the two-step threshold.',
+          params: thresholds.doubleFrom === null ? {} : { doubleFrom: thresholds.doubleFrom },
+        },
+      });
+    }
+    return target.id;
+  }
+
+  /**
+   * The rank a two-step pass registers for an enrolment: the one it
+   * registered, once the examiner passed the taidoka two steps, else the one
+   * it could (see `twoStepRankId`), from the grade held before the grading.
+   */
+  private async twoStepRanks(): Promise<
+    (event: EventRow, e: EnrolmentRow) => Promise<GradingEventRank | null>
+  > {
+    const systems = new Map((await this.beltSystems.list()).map((s) => [s.id, s.code]));
+    const all = await this.ranks.list();
+    const byId = new Map(all.map((r) => [r.id, r]));
+    const ranks: TwoStepRank[] = all.map((r) => {
+      const code = systems.get(r.systemId);
+      return {
+        id: r.id,
+        nextRankId: r.nextRankId,
+        system: code === 'kyu' || code === 'mon' ? code : 'other',
+        level: r.level,
+        twoStepAllowed: r.twoStepAllowed,
+      };
+    });
+    return async (event, e) => {
+      let id = e.twoStepRankId;
+      if (id === null && e.userId) {
+        const held = await this.rankHistory.passedRankBefore(e.userId, event.date, event.id);
+        id = twoStepRankId(ranks, e.rankId, held);
+      }
+      const rank = id ? byId.get(id) : undefined;
+      return rank ? toEventRank(rank) : null;
+    };
   }
 
   private async toApiCondition(

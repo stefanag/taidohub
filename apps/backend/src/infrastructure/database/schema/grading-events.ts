@@ -98,6 +98,14 @@ export const gradingEnrolments = pgTable(
     rankHistoryId: uuid('rank_history_id').references(() => rankHistory.id, {
       onDelete: 'set null',
     }),
+    // A pass the examiner gave two steps (plan 2026-12-10-grading-protocols):
+    // the second rank, and the verified grading it registered.
+    twoStepRankId: uuid('two_step_rank_id').references(() => beltRanks.id, {
+      onDelete: 'restrict',
+    }),
+    twoStepRankHistoryId: uuid('two_step_rank_history_id').references(() => rankHistory.id, {
+      onDelete: 'set null',
+    }),
     // Snapshot taken when the result is reported, so the federation reports
     // still describe it after an account, club or rank changes or is deleted.
     taidokaName: text('taidoka_name'),

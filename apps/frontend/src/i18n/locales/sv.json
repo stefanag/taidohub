@@ -657,6 +657,7 @@
       }
     },
     "beltCatalog": {
+      "twoStepAllowedHint": "Bara mon-grader och kyu-grader upp till och med 3 kyu kan graderas två steg, med poäng som når förbundets gräns för två steg.",
       "defaultProtocolFormHint": "Protokollet som en gradering till graden börjar med. Huvudexaminatorn kan välja ett annat vid graderingen.",
       "title": "Beltkatalog",
       "description": "Hantera beltsystem, grader och shogo-titlar.",
@@ -672,6 +673,7 @@
       "organisationGlobal": "Global (alla organisationer)",
       "noNextRank": "Ingen nästa grad",
       "fields": {
+        "twoStepAllowed": "En taidoka med den här graden kan graderas två steg",
         "defaultProtocolForm": "Graderingsprotokoll",
         "code": "Kod",
         "nameEn": "Namn (engelska)",
@@ -1277,6 +1279,7 @@
     "network": "Det gick inte att nå servern. Kontrollera anslutningen och försök igen.",
     "generic": "Något gick fel. Försök igen.",
     "api": {
+      "TWO_STEPS_NOT_ALLOWED": "Två steg kräver att taidokan har en mon-grad eller högst 3 kyu, och minst {{doubleFrom}} poäng.",
       "GRADING_THRESHOLDS_FEDERATION_ONLY": "Bara ett förbund sätter poänggränser för graderingar.",
       "RANK_ALREADY_HELD": "Taidokan har redan den graden eller en högre.",
       "CONDITION_DEADLINE_BEFORE_GRADING": "Deadline måste vara på eller efter graderingsdagen.",
@@ -1397,6 +1400,7 @@
     }
   },
   "validation": {
+    "twoStepsPassOnly": "Bara ett godkänt resultat kan vara två steg.",
     "thresholdConditionalOrder": "Godkänd med förbehåll måste börja under godkänd.",
     "thresholdDoubleOrder": "Två steg måste börja över godkänd.",
     "periodOrder": "Perioden måste sluta på eller efter startdatumet.",
@@ -1502,12 +1506,14 @@
       "appointment": "{{federation}}: får gradera upp till {{rank}}"
     },
     "results": {
+      "twoStepsTo": "Två steg, till {{rank}}",
+      "passTwoSteps": "Godkänd två steg, till {{rank}}",
       "suggested": "Föreslaget resultat: {{result}}",
       "suggestion": {
         "fail": "Underkänd",
         "conditional": "Godkänd med förbehåll",
         "pass": "Godkänd",
-        "double": "Godkänd, två steg inom samma färg möjligt"
+        "double": "Godkänd, två steg möjligt"
       },
       "score": "Poäng (0–100, valfritt)",
       "scoreValue": "{{score}} p",
@@ -1589,7 +1595,6 @@
     "conditionalFrom": "Godkänd med förbehåll från",
     "doubleFrom": "Två steg från",
     "none": "Inget",
-    "doubleKyuOnly": "Två steg bara för kyu-grader",
     "reset": "Sluta använda egna gränser",
     "saved": "Sparat."
   }

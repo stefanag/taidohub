@@ -40,7 +40,8 @@ const ENROLMENT: GradingEnrolment = {
   resultByName: null,
   canReport: true,
   condition: null,
-  twoStepRankId: null,
+  twoStepRank: null,
+  twoSteps: false,
 };
 
 function renderIt(enrolment: GradingEnrolment, thresholds = STF_GRADING_THRESHOLDS) {
@@ -72,27 +73,46 @@ describe('<ReportGradingResult>', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Suggested result: Failed');
     fireEvent.change(score, { target: { value: '81' } });
     expect(screen.getByRole('status')).toHaveTextContent('Suggested result: Passed');
-    // Two steps only where the ladder allows them for this rank.
+    // Two steps only where the taidoka may pass two steps.
     fireEvent.change(score, { target: { value: '95' } });
     expect(screen.getByRole('status')).toHaveAttribute('data-suggestion', 'pass');
     fireEvent.change(score, { target: { value: '101' } });
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
 
-  it('suggests two steps, and a conditional pass where the federation has a band for it', () => {
+  it('suggests two steps and lets the examiner pass the taidoka two steps', async () => {
     renderIt(
-      { ...ENROLMENT, twoStepRankId: '33333333-3333-4333-8333-333333333333' },
+      {
+        ...ENROLMENT,
+        twoStepRank: {
+          id: '33333333-3333-4333-8333-333333333333',
+          systemId: ENROLMENT.rank.systemId,
+          level: 4,
+          nameRomaji: 'Yonkyu',
+          nameEn: '4th kyu',
+          nameSv: '4:e kyu',
+          nameFi: '4. kyu',
+        },
+      },
       { ...STF_GRADING_THRESHOLDS, conditionalFrom: 75 },
     );
     fireEvent.click(screen.getByRole('button', { name: 'Report result' }));
     const score = screen.getByLabelText('Score (0–100, optional)');
-    fireEvent.change(score, { target: { value: '95' } });
-    expect(screen.getByRole('status')).toHaveTextContent(
-      'Suggested result: Passed, two steps within the same colour possible',
-    );
     fireEvent.change(score, { target: { value: '76' } });
     expect(screen.getByRole('status')).toHaveTextContent(
       'Suggested result: Passed with conditions',
+    );
+    expect(screen.queryByRole('button', { name: /two steps/ })).not.toBeInTheDocument();
+    fireEvent.change(score, { target: { value: '95' } });
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Suggested result: Passed, two steps possible',
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Passed two steps, to Yonkyu — 4th kyu' }));
+    await waitFor(() =>
+      expect(report).toHaveBeenCalledWith({
+        enrolmentId: ENROLMENT.id,
+        input: { result: 'pass', score: 95, twoSteps: true },
+      }),
     );
   });
 

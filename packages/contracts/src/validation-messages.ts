@@ -25,6 +25,7 @@ export const VALIDATION_MESSAGES = {
   conditionRequired: 'A conditional pass needs what must be shown and a deadline.',
   thresholdConditionalOrder: 'conditionalFrom must be below passFrom.',
   thresholdDoubleOrder: 'doubleFrom must be above passFrom.',
+  twoStepsPassOnly: 'Only a pass can be two steps.',
 } as const;
 
 export type ValidationMessageKey = keyof typeof VALIDATION_MESSAGES;

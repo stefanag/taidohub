@@ -197,30 +197,47 @@ describe('heldOrBelow', () => {
 });
 
 describe('twoStepRankId', () => {
+  const k = (
+    id: string,
+    level: number,
+    nextRankId: string | null,
+    twoStepAllowed: boolean | null = null,
+  ) => ({
+    id,
+    level,
+    nextRankId,
+    system: 'kyu' as const,
+    twoStepAllowed,
+  });
   const ladder = [
-    { id: 'k6', beltColor: '#800080', nextRankId: 'k5', kyu: true },
-    { id: 'k5', beltColor: '#800080', nextRankId: 'k4', kyu: true },
-    { id: 'k4', beltColor: '#228B22', nextRankId: 'k3', kyu: true },
-    { id: 'k3', beltColor: '#228b22', nextRankId: 'k2', kyu: true },
-    { id: 'k1', beltColor: '#602902', nextRankId: 'd1', kyu: true },
-    { id: 'd1', beltColor: '#111827', nextRankId: 'd2', kyu: false },
-    { id: 'd2', beltColor: '#111827', nextRankId: null, kyu: false },
+    { id: 'm1', level: 1, nextRankId: 'm2', system: 'mon' as const, twoStepAllowed: null },
+    { id: 'm2', level: 2, nextRankId: 'k0', system: 'mon' as const, twoStepAllowed: false },
+    k('k0', 0, 'k6'),
+    k('k6', 6, 'k5'),
+    k('k5', 5, 'k4', false),
+    k('k4', 4, 'k3'),
+    k('k3', 3, 'k2'),
+    k('k2', 2, 'k1'),
+    k('k1', 1, 'd1'),
+    { id: 'd1', level: 1, nextRankId: 'd2', system: 'other' as const, twoStepAllowed: null },
+    { id: 'd2', level: 2, nextRankId: null, system: 'other' as const, twoStepAllowed: null },
   ];
 
-  it('reaches the next rank when it has the same colour', () => {
-    expect(twoStepRankId(ladder, 'k6', true)).toBe('k5');
-    expect(twoStepRankId(ladder, 'k4', true)).toBe('k3');
+  it('lets a taidoka holding up to 3 kyu pass two steps, whatever the colours', () => {
+    expect(twoStepRankId(ladder, 'k2', 'k3')).toBe('k1');
+    expect(twoStepRankId(ladder, 'k3', 'k4')).toBe('k2');
+    expect(twoStepRankId(ladder, 'k6', 'k0')).toBe('k5');
+    expect(twoStepRankId(ladder, 'k6', null)).toBe('k5');
+    expect(twoStepRankId(ladder, 'm2', 'm1')).toBe('k0');
   });
 
-  it('is null across a colour, at the top, or for an unknown rank', () => {
-    expect(twoStepRankId(ladder, 'k5', true)).toBeNull();
-    expect(twoStepRankId(ladder, 'k1', false)).toBeNull();
-    expect(twoStepRankId(ladder, 'd2', false)).toBeNull();
-    expect(twoStepRankId(ladder, 'nope', false)).toBeNull();
-  });
-
-  it('allows dan grades only when two steps are not kyu-only', () => {
-    expect(twoStepRankId(ladder, 'd1', true)).toBeNull();
-    expect(twoStepRankId(ladder, 'd1', false)).toBe('d2');
+  it('never from 2 kyu or higher, into a dan grade, or where the held rank says no', () => {
+    expect(twoStepRankId(ladder, 'k1', 'k2')).toBeNull();
+    expect(twoStepRankId(ladder, 'k1', 'k3')).toBeNull();
+    expect(twoStepRankId(ladder, 'd1', 'k1')).toBeNull();
+    expect(twoStepRankId(ladder, 'k4', 'k5')).toBeNull();
+    expect(twoStepRankId(ladder, 'k0', 'm2')).toBeNull();
+    expect(twoStepRankId(ladder, 'd2', 'd1')).toBeNull();
+    expect(twoStepRankId(ladder, 'nope', null)).toBeNull();
   });
 });

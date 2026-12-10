@@ -5044,6 +5044,7 @@ components:
               minAge: null
               nextRankId: null
               defaultProtocolForm: null
+              twoStepAllowed: null
               createdAt: 2026-05-24T08:00:00.000Z
               updatedAt: 2026-05-24T08:00:00.000Z
         organisationId:
@@ -5276,6 +5277,19 @@ components:
           x-nestjs_zod-parent-metadata:
             description: A specific rank inside a belt system.
             example: *a73
+        twoStepAllowed:
+          type: ""
+          x-nestjs_zod-type-array:
+            - boolean
+            - "null"
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a72
+          x-nestjs_zod-parent-id: BeltRank
+          x-nestjs_zod-parent-metadata:
+            description: A specific rank inside a belt system.
+            example: *a73
         createdAt:
           type: string
           format: date-time
@@ -5320,6 +5334,7 @@ components:
         - minAge
         - nextRankId
         - defaultProtocolForm
+        - twoStepAllowed
         - createdAt
         - updatedAt
     CreateBeltRankDto:
@@ -5610,6 +5625,18 @@ components:
           x-nestjs_zod-parent-id: CreateBeltRankInput
           x-nestjs_zod-parent-metadata:
             description: Create-belt-rank payload.
+        twoStepAllowed:
+          type: ""
+          x-nestjs_zod-type-array:
+            - boolean
+            - "null"
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a74
+          x-nestjs_zod-parent-id: CreateBeltRankInput
+          x-nestjs_zod-parent-metadata:
+            description: Create-belt-rank payload.
       required:
         - systemId
         - level
@@ -5885,6 +5912,18 @@ components:
           anyOf:
             - $ref: "#/$defs/ChecklistForm"
             - type: "null"
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a75
+          x-nestjs_zod-parent-id: UpdateBeltRankInput
+          x-nestjs_zod-parent-metadata:
+            description: Update-belt-rank patch — omit a field to leave it unchanged.
+        twoStepAllowed:
+          type: ""
+          x-nestjs_zod-type-array:
+            - boolean
+            - "null"
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
@@ -6412,6 +6451,10 @@ components:
                   anyOf:
                     - $ref: "#/$defs/ChecklistForm"
                     - type: "null"
+                twoStepAllowed:
+                  type:
+                    - boolean
+                    - "null"
                 createdAt:
                   type: string
                   format: date-time
@@ -6442,6 +6485,7 @@ components:
                 - minAge
                 - nextRankId
                 - defaultProtocolForm
+                - twoStepAllowed
                 - createdAt
                 - updatedAt
               description: A specific rank inside a belt system.
@@ -6468,6 +6512,7 @@ components:
                 minAge: null
                 nextRankId: null
                 defaultProtocolForm: null
+                twoStepAllowed: null
                 createdAt: 2026-05-24T08:00:00.000Z
                 updatedAt: 2026-05-24T08:00:00.000Z
             BeltVisuals:
@@ -8177,7 +8222,7 @@ components:
                   description: "Federations only: the score thresholds behind the suggested
                     grading result in gradings under it. Null = the nearest
                     federation above that has them, else Svenska
-                    Taidoförbundet's (81 pass, 91 two steps for kyu grades)."
+                    Taidoförbundet's (81 pass, 91 two steps)."
                 createdAt:
                   type: string
                   format: date-time
@@ -8256,22 +8301,19 @@ components:
                       minimum: 0
                       maximum: 100
                     - type: "null"
-                doubleKyuOnly:
-                  type: boolean
               required:
                 - conditionalFrom
                 - passFrom
                 - doubleFrom
-                - doubleKyuOnly
               description: "Score thresholds for the suggested grading result: a conditional
                 pass from conditionalFrom (null: none), a pass from passFrom,
-                two steps from doubleFrom (null: never), only for kyu grades
-                when doubleKyuOnly."
+                two steps from doubleFrom (null: never). Who may pass two steps
+                is a fixed rule: mon grades and kyu grades up to 3 kyu, where
+                the rank allows it."
               example:
                 conditionalFrom: null
                 passFrom: 81
                 doubleFrom: 91
-                doubleKyuOnly: true
           x-nestjs_zod-parent-id: ListOrganisationsResponse
         total:
           type: integer
@@ -8327,22 +8369,19 @@ components:
                       minimum: 0
                       maximum: 100
                     - type: "null"
-                doubleKyuOnly:
-                  type: boolean
               required:
                 - conditionalFrom
                 - passFrom
                 - doubleFrom
-                - doubleKyuOnly
               description: "Score thresholds for the suggested grading result: a conditional
                 pass from conditionalFrom (null: none), a pass from passFrom,
-                two steps from doubleFrom (null: never), only for kyu grades
-                when doubleKyuOnly."
+                two steps from doubleFrom (null: never). Who may pass two steps
+                is a fixed rule: mon grades and kyu grades up to 3 kyu, where
+                the rank allows it."
               example:
                 conditionalFrom: null
                 passFrom: 81
                 doubleFrom: 91
-                doubleKyuOnly: true
           x-nestjs_zod-parent-id: Organisation
           x-nestjs_zod-parent-metadata:
             example: &a95
@@ -8537,7 +8576,7 @@ components:
           description: "Federations only: the score thresholds behind the suggested
             grading result in gradings under it. Null = the nearest federation
             above that has them, else Svenska Taidoförbundet's (81 pass, 91 two
-            steps for kyu grades)."
+            steps)."
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true
@@ -8630,22 +8669,19 @@ components:
                       minimum: 0
                       maximum: 100
                     - type: "null"
-                doubleKyuOnly:
-                  type: boolean
               required:
                 - conditionalFrom
                 - passFrom
                 - doubleFrom
-                - doubleKyuOnly
               description: "Score thresholds for the suggested grading result: a conditional
                 pass from conditionalFrom (null: none), a pass from passFrom,
-                two steps from doubleFrom (null: never), only for kyu grades
-                when doubleKyuOnly."
+                two steps from doubleFrom (null: never). Who may pass two steps
+                is a fixed rule: mon grades and kyu grades up to 3 kyu, where
+                the rank allows it."
               example:
                 conditionalFrom: null
                 passFrom: 81
                 doubleFrom: 91
-                doubleKyuOnly: true
           x-nestjs_zod-parent-id: CreateOrganisationInput
         type:
           $ref: "#/$defs/OrganisationType"
@@ -8833,22 +8869,19 @@ components:
                       minimum: 0
                       maximum: 100
                     - type: "null"
-                doubleKyuOnly:
-                  type: boolean
               required:
                 - conditionalFrom
                 - passFrom
                 - doubleFrom
-                - doubleKyuOnly
               description: "Score thresholds for the suggested grading result: a conditional
                 pass from conditionalFrom (null: none), a pass from passFrom,
-                two steps from doubleFrom (null: never), only for kyu grades
-                when doubleKyuOnly."
+                two steps from doubleFrom (null: never). Who may pass two steps
+                is a fixed rule: mon grades and kyu grades up to 3 kyu, where
+                the rank allows it."
               example:
                 conditionalFrom: null
                 passFrom: 81
                 doubleFrom: 91
-                doubleKyuOnly: true
           x-nestjs_zod-parent-id: UpdateOrganisationInput
         shortCode:
           type: string
@@ -8975,7 +9008,7 @@ components:
           description: "Federations only: the score thresholds behind the suggested
             grading result in gradings under it. Null = the nearest federation
             above that has them, else Svenska Taidoförbundet's (81 pass, 91 two
-            steps for kyu grades)."
+            steps)."
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-has-refs: true
           x-nestjs_zod-empty-type: true

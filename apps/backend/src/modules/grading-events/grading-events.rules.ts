@@ -198,30 +198,48 @@ export function gradeLabel(rank: {
   return rank.level === 0 ? rank.rankName : `${rank.level} ${rank.beltSystemName}`;
 }
 
-/** A rank with what a two-step result needs to know about it. */
+/** A rank with what a two-step pass needs to know about it. */
 export interface TwoStepRank {
   id: string;
-  beltColor: string;
   nextRankId?: string | null | undefined;
-  /** The rank is a kyu grade. */
-  kyu: boolean;
+  /** The rank's belt system: only kyu and mon grades can pass two steps. */
+  system: 'kyu' | 'mon' | 'other';
+  /** In the kyu system, the kyu number (3 = 3 kyu); 0 = mukyu. */
+  level: number;
+  /** The rank's own setting; null = allowed where the rule allows it. */
+  twoStepAllowed: boolean | null;
 }
 
 /**
- * The rank a two-step result would reach from a grading to `rankId`: the
- * rank after it, when there is one with the same belt colour ("two steps
- * within the same colour", STF dan/kyu rules §5.2) and, when two steps are
- * for kyu grades only, it is a kyu grade. Null otherwise.
+ * Whether a taidoka holding `held` may pass two steps: a mon grade, or a kyu
+ * grade up to and including 3 kyu (mukyu counts), unless the rank's setting
+ * says no. Never from 2 kyu or higher, nor from a dan grade.
+ */
+export function mayPassTwoSteps(held: TwoStepRank): boolean {
+  if (held.system === 'mon') return held.twoStepAllowed ?? true;
+  if (held.system === 'kyu') {
+    return (held.level === 0 || held.level >= 3) && (held.twoStepAllowed ?? true);
+  }
+  return false;
+}
+
+/**
+ * The rank a two-step pass would also register for a grading to
+ * `rankId`: the rank after it, when both are kyu or mon grades and the
+ * grade the taidoka held before the grading (`heldRankId`; null = none, as
+ * mukyu) lets them pass two steps. Null otherwise.
  */
 export function twoStepRankId(
   ranks: readonly TwoStepRank[],
   rankId: string,
-  kyuOnly: boolean,
+  heldRankId: string | null,
 ): string | null {
   const rank = ranks.find((r) => r.id === rankId);
   const next = rank?.nextRankId ? ranks.find((r) => r.id === rank.nextRankId) : undefined;
-  if (!rank || !next) return null;
-  if (next.beltColor.toLowerCase() !== rank.beltColor.toLowerCase()) return null;
-  if (kyuOnly && !(rank.kyu && next.kyu)) return null;
+  if (!rank || !next || rank.system === 'other' || next.system === 'other') return null;
+  if (heldRankId !== null) {
+    const held = ranks.find((r) => r.id === heldRankId);
+    if (!held || !mayPassTwoSteps(held)) return null;
+  }
   return next.id;
 }

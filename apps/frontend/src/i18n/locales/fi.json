@@ -657,6 +657,7 @@
       }
     },
     "beltCatalog": {
+      "twoStepAllowedHint": "Vain mon-asteet ja kyu-asteet 3. kyuhun asti voivat edetä kaksi askelta, kun pisteet ylittävät liiton kahden askeleen rajan.",
       "defaultProtocolFormHint": "Tarkistuslista, jolla tähän asteeseen tähtäävä vyökoe alkaa. Päätarkastaja voi valita toisen vyökokeessa.",
       "title": "Vyökatalogi",
       "description": "Hallinnoi vyöjärjestelmiä, asteita ja shogo-arvonimiä.",
@@ -672,6 +673,7 @@
       "organisationGlobal": "Yleinen (kaikki organisaatiot)",
       "noNextRank": "Ei seuraavaa astetta",
       "fields": {
+        "twoStepAllowed": "Tämän asteen taidoka voi edetä kaksi askelta",
         "defaultProtocolForm": "Vyökokeen tarkistuslista",
         "code": "Koodi",
         "nameEn": "Nimi (englanniksi)",
@@ -1277,6 +1279,7 @@
     "network": "Palvelimeen ei saatu yhteyttä. Tarkista yhteys ja yritä uudelleen.",
     "generic": "Jokin meni vikaan. Yritä uudelleen.",
     "api": {
+      "TWO_STEPS_NOT_ALLOWED": "Kaksi askelta edellyttää, että taidokalla on mon-aste tai enintään 3. kyu, ja vähintään {{doubleFrom}} pistettä.",
       "GRADING_THRESHOLDS_FEDERATION_ONLY": "Vain liitto asettaa vyökokeiden pisterajat.",
       "RANK_ALREADY_HELD": "Taidokalla on jo tämä arvo tai korkeampi.",
       "CONDITION_DEADLINE_BEFORE_GRADING": "Määräajan on oltava vyökokeen päivänä tai sen jälkeen.",
@@ -1397,6 +1400,7 @@
     }
   },
   "validation": {
+    "twoStepsPassOnly": "Vain hyväksytty tulos voi olla kaksi askelta.",
     "thresholdConditionalOrder": "Ehdollisen hyväksynnän on alettava hyväksyttyä alempaa.",
     "thresholdDoubleOrder": "Kahden askeleen on alettava hyväksyttyä ylempää.",
     "periodOrder": "Jakson on päätyttävä aikaisintaan alkupäivänä.",
@@ -1502,12 +1506,14 @@
       "appointment": "{{federation}}: saa myöntää enintään {{rank}}"
     },
     "results": {
+      "twoStepsTo": "Kaksi askelta, asteeseen {{rank}}",
+      "passTwoSteps": "Hyväksytty kaksi askelta, asteeseen {{rank}}",
       "suggested": "Ehdotettu tulos: {{result}}",
       "suggestion": {
         "fail": "Hylätty",
         "conditional": "Hyväksytty ehdoin",
         "pass": "Hyväksytty",
-        "double": "Hyväksytty, kaksi askelta saman värin sisällä mahdollista"
+        "double": "Hyväksytty, kaksi askelta mahdollista"
       },
       "score": "Pisteet (0–100, valinnainen)",
       "scoreValue": "{{score}} p",
@@ -1589,7 +1595,6 @@
     "conditionalFrom": "Hyväksytty ehdoin alkaen",
     "doubleFrom": "Kaksi askelta alkaen",
     "none": "Ei mitään",
-    "doubleKyuOnly": "Kaksi askelta vain kyu-asteille",
     "reset": "Lopeta omien rajojen käyttö",
     "saved": "Tallennettu."
   }

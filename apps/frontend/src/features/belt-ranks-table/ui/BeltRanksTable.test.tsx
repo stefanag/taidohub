@@ -53,6 +53,7 @@ const RANK_FIXTURE = {
   minAge: null,
   nextRankId: null,
   defaultProtocolForm: null,
+  twoStepAllowed: null,
   createdAt: '2026-05-24T08:00:00.000Z',
   updatedAt: '2026-05-24T08:00:00.000Z',
 };

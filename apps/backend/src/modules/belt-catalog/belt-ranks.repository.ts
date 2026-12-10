@@ -40,6 +40,7 @@ export type BeltRankPatch = Partial<
     | 'minAge'
     | 'nextRankId'
     | 'defaultProtocolForm'
+    | 'twoStepAllowed'
   >
 >;
 
@@ -178,6 +179,7 @@ export class BeltRanksRepository {
         minAge: beltRanks.minAge,
         nextRankId: beltRanks.nextRankId,
         defaultProtocolForm: beltRanks.defaultProtocolForm,
+        twoStepAllowed: beltRanks.twoStepAllowed,
         createdAt: beltRanks.createdAt,
         updatedAt: beltRanks.updatedAt,
         // joined belt_system columns

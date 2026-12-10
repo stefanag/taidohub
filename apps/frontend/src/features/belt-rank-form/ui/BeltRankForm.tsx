@@ -83,6 +83,7 @@ export function BeltRankForm({
       minAge: rank?.minAge ?? null,
       nextRankId: rank?.nextRankId ?? null,
       defaultProtocolForm: rank?.defaultProtocolForm ?? null,
+      twoStepAllowed: rank?.twoStepAllowed ?? null,
     },
   });
 
@@ -94,6 +95,11 @@ export function BeltRankForm({
   const systems = systemsQuery.data ?? [];
   const ranks = ranksQuery.data ?? [];
   const orgs = orgsQuery.data?.data ?? [];
+  // Only mon grades and kyu grades up to 3 kyu (mukyu included) can pass two steps.
+  const systemCode = systems.find((s) => s.id === form.watch('systemId'))?.code;
+  const level = Number(form.watch('level'));
+  const canPassTwoSteps =
+    systemCode === 'mon' || (systemCode === 'kyu' && (level === 0 || level >= 3));
 
   // Form-bound visuals — the user authors them via the visuals editor below,
   // so preview + submit both read directly from form state.
@@ -355,6 +361,22 @@ export function BeltRankForm({
           {t('admin.beltCatalog.defaultProtocolFormHint')}
         </p>
       </FormField>
+
+      {canPassTwoSteps ? (
+        <FormField>
+          <label className="inline-flex items-center gap-2 text-sm">
+            <input
+              type="checkbox"
+              checked={form.watch('twoStepAllowed') ?? true}
+              onChange={(e) => form.setValue('twoStepAllowed', e.target.checked)}
+            />
+            {t('admin.beltCatalog.fields.twoStepAllowed')}
+          </label>
+          <p className="text-xs text-on-surface-variant">
+            {t('admin.beltCatalog.twoStepAllowedHint')}
+          </p>
+        </FormField>
+      ) : null}
 
       <FormField>
         <Label htmlFor="br-org">{t('admin.beltCatalog.fields.organisation')}</Label>

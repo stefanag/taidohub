@@ -83,14 +83,12 @@ describe('<GradingThresholdsSetting>', () => {
     ).not.toBeInTheDocument();
 
     await userEvent.type(screen.getByLabelText('Pass with conditions from'), '75');
-    await userEvent.click(screen.getByLabelText('Two steps only for kyu grades'));
     await userEvent.click(screen.getByRole('button', { name: 'Save' }));
     expect(update).toHaveBeenCalledWith(ORG.id, {
       gradingThresholds: {
         conditionalFrom: 75,
         passFrom: 81,
         doubleFrom: 91,
-        doubleKyuOnly: false,
       },
     });
   });

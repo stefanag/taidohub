@@ -9215,6 +9215,7 @@
                 "minAge": null,
                 "nextRankId": null,
                 "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -9336,6 +9337,7 @@
                 "minAge": null,
                 "nextRankId": null,
                 "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -9449,6 +9451,7 @@
                 "minAge": null,
                 "nextRankId": null,
                 "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -9562,6 +9565,7 @@
                 "minAge": null,
                 "nextRankId": null,
                 "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -9675,6 +9679,7 @@
                 "minAge": null,
                 "nextRankId": null,
                 "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -9791,6 +9796,7 @@
                 "minAge": null,
                 "nextRankId": null,
                 "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -9902,6 +9908,7 @@
                 "minAge": null,
                 "nextRankId": null,
                 "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -10013,6 +10020,7 @@
                 "minAge": null,
                 "nextRankId": null,
                 "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -10124,6 +10132,7 @@
                 "minAge": null,
                 "nextRankId": null,
                 "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -10235,6 +10244,7 @@
                 "minAge": null,
                 "nextRankId": null,
                 "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -10346,6 +10356,7 @@
                 "minAge": null,
                 "nextRankId": null,
                 "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -10459,6 +10470,7 @@
                 "minAge": null,
                 "nextRankId": null,
                 "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -10575,6 +10587,7 @@
                 "minAge": null,
                 "nextRankId": null,
                 "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -10691,6 +10704,7 @@
                 "minAge": null,
                 "nextRankId": null,
                 "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -10807,6 +10821,7 @@
                 "minAge": null,
                 "nextRankId": null,
                 "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -10923,6 +10938,7 @@
                 "minAge": null,
                 "nextRankId": null,
                 "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -11034,6 +11050,7 @@
                 "minAge": null,
                 "nextRankId": null,
                 "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -11150,6 +11167,7 @@
                 "minAge": null,
                 "nextRankId": null,
                 "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -11271,6 +11289,7 @@
                 "minAge": null,
                 "nextRankId": null,
                 "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -11392,6 +11411,7 @@
                 "minAge": null,
                 "nextRankId": null,
                 "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -11511,6 +11531,124 @@
                 "minAge": null,
                 "nextRankId": null,
                 "defaultProtocolForm": null,
+                "twoStepAllowed": null,
+                "createdAt": "2026-05-24T08:00:00.000Z",
+                "updatedAt": "2026-05-24T08:00:00.000Z"
+              }
+            }
+          },
+          "twoStepAllowed": {
+            "type": "",
+            "x-nestjs_zod-type-array": [
+              "boolean",
+              "null"
+            ],
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "BeltVisuals": {
+                "type": "object",
+                "properties": {
+                  "gradient": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  },
+                  "badge": {
+                    "type": "boolean"
+                  },
+                  "stripe": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  },
+                  "midLine": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  },
+                  "midLineGradient": {
+                    "type": "boolean"
+                  },
+                  "overlayTopHalf": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  }
+                },
+                "required": [
+                  "gradient"
+                ],
+                "description": "Visual specification for a belt rank graphic.",
+                "example": {
+                  "gradient": "yellow",
+                  "badge": true
+                }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
+              }
+            },
+            "x-nestjs_zod-parent-id": "BeltRank",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "A specific rank inside a belt system.",
+              "example": {
+                "id": "7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5",
+                "organisationId": null,
+                "systemId": "7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5",
+                "level": 1,
+                "sortOrder": 10,
+                "nameJa": null,
+                "nameRomaji": "Jukyu",
+                "nameEn": "10th Kyu",
+                "nameSv": "10 Kyu",
+                "nameFi": "10. Kyu",
+                "beltColor": "#FFFFFF",
+                "visuals": {
+                  "gradient": "white"
+                },
+                "imageUrl": null,
+                "descriptionEn": null,
+                "descriptionSv": null,
+                "descriptionFi": null,
+                "publiclyVisible": false,
+                "slug": null,
+                "minAge": null,
+                "nextRankId": null,
+                "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -11624,6 +11762,7 @@
                 "minAge": null,
                 "nextRankId": null,
                 "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -11737,6 +11876,7 @@
                 "minAge": null,
                 "nextRankId": null,
                 "defaultProtocolForm": null,
+                "twoStepAllowed": null,
                 "createdAt": "2026-05-24T08:00:00.000Z",
                 "updatedAt": "2026-05-24T08:00:00.000Z"
               }
@@ -11765,6 +11905,7 @@
           "minAge",
           "nextRankId",
           "defaultProtocolForm",
+          "twoStepAllowed",
           "createdAt",
           "updatedAt"
         ]
@@ -13557,6 +13698,95 @@
             "x-nestjs_zod-parent-metadata": {
               "description": "Create-belt-rank payload."
             }
+          },
+          "twoStepAllowed": {
+            "type": "",
+            "x-nestjs_zod-type-array": [
+              "boolean",
+              "null"
+            ],
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "BeltVisuals": {
+                "type": "object",
+                "properties": {
+                  "gradient": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  },
+                  "badge": {
+                    "type": "boolean"
+                  },
+                  "stripe": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  },
+                  "midLine": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  },
+                  "midLineGradient": {
+                    "type": "boolean"
+                  },
+                  "overlayTopHalf": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  }
+                },
+                "required": [
+                  "gradient"
+                ],
+                "description": "Visual specification for a belt rank graphic.",
+                "example": {
+                  "gradient": "yellow",
+                  "badge": true
+                }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
+              }
+            },
+            "x-nestjs_zod-parent-id": "CreateBeltRankInput",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "Create-belt-rank payload."
+            }
           }
         },
         "required": [
@@ -15259,6 +15489,95 @@
               {
                 "type": "null"
               }
+            ],
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "BeltVisuals": {
+                "type": "object",
+                "properties": {
+                  "gradient": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  },
+                  "badge": {
+                    "type": "boolean"
+                  },
+                  "stripe": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  },
+                  "midLine": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  },
+                  "midLineGradient": {
+                    "type": "boolean"
+                  },
+                  "overlayTopHalf": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  }
+                },
+                "required": [
+                  "gradient"
+                ],
+                "description": "Visual specification for a belt rank graphic.",
+                "example": {
+                  "gradient": "yellow",
+                  "badge": true
+                }
+              },
+              "ChecklistForm": {
+                "type": "string",
+                "enum": [
+                  "tai_in",
+                  "sei",
+                  "mei"
+                ],
+                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
+                "example": "tai_in"
+              }
+            },
+            "x-nestjs_zod-parent-id": "UpdateBeltRankInput",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "Update-belt-rank patch — omit a field to leave it unchanged."
+            }
+          },
+          "twoStepAllowed": {
+            "type": "",
+            "x-nestjs_zod-type-array": [
+              "boolean",
+              "null"
             ],
             "x-nestjs_zod-uses-3-point-1-syntax": true,
             "x-nestjs_zod-parent-has-refs": true,
@@ -17393,6 +17712,12 @@
                       }
                     ]
                   },
+                  "twoStepAllowed": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
                   "createdAt": {
                     "type": "string",
                     "format": "date-time",
@@ -17426,6 +17751,7 @@
                   "minAge",
                   "nextRankId",
                   "defaultProtocolForm",
+                  "twoStepAllowed",
                   "createdAt",
                   "updatedAt"
                 ],
@@ -17454,6 +17780,7 @@
                   "minAge": null,
                   "nextRankId": null,
                   "defaultProtocolForm": null,
+                  "twoStepAllowed": null,
                   "createdAt": "2026-05-24T08:00:00.000Z",
                   "updatedAt": "2026-05-24T08:00:00.000Z"
                 }
@@ -17968,6 +18295,12 @@
                       }
                     ]
                   },
+                  "twoStepAllowed": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
                   "createdAt": {
                     "type": "string",
                     "format": "date-time",
@@ -18001,6 +18334,7 @@
                   "minAge",
                   "nextRankId",
                   "defaultProtocolForm",
+                  "twoStepAllowed",
                   "createdAt",
                   "updatedAt"
                 ],
@@ -18029,6 +18363,7 @@
                   "minAge": null,
                   "nextRankId": null,
                   "defaultProtocolForm": null,
+                  "twoStepAllowed": null,
                   "createdAt": "2026-05-24T08:00:00.000Z",
                   "updatedAt": "2026-05-24T08:00:00.000Z"
                 }
@@ -18550,6 +18885,12 @@
                       }
                     ]
                   },
+                  "twoStepAllowed": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
                   "createdAt": {
                     "type": "string",
                     "format": "date-time",
@@ -18583,6 +18924,7 @@
                   "minAge",
                   "nextRankId",
                   "defaultProtocolForm",
+                  "twoStepAllowed",
                   "createdAt",
                   "updatedAt"
                 ],
@@ -18611,6 +18953,7 @@
                   "minAge": null,
                   "nextRankId": null,
                   "defaultProtocolForm": null,
+                  "twoStepAllowed": null,
                   "createdAt": "2026-05-24T08:00:00.000Z",
                   "updatedAt": "2026-05-24T08:00:00.000Z"
                 }
@@ -19106,6 +19449,12 @@
                       }
                     ]
                   },
+                  "twoStepAllowed": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
                   "createdAt": {
                     "type": "string",
                     "format": "date-time",
@@ -19139,6 +19488,7 @@
                   "minAge",
                   "nextRankId",
                   "defaultProtocolForm",
+                  "twoStepAllowed",
                   "createdAt",
                   "updatedAt"
                 ],
@@ -19167,6 +19517,7 @@
                   "minAge": null,
                   "nextRankId": null,
                   "defaultProtocolForm": null,
+                  "twoStepAllowed": null,
                   "createdAt": "2026-05-24T08:00:00.000Z",
                   "updatedAt": "2026-05-24T08:00:00.000Z"
                 }
@@ -19658,6 +20009,12 @@
                       }
                     ]
                   },
+                  "twoStepAllowed": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
                   "createdAt": {
                     "type": "string",
                     "format": "date-time",
@@ -19691,6 +20048,7 @@
                   "minAge",
                   "nextRankId",
                   "defaultProtocolForm",
+                  "twoStepAllowed",
                   "createdAt",
                   "updatedAt"
                 ],
@@ -19719,6 +20077,7 @@
                   "minAge": null,
                   "nextRankId": null,
                   "defaultProtocolForm": null,
+                  "twoStepAllowed": null,
                   "createdAt": "2026-05-24T08:00:00.000Z",
                   "updatedAt": "2026-05-24T08:00:00.000Z"
                 }
@@ -25327,7 +25686,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "Federations only: the score thresholds behind the suggested grading result in gradings under it. Null = the nearest federation above that has them, else Svenska Taidoförbundet's (81 pass, 91 two steps for kyu grades)."
+                    "description": "Federations only: the score thresholds behind the suggested grading result in gradings under it. Null = the nearest federation above that has them, else Svenska Taidoförbundet's (81 pass, 91 two steps)."
                   },
                   "createdAt": {
                     "type": "string",
@@ -25428,23 +25787,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -25593,7 +25947,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "Federations only: the score thresholds behind the suggested grading result in gradings under it. Null = the nearest federation above that has them, else Svenska Taidoförbundet's (81 pass, 91 two steps for kyu grades)."
+                    "description": "Federations only: the score thresholds behind the suggested grading result in gradings under it. Null = the nearest federation above that has them, else Svenska Taidoförbundet's (81 pass, 91 two steps)."
                   },
                   "createdAt": {
                     "type": "string",
@@ -25694,23 +26048,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -25781,23 +26130,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -25889,23 +26233,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -25988,23 +26327,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -26088,23 +26422,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -26196,23 +26525,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -26303,23 +26627,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -26402,23 +26721,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -26501,23 +26815,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -26600,23 +26909,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -26706,23 +27010,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -26812,23 +27111,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -26914,23 +27208,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -27021,23 +27310,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -27123,23 +27407,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -27229,23 +27508,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -27282,7 +27556,7 @@
                 "type": "null"
               }
             ],
-            "description": "Federations only: the score thresholds behind the suggested grading result in gradings under it. Null = the nearest federation above that has them, else Svenska Taidoförbundet's (81 pass, 91 two steps for kyu grades).",
+            "description": "Federations only: the score thresholds behind the suggested grading result in gradings under it. Null = the nearest federation above that has them, else Svenska Taidoförbundet's (81 pass, 91 two steps).",
             "x-nestjs_zod-uses-3-point-1-syntax": true,
             "x-nestjs_zod-parent-has-refs": true,
             "x-nestjs_zod-empty-type": true,
@@ -27335,23 +27609,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -27434,23 +27703,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -27533,23 +27797,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -27665,23 +27924,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -27742,23 +27996,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -27820,23 +28069,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -27906,23 +28150,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -27991,23 +28230,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -28068,23 +28302,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -28145,23 +28374,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -28222,23 +28446,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -28306,23 +28525,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -28390,23 +28604,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -28470,23 +28679,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -28555,23 +28759,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -28635,23 +28834,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -28718,23 +28912,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -28801,23 +28990,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -28897,23 +29081,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -28966,23 +29145,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -29043,23 +29217,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -29119,23 +29288,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -29187,23 +29351,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -29255,23 +29414,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -29323,23 +29477,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -29398,23 +29547,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -29473,23 +29617,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -29544,23 +29683,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -29620,23 +29754,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -29691,23 +29820,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -29766,23 +29890,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },
@@ -29797,7 +29916,7 @@
                 "type": "null"
               }
             ],
-            "description": "Federations only: the score thresholds behind the suggested grading result in gradings under it. Null = the nearest federation above that has them, else Svenska Taidoförbundet's (81 pass, 91 two steps for kyu grades).",
+            "description": "Federations only: the score thresholds behind the suggested grading result in gradings under it. Null = the nearest federation above that has them, else Svenska Taidoförbundet's (81 pass, 91 two steps).",
             "x-nestjs_zod-uses-3-point-1-syntax": true,
             "x-nestjs_zod-parent-has-refs": true,
             "x-nestjs_zod-empty-type": true,
@@ -29841,23 +29960,18 @@
                         "type": "null"
                       }
                     ]
-                  },
-                  "doubleKyuOnly": {
-                    "type": "boolean"
                   }
                 },
                 "required": [
                   "conditionalFrom",
                   "passFrom",
-                  "doubleFrom",
-                  "doubleKyuOnly"
+                  "doubleFrom"
                 ],
-                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never), only for kyu grades when doubleKyuOnly.",
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
                 "example": {
                   "conditionalFrom": null,
                   "passFrom": 81,
-                  "doubleFrom": 91,
-                  "doubleKyuOnly": true
+                  "doubleFrom": 91
                 }
               }
             },

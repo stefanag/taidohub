@@ -247,6 +247,16 @@ function GradingEventView({ event }: { event: GradingEventDetail }): React.React
                           '—'
                         )}
                       </span>
+                      {en.twoSteps && en.twoStepRank ? (
+                        <span
+                          className="ml-2 text-xs text-on-surface-variant"
+                          data-testid="grading-two-steps"
+                        >
+                          {t('gradings.results.twoStepsTo', {
+                            rank: rankLabel(en.twoStepRank, i18n.language),
+                          })}
+                        </span>
+                      ) : null}
                       {en.score !== null ? (
                         <span className="ml-2 text-xs text-on-surface-variant">
                           {t('gradings.results.scoreValue', { score: en.score })}

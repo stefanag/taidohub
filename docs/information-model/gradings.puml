@@ -43,6 +43,8 @@ entity "grading_enrolment" as t_grading_enrolment {
   result_by_user_id : text <<FK>>
   result_at : timestamp with time zone
   rank_history_id : uuid <<FK>>
+  two_step_rank_id : uuid <<FK>>
+  two_step_rank_history_id : uuid <<FK>>
   taidoka_name : text
   taidoka_first_name : text
   taidoka_last_name : text
@@ -109,9 +111,11 @@ t_grading_condition ||--|| t_grading_enrolment : enrolment_id
 t_grading_condition }o--o| t_user : resolved_by_user_id
 t_grading_condition }o--o| t_user : responsible_examiner_id
 t_grading_enrolment }o--|| t_belt_ranks : rank_id
+t_grading_enrolment }o--o| t_belt_ranks : two_step_rank_id
 t_grading_enrolment }o--|| t_grading_event : event_id
 t_grading_enrolment }o--o| t_organisations : club_organisation_id
 t_grading_enrolment }o--o| t_rank_history : rank_history_id
+t_grading_enrolment }o--o| t_rank_history : two_step_rank_history_id
 t_grading_enrolment }o--o| t_user : enrolled_by_user_id
 t_grading_enrolment }o--o| t_user : result_by_user_id
 t_grading_enrolment }o--o| t_user : user_id

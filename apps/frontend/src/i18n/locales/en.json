@@ -674,6 +674,7 @@
       }
     },
     "beltCatalog": {
+      "twoStepAllowedHint": "Only mon grades and kyu grades up to 3 kyu can pass two steps, with a score that reaches the federation’s two-step threshold.",
       "defaultProtocolFormHint": "The checklist a grading to this rank starts from. The head examiner can choose another one at the grading.",
       "title": "Belt catalog",
       "description": "Manage belt systems, ranks, and shogo titles.",
@@ -689,6 +690,7 @@
       "organisationGlobal": "Global (all organisations)",
       "noNextRank": "No next rank",
       "fields": {
+        "twoStepAllowed": "A taidoka holding this rank may pass two steps",
         "defaultProtocolForm": "Grading checklist",
         "code": "Code",
         "nameEn": "Name (English)",
@@ -1294,6 +1296,7 @@
     "network": "Couldn't reach the server. Check your connection and try again.",
     "generic": "Something went wrong. Try again.",
     "api": {
+      "TWO_STEPS_NOT_ALLOWED": "Two steps need a taidoka holding a mon grade or at most 3 kyu, and a score of at least {{doubleFrom}}.",
       "GRADING_THRESHOLDS_FEDERATION_ONLY": "Only a federation sets the score thresholds for gradings.",
       "RANK_ALREADY_HELD": "The taidoka already holds that rank or a higher one.",
       "CONDITION_DEADLINE_BEFORE_GRADING": "The deadline must be on or after the grading day.",
@@ -1414,6 +1417,7 @@
     }
   },
   "validation": {
+    "twoStepsPassOnly": "Only a pass can be two steps.",
     "thresholdConditionalOrder": "Pass with conditions must start below pass.",
     "thresholdDoubleOrder": "Two steps must start above pass.",
     "periodOrder": "The period must end on or after its start.",
@@ -1519,12 +1523,14 @@
       "appointment": "{{federation}}: may grade up to {{rank}}"
     },
     "results": {
+      "twoStepsTo": "Two steps, to {{rank}}",
+      "passTwoSteps": "Passed two steps, to {{rank}}",
       "suggested": "Suggested result: {{result}}",
       "suggestion": {
         "fail": "Failed",
         "conditional": "Passed with conditions",
         "pass": "Passed",
-        "double": "Passed, two steps within the same colour possible"
+        "double": "Passed, two steps possible"
       },
       "score": "Score (0–100, optional)",
       "scoreValue": "{{score}} p",
@@ -1606,7 +1612,6 @@
     "conditionalFrom": "Pass with conditions from",
     "doubleFrom": "Two steps from",
     "none": "None",
-    "doubleKyuOnly": "Two steps only for kyu grades",
     "reset": "Stop using own thresholds",
     "saved": "Saved."
   }

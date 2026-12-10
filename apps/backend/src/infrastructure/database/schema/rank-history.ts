@@ -79,8 +79,10 @@ export const rankHistory = pgTable(
     judgedAgeBasis: text('judged_age_basis', { enum: ['age_on_grading_date', 'age_reached_in_grading_year'] }),
   },
   (table) => ({
-    eventUserUnique: uniqueIndex('rank_history_event_id_user_id_unique')
-      .on(table.eventId, table.userId)
+    // A grading registers a rank once; a two-step pass registers two ranks
+    // (plan 2026-12-10-grading-protocols, two steps).
+    eventUserRankUnique: uniqueIndex('rank_history_event_id_user_id_rank_id_unique')
+      .on(table.eventId, table.userId, table.rankId)
       .where(sql`${table.eventId} IS NOT NULL`),
     userDateIdx: index('rank_history_user_id_date_idx').on(table.userId, table.date),
     rankIdx: index('rank_history_rank_id_idx').on(table.rankId),

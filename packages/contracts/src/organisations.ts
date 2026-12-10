@@ -46,7 +46,7 @@ const OrganisationObject = z.object({
     'National federations only: how age is counted for grading requirements in its clubs. Null = exact age on the grading date.',
   ),
   gradingThresholds: GradingThresholdsSchema.nullable().describe(
-    "Federations only: the score thresholds behind the suggested grading result in gradings under it. Null = the nearest federation above that has them, else Svenska Taidoförbundet's (81 pass, 91 two steps for kyu grades).",
+    "Federations only: the score thresholds behind the suggested grading result in gradings under it. Null = the nearest federation above that has them, else Svenska Taidoförbundet's (81 pass, 91 two steps).",
   ),
   createdAt: z.string().datetime(),
   updatedAt: z.string().datetime(),

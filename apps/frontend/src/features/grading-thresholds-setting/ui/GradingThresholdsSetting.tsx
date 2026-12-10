@@ -11,15 +11,12 @@ import { useErrorMessage } from '@/shared/api';
 import { useFeatureFlag } from '@/shared/lib/feature-flags';
 import { Button, FormMessage, Input, Label } from '@/shared/ui';
 
-type Draft = Record<'conditionalFrom' | 'passFrom' | 'doubleFrom', string> & {
-  doubleKyuOnly: boolean;
-};
+type Draft = Record<'conditionalFrom' | 'passFrom' | 'doubleFrom', string>;
 
 const toDraft = (t: GradingThresholds): Draft => ({
   conditionalFrom: t.conditionalFrom === null ? '' : String(t.conditionalFrom),
   passFrom: String(t.passFrom),
   doubleFrom: t.doubleFrom === null ? '' : String(t.doubleFrom),
-  doubleKyuOnly: t.doubleKyuOnly,
 });
 
 const num = (v: string): number | null => (v.trim() === '' ? null : Number(v));
@@ -28,7 +25,8 @@ const num = (v: string): number | null => (v.trim() === '' ? null : Number(v));
  * For a federation's orgadmin: the score thresholds behind the suggested
  * result when an examiner reports a grading in the federation or under it.
  * Unset, the nearest federation above decides, else Svenska Taidoförbundet's
- * (81 pass, 91 two steps within the same colour for kyu grades). Renders
+ * (81 pass, 91 two steps). Who may pass two steps is a fixed rule (mon
+ * grades and kyu grades up to 3 kyu, as the belt catalogue allows). Renders
  * nothing for clubs, or while gradings are off.
  */
 export function GradingThresholdsSetting({
@@ -50,7 +48,6 @@ export function GradingThresholdsSetting({
     conditionalFrom: num(draft.conditionalFrom),
     passFrom: num(draft.passFrom),
     doubleFrom: num(draft.doubleFrom),
-    doubleKyuOnly: draft.doubleKyuOnly,
   });
   const issue = parsed.success ? undefined : parsed.error.issues[0];
   const issueField = issue?.path[0];
@@ -110,14 +107,6 @@ export function GradingThresholdsSetting({
         {field('conditionalFrom')}
         {field('doubleFrom')}
       </div>
-      <label className="inline-flex items-center gap-2 text-sm">
-        <input
-          type="checkbox"
-          checked={draft.doubleKyuOnly}
-          onChange={(e) => setDraft({ ...draft, doubleKyuOnly: e.target.checked })}
-        />
-        {t('gradingThresholds.doubleKyuOnly')}
-      </label>
       <div className="flex flex-wrap items-center gap-3">
         <Button
           type="button"
