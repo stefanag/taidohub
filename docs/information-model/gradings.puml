@@ -58,6 +58,8 @@ entity "grading_enrolment" as t_grading_enrolment {
   applied_grade : text
   result_grade : text
   score : integer
+  protocol_form : text
+  protocol_form_version : text
 }
 
 entity "grading_event" as t_grading_event {
@@ -100,6 +102,34 @@ entity "grading_examiner" as t_grading_examiner {
   revoked_by_user_id : text <<FK>>
 }
 
+entity "grading_protocol" as t_grading_protocol {
+  * **id** : uuid <<PK>>
+  --
+  * enrolment_id : uuid <<FK>>
+  examiner_user_id : text <<FK>>
+  * examiner_name : text
+  * is_head : boolean
+  * technical_score : integer
+  written_score : integer
+  good_points : text
+  bad_points : text
+  general_comment : text
+  * notes : jsonb
+  locked_at : timestamp with time zone
+  approved_at : timestamp with time zone
+  * created_at : timestamp with time zone
+  * updated_at : timestamp with time zone
+}
+
+entity "grading_protocol_mark" as t_grading_protocol_mark {
+  * **protocol_id** : uuid <<PK>> <<FK>>
+  * **checkpoint_key** : text <<PK>>
+  --
+  * points : smallint
+  copied_from_protocol_id : uuid <<FK>>
+  * marked_at : timestamp with time zone
+}
+
 entity "belt_ranks" as t_belt_ranks <<external>>
 entity "organisations" as t_organisations <<external>>
 entity "rank_history" as t_rank_history <<external>>
@@ -131,4 +161,8 @@ t_grading_examiner }o--|| t_organisations : organisation_id
 t_grading_examiner }o--o| t_user : appointed_by_user_id
 t_grading_examiner }o--o| t_user : revoked_by_user_id
 t_grading_examiner }o--|| t_user : user_id
+t_grading_protocol }o--|| t_grading_enrolment : enrolment_id
+t_grading_protocol }o--o| t_user : examiner_user_id
+t_grading_protocol_mark }o--o| t_grading_protocol : copied_from_protocol_id
+t_grading_protocol_mark }o--|| t_grading_protocol : protocol_id
 @enduml

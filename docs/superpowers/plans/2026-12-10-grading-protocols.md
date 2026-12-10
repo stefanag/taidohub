@@ -347,6 +347,17 @@ grading_protocol_mark
    - The recording page with live score, notes and comments.
    - A Playwright flow: an examiner marks faults, the score updates, and the faults are still there
      after a reload.
+   - Shipped 2026-12-10, with these adaptations:
+     - The protocol API and hooks are their own entity, `entities/grading-protocol`, beside
+       `grading-checklist` and `grading-event`, so the recording feature composes the three.
+     - Recording follows the result rules (examiner of the event, appointment reaching the rank, not
+       the taidoka, from the grading date), except that another examiner's reported result does not
+       stop it.
+     - A grading without a head examiner lets any of its examiners choose the checklist.
+     - The header shows the club, the grade held, the grade graded for and the date; not the date of
+       birth.
+     - Taps on a protocol run in order (one mutation scope per protocol) and are retried before the
+       protocol is reloaded; the score bar says when a change is not saved.
 4. **Approval and reading.**
    - The approval view with examiner colours and take-over, and approve.
    - The result dialog prefilled from the protocol.

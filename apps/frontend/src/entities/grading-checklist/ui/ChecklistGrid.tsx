@@ -3,7 +3,12 @@ import { useTranslation } from 'react-i18next';
 
 import { textLanguage } from '../lib/explanations.js';
 
-import type { ChecklistFormVersion, ChecklistText } from '@repo/contracts/grading-checklists';
+import type {
+  ChecklistFormVersion,
+  ChecklistItem,
+  ChecklistSection,
+  ChecklistText,
+} from '@repo/contracts/grading-checklists';
 
 import { cn } from '@/shared/lib/utils';
 
@@ -13,17 +18,37 @@ export interface ChecklistGridProps {
   onSelect: (checkpointKey: string) => void;
   /** The check point whose explanation is open, if any. */
   selectedKey?: string | null;
+  /**
+   * `explain` (default): a tap opens a check point's explanation.
+   * `record`: a tap marks or clears a fault; the targets are toggle buttons.
+   */
+  mode?: 'explain' | 'record';
+  /** Marked faults: check-point key → points taken. */
+  marks?: Readonly<Record<string, number>>;
+  /** No tap does anything (a protocol that is done). */
+  disabled?: boolean;
+  /** Something to show at the end of a section's header, such as a note button. */
+  sectionAction?: (section: ChecklistSection) => React.ReactNode;
+  /** Something to show under an item's name, such as a note button. */
+  itemAction?: (item: ChecklistItem) => React.ReactNode;
 }
 
 /**
  * A grading checklist laid out like the Hon'in form: a card per section, a
  * row per item and a tap target per check point. Each target shows the
  * romaji term and, when it differs, the label in the reader's language.
+ * Marked faults show in the error colour, with the points taken when more
+ * than one.
  */
 export function ChecklistGrid({
   form,
   onSelect,
   selectedKey,
+  mode = 'explain',
+  marks = {},
+  disabled = false,
+  sectionAction,
+  itemAction,
 }: ChecklistGridProps): React.ReactElement {
   const { t, i18n } = useTranslation();
   const lang = textLanguage(i18n.language);
@@ -49,6 +74,11 @@ export function ChecklistGrid({
                 })}
               </span>
             ) : null}
+            {sectionAction ? (
+              <span className={section.scoring.kind === 'graded' ? undefined : 'sm:ml-auto'}>
+                {sectionAction(section)}
+              </span>
+            ) : null}
           </header>
           {section.items.map((item) => (
             <div
@@ -60,36 +90,65 @@ export function ChecklistGrid({
                 {label(item.label) !== item.romaji ? (
                   <p className="text-xs text-on-surface-variant">{label(item.label)}</p>
                 ) : null}
+                {itemAction ? <div className="mt-1">{itemAction(item)}</div> : null}
               </div>
               <ul className="grid flex-1 grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
                 {item.checkpoints.map((cp) => {
                   const text = label(cp.label);
                   const selected = cp.key === selectedKey;
+                  const points = marks[cp.key] ?? 0;
+                  const marked = points > 0;
                   return (
                     <li key={cp.key}>
                       <button
                         type="button"
                         data-checkpoint={cp.key}
-                        aria-haspopup="dialog"
+                        data-points={marked ? points : undefined}
+                        aria-haspopup={mode === 'explain' ? 'dialog' : undefined}
+                        aria-pressed={mode === 'record' ? marked : undefined}
+                        disabled={disabled}
                         onClick={() => onSelect(cp.key)}
                         className={cn(
-                          'flex h-full min-h-14 w-full flex-col items-start justify-center rounded-md border px-2.5 py-2 text-left transition-colors hyphens-auto break-words',
+                          'relative flex h-full min-h-14 w-full flex-col items-start justify-center rounded-md border px-2.5 py-2 text-left transition-colors hyphens-auto break-words',
                           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
-                          selected
-                            ? 'border-primary bg-primary-container text-on-primary-container'
-                            : 'border-outline-variant bg-surface hover:border-primary',
+                          'disabled:cursor-default',
+                          marked
+                            ? 'border-error bg-error text-white'
+                            : selected
+                              ? 'border-primary bg-primary-container text-on-primary-container'
+                              : 'border-outline-variant bg-surface enabled:hover:border-primary',
                         )}
                       >
+                        {points > 1 ? (
+                          <span
+                            aria-hidden
+                            className="absolute right-1.5 top-1 text-xs font-bold tabular-nums"
+                          >
+                            −{points}
+                          </span>
+                        ) : null}
                         <span className="text-sm font-semibold leading-tight">{text}</span>
                         {text !== cp.romaji ? (
                           <span
                             className={cn(
                               'font-mono text-xs leading-tight',
-                              selected ? undefined : 'text-on-surface-variant',
+                              selected || marked ? undefined : 'text-on-surface-variant',
                             )}
                           >
                             <span className="sr-only"> – </span>
                             {cp.romaji}
+                          </span>
+                        ) : null}
+                        {marked && mode !== 'record' ? (
+                          <span className="sr-only">
+                            {' – '}
+                            {t('gradings.checklists.markedFault', { count: points })}
+                          </span>
+                        ) : null}
+                        {points > 1 && mode === 'record' ? (
+                          <span className="sr-only">
+                            {' – '}
+                            {t('gradings.checklists.points', { count: points })}
                           </span>
                         ) : null}
                       </button>

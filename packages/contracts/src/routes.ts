@@ -62,6 +62,16 @@ export const GradingEventRoutes = {
   result: (enrolmentId: string) => `/api/grading-enrolments/${enrolmentId}/result` as const,
 } as const;
 
+export const GradingProtocolRoutes = {
+  forEnrolment: (enrolmentId: string) =>
+    `/api/grading-enrolments/${enrolmentId}/protocols` as const,
+  form: (enrolmentId: string) => `/api/grading-enrolments/${enrolmentId}/protocol-form` as const,
+  one: (id: string) => `/api/grading-protocols/${id}` as const,
+  mark: (id: string, checkpointKey: string) =>
+    `/api/grading-protocols/${id}/marks/${encodeURIComponent(checkpointKey)}` as const,
+  lock: (id: string) => `/api/grading-protocols/${id}/lock` as const,
+} as const;
+
 export const GradingConditionRoutes = {
   list: '/api/grading-conditions',
   resolve: (id: string) => `/api/grading-conditions/${id}/resolve` as const,

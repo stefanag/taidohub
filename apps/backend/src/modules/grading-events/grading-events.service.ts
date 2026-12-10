@@ -6,6 +6,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { ErrorCodes } from '@repo/contracts/errors';
+import { type ChecklistForm, DEFAULT_CHECKLIST_FORM } from '@repo/contracts/grading-checklists';
 import {
   type CreateGradingEnrolmentInput,
   type GradingEnrolment,
@@ -52,6 +53,7 @@ import {
   type LadderRank,
   ladderFor,
   reportDenial,
+  type ReportDenial,
   resolveDenial,
   suggestNextRank,
   todayIso,
@@ -708,6 +710,63 @@ export class GradingEventsService {
   }
 
   /**
+   * What the caller may do with an enrolment's grading protocols (plan
+   * 2026-12-10-grading-protocols §2 "Who sees what"), for the protocols
+   * service. Examiners of the event and its organisers see every protocol;
+   * the taidoka only theirs; anyone else gets a 404. Recording follows the
+   * result rules (the grading is not cancelled and has begun, the caller
+   * examines at it, is not the taidoka and their appointment reaches the
+   * rank), except that another examiner's result does not stop it.
+   */
+  async protocolAccess(actor: AuthenticatedUser, enrolmentId: string): Promise<ProtocolAccess> {
+    const ctx = this.context(actor);
+    const enrolment = await this.repo.findEnrolment(enrolmentId);
+    const event =
+      enrolment && !enrolment.withdrawnAt ? await this.repo.findEvent(enrolment.eventId) : null;
+    const isExaminer = event ? (await this.examinedEvents(ctx)).has(event.id) : false;
+    const isSysadmin = actor.role === 'sysadmin';
+    const isTaidoka = enrolment?.userId === actor.id;
+    const canManage = event ? this.canManage(ctx, event) : false;
+    if (!enrolment || !event || !(isExaminer || isSysadmin || isTaidoka || canManage)) {
+      throw new NotFoundException({
+        error: { code: ErrorCodes.NOT_FOUND, message: 'Enrolment not found.' },
+      });
+    }
+    const recordDenial = await this.reportDenialFor(ctx, event, {
+      ...enrolment,
+      result: null,
+      resultByUserId: null,
+    });
+    const examiners = await this.repo.examinersForEvents([event.id]);
+    const head = examiners.find((x) => x.isHead);
+    const ranks = await this.ranks.list();
+    const rankRow = ranks.find((r) => r.id === enrolment.rankId);
+    const heldId = enrolment.userId
+      ? await this.rankHistory.passedRankBefore(enrolment.userId, event.date, event.id)
+      : null;
+    const held = heldId ? ranks.find((r) => r.id === heldId) : undefined;
+    return {
+      event: { id: event.id, date: event.date, organisationId: event.organisationId },
+      enrolment: {
+        id: enrolment.id,
+        userId: enrolment.userId,
+        userName: enrolment.userName ?? enrolment.userEmail,
+        club: enrolment.club,
+        rank: toEventRank(enrolment.rank),
+        protocolForm: enrolment.protocolForm,
+        protocolFormVersion: enrolment.protocolFormVersion,
+      },
+      heldRank: held ? toEventRank(held) : null,
+      defaultForm: rankRow?.defaultProtocolForm ?? DEFAULT_CHECKLIST_FORM,
+      recordDenial,
+      isExaminer,
+      isHead: isExaminer && (head ? head.userId === actor.id : true),
+      canReadAll: isExaminer || isSysadmin || canManage,
+      isSysadmin,
+    };
+  }
+
+  /**
    * The user's own enrolments, withdrawn ones included, with their results,
    * conditions and what was recorded about them, for their data export. Not
    * gated by the feature flag: it is data held about them either way.
@@ -1156,6 +1215,31 @@ export class GradingEventsService {
   }
 }
 
+/** What the caller may do with an enrolment's protocols; see `protocolAccess`. */
+export interface ProtocolAccess {
+  event: { id: string; date: string; organisationId: string };
+  enrolment: {
+    id: string;
+    userId: string | null;
+    userName: string | null;
+    club: GradingEnrolment['club'];
+    rank: GradingEventRank;
+    protocolForm: ChecklistForm | null;
+    protocolFormVersion: string | null;
+  };
+  heldRank: GradingEventRank | null;
+  /** The form a new protocol starts from: the rank's default. */
+  defaultForm: ChecklistForm;
+  /** Why the caller may not record a protocol, or null when they may. */
+  recordDenial: ReportDenial | null;
+  isExaminer: boolean;
+  /** The head examiner, or any examiner when the grading has no head. */
+  isHead: boolean;
+  /** Examiners, organisers and sysadmins read every protocol. */
+  canReadAll: boolean;
+  isSysadmin: boolean;
+}
+
 interface Ctx {
   actor: AuthenticatedUser;
   /** Organisation id → [self, parent, …, root], loaded once per call. */
@@ -1168,7 +1252,7 @@ interface Ctx {
   caps: Map<string, string[]>;
 }
 
-const REPORT_DENIAL_MESSAGES = {
+export const REPORT_DENIAL_MESSAGES = {
   GRADING_EVENT_CANCELLED: 'The grading is cancelled.',
   RESULT_BEFORE_GRADING_DATE: 'Results are reported from the grading date on.',
   RESULT_ALREADY_REPORTED:

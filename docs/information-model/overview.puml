@@ -88,6 +88,8 @@ package "Grading events" {
   entity "grading_event_examiner" as t_grading_event_examiner
   entity "grading_event_rank" as t_grading_event_rank
   entity "grading_examiner" as t_grading_examiner
+  entity "grading_protocol" as t_grading_protocol
+  entity "grading_protocol_mark" as t_grading_protocol_mark
 }
 
 package "Legal documents" {
@@ -141,6 +143,9 @@ t_grading_event_rank }o--|| t_grading_event
 t_grading_examiner }o--|| t_belt_ranks
 t_grading_examiner }o--|| t_organisations
 t_grading_examiner }o--|| t_user
+t_grading_protocol }o--|| t_grading_enrolment
+t_grading_protocol }o--o| t_user
+t_grading_protocol_mark }o--|| t_grading_protocol
 t_legal_document }o--o| t_organisations
 t_legal_document }o--o| t_user
 t_legal_document_translation }o--|| t_legal_document_version

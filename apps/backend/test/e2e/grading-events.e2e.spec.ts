@@ -11,6 +11,11 @@ import {
   NextGradingEventResponseSchema,
 } from '@repo/contracts/grading-events';
 import { STF_GRADING_THRESHOLDS } from '@repo/contracts/grading-checklists';
+import {
+  GradingProtocolSchema,
+  GradingProtocolsResponseSchema,
+  ProtocolScoreSchema,
+} from '@repo/contracts/grading-protocols';
 import { AccountExportSchema } from '@repo/contracts/account-export';
 import { GradingHistoryResponseSchema } from '@repo/contracts/rank-history';
 import { eq, inArray } from 'drizzle-orm';
@@ -28,6 +33,7 @@ import {
   gradingEnrolments,
   gradingEvents,
   gradingExaminers,
+  gradingProtocols,
   rankHistory,
   userProfile,
   organisationMembership,
@@ -207,6 +213,9 @@ describe.skipIf(!hasDatabase())('Grading events (integration)', () => {
         await db
           .delete(gradingConditions)
           .where(inArray(gradingConditions.enrolmentId, enrolmentIds));
+        await db
+          .delete(gradingProtocols)
+          .where(inArray(gradingProtocols.enrolmentId, enrolmentIds));
       }
       await db.delete(gradingEnrolments).where(inArray(gradingEnrolments.eventId, eventIds));
       await db.delete(gradingEvents).where(inArray(gradingEvents.id, eventIds));
@@ -977,6 +986,106 @@ describe.skipIf(!hasDatabase())('Grading events (integration)', () => {
     // Corrected to one step: the second grading goes again.
     await report({ result: 'pass', score: 92 }).expect(200);
     expect(await history()).toEqual([kyu3]);
+  });
+
+  it('lets each examiner record their own protocol, with a live score', async () => {
+    const event = await create('nfAdmin', org.nf, { date: future(0) });
+    await agents.nfAdmin
+      .put(`/api/grading-events/${event.id}/examiners`)
+      .send({ examiners: [{ userId: ids.examiner, isHead: true }] })
+      .expect(200);
+    // studB holds 3 kyu (the two-step test, corrected to one step).
+    const enrolled = GradingEventDetailSchema.parse(
+      (
+        await agents.studB
+          .post(`/api/grading-events/${event.id}/enrolments`)
+          .send({ rankId: kyu2 })
+          .expect(201)
+      ).body,
+    );
+    const enrolmentId = enrolled.myEnrolment!.id;
+    const protocols = (who: Person) =>
+      agents[who].get(`/api/grading-enrolments/${enrolmentId}/protocols`);
+
+    // The taidoka sees no draft; outsiders get 404; only examiners record.
+    const own = GradingProtocolsResponseSchema.parse((await protocols('studB').expect(200)).body);
+    expect(own).toMatchObject({ protocols: [], canRecord: false, form: 'tai_in' });
+    await protocols('studA').expect(404);
+    const organiser = await agents.nfAdmin
+      .post(`/api/grading-enrolments/${enrolmentId}/protocols`)
+      .expect(403);
+    expect(organiser.body.error.code).toBe('NOT_EVENT_EXAMINER');
+
+    // The head examiner starts a protocol and may still change the form.
+    const started = GradingProtocolsResponseSchema.parse(
+      (await agents.examiner.post(`/api/grading-enrolments/${enrolmentId}/protocols`).expect(200))
+        .body,
+    );
+    expect(started).toMatchObject({ canRecord: true, canChangeForm: true, form: 'tai_in' });
+    const protocol = started.protocols[0]!;
+    expect(protocol).toMatchObject({ isHead: true, canEdit: true, score: { technical: 100 } });
+    const sei = GradingProtocolsResponseSchema.parse(
+      (
+        await agents.examiner
+          .put(`/api/grading-enrolments/${enrolmentId}/protocol-form`)
+          .send({ form: 'sei' })
+          .expect(200)
+      ).body,
+    );
+    expect(sei.form).toBe('sei');
+
+    // Marks update the score; a key off the form is refused; the form is then fixed.
+    const mark = (key: string) =>
+      agents.examiner.put(`/api/grading-protocols/${protocol.id}/marks/${key}`).send({});
+    ProtocolScoreSchema.parse((await mark('kiso.rei.shui').expect(200)).body);
+    const two = ProtocolScoreSchema.parse((await mark('seiho.shugi.age_uke').expect(200)).body);
+    expect(two).toMatchObject({ technical: 98, faults: 2 });
+    expect((await mark('sotai.iso.hoko').expect(400)).body.error.code).toBe('UNKNOWN_CHECKPOINT');
+    const locked = await agents.examiner
+      .put(`/api/grading-enrolments/${enrolmentId}/protocol-form`)
+      .send({ form: 'tai_in' })
+      .expect(409);
+    expect(locked.body.error.code).toBe('PROTOCOL_FORM_LOCKED');
+    const cleared = ProtocolScoreSchema.parse(
+      (
+        await agents.examiner
+          .delete(`/api/grading-protocols/${protocol.id}/marks/kiso.rei.shui`)
+          .expect(200)
+      ).body,
+    );
+    expect(cleared.technical).toBe(99);
+
+    // Nobody else changes it; notes and points are kept; done means done.
+    await agents.nfAdmin
+      .put(`/api/grading-protocols/${protocol.id}/marks/kiso.rei.shui`)
+      .send({})
+      .expect(403);
+    const updated = GradingProtocolSchema.parse(
+      (
+        await agents.examiner
+          .patch(`/api/grading-protocols/${protocol.id}`)
+          .send({
+            notes: { 'seiho.shugi': 'Late block' },
+            goodPoints: 'Strong kiai',
+            writtenScore: 90,
+          })
+          .expect(200)
+      ).body,
+    );
+    expect(updated).toMatchObject({
+      notes: { 'seiho.shugi': 'Late block' },
+      goodPoints: 'Strong kiai',
+      writtenScore: 90,
+      score: { technical: 99 },
+    });
+    await agents.examiner.post(`/api/grading-protocols/${protocol.id}/lock`).expect(200);
+    const after = await mark('kiso.rei.shui').expect(409);
+    expect(after.body.error.code).toBe('PROTOCOL_LOCKED');
+    const asOrganiser = GradingProtocolsResponseSchema.parse(
+      (await protocols('nfAdmin').expect(200)).body,
+    );
+    expect(asOrganiser.protocols).toHaveLength(1);
+    expect(asOrganiser.protocols[0]).toMatchObject({ canEdit: false, score: { technical: 99 } });
   });
 
   it('refuses to delete an organisation whose gradings are kept', async () => {

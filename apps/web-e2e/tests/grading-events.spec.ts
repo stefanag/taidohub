@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 
+import { expectAccessible } from '../fixtures/a11y.js';
 import { Api } from '../fixtures/api.js';
 import { storageState, type Role } from '../fixtures/env.js';
 import { expect, test } from '../fixtures/test.js';
@@ -218,4 +219,54 @@ test('the club’s admin sees the passed gradings and downloads the report', asy
   );
   expect(lines.some((l) => l.endsWith(`,${today}`) && l.includes(w.club.nameEn))).toBe(true);
   await admin.context().close();
+});
+
+test('an examiner records a protocol, which keeps its marks', async ({ browser }, testInfo) => {
+  const w = world();
+  const today = new Date().toISOString().slice(0, 10);
+  const api = await Api.as(storageState.sysadmin);
+  try {
+    // Grading protocols phase 3, arranged as the phase 2 test is.
+    const club = (await api.gradingOrganisers()).find((o) => o.id === w.club.id)!;
+    const rank = club.ranks[2]!;
+    await api.appointExaminer(w.federation.id, w.users.instructor.id, rank.id);
+    const event = await api.createGradingEvent({
+      organisationId: w.club.id,
+      date: today,
+      title: `E2E protocol ${unique()}`,
+      status: 'published',
+      rankIds: [rank.id],
+    });
+    await api.setGradingExaminers(event.id, [{ userId: w.users.instructor.id, isHead: true }]);
+    await api.enrolInGrading(event.id, w.users.student.id, rank.id);
+
+    const examiner = await pageAs(browser, 'instructor');
+    await examiner.goto(`/gradings/${event.id}`);
+    await examiner
+      .getByTestId('grading-enrolment')
+      .filter({ hasText: w.users.student.name })
+      .getByRole('link', { name: 'Protocol' })
+      .click();
+    await examiner.getByRole('button', { name: 'Start protocol' }).click();
+    const score = examiner.getByTestId('protocol-score');
+    await expect(score).toHaveText('100');
+    await examiner.locator('[data-checkpoint="kiso.rei.shui"]').click();
+    await examiner.locator('[data-checkpoint="kihon.keri.bui"]').click();
+    await expect(score).toHaveText('98');
+    await expect(examiner.getByRole('status')).toHaveText('Saved');
+    await examiner.getByLabel('Good points').fill('Strong kiai');
+    await examiner.getByLabel('Bad points').click();
+
+    await examiner.reload();
+    await expect(examiner.getByTestId('protocol-score')).toHaveText('98');
+    await expect(examiner.locator('[data-checkpoint="kihon.keri.bui"]')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await expect(examiner.getByLabel('Good points')).toHaveValue('Strong kiai');
+    await expectAccessible(examiner, testInfo, 'protocol');
+    await examiner.context().close();
+  } finally {
+    await api.dispose();
+  }
 });

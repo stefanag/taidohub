@@ -79,6 +79,7 @@ import { Route as AppAdminPatternsPatternIdIndexRouteImport } from './routes/_ap
 import { Route as AppAdminPatternsPatternIdEditRouteImport } from './routes/_app.admin.patterns.$patternId.edit'
 import { Route as AppAdminTechniquesTechniqueIdIndexRouteImport } from './routes/_app.admin.techniques.$techniqueId.index'
 import { Route as AppAdminTechniquesTechniqueIdEditRouteImport } from './routes/_app.admin.techniques.$techniqueId.edit'
+import { Route as AppGradingsEventIdEnrolmentsEnrolmentIdProtocolRouteImport } from './routes/_app.gradings.$eventId.enrolments.$enrolmentId.protocol'
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',
@@ -445,6 +446,12 @@ const AppAdminTechniquesTechniqueIdEditRoute =
     path: '/edit',
     getParentRoute: () => AppAdminTechniquesTechniqueIdRoute,
   } as any)
+const AppGradingsEventIdEnrolmentsEnrolmentIdProtocolRoute =
+  AppGradingsEventIdEnrolmentsEnrolmentIdProtocolRouteImport.update({
+    id: '/enrolments/$enrolmentId/protocol',
+    path: '/enrolments/$enrolmentId/protocol',
+    getParentRoute: () => AppGradingsEventIdRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof PublicIndexRoute
@@ -515,6 +522,7 @@ export interface FileRoutesByFullPath {
   '/admin/organisations/$organisationId/': typeof AppAdminOrganisationsOrganisationIdIndexRoute
   '/admin/patterns/$patternId/': typeof AppAdminPatternsPatternIdIndexRoute
   '/admin/techniques/$techniqueId/': typeof AppAdminTechniquesTechniqueIdIndexRoute
+  '/gradings/$eventId/enrolments/$enrolmentId/protocol': typeof AppGradingsEventIdEnrolmentsEnrolmentIdProtocolRoute
 }
 export interface FileRoutesByTo {
   '/': typeof PublicIndexRoute
@@ -573,6 +581,7 @@ export interface FileRoutesByTo {
   '/admin/organisations/$organisationId': typeof AppAdminOrganisationsOrganisationIdIndexRoute
   '/admin/patterns/$patternId': typeof AppAdminPatternsPatternIdIndexRoute
   '/admin/techniques/$techniqueId': typeof AppAdminTechniquesTechniqueIdIndexRoute
+  '/gradings/$eventId/enrolments/$enrolmentId/protocol': typeof AppGradingsEventIdEnrolmentsEnrolmentIdProtocolRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -646,6 +655,7 @@ export interface FileRoutesById {
   '/_app/admin/organisations/$organisationId/': typeof AppAdminOrganisationsOrganisationIdIndexRoute
   '/_app/admin/patterns/$patternId/': typeof AppAdminPatternsPatternIdIndexRoute
   '/_app/admin/techniques/$techniqueId/': typeof AppAdminTechniquesTechniqueIdIndexRoute
+  '/_app/gradings/$eventId/enrolments/$enrolmentId/protocol': typeof AppGradingsEventIdEnrolmentsEnrolmentIdProtocolRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -718,6 +728,7 @@ export interface FileRouteTypes {
     | '/admin/organisations/$organisationId/'
     | '/admin/patterns/$patternId/'
     | '/admin/techniques/$techniqueId/'
+    | '/gradings/$eventId/enrolments/$enrolmentId/protocol'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -776,6 +787,7 @@ export interface FileRouteTypes {
     | '/admin/organisations/$organisationId'
     | '/admin/patterns/$patternId'
     | '/admin/techniques/$techniqueId'
+    | '/gradings/$eventId/enrolments/$enrolmentId/protocol'
   id:
     | '__root__'
     | '/_app'
@@ -848,6 +860,7 @@ export interface FileRouteTypes {
     | '/_app/admin/organisations/$organisationId/'
     | '/_app/admin/patterns/$patternId/'
     | '/_app/admin/techniques/$techniqueId/'
+    | '/_app/gradings/$eventId/enrolments/$enrolmentId/protocol'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -1347,17 +1360,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAdminTechniquesTechniqueIdEditRouteImport
       parentRoute: typeof AppAdminTechniquesTechniqueIdRoute
     }
+    '/_app/gradings/$eventId/enrolments/$enrolmentId/protocol': {
+      id: '/_app/gradings/$eventId/enrolments/$enrolmentId/protocol'
+      path: '/enrolments/$enrolmentId/protocol'
+      fullPath: '/gradings/$eventId/enrolments/$enrolmentId/protocol'
+      preLoaderRoute: typeof AppGradingsEventIdEnrolmentsEnrolmentIdProtocolRouteImport
+      parentRoute: typeof AppGradingsEventIdRoute
+    }
   }
 }
 
 interface AppGradingsEventIdRouteChildren {
   AppGradingsEventIdEditRoute: typeof AppGradingsEventIdEditRoute
   AppGradingsEventIdIndexRoute: typeof AppGradingsEventIdIndexRoute
+  AppGradingsEventIdEnrolmentsEnrolmentIdProtocolRoute: typeof AppGradingsEventIdEnrolmentsEnrolmentIdProtocolRoute
 }
 
 const AppGradingsEventIdRouteChildren: AppGradingsEventIdRouteChildren = {
   AppGradingsEventIdEditRoute: AppGradingsEventIdEditRoute,
   AppGradingsEventIdIndexRoute: AppGradingsEventIdIndexRoute,
+  AppGradingsEventIdEnrolmentsEnrolmentIdProtocolRoute:
+    AppGradingsEventIdEnrolmentsEnrolmentIdProtocolRoute,
 }
 
 const AppGradingsEventIdRouteWithChildren =

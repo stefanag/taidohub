@@ -14,13 +14,16 @@ import { GradingEventsService } from './grading-events.service.js';
 import { GradingExaminersController } from './grading-examiners.controller.js';
 import { GradingExaminersRepository } from './grading-examiners.repository.js';
 import { GradingExaminersService } from './grading-examiners.service.js';
+import { GradingProtocolsController } from './grading-protocols.controller.js';
+import { GradingProtocolsRepository } from './grading-protocols.repository.js';
+import { GradingProtocolsService } from './grading-protocols.service.js';
 import { GradingReportsController } from './grading-reports.controller.js';
 import { GradingReportsService } from './grading-reports.service.js';
 import { GradingResultsController } from './grading-results.controller.js';
 
 /**
  * Grading events, the examiner register and results (plan 2026-12-08,
- * phases 1–4). Reaches other modules through their services only: the
+ * phases 1–4), and grading protocols (plan 2026-12-10). Reaches other modules through their services only: the
  * organisation tree (OrganisationsService), a taidoka's memberships
  * (MembershipsService), the rank ladders (BeltRanksService), and the grading
  * history (RankHistoryService: the latest passed grading, and registering or
@@ -41,6 +44,7 @@ import { GradingResultsController } from './grading-results.controller.js';
     GradingResultsController,
     GradingConditionsController,
     GradingReportsController,
+    GradingProtocolsController,
   ],
   providers: [
     GradingEventsRepository,
@@ -48,6 +52,8 @@ import { GradingResultsController } from './grading-results.controller.js';
     GradingEventsService,
     GradingExaminersService,
     GradingReportsService,
+    GradingProtocolsRepository,
+    GradingProtocolsService,
     GradingEventsAbilityRules,
   ],
   // The account export includes the user's own results and appointments.

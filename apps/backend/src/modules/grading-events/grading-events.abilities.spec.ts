@@ -31,6 +31,21 @@ const event = (organisationId: string) => ({
 });
 
 describe('GradingEventsAbilityRules', () => {
+  it('lets everybody read and start protocols, and change only their own', () => {
+    const protocol = (examinerUserId: string | null) => ({
+      __caslSubjectType__: 'GradingProtocol' as const,
+      examinerUserId,
+    });
+    const a = abilityFor(base);
+    expect(a.can('read', 'GradingProtocol')).toBe(true);
+    expect(a.can('create', 'GradingProtocol')).toBe(true);
+    expect(a.can('update', protocol('u1'))).toBe(true);
+    expect(a.can('update', protocol('u2'))).toBe(false);
+    expect(a.can('update', protocol(null))).toBe(false);
+    expect(abilityFor({ ...base, role: 'sysadmin' }).can('update', protocol('u2'))).toBe(true);
+    expect(abilityFor(null).can('read', 'GradingProtocol')).toBe(false);
+  });
+
   it('gives nothing to anonymous users', () => {
     expect(abilityFor(null).can('read', 'GradingEvent')).toBe(false);
   });
