@@ -74,6 +74,15 @@
     "signOut": "Kirjaudu ulos"
   },
   "nav": {
+    "group": {
+      "training": "Oma harjoittelu",
+      "teaching": "Ohjaaja ja vastaanottaja",
+      "club": "Seura",
+      "federation": "Liitto",
+      "system": "Järjestelmä"
+    },
+    "myClub": "Oma seura",
+    "myFederation": "Oma liitto",
     "adminGradingResults": "Vyökoeraportti",
     "gradingConditions": "Omat ehdot",
     "adminGradingExaminers": "Vyökokeen vastaanottajat",

@@ -5,6 +5,7 @@ import {
   ListMembershipsQuerySchema,
   ListMembershipsResponseSchema,
   MembershipRoleSchema,
+  MyMembershipSchema,
   OrganisationMembershipSchema,
   UpdateMembershipSchema,
 } from '../memberships.js';
@@ -100,5 +101,18 @@ describe('ListMembershipsResponseSchema', () => {
         total: 1,
       }).success,
     ).toBe(false);
+  });
+});
+
+describe('MyMembershipSchema', () => {
+  it('round-trips its example', () => {
+    const example = MyMembershipSchema.meta()?.example;
+    expect(MyMembershipSchema.parse(example)).toEqual(example);
+  });
+
+  it('requires the organisation type', () => {
+    expect(MyMembershipSchema.safeParse({ organisationId: UUID, role: 'orgadmin' }).success).toBe(
+      false,
+    );
   });
 });

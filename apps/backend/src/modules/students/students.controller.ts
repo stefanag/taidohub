@@ -22,6 +22,7 @@ import { CurrentUser } from '../../infrastructure/auth/current-user.decorator.js
 
 import { StudentsService } from './students.service.js';
 
+import type { MyMembership } from '@repo/contracts/memberships';
 import type { StudentRosterRow } from '@repo/contracts/students';
 
 /**
@@ -42,13 +43,8 @@ export class StudentsController {
   constructor(private readonly service: StudentsService) {}
 
   @Get('me/memberships')
-  myMemberships(
-    @CurrentUser() user: AuthenticatedUser,
-  ): { organisationId: string; role: string }[] {
-    return user.memberships.map((m) => ({
-      organisationId: m.organisationId,
-      role: m.role,
-    }));
+  myMemberships(@CurrentUser() user: AuthenticatedUser): Promise<MyMembership[]> {
+    return this.service.myMemberships(user);
   }
 
   @Get('students')

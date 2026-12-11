@@ -1,3 +1,4 @@
+import { OrganisationTypeSchema } from './organisations.js';
 import { z } from './zod-openapi.js';
 
 const MEMBERSHIP_UUID_EXAMPLE = '7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5';
@@ -13,6 +14,29 @@ export const MembershipRoleSchema = z
   });
 
 export type MembershipRole = z.infer<typeof MembershipRoleSchema>;
+
+/**
+ * One of the caller's own memberships (`GET /api/me/memberships`), with the
+ * kind of organisation it is in, so the web app can tell a club admin from a
+ * federation admin when it lays out the navigation.
+ */
+export const MyMembershipSchema = z
+  .object({
+    organisationId: z.string().uuid(),
+    role: MembershipRoleSchema,
+    organisationType: OrganisationTypeSchema,
+  })
+  .meta({
+    id: 'MyMembership',
+    description: "One of the signed-in user's memberships, with its organisation's type.",
+    example: {
+      organisationId: ORGANISATION_UUID_EXAMPLE,
+      role: 'orgadmin',
+      organisationType: 'club',
+    },
+  });
+
+export type MyMembership = z.infer<typeof MyMembershipSchema>;
 
 export const OrganisationMembershipSchema = z
   .object({

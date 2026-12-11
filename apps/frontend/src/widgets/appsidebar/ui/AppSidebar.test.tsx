@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -13,7 +13,8 @@ import { SidebarProvider } from '@/shared/ui';
 // Stub the memberships query — the sidebar's Students and My organisation
 // entries read it. Default to empty so both links are hidden; tests that
 // need them visible override `useMyMembershipsQueryMock` per case.
-const useMyMembershipsQueryMock = vi.fn<() => { data: Array<{ organisationId: string; role: string }>; isPending: boolean }>(
+type MembershipStub = { organisationId: string; role: string; organisationType: string };
+const useMyMembershipsQueryMock = vi.fn<() => { data: MembershipStub[]; isPending: boolean }>(
   () => ({ data: [], isPending: false }),
 );
 vi.mock('@/entities/me', () => ({
@@ -234,7 +235,7 @@ describe('<AppSidebar>', () => {
     ).not.toBeInTheDocument();
   });
 
-  it('shows "My organisation" only when user has an orgadmin membership', async () => {
+  it('groups a club admin\'s pages under "Club", with "My club"', () => {
     vi.spyOn(authApi, 'useSession').mockReturnValue({
       data: { user: { id: 'u1', email: 'a@b' }, session: { id: 's1' } },
       isPending: false,
@@ -242,16 +243,41 @@ describe('<AppSidebar>', () => {
       refetch: () => Promise.resolve(),
     } as unknown as ReturnType<typeof authApi.useSession>);
     useMyMembershipsQueryMock.mockReturnValue({
-      data: [{ organisationId: 'A', role: 'orgadmin' }],
+      data: [{ organisationId: 'A', role: 'orgadmin', organisationType: 'club' }],
       isPending: false,
     });
 
     renderInProvider();
 
-    expect(await screen.findByText(/my organisation/i)).toBeInTheDocument();
+    const club = screen.getByTestId('nav-group-club');
+    expect(within(club).getByText('Club')).toBeInTheDocument();
+    expect(within(club).getByRole('link', { name: 'My club' })).toHaveAttribute(
+      'href',
+      '/my-organisation',
+    );
+    expect(screen.queryByTestId('nav-group-federation')).not.toBeInTheDocument();
   });
 
-  it('hides "My organisation" for plain users', () => {
+  it('groups a federation admin\'s pages under "Federation", with "My federation"', () => {
+    vi.spyOn(authApi, 'useSession').mockReturnValue({
+      data: { user: { id: 'u1', email: 'a@b' }, session: { id: 's1' } },
+      isPending: false,
+      error: null,
+      refetch: () => Promise.resolve(),
+    } as unknown as ReturnType<typeof authApi.useSession>);
+    useMyMembershipsQueryMock.mockReturnValue({
+      data: [{ organisationId: 'F', role: 'orgadmin', organisationType: 'national_federation' }],
+      isPending: false,
+    });
+
+    renderInProvider();
+
+    const federation = screen.getByTestId('nav-group-federation');
+    expect(within(federation).getByRole('link', { name: 'My federation' })).toBeInTheDocument();
+    expect(screen.queryByTestId('nav-group-club')).not.toBeInTheDocument();
+  });
+
+  it('shows a plain user only "My training", and no organisation page', () => {
     vi.spyOn(authApi, 'useSession').mockReturnValue({
       data: { user: { id: 'u1', email: 'a@b' }, session: { id: 's1' } },
       isPending: false,
@@ -262,6 +288,27 @@ describe('<AppSidebar>', () => {
 
     renderInProvider();
 
-    expect(screen.queryByText(/my organisation/i)).not.toBeInTheDocument();
+    expect(screen.getByText('My training')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /my (club|federation|organisation)/i })).toBeNull();
+    expect(screen.queryByRole('link', { name: 'My profile' })).not.toBeInTheDocument();
+  });
+
+  it('opens the profile from the user menu at the bottom', async () => {
+    vi.spyOn(authApi, 'useSession').mockReturnValue({
+      data: { user: { id: 'u1', email: 'ada@example.com' }, session: { id: 's1' } },
+      isPending: false,
+      error: null,
+      refetch: () => Promise.resolve(),
+    } as unknown as ReturnType<typeof authApi.useSession>);
+
+    const user = userEvent.setup();
+    renderInProvider();
+
+    await user.click(screen.getByRole('button', { name: /ada@example\.com/i }));
+    expect(await screen.findByRole('menuitem', { name: 'My profile' })).toHaveAttribute(
+      'href',
+      '/profile',
+    );
+    expect(screen.getByRole('menuitem', { name: 'Settings' })).toBeInTheDocument();
   });
 });
