@@ -7,6 +7,7 @@ import { authClient } from '@/features/auth-by-email';
 import { SidebarProvider, SidebarTrigger } from '@/shared/ui/sidebar';
 import { AppSidebar } from '@/widgets/appsidebar';
 import { FeedbackBadge } from '@/widgets/feedback-badge';
+import { HelpPanel } from '@/widgets/help-panel';
 
 
 /**
@@ -15,7 +16,7 @@ import { FeedbackBadge } from '@/widgets/feedback-badge';
  *
  * Layout: `<AppSidebar>` (left, persistent on desktop, Sheet on mobile) +
  * main area with a slim top bar carrying the mobile `<SidebarTrigger>`
- * (left) and the `<FeedbackBadge>` (right, both viewports). The bar is
+ * (left) and the `<HelpPanel>` button and `<FeedbackBadge>` (right, both viewports). The bar is
  * sticky so the badge stays visible as the page scrolls. The badge
  * self-hides when the `instructor-feedback` feature flag is off.
  */
@@ -28,7 +29,8 @@ function AppLayout(): React.ReactElement {
           <div className="md:hidden">
             <SidebarTrigger />
           </div>
-          <div className="ml-auto">
+          <div className="ml-auto flex items-center gap-1">
+            <HelpPanel />
             <FeedbackBadge />
           </div>
         </div>

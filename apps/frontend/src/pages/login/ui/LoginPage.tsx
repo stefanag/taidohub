@@ -24,6 +24,7 @@ export function LoginPage(): React.ReactElement {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const selfRegistration = useFeatureFlag('self-registration');
+  const help = useFeatureFlag('help');
   const params = new URLSearchParams(window.location.search);
   // Mid-way through connecting an AI client (OAuth authorize), only the email
   // form resumes that flow, so Google is not offered there.
@@ -97,6 +98,13 @@ export function LoginPage(): React.ReactElement {
               <p className="mt-2 text-center text-sm">
                 <Link to="/register" className="text-primary hover:underline">
                   {t('auth.login.createAccount')}
+                </Link>
+              </p>
+            ) : null}
+            {help ? (
+              <p className="mt-2 text-center text-sm">
+                <Link to="/help" className="text-primary hover:underline">
+                  {t('help.title')}
                 </Link>
               </p>
             ) : null}

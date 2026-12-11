@@ -6,6 +6,7 @@ import type { Pattern } from '@repo/contracts/patterns';
 import type { Progress } from '@repo/contracts/progress';
 import type { Technique } from '@repo/contracts/techniques';
 
+import { HelpHint } from '@/entities/help';
 import { ageGroupLabel } from '@/entities/rank-requirement';
 import { Badge, Card, CardContent } from '@/shared/ui';
 
@@ -248,8 +249,13 @@ export function RankRequirementsDisplay({
 
       {hasHokeiGroups ? (
         <section aria-labelledby="rrd-hokei-heading">
-          <h2 id="rrd-hokei-heading" className="mb-2 text-lg font-semibold">
+          <h2 id="rrd-hokei-heading" className="mb-2 flex items-center gap-1 text-lg font-semibold">
             {t('progression.sections.hokeiGroups', { defaultValue: 'Hokei groups' })}
+            <HelpHint
+              hint="hokeiGroups"
+              topic={t('progression.sections.hokeiGroups')}
+              article="progression"
+            />
           </h2>
           <div className="space-y-4">
             {requirements.hokeiGroups.map((group) => (

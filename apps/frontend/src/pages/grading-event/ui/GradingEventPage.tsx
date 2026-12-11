@@ -12,6 +12,7 @@ import {
   withdrawGradingEnrolment,
   type GradingEventDetail,
 } from '@/entities/grading-event';
+import { HelpHint } from '@/entities/help';
 import { useSession } from '@/features/auth-by-email';
 import { EnrolInGrading } from '@/features/enrol-in-grading';
 import { EnrolTaidokaDialog } from '@/features/enrol-taidoka-dialog';
@@ -150,7 +151,10 @@ function GradingEventView({ event }: { event: GradingEventDetail }): React.React
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle className="text-base font-semibold">{t('gradings.myEnrolment')}</CardTitle>
+            <CardTitle className="flex items-center gap-1 text-base font-semibold">
+              {t('gradings.myEnrolment')}
+              <HelpHint hint="enrolment" topic={t('gradings.myEnrolment')} article="gradings" />
+            </CardTitle>
           </CardHeader>
           <CardContent>
             <EnrolInGrading event={event} />

@@ -1678,5 +1678,34 @@
     "none": "Ei mitään",
     "reset": "Lopeta omien rajojen käyttö",
     "saved": "Tallennettu."
+  },
+  "help": {
+    "title": "Ohje",
+    "button": "Ohje",
+    "intro": "Lyhyitä artikkeleita TaidoHubin eri osista. Valitse artikkeli tai hae.",
+    "search": "Hae ohjeista",
+    "noResults": "Mikään artikkeli ei vastaa hakua.",
+    "allArticles": "Kaikki ohjeartikkelit",
+    "panelDescription": "Ohje tälle sivulle",
+    "readMore": "Lue lisää",
+    "hintLabel": "Ohje: {{topic}}",
+    "unavailable": "Ohje ei ole vielä käytettävissä.",
+    "notFound": "Artikkelia ei löytynyt.",
+    "loadFailed": "Ohjetta ei voitu ladata. Yritä myöhemmin uudelleen.",
+    "englishOnly": "Artikkelia ei ole vielä käännetty, joten se näytetään englanniksi.",
+    "unreviewed": "Käännöstä ei ole vielä tarkistettu.",
+    "groups": {
+      "start": "Aloitus",
+      "training": "Oma harjoittelu",
+      "teaching": "Ohjaaja ja vastaanottaja",
+      "club": "Seura",
+      "federation": "Liitto",
+      "system": "Järjestelmä"
+    },
+    "hints": {
+      "hokeiGroups": "Hokei-ryhmästä valitset osan kuvioista. \"Valitse 2 / 5\" tarkoittaa, että kaksi ryhmän viidestä kuviosta riittää.",
+      "selfReported": "Lisäsit tämän vyökokeen itse. Se on vahvistettu vasta, kun joku seurastasi on tarkistanut sen. TaidoHubin vyökokeista tulevat tulokset vahvistetaan heti.",
+      "enrolment": "Valitse vyöarvo, johon pyrit, ja ilmoittaudu, kun ilmoittautuminen on auki. Vyökokeen jälkeen vastaanottajat ilmoittavat tuloksen: hyväksytty, hyväksytty ehdoin tai hylätty."
+    }
   }
 }

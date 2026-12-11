@@ -21,6 +21,7 @@ describe('FEATURE_FLAG_CODES', () => {
       'club-join-requests',
       'self-test',
       'grading-events',
+      'help',
     ]);
   });
 });

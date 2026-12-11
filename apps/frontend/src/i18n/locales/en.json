@@ -1695,5 +1695,34 @@
     "none": "None",
     "reset": "Stop using own thresholds",
     "saved": "Saved."
+  },
+  "help": {
+    "title": "Help",
+    "button": "Help",
+    "intro": "Short articles about each part of TaidoHub. Choose an article, or search.",
+    "search": "Search the help",
+    "noResults": "No article matches the search.",
+    "allArticles": "All help articles",
+    "panelDescription": "Help for this page",
+    "readMore": "Read more",
+    "hintLabel": "Help: {{topic}}",
+    "unavailable": "Help is not available yet.",
+    "notFound": "The article could not be found.",
+    "loadFailed": "The help could not be loaded. Try again later.",
+    "englishOnly": "This article is not translated yet and is shown in English.",
+    "unreviewed": "The translation is not reviewed yet.",
+    "groups": {
+      "start": "Getting started",
+      "training": "My training",
+      "teaching": "Instructor and examiner",
+      "club": "Club",
+      "federation": "Federation",
+      "system": "System"
+    },
+    "hints": {
+      "hokeiGroups": "In a hokei group you choose some of the patterns. \"Pick 2 of 5\" means that two of the five patterns in the group are enough.",
+      "selfReported": "You added this grading yourself. It counts as verified only when someone in your club has checked it. Gradings from a TaidoHub grading are verified at once.",
+      "enrolment": "Choose the rank you are grading to and enrol while enrolment is open. After the grading the examiners report the result: passed, passed with conditions or failed."
+    }
   }
 }

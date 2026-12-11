@@ -55,6 +55,8 @@ import { Route as AppSettingsIndexRouteImport } from './routes/_app.settings.ind
 import { Route as AppSettingsLabelsRouteImport } from './routes/_app.settings.labels'
 import { Route as AppStudentsIndexRouteImport } from './routes/_app.students.index'
 import { Route as AppStudentsUserIdRouteImport } from './routes/_app.students.$userId'
+import { Route as PublicHelpIndexRouteImport } from './routes/_public.help.index'
+import { Route as PublicHelpSlugRouteImport } from './routes/_public.help.$slug'
 import { Route as PublicOauthConsentRouteImport } from './routes/_public.oauth.consent'
 import { Route as PublicRanksSlugRouteImport } from './routes/_public.ranks.$slug'
 import { Route as AppAdminOrganisationsIndexRouteImport } from './routes/_app.admin.organisations.index'
@@ -311,6 +313,16 @@ const AppStudentsUserIdRoute = AppStudentsUserIdRouteImport.update({
   path: '/$userId',
   getParentRoute: () => AppStudentsRoute,
 } as any)
+const PublicHelpIndexRoute = PublicHelpIndexRouteImport.update({
+  id: '/help/',
+  path: '/help/',
+  getParentRoute: () => PublicRoute,
+} as any)
+const PublicHelpSlugRoute = PublicHelpSlugRouteImport.update({
+  id: '/help/$slug',
+  path: '/help/$slug',
+  getParentRoute: () => PublicRoute,
+} as any)
 const PublicOauthConsentRoute = PublicOauthConsentRouteImport.update({
   id: '/oauth/consent',
   path: '/oauth/consent',
@@ -495,11 +507,13 @@ export interface FileRoutesByFullPath {
   '/gradings/new': typeof AppGradingsNewRoute
   '/settings/labels': typeof AppSettingsLabelsRoute
   '/students/$userId': typeof AppStudentsUserIdRoute
+  '/help/$slug': typeof PublicHelpSlugRoute
   '/oauth/consent': typeof PublicOauthConsentRoute
   '/ranks/$slug': typeof PublicRanksSlugRoute
   '/gradings/': typeof AppGradingsIndexRoute
   '/settings/': typeof AppSettingsIndexRoute
   '/students/': typeof AppStudentsIndexRoute
+  '/help/': typeof PublicHelpIndexRoute
   '/admin/organisations/$organisationId': typeof AppAdminOrganisationsOrganisationIdRouteWithChildren
   '/admin/organisations/new': typeof AppAdminOrganisationsNewRoute
   '/admin/patterns/$patternId': typeof AppAdminPatternsPatternIdRouteWithChildren
@@ -557,11 +571,13 @@ export interface FileRoutesByTo {
   '/gradings/new': typeof AppGradingsNewRoute
   '/settings/labels': typeof AppSettingsLabelsRoute
   '/students/$userId': typeof AppStudentsUserIdRoute
+  '/help/$slug': typeof PublicHelpSlugRoute
   '/oauth/consent': typeof PublicOauthConsentRoute
   '/ranks/$slug': typeof PublicRanksSlugRoute
   '/gradings': typeof AppGradingsIndexRoute
   '/settings': typeof AppSettingsIndexRoute
   '/students': typeof AppStudentsIndexRoute
+  '/help': typeof PublicHelpIndexRoute
   '/admin/organisations/new': typeof AppAdminOrganisationsNewRoute
   '/admin/patterns/new': typeof AppAdminPatternsNewRoute
   '/admin/techniques/new': typeof AppAdminTechniquesNewRoute
@@ -628,11 +644,13 @@ export interface FileRoutesById {
   '/_app/gradings/new': typeof AppGradingsNewRoute
   '/_app/settings/labels': typeof AppSettingsLabelsRoute
   '/_app/students/$userId': typeof AppStudentsUserIdRoute
+  '/_public/help/$slug': typeof PublicHelpSlugRoute
   '/_public/oauth/consent': typeof PublicOauthConsentRoute
   '/_public/ranks/$slug': typeof PublicRanksSlugRoute
   '/_app/gradings/': typeof AppGradingsIndexRoute
   '/_app/settings/': typeof AppSettingsIndexRoute
   '/_app/students/': typeof AppStudentsIndexRoute
+  '/_public/help/': typeof PublicHelpIndexRoute
   '/_app/admin/organisations/$organisationId': typeof AppAdminOrganisationsOrganisationIdRouteWithChildren
   '/_app/admin/organisations/new': typeof AppAdminOrganisationsNewRoute
   '/_app/admin/patterns/$patternId': typeof AppAdminPatternsPatternIdRouteWithChildren
@@ -701,11 +719,13 @@ export interface FileRouteTypes {
     | '/gradings/new'
     | '/settings/labels'
     | '/students/$userId'
+    | '/help/$slug'
     | '/oauth/consent'
     | '/ranks/$slug'
     | '/gradings/'
     | '/settings/'
     | '/students/'
+    | '/help/'
     | '/admin/organisations/$organisationId'
     | '/admin/organisations/new'
     | '/admin/patterns/$patternId'
@@ -763,11 +783,13 @@ export interface FileRouteTypes {
     | '/gradings/new'
     | '/settings/labels'
     | '/students/$userId'
+    | '/help/$slug'
     | '/oauth/consent'
     | '/ranks/$slug'
     | '/gradings'
     | '/settings'
     | '/students'
+    | '/help'
     | '/admin/organisations/new'
     | '/admin/patterns/new'
     | '/admin/techniques/new'
@@ -833,11 +855,13 @@ export interface FileRouteTypes {
     | '/_app/gradings/new'
     | '/_app/settings/labels'
     | '/_app/students/$userId'
+    | '/_public/help/$slug'
     | '/_public/oauth/consent'
     | '/_public/ranks/$slug'
     | '/_app/gradings/'
     | '/_app/settings/'
     | '/_app/students/'
+    | '/_public/help/'
     | '/_app/admin/organisations/$organisationId'
     | '/_app/admin/organisations/new'
     | '/_app/admin/patterns/$patternId'
@@ -1191,6 +1215,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/students/$userId'
       preLoaderRoute: typeof AppStudentsUserIdRouteImport
       parentRoute: typeof AppStudentsRoute
+    }
+    '/_public/help/': {
+      id: '/_public/help/'
+      path: '/help'
+      fullPath: '/help/'
+      preLoaderRoute: typeof PublicHelpIndexRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_public/help/$slug': {
+      id: '/_public/help/$slug'
+      path: '/help/$slug'
+      fullPath: '/help/$slug'
+      preLoaderRoute: typeof PublicHelpSlugRouteImport
+      parentRoute: typeof PublicRoute
     }
     '/_public/oauth/consent': {
       id: '/_public/oauth/consent'
@@ -1639,8 +1677,10 @@ interface PublicRouteChildren {
   PublicSetPasswordRoute: typeof PublicSetPasswordRoute
   PublicVerifyEmailRoute: typeof PublicVerifyEmailRoute
   PublicIndexRoute: typeof PublicIndexRoute
+  PublicHelpSlugRoute: typeof PublicHelpSlugRoute
   PublicOauthConsentRoute: typeof PublicOauthConsentRoute
   PublicRanksSlugRoute: typeof PublicRanksSlugRoute
+  PublicHelpIndexRoute: typeof PublicHelpIndexRoute
   PublicLegalOwnerKindRoute: typeof PublicLegalOwnerKindRoute
 }
 
@@ -1652,8 +1692,10 @@ const PublicRouteChildren: PublicRouteChildren = {
   PublicSetPasswordRoute: PublicSetPasswordRoute,
   PublicVerifyEmailRoute: PublicVerifyEmailRoute,
   PublicIndexRoute: PublicIndexRoute,
+  PublicHelpSlugRoute: PublicHelpSlugRoute,
   PublicOauthConsentRoute: PublicOauthConsentRoute,
   PublicRanksSlugRoute: PublicRanksSlugRoute,
+  PublicHelpIndexRoute: PublicHelpIndexRoute,
   PublicLegalOwnerKindRoute: PublicLegalOwnerKindRoute,
 }
 

@@ -1,10 +1,11 @@
 import { Link, useNavigate } from '@tanstack/react-router';
-import { EllipsisVertical, Languages, LogOut, Settings, UserRound } from 'lucide-react';
+import { CircleHelp, EllipsisVertical, Languages, LogOut, Settings, UserRound } from 'lucide-react';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useSession, useSignOut } from '@/features/auth-by-email';
 import { LOCALE_OPTIONS, type LocaleCode, useChangeLocale } from '@/features/locale-switcher';
+import { useFeatureFlag } from '@/shared/lib/feature-flags';
 import {
   Avatar,
   AvatarFallback,
@@ -37,7 +38,7 @@ function initialsOf(value: string): string {
 
 /**
  * Sidebar footer row that shows the signed-in user and opens a dropdown
- * with the user's own things: profile, settings, language and sign-out.
+ * with the user's own things: profile, settings, language, help and sign-out.
  */
 export function NavUser(): React.ReactElement | null {
   const { t } = useTranslation();
@@ -46,6 +47,7 @@ export function NavUser(): React.ReactElement | null {
   const user = session.data?.user;
   const navigate = useNavigate();
   const signOut = useSignOut();
+  const helpEnabled = useFeatureFlag('help');
   const { current: currentLocale, change: changeLocale } = useChangeLocale();
 
   if (!user) return null;
@@ -138,6 +140,14 @@ export function NavUser(): React.ReactElement | null {
                   </DropdownMenuSubContent>
                 </DropdownMenuPortal>
               </DropdownMenuSub>
+              {helpEnabled ? (
+                <DropdownMenuItem asChild>
+                  <Link to="/help">
+                    <CircleHelp />
+                    {t('help.title')}
+                  </Link>
+                </DropdownMenuItem>
+              ) : null}
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuItem
