@@ -158,6 +158,12 @@ pnpm format                              # prettier --write
 - **Seed deployed environments only with `deploy/hetzner/seed.sh`.** It creates the sysadmin and the
   reference data. `SEED_CLUB_MEMBERS=true` is for local development only: the club roster holds real
   names and a shared password, and must never reach a server reachable from the internet.
+- **Production data reaches staging only through `copy-production-to-staging.yml`** (see
+  `deploy/hetzner/README.md`, section 9): pseudonymised by default. A raw copy, with real members'
+  personal data, is the one exception to keeping real names off servers reachable from the
+  internet: approved by Stefan Agnvall only, with staging's e-mail off, never backed up, and
+  pseudonymised in place after 7 days. A new table or column is classified in
+  `apps/backend/src/infrastructure/database/copy/copy-policy.ts` (a unit test fails otherwise).
 - **Secrets live in `/opt/taidohub/.env` on each server**, never in the repo, a workflow file or a
   commit.
 

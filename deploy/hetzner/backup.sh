@@ -10,6 +10,13 @@ set -euo pipefail
 cd /opt/taidohub
 set -a; source ./.env; set +a
 
+# A raw production copy on staging (import-copy.sh) is never backed up: the
+# dumps and restic snapshots would outlive the copy's seven days.
+if [[ -f .copy-state ]] && grep -qx 'mode=raw' .copy-state; then
+  echo "skipping: this database holds a raw production copy"
+  exit 0
+fi
+
 dir=/var/backups/taidohub
 mkdir -p "$dir"
 file="$dir/taidohub-$(date -u +%Y%m%dT%H%M%SZ).dump"
