@@ -74,6 +74,15 @@
     "signOut": "Logga ut"
   },
   "nav": {
+    "group": {
+      "training": "Min träning",
+      "teaching": "Instruktör och examinator",
+      "club": "Klubb",
+      "federation": "Förbund",
+      "system": "System"
+    },
+    "myClub": "Min klubb",
+    "myFederation": "Mitt förbund",
     "adminGradingResults": "Graderingsrapport",
     "gradingConditions": "Mina förbehåll",
     "adminGradingExaminers": "Graderingsförrättare",

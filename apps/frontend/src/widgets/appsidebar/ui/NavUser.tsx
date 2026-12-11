@@ -1,5 +1,5 @@
 import { Link, useNavigate } from '@tanstack/react-router';
-import { EllipsisVertical, Languages, LogOut, Settings } from 'lucide-react';
+import { EllipsisVertical, Languages, LogOut, Settings, UserRound } from 'lucide-react';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -37,7 +37,7 @@ function initialsOf(value: string): string {
 
 /**
  * Sidebar footer row that shows the signed-in user and opens a dropdown
- * with Settings, Language picker, and Log out.
+ * with the user's own things: profile, settings, language and sign-out.
  */
 export function NavUser(): React.ReactElement | null {
   const { t } = useTranslation();
@@ -106,6 +106,12 @@ export function NavUser(): React.ReactElement | null {
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
+              <DropdownMenuItem asChild>
+                <Link to="/profile">
+                  <UserRound />
+                  {t('nav.profile')}
+                </Link>
+              </DropdownMenuItem>
               <DropdownMenuItem asChild>
                 <Link to="/settings">
                   <Settings />

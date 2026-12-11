@@ -24,13 +24,13 @@ describe('me api', () => {
 
   it('getMyMemberships() parses the response into an array of Membership', async () => {
     mockedHttp.mockResolvedValueOnce([
-      { organisationId: ORG_ID_A, role: 'instructor' },
-      { organisationId: ORG_ID_B, role: 'orgadmin' },
+      { organisationId: ORG_ID_A, role: 'instructor', organisationType: 'club' },
+      { organisationId: ORG_ID_B, role: 'orgadmin', organisationType: 'national_federation' },
     ]);
     const result = await getMyMemberships();
     expect(result).toEqual([
-      { organisationId: ORG_ID_A, role: 'instructor' },
-      { organisationId: ORG_ID_B, role: 'orgadmin' },
+      { organisationId: ORG_ID_A, role: 'instructor', organisationType: 'club' },
+      { organisationId: ORG_ID_B, role: 'orgadmin', organisationType: 'national_federation' },
     ]);
   });
 });

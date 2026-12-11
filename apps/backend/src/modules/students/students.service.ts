@@ -3,11 +3,13 @@ import { ForbiddenException, Injectable } from '@nestjs/common';
 
 import { AbilityFactory } from '../../infrastructure/ability/ability.factory.js';
 import { type AuthenticatedUser } from '../../infrastructure/auth/auth.types.js';
+import { OrganisationsService } from '../organisations/organisations.service.js';
 import { ProgressRepository } from '../progress/progress.repository.js';
 import { ProgressService } from '../progress/progress.service.js';
 
 import { StudentsRepository } from './students.repository.js';
 
+import type { MyMembership } from '@repo/contracts/memberships';
 import type {
   ContentType,
   Progress,
@@ -37,7 +39,27 @@ export class StudentsService {
     private readonly progress: ProgressService,
     private readonly progressRepo: ProgressRepository,
     private readonly abilities: AbilityFactory,
+    private readonly organisations: OrganisationsService,
   ) {}
+
+  // ── The caller's own memberships ────────────────────────────────────
+  /**
+   * The actor's memberships, each with its organisation's type, so the web
+   * app can tell a club admin from a federation admin in its navigation.
+   * A membership whose organisation has gone is left out.
+   */
+  async myMemberships(actor: AuthenticatedUser): Promise<MyMembership[]> {
+    const types = new Map<string, MyMembership['organisationType'] | null>();
+    for (const id of new Set(actor.memberships.map((m) => m.organisationId))) {
+      types.set(id, (await this.organisations.findById(id))?.type ?? null);
+    }
+    return actor.memberships.flatMap((m) => {
+      const organisationType = types.get(m.organisationId);
+      return organisationType
+        ? [{ organisationId: m.organisationId, role: m.role, organisationType }]
+        : [];
+    });
+  }
 
   // ── Roster ──────────────────────────────────────────────────────────
   /**

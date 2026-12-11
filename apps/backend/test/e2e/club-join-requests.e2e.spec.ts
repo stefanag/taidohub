@@ -91,6 +91,13 @@ describe.skipIf(!hasDatabase())('Club join requests and export (integration)', (
     await close();
   });
 
+  it("lists the caller's memberships with the organisation type", async () => {
+    const res = await agents.outsider.get('/api/me/memberships').expect(200);
+    expect(res.body).toEqual([
+      { organisationId: orgIds[1], role: 'orgadmin', organisationType: 'club' },
+    ]);
+  });
+
   it('answers 404 while the flag is off', async () => {
     await setFlag(false);
     await agents.applicant.get('/api/club-join-requests/clubs').expect(404);

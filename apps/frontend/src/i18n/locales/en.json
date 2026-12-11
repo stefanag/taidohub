@@ -74,6 +74,15 @@
     "signOut": "Sign out"
   },
   "nav": {
+    "group": {
+      "training": "My training",
+      "teaching": "Instructor and examiner",
+      "club": "Club",
+      "federation": "Federation",
+      "system": "System"
+    },
+    "myClub": "My club",
+    "myFederation": "My federation",
     "adminGradingResults": "Grading report",
     "gradingConditions": "My conditions",
     "adminGradingExaminers": "Examiners",

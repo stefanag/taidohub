@@ -9,6 +9,7 @@ import {
   type ProgressRepository,
   type ProgressRow,
 } from '../progress/progress.repository.js';
+import { type OrganisationsService } from '../organisations/organisations.service.js';
 import { type ProgressService } from '../progress/progress.service.js';
 
 import { StudentAbilityRules } from './students.abilities.js';
@@ -84,6 +85,7 @@ interface Harness {
   };
   abilities: { createForUser: ReturnType<typeof vi.fn> };
   abilityStub: { can: ReturnType<typeof vi.fn>; cannot: ReturnType<typeof vi.fn> };
+  organisations: { findById: ReturnType<typeof vi.fn> };
 }
 
 function build(
@@ -132,16 +134,47 @@ function build(
   const abilities = {
     createForUser: vi.fn().mockReturnValue(abilityStub),
   };
+  const organisations = {
+    findById: vi.fn(async (id: string) =>
+      id === 'gone' ? null : { id, type: id === 'fed' ? 'national_federation' : 'club' },
+    ),
+  };
 
   const service = new StudentsService(
     repo as unknown as StudentsRepository,
     progress as unknown as ProgressService,
     progressRepo as unknown as ProgressRepository,
     abilities as unknown as AbilityFactory,
+    organisations as unknown as OrganisationsService,
   );
 
-  return { service, repo, progress, progressRepo, abilities, abilityStub };
+  return { service, repo, progress, progressRepo, abilities, abilityStub, organisations };
 }
+
+// ── myMemberships ─────────────────────────────────────────────────────
+
+describe('StudentsService.myMemberships', () => {
+  it("adds each membership's organisation type, looking each organisation up once", async () => {
+    const { service, organisations } = build();
+    const actor = {
+      id: 'u1',
+      role: 'user',
+      memberships: [
+        { organisationId: 'club', role: 'orgadmin' },
+        { organisationId: 'club', role: 'instructor' },
+        { organisationId: 'fed', role: 'orgadmin' },
+        { organisationId: 'gone', role: 'student' },
+      ],
+    } as unknown as AuthenticatedUser;
+
+    await expect(service.myMemberships(actor)).resolves.toEqual([
+      { organisationId: 'club', role: 'orgadmin', organisationType: 'club' },
+      { organisationId: 'club', role: 'instructor', organisationType: 'club' },
+      { organisationId: 'fed', role: 'orgadmin', organisationType: 'national_federation' },
+    ]);
+    expect(organisations.findById).toHaveBeenCalledTimes(3);
+  });
+});
 
 // ── listRoster ─────────────────────────────────────────────────────────
 describe('StudentsService.listRoster', () => {

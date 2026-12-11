@@ -200,7 +200,7 @@ describe('<MyOrganisationPage>', () => {
 
   it('mounts the manager directly when the caller has exactly one orgadmin org', () => {
     useMyMembershipsSpy.mockReturnValue({
-      data: [{ organisationId: ORG_A, role: 'orgadmin' }],
+      data: [{ organisationId: ORG_A, role: 'orgadmin', organisationType: 'club' }],
       isPending: false,
     });
     useOrgsQuerySpy.mockReturnValue({
@@ -227,7 +227,7 @@ describe('<MyOrganisationPage>', () => {
 
   it('renders the statistics section once the org stats query resolves', () => {
     useMyMembershipsSpy.mockReturnValue({
-      data: [{ organisationId: ORG_A, role: 'orgadmin' }],
+      data: [{ organisationId: ORG_A, role: 'orgadmin', organisationType: 'club' }],
       isPending: false,
     });
     useOrgsQuerySpy.mockReturnValue({
@@ -273,8 +273,8 @@ describe('<MyOrganisationPage>', () => {
   it('renders a tab strip with one tab per org when the caller has multiple', () => {
     useMyMembershipsSpy.mockReturnValue({
       data: [
-        { organisationId: ORG_A, role: 'orgadmin' },
-        { organisationId: ORG_B, role: 'orgadmin' },
+        { organisationId: ORG_A, role: 'orgadmin', organisationType: 'club' },
+        { organisationId: ORG_B, role: 'orgadmin', organisationType: 'club' },
       ],
       isPending: false,
     });
