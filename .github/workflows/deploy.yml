@@ -115,7 +115,7 @@ jobs:
         env:
           HOST: ${{ secrets.DEPLOY_HOST }}
         run: |
-          scp deploy/hetzner/{compose.yaml,deploy.sh,backup.sh,restore.sh,seed.sh} "deploy@${HOST}:/opt/taidohub/"
+          scp deploy/hetzner/{compose.yaml,deploy.sh,backup.sh,restore.sh,seed.sh,export-copy.sh,import-copy.sh} "deploy@${HOST}:/opt/taidohub/"
           ssh "deploy@${HOST}" "chmod +x /opt/taidohub/*.sh && /opt/taidohub/deploy.sh ${TAG}"
 
       - name: Smoke test

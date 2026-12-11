@@ -20,10 +20,13 @@ Box with restic. Hetzner Backup also takes a daily snapshot of the whole product
 Registry (GHCR) and runs `deploy.sh` on the server over SSH. Staging deploys automatically when CI
 passes on `main`; production is a manual run that needs a reviewer's approval.
 
-**Today (2026-12-07) only production runs.** The staging server was turned into production with
-[PROMOTE-STAGING-TO-PRODUCTION.md](PROMOTE-STAGING-TO-PRODUCTION.md), and automatic staging deploys
-are paused with `STAGING_AUTO_DEPLOY=false` (step 1 of that runbook). The last section of that runbook sets up a new staging
-server.
+**Both servers run.** The first staging server was turned into production on 2026-12-07 with
+[PROMOTE-STAGING-TO-PRODUCTION.md](PROMOTE-STAGING-TO-PRODUCTION.md); a new staging server was set up
+afterwards as in that runbook's last section. While the repository variable `STAGING_AUTO_DEPLOY`
+is `false`, staging deploys only when run by hand.
+
+**Copies of production:** a manual, approved workflow copies production's database to staging,
+pseudonymised by default (section 9).
 
 ## Cost
 
@@ -262,6 +265,81 @@ Signed-in users can also connect or remove Google under **Profile → Ways to si
 Google account with another address than their TaidoHub account. Nothing to configure: the same
 redirect URI is used.
 
+## 9. Copying production to staging
+
+**Actions › Copy production to staging › Run workflow** replaces staging's database with a copy of
+production's. Choose a mode:
+
+- **pseudonymised** (default): names, e-mail addresses, birth dates (only the year is kept),
+  addresses and free text are replaced or emptied.
+- **raw**: personal data is copied unchanged. Only Stefan Agnvall approves it, staging must have
+  `SMTP_HOST` unset, staging's backups skip the database while it holds the copy, and after 7 days
+  the copy is pseudonymised in place.
+
+Both modes drop passwords, sessions, OAuth tokens, signing keys, MCP clients, the audit log and
+pending operations. Every table and column is classified in
+`apps/backend/src/infrastructure/database/copy/copy-policy.ts`, and a unit test fails when the
+schema gains a column that is not.
+
+How it runs: `export-copy.sh` on production copies the database into a throwaway Postgres container
+kept in memory, cleans it there with the production app image and streams it out. The workflow
+pipes the stream straight into `import-copy.sh` on staging, which dumps staging's database for
+rollback, loads the copy, migrates it with staging's image, puts staging's feature flags back and
+starts the app. Any failure restores the dump. Nothing is stored on GitHub.
+
+### One-time setup
+
+1. Both servers run an image that has the copy code, and both have the scripts (any deploy after this
+   change copies `export-copy.sh` and `import-copy.sh` to `/opt/taidohub`).
+2. On your own machine, make three keys without a passphrase:
+
+   ```bash
+   ssh-keygen -t ed25519 -N '' -C copy-pseudonymised -f copy-pseudonymised
+   ssh-keygen -t ed25519 -N '' -C copy-raw -f copy-raw
+   ssh-keygen -t ed25519 -N '' -C copy-import -f copy-import
+   ```
+
+3. On **production**, as `deploy`, add two lines to `~/.ssh/authorized_keys`, each locked to one
+   mode:
+
+   ```text
+   restrict,command="/opt/taidohub/export-copy.sh pseudonymised" <contents of copy-pseudonymised.pub>
+   restrict,command="/opt/taidohub/export-copy.sh raw" <contents of copy-raw.pub>
+   ```
+
+4. On **staging**, as `deploy`, add one line to `~/.ssh/authorized_keys`, and the daily expiry of raw
+   copies to `crontab -e`:
+
+   ```text
+   restrict,command="/opt/taidohub/import-copy.sh" <contents of copy-import.pub>
+   ```
+
+   ```text
+   17 3 * * * /opt/taidohub/import-copy.sh --expire >> /opt/taidohub/copy-expire.log 2>&1
+   ```
+
+5. In GitHub, Settings › Environments, create `copy-to-staging` (required reviewers: the sysadmins)
+   and `copy-to-staging-raw` (required reviewer: Stefan Agnvall). Give both the secrets
+   `PRODUCTION_HOST`, `PRODUCTION_KNOWN_HOSTS`, `STAGING_HOST`, `STAGING_KNOWN_HOSTS` and
+   `STAGING_COPY_KEY` (the private `copy-import`), and `PRODUCTION_COPY_KEY`: the private
+   `copy-pseudonymised` in `copy-to-staging`, the private `copy-raw` in `copy-to-staging-raw`.
+   Then delete the private key files from your machine.
+6. Before the first run, both modes are entered in the federation's record of processing
+   activities (registerförteckning).
+
+### Each copy
+
+1. **Raw only:** on staging, remove `SMTP_HOST` from `.env` and restart the app
+   (`docker compose --env-file .env --env-file .image.env up -d app`). The import refuses otherwise.
+2. Run the workflow and approve it.
+3. Nobody from production can sign in to staging. Create a staging sysadmin with
+   `./seed.sh <address>`, using an address that is not an account in production, and look at the
+   app as a member through impersonation.
+4. `/opt/taidohub/.copy-state` on staging says which kind of copy it holds and since when.
+
+If the copy has migrations that staging's image does not, the import stops and restores staging:
+deploy staging first.
+
 ## Day-to-day operations
 
 ```bash
@@ -306,6 +384,7 @@ the password manager.
 | Seed fix (`nest-cli.json` assets, `SEED_CLUB_MEMBERS`) | Typecheck, lint, unit tests |
 | `compose.yaml` | Validated with `docker compose config` |
 | Shell scripts | `bash -n` and shellcheck with no warnings |
+| Copy scripts (`export-copy.sh`, `import-copy.sh`) and `copy-clean.cli.js` | Run end to end against two local PostgreSQL 16 databases, with a stand-in for `docker`: both modes, the SMTP refusal, the backup skip, the 7-day expiry and the rollback. Not run on the servers yet |
 | Docker images | Not built yet: Docker Hub was not reachable from the environment that wrote this |
 | `Caddyfile`, `cloud-init.yaml`, `provision.sh` against the Hetzner API, the workflow | Not run; YAML syntax checked |
 

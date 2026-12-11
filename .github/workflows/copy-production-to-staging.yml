@@ -1,0 +1,79 @@
+# Copy the production database to staging (deploy/hetzner/README.md,
+# "Copying production to staging"). Manual only: Actions › Copy production to
+# staging › Run workflow, then approve.
+#
+# mode: pseudonymised  names, addresses, e-mail and free text replaced
+#       raw            personal data unchanged; staging must have SMTP off,
+#                      and the copy is pseudonymised in place after 7 days
+# Both modes drop passwords, sessions, tokens, signing keys and the audit log
+# (apps/backend/src/infrastructure/database/copy/copy-policy.ts).
+#
+# Repository › Settings › Environments: create `copy-to-staging` (required
+# reviewers: the sysadmins) and `copy-to-staging-raw` (required reviewer:
+# Stefan Agnvall only), each with these secrets:
+#   PRODUCTION_HOST            production server IPv4
+#   PRODUCTION_KNOWN_HOSTS     output of: ssh-keyscan -t ed25519 <production-ip>
+#   PRODUCTION_COPY_KEY        private key locked to export-copy.sh with this
+#                              environment's mode (pseudonymised or raw)
+#   STAGING_HOST               staging server IPv4
+#   STAGING_KNOWN_HOSTS        output of: ssh-keyscan -t ed25519 <staging-ip>
+#   STAGING_COPY_KEY           private key locked to import-copy.sh
+# The dump is streamed from one server to the other and never stored here.
+name: Copy production to staging
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: What happens to personal data
+        type: choice
+        options: [pseudonymised, raw]
+        default: pseudonymised
+
+permissions:
+  contents: read
+
+# The same group as staging deploys: a copy never runs during one.
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.mode == 'raw' && 'copy-to-staging-raw' || 'copy-to-staging' }}
+    timeout-minutes: 30
+    steps:
+      - name: SSH setup
+        env:
+          PRODUCTION_COPY_KEY: ${{ secrets.PRODUCTION_COPY_KEY }}
+          STAGING_COPY_KEY: ${{ secrets.STAGING_COPY_KEY }}
+          PRODUCTION_KNOWN_HOSTS: ${{ secrets.PRODUCTION_KNOWN_HOSTS }}
+          STAGING_KNOWN_HOSTS: ${{ secrets.STAGING_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$PRODUCTION_COPY_KEY" | tr -d '\r' > ~/.ssh/production
+          printf '%s\n' "$STAGING_COPY_KEY" | tr -d '\r' > ~/.ssh/staging
+          chmod 600 ~/.ssh/production ~/.ssh/staging
+          printf '%s\n%s\n' "$PRODUCTION_KNOWN_HOSTS" "$STAGING_KNOWN_HOSTS" | tr -d '\r' > ~/.ssh/known_hosts
+          for key in production staging; do
+            ssh-keygen -y -f ~/.ssh/$key > /dev/null \
+              || { echo "::error::the $key copy key is not a valid private key"; exit 1; }
+          done
+
+      - name: Copy
+        env:
+          PRODUCTION_HOST: ${{ secrets.PRODUCTION_HOST }}
+          STAGING_HOST: ${{ secrets.STAGING_HOST }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          set -o pipefail
+          echo "Copying production to staging ($MODE)"
+          # The keys' forced commands decide what runs; the mode is fixed by
+          # the production key, and import-copy.sh reads it from the stream.
+          ssh -i ~/.ssh/production -o BatchMode=yes "deploy@${PRODUCTION_HOST}" \
+            | ssh -i ~/.ssh/staging -o BatchMode=yes "deploy@${STAGING_HOST}"
+
+      - name: Remove the keys
+        if: always()
+        run: rm -f ~/.ssh/production ~/.ssh/staging

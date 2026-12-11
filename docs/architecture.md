@@ -175,5 +175,10 @@ and shadcn/ui, in `apps/frontend/src`, organised by Feature-Sliced Design:
   axe against the built app behind the production Caddyfile; and the OpenAPI drift check.
 - **Deploy** (`.github/workflows/deploy.yml`): builds the `app` and `web` images, pushes them to
   GHCR, backs up the database and runs `deploy/hetzner/deploy.sh`, which migrates before starting
-  the new app. Production is a manual, approved run; staging, when it exists, deploys after CI on
-  `main` and then runs the `@smoke` tests.
+  the new app. Production is a manual, approved run; staging deploys after CI on `main` (unless
+  `STAGING_AUTO_DEPLOY` is `false`) and then runs the `@smoke` tests.
+- **Copy production to staging** (`.github/workflows/copy-production-to-staging.yml`): a manual,
+  approved run that streams production's database to staging, pseudonymised by default or raw.
+  `deploy/hetzner/export-copy.sh` cleans the copy on production with the rules in
+  `apps/backend/src/infrastructure/database/copy/copy-policy.ts`; `import-copy.sh` loads it on
+  staging, with rollback.
