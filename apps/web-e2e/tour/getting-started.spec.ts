@@ -138,8 +138,9 @@ test.describe('role tours, as a sysadmin', () => {
       ['system', 'completed'],
     ]);
 
+    // The system documentation renders its own h1s, so wait for the page's.
     await page.reload();
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.locator('[data-tour="page-system-docs"]')).toBeVisible();
     await expect(offer).toBeHidden();
   });
 
