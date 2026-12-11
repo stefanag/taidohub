@@ -1678,5 +1678,34 @@
     "none": "Inget",
     "reset": "Sluta använda egna gränser",
     "saved": "Sparat."
+  },
+  "help": {
+    "title": "Hjälp",
+    "button": "Hjälp",
+    "intro": "Korta artiklar om varje del av TaidoHub. Välj en artikel eller sök.",
+    "search": "Sök i hjälpen",
+    "noResults": "Ingen artikel matchar sökningen.",
+    "allArticles": "Alla hjälpartiklar",
+    "panelDescription": "Hjälp för den här sidan",
+    "readMore": "Läs mer",
+    "hintLabel": "Hjälp: {{topic}}",
+    "unavailable": "Hjälpen är inte tillgänglig ännu.",
+    "notFound": "Artikeln hittades inte.",
+    "loadFailed": "Hjälpen kunde inte laddas. Försök igen senare.",
+    "englishOnly": "Artikeln är inte översatt ännu och visas därför på engelska.",
+    "unreviewed": "Översättningen är inte granskad ännu.",
+    "groups": {
+      "start": "Kom igång",
+      "training": "Min träning",
+      "teaching": "Instruktör och examinator",
+      "club": "Klubb",
+      "federation": "Förbund",
+      "system": "System"
+    },
+    "hints": {
+      "hokeiGroups": "I en hokei-grupp väljer du några av mönstren. \"Välj 2 av 5\" betyder att två av gruppens fem mönster räcker.",
+      "selfReported": "Du har lagt till den här graderingen själv. Den räknas som verifierad först när någon i din klubb har kontrollerat den. Graderingar från en gradering i TaidoHub är verifierade direkt.",
+      "enrolment": "Välj graden du graderas till och anmäl dig medan anmälan är öppen. Efter graderingen rapporterar graderingsförrättarna resultatet: godkänd, godkänd med förbehåll eller underkänd."
+    }
   }
 }

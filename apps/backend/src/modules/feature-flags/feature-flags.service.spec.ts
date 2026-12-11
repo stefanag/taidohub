@@ -77,6 +77,7 @@ describe('FeatureFlagsService', () => {
         'club-join-requests': false,
         'self-test': false,
         'grading-events': false,
+        help: false,
       });
     });
 
@@ -100,6 +101,7 @@ describe('FeatureFlagsService', () => {
         'grading-history',
         'grading-history-verification',
         'grading-readiness',
+        'help',
         'instructor-feedback',
         'self-registration',
         'self-test',

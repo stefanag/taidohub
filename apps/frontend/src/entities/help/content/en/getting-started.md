@@ -1,0 +1,23 @@
+# Getting started
+
+TaidoHub is your training companion: it shows your rank, what you need for the next one, the techniques and patterns, and the gradings you can take part in.
+
+## The menu
+
+The menu on the left has one group for each of your roles. Everyone has **My training**. If you are an instructor, an examiner, or an administrator of a club or a federation, you also get a group for that role, with the pages that come with it.
+
+On a phone, open the menu with the button at the top left.
+
+## Your own things
+
+Your name at the bottom of the menu opens your own menu:
+
+- **My profile**: your name, date of birth, the date you started taido and more.
+- **Settings**: your labels and other settings.
+- **Language**: English, Swedish or Finnish.
+- **Help**: all help articles.
+- **Sign out**.
+
+## Help on every page
+
+The **Help** button at the top of every page opens the help for that page. A **?** next to a word explains it.

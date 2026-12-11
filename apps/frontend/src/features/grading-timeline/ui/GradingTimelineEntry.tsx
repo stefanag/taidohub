@@ -6,6 +6,7 @@ import type { BeltRank } from '@/entities/belt-rank';
 import type { GradingHistoryRow } from '@/entities/rank-history';
 import type { ShogoTitle } from '@/entities/shogo-title';
 
+import { HelpHint } from '@/entities/help';
 import { ageGroupLabel } from '@/entities/rank-requirement';
 import { FeedbackThreadSheet } from '@/features/feedback-thread';
 import { type BeltColor } from '@/shared/lib/belt-visuals';
@@ -179,6 +180,13 @@ export function GradingTimelineEntry({
                   defaultValue: 'Self-reported, not verified',
                 })}
               </span>
+            ) : null}
+            {!entry.verified && isExternal ? (
+              <HelpHint
+                hint="selfReported"
+                topic={t('gradingHistory.timeline.selfReported')}
+                article="grading-history"
+              />
             ) : null}
             {shogoLabel ? (
               <span className="ml-3 inline-flex items-center gap-1 rounded-sm bg-primary-container px-2 py-0.5 text-[0.7rem] font-bold uppercase tracking-wide text-white">

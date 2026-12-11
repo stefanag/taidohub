@@ -90,6 +90,7 @@ describe('FeatureFlagsProvider', () => {
           'club-join-requests': false,
           'self-test': false,
           'grading-events': false,
+          help: false,
         }}
       >
         <Probe code="grading-history" />
@@ -110,6 +111,7 @@ describe('FeatureFlagsProvider', () => {
       'club-join-requests': false,
       'self-test': false,
       'grading-events': false,
+      help: false,
     });
 
     renderWithQuery(

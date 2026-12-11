@@ -69,6 +69,7 @@ function renderSheet({
           'club-join-requests': false,
           'self-test': false,
           'grading-events': false,
+          help: false,
         }}
       >
         <FeedbackThreadSheet

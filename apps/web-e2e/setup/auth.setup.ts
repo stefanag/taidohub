@@ -38,6 +38,7 @@ setup('create the test club and its members', async () => {
       'training-log',
       'grading-history',
       'grading-events',
+      'help',
     ] as const) {
       await api.setFeatureFlag(flag, true);
     }

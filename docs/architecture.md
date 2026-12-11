@@ -165,6 +165,10 @@ and shadcn/ui, in `apps/frontend/src`, organised by Feature-Sliced Design:
   `keys.test.ts` keeps the three files in step.
 - **Feature flags**: `FeatureFlagsProvider` loads the enabled flags; `<FeatureFlag code="…">` and
   `useFeatureFlag()` hide what is off.
+- **Help** (flag `help`): articles in Markdown per language under `entities/help/content/`, with a
+  review flag per language in `entities/help/model/catalog.ts`. They are shown in three places: the
+  public pages `/help` and `/help/<slug>`; the help panel in the app's top bar, which opens the
+  article for the current page; and the "?" buttons (`HelpHint`) next to terms.
 - **System documentation**: sysadmins read this document and the rest under
   _Admin → System documentation_.
 
