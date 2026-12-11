@@ -239,6 +239,15 @@ entity "user_profile" as t_user_profile {
   * updated_at : timestamp with time zone
 }
 
+entity "user_tour" as t_user_tour {
+  * **user_id** : text <<PK>> <<FK>>
+  * **tour_id** : text <<PK>>
+  --
+  * version : integer
+  * status : text
+  * updated_at : timestamp with time zone
+}
+
 entity "verification" as t_verification {
   * **id** : text <<PK>>
   --
@@ -272,4 +281,5 @@ t_session }o--|| t_user : userId
 t_user_profile }o--o| t_organisations : reference_federation_id
 t_user_profile }o--o| t_shogo_titles : shogo_title
 t_user_profile ||--|| t_user : user_id
+t_user_tour }o--|| t_user : user_id
 @enduml

@@ -31,6 +31,7 @@ package "Identity and access" {
   entity "user" as t_user
   entity "user" as t_user
   entity "user_profile" as t_user_profile
+  entity "user_tour" as t_user_tour
   entity "verification" as t_verification
 }
 
@@ -224,4 +225,5 @@ t_user_document_acknowledgement }o--|| t_user
 t_user_profile }o--o| t_organisations
 t_user_profile }o--o| t_shogo_titles
 t_user_profile ||--|| t_user
+t_user_tour }o--|| t_user
 @enduml

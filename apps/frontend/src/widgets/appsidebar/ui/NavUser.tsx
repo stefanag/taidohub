@@ -4,6 +4,7 @@ import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useSession, useSignOut } from '@/features/auth-by-email';
+import { StartTourMenuItem } from '@/features/guided-tour';
 import { LOCALE_OPTIONS, type LocaleCode, useChangeLocale } from '@/features/locale-switcher';
 import { useFeatureFlag } from '@/shared/lib/feature-flags';
 import {
@@ -42,7 +43,8 @@ function initialsOf(value: string): string {
  */
 export function NavUser(): React.ReactElement | null {
   const { t } = useTranslation();
-  const { isMobile } = useSidebar();
+  const { isMobile, setOpenMobile } = useSidebar();
+  const startingTour = React.useRef(false);
   const session = useSession();
   const user = session.data?.user;
   const navigate = useNavigate();
@@ -68,6 +70,7 @@ export function NavUser(): React.ReactElement | null {
             <SidebarMenuButton
               size="lg"
               className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+              data-tour="user-menu"
             >
               <Avatar className="h-8 w-8 rounded-lg">
                 <AvatarImage src={user.image ?? undefined} alt={displayName} />
@@ -93,6 +96,14 @@ export function NavUser(): React.ReactElement | null {
             side={isMobile ? 'bottom' : 'right'}
             align="end"
             sideOffset={4}
+            onCloseAutoFocus={(event) => {
+              // A tour started from the menu has focus in its card; don't pull
+              // it back to the menu button.
+              if (startingTour.current) {
+                event.preventDefault();
+                startingTour.current = false;
+              }
+            }}
           >
             <DropdownMenuLabel className="p-0 font-normal">
               <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
@@ -140,6 +151,12 @@ export function NavUser(): React.ReactElement | null {
                   </DropdownMenuSubContent>
                 </DropdownMenuPortal>
               </DropdownMenuSub>
+              <StartTourMenuItem
+                onStart={() => {
+                  startingTour.current = true;
+                  setOpenMobile(false);
+                }}
+              />
               {helpEnabled ? (
                 <DropdownMenuItem asChild>
                   <Link to="/help">

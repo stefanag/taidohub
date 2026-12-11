@@ -16,8 +16,8 @@ export const INFO_MODEL_AREAS: readonly InfoModelArea[] = [
     id: 'identity',
     title: 'Identity and access',
     description:
-      'Users and their better-auth sessions, accounts and verification tokens, the profile, and the OAuth tables behind the MCP server.',
-    files: ['users.ts', 'user-profile.ts', 'oauth.ts'],
+      'Users and their better-auth sessions, accounts and verification tokens, the profile, the guided tours each user has finished or declined, and the OAuth tables behind the MCP server.',
+    files: ['users.ts', 'user-profile.ts', 'oauth.ts', 'guided-tours.ts'],
   },
   {
     id: 'organisations',

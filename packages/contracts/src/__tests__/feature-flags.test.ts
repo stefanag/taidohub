@@ -22,6 +22,7 @@ describe('FEATURE_FLAG_CODES', () => {
       'self-test',
       'grading-events',
       'help',
+      'guided-tour',
     ]);
   });
 });

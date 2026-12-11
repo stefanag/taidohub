@@ -16,6 +16,7 @@ Ditt namn längst ner i menyn öppnar din egen meny:
 - **Inställningar**: dina etiketter och andra inställningar.
 - **Språk**: engelska, svenska eller finska.
 - **Hjälp**: alla hjälpartiklar.
+- **Rundtur**: en kort rundtur i TaidoHub, som du kan ta igen när du vill.
 - **Logga ut**.
 
 ## Hjälp på varje sida

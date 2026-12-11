@@ -1707,5 +1707,53 @@
       "selfReported": "Lisäsit tämän vyökokeen itse. Se on vahvistettu vasta, kun joku seurastasi on tarkistanut sen. TaidoHubin vyökokeista tulevat tulokset vahvistetaan heti.",
       "enrolment": "Valitse vyöarvo, johon pyrit, ja ilmoittaudu, kun ilmoittautuminen on auki. Vyökokeen jälkeen vastaanottajat ilmoittavat tuloksen: hyväksytty, hyväksytty ehdoin tai hylätty."
     }
+  },
+  "tour": {
+    "next": "Seuraava",
+    "previous": "Takaisin",
+    "done": "Valmis",
+    "close": "Sulje esittely",
+    "progress": "Vaihe {{current}} / {{total}}",
+    "menuItem": "Esittely",
+    "offer": {
+      "title": "Haluatko lyhyen esittelyn?",
+      "description": "Muutama vaihe näyttää, mistä TaidoHubissa löytyy mitäkin. Voit lopettaa milloin tahansa ja katsoa esittelyn uudelleen valikon alareunasta.",
+      "start": "Kyllä, näytä",
+      "notNow": "Ei nyt"
+    },
+    "getting-started": {
+      "welcome": {
+        "title": "Tervetuloa TaidoHubiin",
+        "body": "Tämä lyhyt esittely näyttää, mistä löydät vyöarvosi, vaatimuksesi ja vyökokeesi. Käytä Seuraava- ja Takaisin-painikkeita tai nuolinäppäimiä; Esc lopettaa esittelyn."
+      },
+      "menu": {
+        "title": "Valikko",
+        "body": "Valikossa on ryhmä jokaiselle roolillesi. Oma harjoittelu on sinun: kojelauta, eteneminen, tekniikat, hokeit ja muuta."
+      },
+      "dashboard": {
+        "title": "Kojelauta",
+        "body": "Kojelautaan on koottu tärkein juuri nyt: vyöarvosi, seuraava vyöarvosi ja seuraava vyökoe."
+      },
+      "progression": {
+        "title": "Eteneminen",
+        "body": "Eteneminen näyttää osio kerrallaan, mitä seuraava vyöarvosi vaatii ja kuinka pitkällä olet."
+      },
+      "gradings": {
+        "title": "Vyökokeet",
+        "body": "Täältä löydät sinulle avoimet vyökokeet, ilmoittaudut vyöarvoon ja luet myöhemmin tuloksesi."
+      },
+      "help": {
+        "title": "Ohje",
+        "body": "Ohje avaa ohjeen sivulle, jolla olet. Kaikki artikkelit löytyvät myös ohjesivulta."
+      },
+      "userMenu": {
+        "title": "Oma valikkosi",
+        "body": "Nimesi avaa oman valikkosi: profiili, asetukset, kieli, ohje, tämä esittely ja uloskirjautuminen."
+      },
+      "done": {
+        "title": "Siinä kaikki",
+        "body": "Voit katsoa esittelyn uudelleen valikon alareunasta kohdasta Esittely."
+      }
+    }
   }
 }

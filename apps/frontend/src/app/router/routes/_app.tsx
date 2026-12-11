@@ -3,7 +3,8 @@ import * as React from 'react';
 
 import { rootRoute } from './__root.js';
 
-import { authClient } from '@/features/auth-by-email';
+import { authClient, useSession } from '@/features/auth-by-email';
+import { TourOffer } from '@/features/guided-tour';
 import { SidebarProvider, SidebarTrigger } from '@/shared/ui/sidebar';
 import { AppSidebar } from '@/widgets/appsidebar';
 import { FeedbackBadge } from '@/widgets/feedback-badge';
@@ -21,8 +22,13 @@ import { HelpPanel } from '@/widgets/help-panel';
  * self-hides when the `instructor-feedback` feature flag is off.
  */
 function AppLayout(): React.ReactElement {
+  const session = useSession();
+  const impersonating = Boolean(
+    (session.data?.session as { impersonatedBy?: string | null } | undefined)?.impersonatedBy,
+  );
   return (
     <SidebarProvider>
+      <TourOffer impersonating={impersonating || !session.data} />
       <AppSidebar />
       <main className="min-h-svh flex-1">
         <div className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-outline-variant/30 bg-surface/80 px-2 py-1 backdrop-blur">

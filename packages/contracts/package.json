@@ -319,6 +319,16 @@
         "default": "./dist/training-log.cjs"
       }
     },
+    "./guided-tours": {
+      "import": {
+        "types": "./dist/guided-tours.d.ts",
+        "default": "./dist/guided-tours.js"
+      },
+      "require": {
+        "types": "./dist/guided-tours.d.cts",
+        "default": "./dist/guided-tours.cjs"
+      }
+    },
     "./club-join-requests": {
       "import": {
         "types": "./dist/club-join-requests.d.ts",

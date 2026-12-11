@@ -7,5 +7,5 @@
     "lib": ["ES2022", "DOM"],
     "types": ["node"]
   },
-  "include": ["playwright.config.ts", "setup/**/*", "fixtures/**/*", "tests/**/*"]
+  "include": ["playwright.config.ts", "setup/**/*", "fixtures/**/*", "tests/**/*", "tour/**/*"]
 }

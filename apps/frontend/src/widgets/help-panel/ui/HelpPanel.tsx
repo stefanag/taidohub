@@ -36,7 +36,7 @@ export function HelpPanel(): React.ReactElement | null {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="sm" data-testid="help-panel-open">
+        <Button variant="ghost" size="sm" data-testid="help-panel-open" data-tour="help-button">
           <CircleHelp aria-hidden />
           {t('help.button')}
         </Button>

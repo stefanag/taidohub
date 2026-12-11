@@ -16,6 +16,7 @@ Nimesi valikon alareunassa avaa oman valikkosi:
 - **Asetukset**: tunnisteesi ja muut asetukset.
 - **Kieli**: englanti, ruotsi tai suomi.
 - **Ohje**: kaikki ohjeartikkelit.
+- **Esittely**: lyhyt esittely TaidoHubista, jonka voit katsoa uudelleen milloin tahansa.
 - **Kirjaudu ulos**.
 
 ## Ohje jokaisella sivulla

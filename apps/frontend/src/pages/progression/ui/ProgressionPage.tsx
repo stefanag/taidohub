@@ -63,7 +63,10 @@ export function ProgressionPage(): React.ReactElement {
   return (
     <main className="mx-auto max-w-[900px] space-y-8 p-8">
       <header>
-        <h1 className="font-headline text-3xl font-extrabold tracking-tight text-primary">
+        <h1
+          className="font-headline text-3xl font-extrabold tracking-tight text-primary"
+          data-tour="page-progression"
+        >
           {t('progression.title', { defaultValue: 'Progression' })}
         </h1>
       </header>

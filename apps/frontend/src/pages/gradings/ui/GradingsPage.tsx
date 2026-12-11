@@ -53,7 +53,9 @@ export function GradingsPage(): React.ReactElement {
   return (
     <main className="container py-8">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight">{t('gradings.title')}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight" data-tour="page-gradings">
+          {t('gradings.title')}
+        </h1>
         <div className="flex flex-wrap gap-2">
           <Link
             to="/gradings/checklists/$form"

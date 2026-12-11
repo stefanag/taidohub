@@ -708,6 +708,16 @@ export const COPY_POLICY: Record<string, TablePolicy> = {
       acknowledged_at: 'keep',
     },
   },
+  user_tour: {
+    kind: 'rows',
+    columns: {
+      user_id: 'keep',
+      tour_id: 'keep',
+      version: 'keep',
+      status: 'keep',
+      updated_at: 'keep',
+    },
+  },
   user_profile: {
     kind: 'rows',
     columns: {
