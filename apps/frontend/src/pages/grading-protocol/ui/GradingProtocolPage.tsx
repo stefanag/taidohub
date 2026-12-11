@@ -157,7 +157,11 @@ function ProtocolView({
         />
       ) : reading ? (
         <>
-          {reading.approvedAt && enrolment?.canReport ? (
+          {/* Wait for the reloaded grading to carry the approval, so the
+              result dialog starts from the approved protocol's score. */}
+          {reading.approvedAt &&
+          enrolment?.canReport &&
+          enrolment.approvedProtocol?.id === reading.id ? (
             <div className="flex flex-wrap items-center gap-3 rounded-lg border border-outline-variant p-3">
               <p className="text-sm">{t('gradings.protocols.reportNow')}</p>
               <ReportGradingResult
