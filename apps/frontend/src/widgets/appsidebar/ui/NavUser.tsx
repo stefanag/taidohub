@@ -4,7 +4,7 @@ import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useSession, useSignOut } from '@/features/auth-by-email';
-import { StartTourMenuItem } from '@/features/guided-tour';
+import { StartTourMenuItem, type TourAudience } from '@/features/guided-tour';
 import { LOCALE_OPTIONS, type LocaleCode, useChangeLocale } from '@/features/locale-switcher';
 import { useFeatureFlag } from '@/shared/lib/feature-flags';
 import {
@@ -39,9 +39,10 @@ function initialsOf(value: string): string {
 
 /**
  * Sidebar footer row that shows the signed-in user and opens a dropdown
- * with the user's own things: profile, settings, language, help and sign-out.
+ * with the user's own things: profile, settings, language, tours, help and
+ * sign-out. `audience` decides which role tours are on offer.
  */
-export function NavUser(): React.ReactElement | null {
+export function NavUser({ audience }: { audience: TourAudience }): React.ReactElement | null {
   const { t } = useTranslation();
   const { isMobile, setOpenMobile } = useSidebar();
   const startingTour = React.useRef(false);
@@ -152,6 +153,7 @@ export function NavUser(): React.ReactElement | null {
                 </DropdownMenuPortal>
               </DropdownMenuSub>
               <StartTourMenuItem
+                audience={audience}
                 onStart={() => {
                   startingTour.current = true;
                   setOpenMobile(false);

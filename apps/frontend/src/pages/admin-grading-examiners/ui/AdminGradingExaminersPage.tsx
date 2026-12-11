@@ -53,7 +53,7 @@ export function AdminGradingExaminersPage(): React.ReactElement {
   return (
     <main className="container space-y-6 py-8">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">
+        <h1 className="text-2xl font-semibold tracking-tight" data-tour="page-grading-examiners">
           {t('gradings.examiners.registerTitle')}
         </h1>
         <p className="text-sm text-on-surface-variant">

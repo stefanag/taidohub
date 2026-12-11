@@ -11,7 +11,9 @@ export function GradingConditionsPage(): React.ReactElement {
   return (
     <main className="container space-y-6 py-8">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">{t('gradings.conditions.title')}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight" data-tour="page-grading-conditions">
+          {t('gradings.conditions.title')}
+        </h1>
         <p className="text-sm text-on-surface-variant">
           {t('gradings.conditions.pageDescription')}
         </p>

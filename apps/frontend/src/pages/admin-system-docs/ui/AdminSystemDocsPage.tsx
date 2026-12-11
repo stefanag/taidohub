@@ -58,7 +58,9 @@ export function AdminSystemDocsPage({
 
   return (
     <main className="container py-8">
-      <h1 className="text-2xl font-semibold tracking-tight">{t('admin.systemDocs.title')}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight" data-tour="page-system-docs">
+        {t('admin.systemDocs.title')}
+      </h1>
       <p className="mt-1 text-on-surface-variant">{t('admin.systemDocs.intro')}</p>
 
       <div className="mt-6 grid gap-8 lg:grid-cols-[16rem_minmax(0,1fr)]">

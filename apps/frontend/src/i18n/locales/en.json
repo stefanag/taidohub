@@ -1726,6 +1726,141 @@
     }
   },
   "tour": {
+    "names": {
+      "getting-started": "Getting started",
+      "teaching": "Instructor and examiner",
+      "club": "Club",
+      "federation": "Federation",
+      "system": "System"
+    },
+    "teaching": {
+      "welcome": {
+        "title": "Instructor and examiner",
+        "body": "This tour shows the pages for teaching and grading."
+      },
+      "menu": {
+        "title": "Your teaching group",
+        "body": "Instructor and examiner in the menu holds the pages for your students and gradings."
+      },
+      "students": {
+        "title": "Students",
+        "body": "Your students and how far each has come towards the next rank. Open a student to update their progress."
+      },
+      "conditions": {
+        "title": "My conditions",
+        "body": "Gradings passed with conditions that you follow up. Report each as fulfilled or not fulfilled."
+      },
+      "requirements": {
+        "title": "Requirement sets",
+        "body": "What each rank requires. Create, clone and activate sets here, and edit a rank under Rank requirements."
+      },
+      "done": {
+        "title": "That is all",
+        "body": "Each page has its own help under the question mark at the top. You can take this tour again from your menu, under Tour."
+      }
+    },
+    "club": {
+      "welcome": {
+        "title": "Your club",
+        "body": "This tour shows the pages for running your club."
+      },
+      "menu": {
+        "title": "Your club group",
+        "body": "Club in the menu holds the pages for administering your club."
+      },
+      "organisation": {
+        "title": "My club",
+        "body": "Your members and their roles, and the club’s statistics."
+      },
+      "report": {
+        "title": "Grading report",
+        "body": "Passed gradings in the columns the federations ask for. Download them as a CSV file."
+      },
+      "requirements": {
+        "title": "Requirement sets",
+        "body": "Your club’s grading requirements. Without an active set of its own, the club uses its federation’s."
+      },
+      "legal": {
+        "title": "Terms and privacy",
+        "body": "The terms and privacy notices your members accept, in several languages."
+      },
+      "pending": {
+        "title": "Pending operations",
+        "body": "Changes an AI client proposed on your behalf. Nothing is saved until you approve it."
+      },
+      "done": {
+        "title": "That is all",
+        "body": "Each page has its own help under the question mark at the top. You can take this tour again from your menu, under Tour."
+      }
+    },
+    "federation": {
+      "welcome": {
+        "title": "Your federation",
+        "body": "This tour shows the pages for running your federation."
+      },
+      "menu": {
+        "title": "Your federation group",
+        "body": "Federation in the menu holds the pages for administering your federation."
+      },
+      "organisation": {
+        "title": "My federation",
+        "body": "Your members and their roles, the statistics, and the federation’s grading settings."
+      },
+      "examiners": {
+        "title": "Examiners",
+        "body": "The federation’s examiners and the highest rank each may grade to."
+      },
+      "report": {
+        "title": "Grading report",
+        "body": "Passed gradings in the federation and the clubs below it, ready to report."
+      },
+      "requirements": {
+        "title": "Requirement sets",
+        "body": "The grading requirements that apply to the clubs below unless they have their own."
+      },
+      "legal": {
+        "title": "Terms and privacy",
+        "body": "The terms and privacy notices your members accept, in several languages."
+      },
+      "done": {
+        "title": "That is all",
+        "body": "Each page has its own help under the question mark at the top. You can take this tour again from your menu, under Tour."
+      }
+    },
+    "system": {
+      "welcome": {
+        "title": "The system pages",
+        "body": "This tour shows the pages for running TaidoHub as a whole."
+      },
+      "menu": {
+        "title": "Your system group",
+        "body": "System in the menu holds the pages only system administrators see."
+      },
+      "users": {
+        "title": "Users",
+        "body": "Every account: invite, deactivate, send a password reset, or see TaidoHub as a user does."
+      },
+      "organisations": {
+        "title": "Organisations",
+        "body": "The tree of federations and clubs, and who belongs to each."
+      },
+      "flags": {
+        "title": "Feature flags",
+        "body": "Switch parts of TaidoHub on and off for everyone."
+      },
+      "auditLog": {
+        "title": "Audit log",
+        "body": "Who changed what, and when, with the values before and after."
+      },
+      "docs": {
+        "title": "System documentation",
+        "body": "How TaidoHub is built and run, in English."
+      },
+      "done": {
+        "title": "That is all",
+        "body": "Each page has its own help under the question mark at the top. You can take this tour again from your menu, under Tour."
+      }
+    },
     "next": "Next",
     "previous": "Back",
     "done": "Done",
@@ -1733,6 +1868,22 @@
     "progress": "Step {{current}} of {{total}}",
     "menuItem": "Tour",
     "offer": {
+      "teaching": {
+        "title": "A tour for instructors and examiners?",
+        "description": "A few steps show the pages for your students, your conditions to follow up and the grading requirements."
+      },
+      "club": {
+        "title": "A tour of your club pages?",
+        "description": "A few steps show where you manage your club: members, grading report, requirements, terms and pending changes."
+      },
+      "federation": {
+        "title": "A tour of your federation pages?",
+        "description": "A few steps show where you manage your federation: members, examiners, grading report, requirements and terms."
+      },
+      "system": {
+        "title": "A tour of the system pages?",
+        "description": "A few steps show the pages for running TaidoHub: users, organisations, feature flags, the audit log and the system documentation."
+      },
       "title": "Would you like a short tour?",
       "description": "A few steps show where things are in TaidoHub. You can stop at any time and take the tour again from your menu at the bottom.",
       "start": "Yes, show me",

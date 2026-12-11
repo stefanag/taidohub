@@ -5,38 +5,41 @@ import { useTranslation } from 'react-i18next';
 import { runTour, type RunStep } from '../lib/run-tour.js';
 
 import { useSetTourStatus } from './queries.js';
-import { TOURS, type TourFlag } from './tours.js';
+import { TOURS, tourSteps, type TourAudience, type TourFlags } from './tours.js';
 
 import { useFeatureFlag } from '@/shared/lib/feature-flags';
 
 const SMALL_SCREEN = '(max-width: 767px)';
 
+/** The features that decide which tour steps are shown. */
+export function useTourFlags(): TourFlags {
+  return {
+    'grading-events': useFeatureFlag('grading-events'),
+    help: useFeatureFlag('help'),
+  };
+}
+
 /**
- * Starts a tour and records how it ended. Steps whose feature is off are
- * left out; steps in the sidebar become centred cards on small screens,
- * where the sidebar is hidden.
+ * Starts a tour and records how it ended. Steps whose feature is off, or for
+ * a role the user does not hold, are left out; steps in the sidebar become
+ * centred cards on small screens, where the sidebar is hidden.
  */
-export function useGuidedTour(): { start: (tourId: TourId) => void } {
+export function useGuidedTour(audience: TourAudience): { start: (tourId: TourId) => void } {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const router = useRouter();
   const setStatus = useSetTourStatus();
-  const flags: Record<TourFlag, boolean> = {
-    'grading-events': useFeatureFlag('grading-events'),
-    help: useFeatureFlag('help'),
-  };
+  const flags = useTourFlags();
   const start = (tourId: TourId): void => {
     const tour = TOURS[tourId];
     const small =
       typeof window.matchMedia === 'function' && window.matchMedia(SMALL_SCREEN).matches;
-    const steps: RunStep[] = tour.steps
-      .filter((s) => (s.when ? flags[s.when] : true))
-      .map((s) => ({
-        ...(s.anchor && !(s.inSidebar && small) ? { element: `[data-tour="${s.anchor}"]` } : {}),
-        ...(s.path ? { path: s.path } : {}),
-        title: t(`tour.${tourId}.${s.id}.title`),
-        body: t(`tour.${tourId}.${s.id}.body`),
-      }));
+    const steps: RunStep[] = tourSteps(tour, audience, flags).map((s) => ({
+      ...(s.anchor && !(s.inSidebar && small) ? { element: `[data-tour="${s.anchor}"]` } : {}),
+      ...(s.path ? { path: s.path } : {}),
+      title: t(`tour.${tourId}.${s.id}.title`),
+      body: t(`tour.${tourId}.${s.id}.body`),
+    }));
     // The tour outlives the button that started it (a menu item unmounts as
     // its menu closes); runTour itself stops a tour that is already running.
     runTour({

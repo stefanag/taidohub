@@ -1709,6 +1709,141 @@
     }
   },
   "tour": {
+    "names": {
+      "getting-started": "Kom igång",
+      "teaching": "Instruktör och examinator",
+      "club": "Klubb",
+      "federation": "Förbund",
+      "system": "System"
+    },
+    "teaching": {
+      "welcome": {
+        "title": "Instruktör och examinator",
+        "body": "Den här rundturen visar sidorna för undervisning och gradering."
+      },
+      "menu": {
+        "title": "Din undervisningsgrupp",
+        "body": "Instruktör och examinator i menyn har sidorna för dina elever och graderingar."
+      },
+      "students": {
+        "title": "Elever",
+        "body": "Dina elever och hur långt var och en har kommit mot nästa grad. Öppna en elev för att uppdatera elevens utveckling."
+      },
+      "conditions": {
+        "title": "Mina förbehåll",
+        "body": "Graderingar godkända med förbehåll som du följer upp. Rapportera vart och ett som uppfyllt eller ej uppfyllt."
+      },
+      "requirements": {
+        "title": "Kravuppsättningar",
+        "body": "Vad varje grad kräver. Skapa, klona och aktivera uppsättningar här, och redigera en grad under Graderingskrav."
+      },
+      "done": {
+        "title": "Det var allt",
+        "body": "Varje sida har en egen hjälp under frågetecknet längst upp. Du kan ta rundturen igen från din meny, under Rundtur."
+      }
+    },
+    "club": {
+      "welcome": {
+        "title": "Din klubb",
+        "body": "Den här rundturen visar sidorna för att sköta din klubb."
+      },
+      "menu": {
+        "title": "Din klubbgrupp",
+        "body": "Klubb i menyn har sidorna för att administrera din klubb."
+      },
+      "organisation": {
+        "title": "Min klubb",
+        "body": "Dina medlemmar och deras roller, och klubbens statistik."
+      },
+      "report": {
+        "title": "Graderingsrapport",
+        "body": "Godkända graderingar i de kolumner förbunden efterfrågar. Ladda ner dem som en CSV-fil."
+      },
+      "requirements": {
+        "title": "Kravuppsättningar",
+        "body": "Klubbens graderingskrav. Utan en egen aktiv uppsättning använder klubben förbundets."
+      },
+      "legal": {
+        "title": "Villkor och integritet",
+        "body": "De villkor och integritetsmeddelanden som dina medlemmar godkänner, på flera språk."
+      },
+      "pending": {
+        "title": "Väntande ändringar",
+        "body": "Ändringar som en AI-klient har föreslagit för din räkning. Inget sparas förrän du godkänner det."
+      },
+      "done": {
+        "title": "Det var allt",
+        "body": "Varje sida har en egen hjälp under frågetecknet längst upp. Du kan ta rundturen igen från din meny, under Rundtur."
+      }
+    },
+    "federation": {
+      "welcome": {
+        "title": "Ditt förbund",
+        "body": "Den här rundturen visar sidorna för att sköta ditt förbund."
+      },
+      "menu": {
+        "title": "Din förbundsgrupp",
+        "body": "Förbund i menyn har sidorna för att administrera ditt förbund."
+      },
+      "organisation": {
+        "title": "Mitt förbund",
+        "body": "Dina medlemmar och deras roller, statistiken och förbundets graderingsinställningar."
+      },
+      "examiners": {
+        "title": "Graderingsförrättare",
+        "body": "Förbundets graderingsförrättare och den högsta grad var och en får gradera till."
+      },
+      "report": {
+        "title": "Graderingsrapport",
+        "body": "Godkända graderingar i förbundet och klubbarna under det, redo att rapporteras."
+      },
+      "requirements": {
+        "title": "Kravuppsättningar",
+        "body": "De graderingskrav som gäller för klubbarna under förbundet om de inte har egna."
+      },
+      "legal": {
+        "title": "Villkor och integritet",
+        "body": "De villkor och integritetsmeddelanden som dina medlemmar godkänner, på flera språk."
+      },
+      "done": {
+        "title": "Det var allt",
+        "body": "Varje sida har en egen hjälp under frågetecknet längst upp. Du kan ta rundturen igen från din meny, under Rundtur."
+      }
+    },
+    "system": {
+      "welcome": {
+        "title": "Systemsidorna",
+        "body": "Den här rundturen visar sidorna för att driva TaidoHub som helhet."
+      },
+      "menu": {
+        "title": "Din systemgrupp",
+        "body": "System i menyn har sidorna som bara systemadministratörer ser."
+      },
+      "users": {
+        "title": "Användare",
+        "body": "Alla konton: bjud in, inaktivera, skicka lösenordsåterställning eller se TaidoHub som en användare gör."
+      },
+      "organisations": {
+        "title": "Organisationer",
+        "body": "Trädet av förbund och klubbar, och vilka som hör till var och en."
+      },
+      "flags": {
+        "title": "Funktionsflaggor",
+        "body": "Slå på och av delar av TaidoHub för alla."
+      },
+      "auditLog": {
+        "title": "Granskningslogg",
+        "body": "Vem som ändrade vad, och när, med värdena före och efter."
+      },
+      "docs": {
+        "title": "Systemdokumentation",
+        "body": "Hur TaidoHub är byggt och drivs, på engelska."
+      },
+      "done": {
+        "title": "Det var allt",
+        "body": "Varje sida har en egen hjälp under frågetecknet längst upp. Du kan ta rundturen igen från din meny, under Rundtur."
+      }
+    },
     "next": "Nästa",
     "previous": "Tillbaka",
     "done": "Klar",
@@ -1716,6 +1851,22 @@
     "progress": "Steg {{current}} av {{total}}",
     "menuItem": "Rundtur",
     "offer": {
+      "teaching": {
+        "title": "En rundtur för instruktörer och examinatorer?",
+        "description": "Några steg visar sidorna för dina elever, dina förbehåll att följa upp och graderingskraven."
+      },
+      "club": {
+        "title": "En rundtur bland klubbens sidor?",
+        "description": "Några steg visar var du sköter din klubb: medlemmar, graderingsrapport, krav, villkor och väntande ändringar."
+      },
+      "federation": {
+        "title": "En rundtur bland förbundets sidor?",
+        "description": "Några steg visar var du sköter ditt förbund: medlemmar, graderingsförrättare, graderingsrapport, krav och villkor."
+      },
+      "system": {
+        "title": "En rundtur bland systemsidorna?",
+        "description": "Några steg visar sidorna för att driva TaidoHub: användare, organisationer, funktionsflaggor, granskningsloggen och systemdokumentationen."
+      },
       "title": "Vill du ha en kort rundtur?",
       "description": "Några steg visar var saker finns i TaidoHub. Du kan avbryta när du vill och ta rundturen igen från din meny längst ner.",
       "start": "Ja, visa mig",

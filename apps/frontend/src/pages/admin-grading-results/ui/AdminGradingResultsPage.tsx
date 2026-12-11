@@ -81,7 +81,9 @@ export function AdminGradingResultsPage(): React.ReactElement {
   return (
     <main className="container space-y-6 py-8">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">{t('gradings.report.title')}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight" data-tour="page-grading-report">
+          {t('gradings.report.title')}
+        </h1>
         <p className="text-sm text-on-surface-variant">{t('gradings.report.description')}</p>
       </div>
       {organisations.isPending ? (

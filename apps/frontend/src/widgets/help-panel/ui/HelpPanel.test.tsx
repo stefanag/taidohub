@@ -58,7 +58,7 @@ describe('<HelpPanel>', () => {
   });
 
   it('opens the getting-started article on a page without its own', async () => {
-    pathname.mockReturnValue('/admin/users');
+    pathname.mockReturnValue('/no-article-here');
     renderPanel();
     await userEvent.click(screen.getByRole('button', { name: 'Help' }));
     const panel = await screen.findByTestId('help-panel');

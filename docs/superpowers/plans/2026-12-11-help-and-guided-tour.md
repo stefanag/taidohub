@@ -1,6 +1,6 @@
 # Plan: Help texts and a guided tour
 
-Status: **agreed** 2026-12-11. Stages 1 and 2 shipped; stages 3–4 later.
+Status: **agreed** 2026-12-11. Stages 1–3 shipped; stage 4 later.
 
 ## 1. What is asked
 
@@ -53,8 +53,27 @@ Status: **agreed** 2026-12-11. Stages 1 and 2 shipped; stages 3–4 later.
    - Tests: unit tests check that every step has texts in all three languages and an anchor that
      exists. The Playwright project `tour` runs after the other tests, because the flag offers the
      tour to everyone; it walks the tour, checks it is recorded and restarts it from the menu.
-3. **Role tours**: instructor and examiner, club, federation, system, each with its articles.
-   After stage 2 is in use.
+3. **Role tours** (flag `guided-tour`), shipped 2026-12-12:
+   - Four tours besides getting started, one per sidebar group: `teaching` (instructor and
+     examiner), `club`, `federation` and `system`, added to `TOUR_IDS` in the contract. No
+     migration: `user_tour.tour_id` is text.
+   - Who gets which tour mirrors the sidebar: `useNavContext()` (exported by
+     `widgets/appsidebar`, also used by `AppSidebar`) gives the roles, `availableTours()` picks the
+     tours. A tour lists its `audience`; a step can need a `role` (My conditions only for
+     examiners) or a feature (`when`). A role tour with no page left for the user is not offered.
+     Sysadmins get the federation and system tours, as they see both groups.
+   - `TourOffer` offers one tour per page load: getting started first, then each role tour in
+     sidebar order, each until finished or declined in its current version. "Tour" in the user
+     menu becomes a submenu listing the user's tours when there is more than one.
+   - Steps point at `data-tour="page-…"` anchors on the pages' headings.
+   - Twelve articles in three languages, Swedish and Finnish as drafts: students, my
+     conditions, requirement sets and rank requirements (teaching); my club or federation, grading
+     report, terms and privacy, pending operations (club, and federation where shared); examiners
+     (federation); users, organisations, belts/techniques/patterns/labels, and feature flags,
+     statistics and logs (system). Each is tied to its pages, so the help panel opens it there.
+   - Tests: unit tests for which tours and steps each role gets, the offer order and the menu;
+     the Playwright `tour` project walks the system tour as a sysadmin after declining getting
+     started and federation, one per page load.
 4. **Editing help texts in admin**: later, when the texts have settled.
 
 ## 4. Rules for help texts
