@@ -386,6 +386,8 @@ grading_protocol_mark
        only the surrounding prose is translated.
      - The explanation test now requires `sv` and `fi` text for every check point and item and for
        every caption, and that the review flags stay off until approval.
+     - Swedish approved by Stefan Agnvall on 2026-12-10 (`reviewed.sv: true`). **Finnish is not
+       reviewed yet**: `reviewed.fi` stays `false` and the sheet keeps the note until it is.
 
 ## 8. Later: admin-editable checklists (not in this plan)
 

@@ -45,8 +45,8 @@ describe('explanations', () => {
         expect(section.items.map((i) => i.key)).toContain(itemKey);
         expect(item.text.sv && item.text.fi, itemKey).toBeTruthy();
       }
-      // Swedish and Finnish wait for the federation's review.
-      expect(data.reviewed).toEqual({ en: true, sv: false, fi: false });
+      // Swedish approved 2026-12-10; Finnish waits for review.
+      expect(data.reviewed).toEqual({ en: true, sv: true, fi: false });
     });
   }
 });

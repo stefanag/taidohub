@@ -134,6 +134,27 @@ describe('<GradingProtocolPage>', () => {
     expect(screen.getByText('You do not record a protocol of this grading.')).toBeInTheDocument();
   });
 
+  it('offers the result only once the grading has the approved protocol', () => {
+    const approved = {
+      ...DATA.protocols[0]!,
+      examinerUserId: 'me',
+      approvedAt: '2027-03-14T12:00:00.000Z',
+      lockedAt: '2027-03-14T12:00:00.000Z',
+    };
+    const data = { ...DATA, approvedProtocolId: approved.id, protocols: [approved] };
+    const enrolment = { canReport: true, score: null, result: null, rank: RANK };
+    // The protocols say approved, but the reloaded grading has not arrived:
+    // the dialog would start without the protocol's score.
+    const stale = renderIt(data, { ...enrolment, approvedProtocol: null });
+    expect(screen.queryByRole('button', { name: 'Report result' })).not.toBeInTheDocument();
+    stale.unmount();
+    renderIt(data, {
+      ...enrolment,
+      approvedProtocol: { id: approved.id, technicalScore: 96, writtenScore: null },
+    });
+    expect(screen.getByRole('button', { name: 'Report result' })).toBeInTheDocument();
+  });
+
   it('lets the taidoka read the approved protocol with explanations', async () => {
     const approved = {
       ...DATA.protocols[0]!,
