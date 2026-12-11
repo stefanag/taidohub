@@ -25,5 +25,6 @@ export * from './oauth.js';
 export * from './pending-operations.js';
 export * from './legal-documents.js';
 export * from './training-log.js';
+export * from './guided-tours.js';
 export * from './club-join-requests.js';
 export * from './grading-events.js';

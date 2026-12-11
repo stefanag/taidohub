@@ -379,6 +379,20 @@
       "when": 1797006908681,
       "tag": "0053_help_flag",
       "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1797011305745,
+      "tag": "0054_clean_liz_osborn",
+      "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "7",
+      "when": 1797011312738,
+      "tag": "0055_guided_tour_flag",
+      "breakpoints": true
     }
   ]
 }

@@ -6511,6 +6511,53 @@
         ]
       }
     },
+    "/api/me/tours": {
+      "get": {
+        "operationId": "GuidedToursController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "tags": [
+          "guided-tours"
+        ]
+      }
+    },
+    "/api/me/tours/{tourId}": {
+      "put": {
+        "operationId": "GuidedToursController_set",
+        "parameters": [
+          {
+            "name": "tourId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "tags": [
+          "guided-tours"
+        ]
+      }
+    },
     "/api/grading-events": {
       "get": {
         "operationId": "GradingEventsController_list",

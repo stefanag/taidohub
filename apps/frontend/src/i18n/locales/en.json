@@ -1724,5 +1724,53 @@
       "selfReported": "You added this grading yourself. It counts as verified only when someone in your club has checked it. Gradings from a TaidoHub grading are verified at once.",
       "enrolment": "Choose the rank you are grading to and enrol while enrolment is open. After the grading the examiners report the result: passed, passed with conditions or failed."
     }
+  },
+  "tour": {
+    "next": "Next",
+    "previous": "Back",
+    "done": "Done",
+    "close": "Close the tour",
+    "progress": "Step {{current}} of {{total}}",
+    "menuItem": "Tour",
+    "offer": {
+      "title": "Would you like a short tour?",
+      "description": "A few steps show where things are in TaidoHub. You can stop at any time and take the tour again from your menu at the bottom.",
+      "start": "Yes, show me",
+      "notNow": "Not now"
+    },
+    "getting-started": {
+      "welcome": {
+        "title": "Welcome to TaidoHub",
+        "body": "This short tour shows where to find your rank, your requirements and your gradings. Use Next and Back, or the arrow keys; Esc ends the tour."
+      },
+      "menu": {
+        "title": "The menu",
+        "body": "The menu has a group for each of your roles. My training is yours: overview, progression, techniques, hokei and more."
+      },
+      "dashboard": {
+        "title": "Dashboard",
+        "body": "The dashboard gathers what matters now: your rank, your next rank and your next grading."
+      },
+      "progression": {
+        "title": "Progression",
+        "body": "Progression lists what your next rank requires, section by section, and how far you have come."
+      },
+      "gradings": {
+        "title": "Gradings",
+        "body": "Here you find the gradings that are open to you, enrol for a rank and later read your result."
+      },
+      "help": {
+        "title": "Help",
+        "body": "Help opens the help for the page you are on. All articles are also on the help page."
+      },
+      "userMenu": {
+        "title": "Your menu",
+        "body": "Your name opens your own menu: profile, settings, language, help, this tour and sign-out."
+      },
+      "done": {
+        "title": "That is all",
+        "body": "You can take the tour again from your menu at the bottom, under Tour."
+      }
+    }
   }
 }

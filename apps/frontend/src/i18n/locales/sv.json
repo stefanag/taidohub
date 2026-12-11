@@ -1707,5 +1707,53 @@
       "selfReported": "Du har lagt till den här graderingen själv. Den räknas som verifierad först när någon i din klubb har kontrollerat den. Graderingar från en gradering i TaidoHub är verifierade direkt.",
       "enrolment": "Välj graden du graderas till och anmäl dig medan anmälan är öppen. Efter graderingen rapporterar graderingsförrättarna resultatet: godkänd, godkänd med förbehåll eller underkänd."
     }
+  },
+  "tour": {
+    "next": "Nästa",
+    "previous": "Tillbaka",
+    "done": "Klar",
+    "close": "Stäng rundturen",
+    "progress": "Steg {{current}} av {{total}}",
+    "menuItem": "Rundtur",
+    "offer": {
+      "title": "Vill du ha en kort rundtur?",
+      "description": "Några steg visar var saker finns i TaidoHub. Du kan avbryta när du vill och ta rundturen igen från din meny längst ner.",
+      "start": "Ja, visa mig",
+      "notNow": "Inte nu"
+    },
+    "getting-started": {
+      "welcome": {
+        "title": "Välkommen till TaidoHub",
+        "body": "Den här korta rundturen visar var du hittar din grad, dina krav och dina graderingar. Använd Nästa och Tillbaka, eller piltangenterna; Esc avslutar rundturen."
+      },
+      "menu": {
+        "title": "Menyn",
+        "body": "Menyn har en grupp för varje roll du har. Min träning är din egen: översikt, utveckling, tekniker, hokei och mer."
+      },
+      "dashboard": {
+        "title": "Översikt",
+        "body": "Översikten samlar det som är viktigt nu: din grad, nästa grad och nästa gradering."
+      },
+      "progression": {
+        "title": "Utveckling",
+        "body": "Utveckling visar vad din nästa grad kräver, avsnitt för avsnitt, och hur långt du har kommit."
+      },
+      "gradings": {
+        "title": "Graderingar",
+        "body": "Här hittar du graderingarna som är öppna för dig, anmäler dig till en grad och läser senare ditt resultat."
+      },
+      "help": {
+        "title": "Hjälp",
+        "body": "Hjälp öppnar hjälpen för sidan du står på. Alla artiklar finns också på hjälpsidan."
+      },
+      "userMenu": {
+        "title": "Din meny",
+        "body": "Ditt namn öppnar din egen meny: profil, inställningar, språk, hjälp, den här rundturen och utloggning."
+      },
+      "done": {
+        "title": "Det var allt",
+        "body": "Du kan ta rundturen igen från din meny längst ner, under Rundtur."
+      }
+    }
   }
 }

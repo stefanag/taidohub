@@ -37,6 +37,7 @@ import { StatisticsModule } from './modules/statistics/statistics.module.js';
 import { StudentsModule } from './modules/students/students.module.js';
 import { TechniqueModule } from './modules/technique/technique.module.js';
 import { TrainingLogModule } from './modules/training-log/training-log.module.js';
+import { GuidedToursModule } from './modules/guided-tours/guided-tours.module.js';
 import { UserImpersonationModule } from './modules/user-impersonation/user-impersonation.module.js';
 import { UsersModule } from './modules/users/users.module.js';
 
@@ -67,6 +68,7 @@ import { UsersModule } from './modules/users/users.module.js';
     PatternModule,
     ProgressModule,
     TrainingLogModule,
+    GuidedToursModule,
     GradingEventsModule,
     ClubJoinRequestsModule,
     AccountExportModule,

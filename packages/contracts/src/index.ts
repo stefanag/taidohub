@@ -40,6 +40,7 @@ export * from './mcp.js';
 export * from './legal-documents.js';
 export * from './registration.js';
 export * from './training-log.js';
+export * from './guided-tours.js';
 export * from './grading-events.js';
 export * from './grading-protocols.js';
 export * from './club-join-requests.js';

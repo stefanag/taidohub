@@ -38,6 +38,11 @@ export const TrainingLogRoutes = {
   goal: '/api/training-goals/me',
 } as const;
 
+export const GuidedTourRoutes = {
+  list: '/api/me/tours',
+  one: (tourId: string) => `/api/me/tours/${tourId}` as const,
+} as const;
+
 export const ClubJoinRequestRoutes = {
   clubs: '/api/club-join-requests/clubs',
   mine: '/api/club-join-requests/mine',

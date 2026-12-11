@@ -31,6 +31,7 @@ const FLAG_MAP = {
   'self-test': false,
   'grading-events': false,
   help: false,
+  'guided-tour': false,
 };
 
 const mockedHttp = vi.mocked(httpClient);

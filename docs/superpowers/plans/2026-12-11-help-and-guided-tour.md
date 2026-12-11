@@ -1,6 +1,6 @@
 # Plan: Help texts and a guided tour
 
-Status: **agreed** 2026-12-11. Stage 1 shipped; stage 2 next; stages 3–4 later.
+Status: **agreed** 2026-12-11. Stages 1 and 2 shipped; stages 3–4 later.
 
 ## 1. What is asked
 
@@ -34,11 +34,25 @@ Status: **agreed** 2026-12-11. Stage 1 shipped; stage 2 next; stages 3–4 later
      _My enrolment_ (a grading).
    - English is reviewed. Swedish and Finnish are drafts, shown with the "not reviewed" note until
      approved: set `reviewed.sv` / `reviewed.fi` in `catalog.ts`.
-2. **Getting-started tour** (flag `guided-tour`):
-   - driver.js;
-   - a `user_tour` table with `GET` and `PUT /api/me/tours`;
-   - the offer dialog and "Tours" in the user menu;
-   - `data-tour` anchors, with a Playwright test that walks the tour.
+2. **Getting-started tour** (flag `guided-tour`), shipped 2026-12-11:
+   - driver.js 1.14 (MIT), imported only in `features/guided-tour/lib/run-tour.ts`.
+   - `user_tour` (one row per user and tour: version, completed or dismissed) behind
+     `GET /api/me/tours` and `PUT /api/me/tours/<tour>`; self-scoped like the training goal, so no
+     CASL subject. Classified `keep` in the copy policy.
+   - `TourOffer` in the app layout offers the tour once per version and never while
+     impersonating; "Tour" in the user menu starts it again.
+   - Eight steps: welcome, the menu, dashboard, progression, gradings (if `grading-events` is on),
+     help (if `help` is on), the user menu, done. Sidebar steps become centred cards on small
+     screens.
+   - Accessibility:
+     - focus moves to the card's button on each step;
+     - the arrow keys and Esc work;
+     - animation is off with reduced motion;
+     - driver.js's opener attributes are removed from headings and containers (axe
+       `aria-allowed-attr`).
+   - Tests: unit tests check that every step has texts in all three languages and an anchor that
+     exists. The Playwright project `tour` runs after the other tests, because the flag offers the
+     tour to everyone; it walks the tour, checks it is recorded and restarts it from the menu.
 3. **Role tours**: instructor and examiner, club, federation, system, each with its articles.
    After stage 2 is in use.
 4. **Editing help texts in admin**: later, when the texts have settled.

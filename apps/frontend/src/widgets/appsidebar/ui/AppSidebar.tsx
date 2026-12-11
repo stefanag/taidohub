@@ -65,7 +65,11 @@ export function AppSidebar(): React.ReactElement {
 
       <SidebarContent>
         {groups.map((group) => (
-          <SidebarGroup key={group.key} data-testid={`nav-group-${group.key}`}>
+          <SidebarGroup
+            key={group.key}
+            data-testid={`nav-group-${group.key}`}
+            data-tour={`nav-${group.key}`}
+          >
             <SidebarGroupLabel>{t(group.labelKey)}</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>

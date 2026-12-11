@@ -78,6 +78,7 @@ describe('FeatureFlagsService', () => {
         'self-test': false,
         'grading-events': false,
         help: false,
+        'guided-tour': false,
       });
     });
 
@@ -101,6 +102,7 @@ describe('FeatureFlagsService', () => {
         'grading-history',
         'grading-history-verification',
         'grading-readiness',
+        'guided-tour',
         'help',
         'instructor-feedback',
         'self-registration',

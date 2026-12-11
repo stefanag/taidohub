@@ -40,5 +40,19 @@ export default defineConfig({
       },
       dependencies: ['setup'],
     },
+    {
+      // The guided tour switches the `guided-tour` flag on, which offers the
+      // tour to every user who has not answered it. It runs after the other
+      // tests, so the offer never covers a page they are using.
+      name: 'tour',
+      testDir: './tour',
+      use: {
+        ...devices['Desktop Chrome'],
+        ...(process.env.E2E_CHROMIUM_PATH
+          ? { launchOptions: { executablePath: process.env.E2E_CHROMIUM_PATH } }
+          : {}),
+      },
+      dependencies: ['chromium'],
+    },
   ],
 });

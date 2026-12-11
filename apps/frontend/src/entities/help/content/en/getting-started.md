@@ -16,6 +16,7 @@ Your name at the bottom of the menu opens your own menu:
 - **Settings**: your labels and other settings.
 - **Language**: English, Swedish or Finnish.
 - **Help**: all help articles.
+- **Tour**: a short tour of TaidoHub, which you can take again at any time.
 - **Sign out**.
 
 ## Help on every page

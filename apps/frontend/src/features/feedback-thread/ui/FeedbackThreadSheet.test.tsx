@@ -70,6 +70,7 @@ function renderSheet({
           'self-test': false,
           'grading-events': false,
           help: false,
+          'guided-tour': false,
         }}
       >
         <FeedbackThreadSheet

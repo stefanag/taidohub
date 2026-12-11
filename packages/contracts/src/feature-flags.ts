@@ -11,6 +11,7 @@ export const FEATURE_FLAG_CODES = [
   'self-test',
   'grading-events',
   'help',
+  'guided-tour',
 ] as const;
 
 export const FeatureFlagCodeSchema = z.enum(FEATURE_FLAG_CODES);
