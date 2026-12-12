@@ -34,7 +34,7 @@ export function AdminFeatureFlagsPage(): React.ReactElement {
 
   return (
     <main className="container py-8">
-      <h1 className="text-2xl font-semibold tracking-tight">
+      <h1 className="text-2xl font-semibold tracking-tight" data-tour="page-feature-flags">
         {t('admin.featureFlags.title')}
       </h1>
       <table className="mt-6 w-full">

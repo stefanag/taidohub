@@ -6,8 +6,11 @@ import { z } from 'zod';
  * docs/superpowers/plans/2026-12-11-help-and-guided-tour.md (stage 2).
  */
 
-/** Tours the app offers. Role tours (stage 3) are added here. */
-export const TOUR_IDS = ['getting-started'] as const;
+/**
+ * Tours the app offers: getting started for everyone, then one per role
+ * (instructor and examiner, club, federation, system).
+ */
+export const TOUR_IDS = ['getting-started', 'teaching', 'club', 'federation', 'system'] as const;
 export const TourIdSchema = z
   .enum(TOUR_IDS)
   .meta({ id: 'TourId', description: 'A guided tour of the web app.' });

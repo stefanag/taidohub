@@ -12,7 +12,7 @@ export function AdminAuditLogPage(): React.ReactElement {
 
   return (
     <main className="container py-8">
-      <h1 className="mb-6 text-2xl font-semibold tracking-tight">
+      <h1 className="mb-6 text-2xl font-semibold tracking-tight" data-tour="page-audit-log">
         {t('admin.auditLog.title', { defaultValue: 'Audit log' })}
       </h1>
       <div className="mb-6 rounded-md border bg-surface-container/50 p-4">

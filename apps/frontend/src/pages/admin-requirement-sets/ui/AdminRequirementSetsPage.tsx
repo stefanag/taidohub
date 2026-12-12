@@ -160,7 +160,7 @@ export function AdminRequirementSetsPage(): React.ReactElement {
   if (!canManage) {
     return (
       <main className="container py-8">
-        <h1 className="text-2xl font-semibold tracking-tight">
+        <h1 className="text-2xl font-semibold tracking-tight" data-tour="page-requirement-sets">
           {t('admin.requirementSets.title')}
         </h1>
       </main>

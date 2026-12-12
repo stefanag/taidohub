@@ -1709,6 +1709,141 @@
     }
   },
   "tour": {
+    "names": {
+      "getting-started": "Aloitus",
+      "teaching": "Ohjaaja ja vastaanottaja",
+      "club": "Seura",
+      "federation": "Liitto",
+      "system": "Järjestelmä"
+    },
+    "teaching": {
+      "welcome": {
+        "title": "Ohjaaja ja vastaanottaja",
+        "body": "Tämä esittely näyttää opetuksen ja vyökokeiden sivut."
+      },
+      "menu": {
+        "title": "Opetusryhmäsi",
+        "body": "Valikon Ohjaaja ja vastaanottaja -ryhmässä ovat oppilaidesi ja vyökokeidesi sivut."
+      },
+      "students": {
+        "title": "Oppilaat",
+        "body": "Oppilaasi ja kuinka pitkällä kukin on seuraavaa vyöarvoa kohti. Avaa oppilas päivittääksesi hänen edistymistään."
+      },
+      "conditions": {
+        "title": "Omat ehdot",
+        "body": "Ehdoin hyväksytyt vyökokeet, joita seuraat. Kirjaa kukin täytetyksi tai ei täytetyksi."
+      },
+      "requirements": {
+        "title": "Vaatimuskokoelmat",
+        "body": "Mitä kukin vyöarvo vaatii. Luo, kloonaa ja aktivoi kokoelmia täällä ja muokkaa vyöarvoa kohdassa Arvovaatimukset."
+      },
+      "done": {
+        "title": "Siinä kaikki",
+        "body": "Jokaisella sivulla on oma ohjeensa ylhäällä kysymysmerkin takana. Voit katsoa tämän esittelyn uudelleen valikosta kohdasta Esittely."
+      }
+    },
+    "club": {
+      "welcome": {
+        "title": "Seurasi",
+        "body": "Tämä esittely näyttää seurasi hoitamisen sivut."
+      },
+      "menu": {
+        "title": "Seuraryhmäsi",
+        "body": "Valikon Seura-ryhmässä ovat seurasi ylläpidon sivut."
+      },
+      "organisation": {
+        "title": "Oma seura",
+        "body": "Jäsenesi ja heidän roolinsa sekä seuran tilastot."
+      },
+      "report": {
+        "title": "Vyökoeraportti",
+        "body": "Hyväksytyt vyökokeet liittojen pyytämissä sarakkeissa. Lataa ne CSV-tiedostona."
+      },
+      "requirements": {
+        "title": "Vaatimuskokoelmat",
+        "body": "Seurasi vyökoevaatimukset. Ilman omaa aktiivista kokoelmaa seura käyttää liittonsa kokoelmaa."
+      },
+      "legal": {
+        "title": "Ehdot ja tietosuoja",
+        "body": "Ehdot ja tietosuojaselosteet, jotka jäsenesi hyväksyvät, usealla kielellä."
+      },
+      "pending": {
+        "title": "Odottavat muutokset",
+        "body": "Muutokset, joita tekoälyasiakas on ehdottanut puolestasi. Mitään ei tallenneta ennen kuin hyväksyt sen."
+      },
+      "done": {
+        "title": "Siinä kaikki",
+        "body": "Jokaisella sivulla on oma ohjeensa ylhäällä kysymysmerkin takana. Voit katsoa tämän esittelyn uudelleen valikosta kohdasta Esittely."
+      }
+    },
+    "federation": {
+      "welcome": {
+        "title": "Liittosi",
+        "body": "Tämä esittely näyttää liittosi hoitamisen sivut."
+      },
+      "menu": {
+        "title": "Liittoryhmäsi",
+        "body": "Valikon Liitto-ryhmässä ovat liittosi ylläpidon sivut."
+      },
+      "organisation": {
+        "title": "Oma liitto",
+        "body": "Jäsenesi ja heidän roolinsa, tilastot ja liiton vyökoeasetukset."
+      },
+      "examiners": {
+        "title": "Vyökokeen vastaanottajat",
+        "body": "Liiton vastaanottajat ja korkein vyöarvo, johon kukin saa ottaa kokeen vastaan."
+      },
+      "report": {
+        "title": "Vyökoeraportti",
+        "body": "Liiton ja sen alaisten seurojen hyväksytyt vyökokeet raportoitaviksi."
+      },
+      "requirements": {
+        "title": "Vaatimuskokoelmat",
+        "body": "Vyökoevaatimukset, jotka koskevat alaisia seuroja, ellei niillä ole omia."
+      },
+      "legal": {
+        "title": "Ehdot ja tietosuoja",
+        "body": "Ehdot ja tietosuojaselosteet, jotka jäsenesi hyväksyvät, usealla kielellä."
+      },
+      "done": {
+        "title": "Siinä kaikki",
+        "body": "Jokaisella sivulla on oma ohjeensa ylhäällä kysymysmerkin takana. Voit katsoa tämän esittelyn uudelleen valikosta kohdasta Esittely."
+      }
+    },
+    "system": {
+      "welcome": {
+        "title": "Järjestelmäsivut",
+        "body": "Tämä esittely näyttää koko TaidoHubin ylläpidon sivut."
+      },
+      "menu": {
+        "title": "Järjestelmäryhmäsi",
+        "body": "Valikon Järjestelmä-ryhmässä ovat sivut, jotka vain järjestelmänvalvojat näkevät."
+      },
+      "users": {
+        "title": "Käyttäjät",
+        "body": "Kaikki tilit: kutsu, poista käytöstä, lähetä salasanan palautus tai näe TaidoHub käyttäjän silmin."
+      },
+      "organisations": {
+        "title": "Organisaatiot",
+        "body": "Liittojen ja seurojen puu sekä se, ketkä kuhunkin kuuluvat."
+      },
+      "flags": {
+        "title": "Ominaisuusliput",
+        "body": "Kytke TaidoHubin osia päälle ja pois kaikille."
+      },
+      "auditLog": {
+        "title": "Auditointiloki",
+        "body": "Kuka muutti mitä ja milloin, arvot ennen ja jälkeen."
+      },
+      "docs": {
+        "title": "Järjestelmädokumentaatio",
+        "body": "Miten TaidoHub on rakennettu ja miten sitä ylläpidetään, englanniksi."
+      },
+      "done": {
+        "title": "Siinä kaikki",
+        "body": "Jokaisella sivulla on oma ohjeensa ylhäällä kysymysmerkin takana. Voit katsoa tämän esittelyn uudelleen valikosta kohdasta Esittely."
+      }
+    },
     "next": "Seuraava",
     "previous": "Takaisin",
     "done": "Valmis",
@@ -1716,6 +1851,22 @@
     "progress": "Vaihe {{current}} / {{total}}",
     "menuItem": "Esittely",
     "offer": {
+      "teaching": {
+        "title": "Esittely ohjaajille ja vastaanottajille?",
+        "description": "Muutama vaihe näyttää sivut oppilaillesi, seurattaville ehdoillesi ja vyökoevaatimuksille."
+      },
+      "club": {
+        "title": "Esittely seurasi sivuista?",
+        "description": "Muutama vaihe näyttää, missä hoidat seuraasi: jäsenet, vyökoeraportti, vaatimukset, ehdot ja odottavat muutokset."
+      },
+      "federation": {
+        "title": "Esittely liittosi sivuista?",
+        "description": "Muutama vaihe näyttää, missä hoidat liittoasi: jäsenet, vastaanottajat, vyökoeraportti, vaatimukset ja ehdot."
+      },
+      "system": {
+        "title": "Esittely järjestelmäsivuista?",
+        "description": "Muutama vaihe näyttää TaidoHubin ylläpidon sivut: käyttäjät, organisaatiot, ominaisuusliput, auditointilokin ja järjestelmädokumentaation."
+      },
       "title": "Haluatko lyhyen esittelyn?",
       "description": "Muutama vaihe näyttää, mistä TaidoHubissa löytyy mitäkin. Voit lopettaa milloin tahansa ja katsoa esittelyn uudelleen valikon alareunasta.",
       "start": "Kyllä, näytä",

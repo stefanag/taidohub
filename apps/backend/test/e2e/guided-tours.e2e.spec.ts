@@ -87,10 +87,17 @@ describe.skipIf(!hasDatabase())('Guided tours (integration)', () => {
       status: 'completed',
     });
 
+    await agents.ada
+      .put('/api/me/tours/club')
+      .set('Origin', ORIGIN)
+      .send({ version: 1, status: 'dismissed' })
+      .expect(200);
+
     const ada = UserToursResponseSchema.parse(
       (await agents.ada.get('/api/me/tours').expect(200)).body,
     );
-    expect(ada.map((t) => [t.tourId, t.version, t.status])).toEqual([
+    expect(ada.map((t) => [t.tourId, t.version, t.status]).sort()).toEqual([
+      ['club', 1, 'dismissed'],
       ['getting-started', 2, 'completed'],
     ]);
     // Another user's answers are their own.

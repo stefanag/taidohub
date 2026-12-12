@@ -171,9 +171,12 @@ and shadcn/ui, in `apps/frontend/src`, organised by Feature-Sliced Design:
   article for the current page; and the "?" buttons (`HelpHint`) next to terms.
 - **Guided tour** (flag `guided-tour`): `features/guided-tour` describes each tour as steps that
   point at `data-tour="…"` anchors, and runs them with driver.js (only `lib/run-tour.ts` imports
-  it). `TourOffer` in the app layout offers a tour that the user has not finished or declined in
-  its current version, never while impersonating; "Tour" in the user menu starts it again. Each
-  user's outcome is kept in `user_tour` through `GET` and `PUT /api/me/tours`.
+  it). Getting started is for everyone; the role tours (instructor and examiner, club, federation,
+  system) follow the sidebar's groups, from the same roles (`useNavContext()` in
+  `widgets/appsidebar`). `TourOffer` in the app layout offers one tour per page load that the user
+  has not finished or declined in its current version, never while impersonating; "Tour" in the
+  user menu starts any of the user's tours again. Each user's outcome is kept in `user_tour`
+  through `GET` and `PUT /api/me/tours`.
 - **System documentation**: sysadmins read this document and the rest under
   _Admin → System documentation_.
 

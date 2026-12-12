@@ -49,7 +49,7 @@ export function PendingOperationsPage(): React.ReactElement {
   return (
     <main className="mx-auto max-w-[900px] space-y-8 p-8">
       <header>
-        <h1 className="font-headline text-3xl font-extrabold tracking-tight text-primary">
+        <h1 className="font-headline text-3xl font-extrabold tracking-tight text-primary" data-tour="page-pending-operations">
           {t('pendingOperations.title')}
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-on-surface-variant">

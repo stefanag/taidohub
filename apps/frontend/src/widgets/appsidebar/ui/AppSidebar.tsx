@@ -1,16 +1,12 @@
 import { Link, useRouterState } from '@tanstack/react-router';
 import * as React from 'react';
-import { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { activeItem, buildNavGroups } from '../lib/nav-groups.js';
+import { useNavContext } from '../model/use-nav-context.js';
 
 import { NavUser } from './NavUser.js';
 
-import { useMyExaminerAppointmentsQuery } from '@/entities/grading-event';
-import { useMyMembershipsQuery } from '@/entities/me';
-import { AbilityContext } from '@/shared/lib/casl';
-import { useFeatureFlag } from '@/shared/lib/feature-flags';
 import {
   Logo,
   LogoMark,
@@ -35,25 +31,8 @@ import {
 export function AppSidebar(): React.ReactElement {
   const { t } = useTranslation();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const ability = useContext(AbilityContext);
-  const trainingLog = useFeatureFlag('training-log');
-  const selfTest = useFeatureFlag('self-test');
-  const gradings = useFeatureFlag('grading-events');
-  const { data: appointments = [] } = useMyExaminerAppointmentsQuery({ enabled: gradings });
-  // Org-scoped roles come from /api/me/memberships; the session carries only
-  // the global role (sysadmin), which the CASL ability models as `manage all`.
-  const { data: memberships = [] } = useMyMembershipsQuery();
-
-  const groups = buildNavGroups({
-    isSysadmin: ability?.can('manage', 'all') === true,
-    isInstructor: memberships.some((m) => m.role === 'instructor'),
-    isExaminer: appointments.length > 0,
-    isClubAdmin: memberships.some((m) => m.role === 'orgadmin' && m.organisationType === 'club'),
-    isFederationAdmin: memberships.some(
-      (m) => m.role === 'orgadmin' && m.organisationType !== 'club',
-    ),
-    flags: { trainingLog, selfTest, gradings },
-  });
+  const context = useNavContext();
+  const groups = buildNavGroups(context);
   const active = activeItem(groups, pathname);
 
   return (
@@ -90,7 +69,7 @@ export function AppSidebar(): React.ReactElement {
       </SidebarContent>
 
       <SidebarFooter>
-        <NavUser />
+        <NavUser audience={context} />
       </SidebarFooter>
 
       <SidebarRail />

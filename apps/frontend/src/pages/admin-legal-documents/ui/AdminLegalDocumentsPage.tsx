@@ -40,7 +40,9 @@ export function AdminLegalDocumentsPage(): React.ReactElement {
   return (
     <main className="container space-y-6 py-8">
       <header className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight">{t('legal.editor.pageTitle')}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight" data-tour="page-legal-documents">
+          {t('legal.editor.pageTitle')}
+        </h1>
         <p className="text-sm text-on-surface-variant">{t('legal.editor.pageDescription')}</p>
       </header>
 

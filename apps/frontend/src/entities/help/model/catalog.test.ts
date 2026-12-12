@@ -9,8 +9,15 @@ describe('articleForPath', () => {
     expect(articleForPath('/settings').slug).toBe('profile-and-account');
   });
 
+  it('prefers the longest matching path, so role pages get their own article', () => {
+    expect(articleForPath('/gradings/conditions').slug).toBe('grading-conditions');
+    expect(articleForPath('/admin/rank-requirements').slug).toBe('requirements');
+    expect(articleForPath('/admin/users').slug).toBe('users');
+    expect(articleForPath('/admin/audit-log').slug).toBe('system-tools');
+  });
+
   it('falls back to the getting-started article', () => {
-    expect(articleForPath('/admin/users').slug).toBe(START_ARTICLE);
+    expect(articleForPath('/help').slug).toBe(START_ARTICLE);
     expect(articleForPath('/trainingsomething').slug).toBe(START_ARTICLE);
   });
 

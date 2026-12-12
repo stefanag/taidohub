@@ -116,7 +116,7 @@ export function AdminOrganisationsListPage(): React.ReactElement {
   return (
     <main className="container py-8">
       <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-2xl font-semibold tracking-tight">
+        <h1 className="text-2xl font-semibold tracking-tight" data-tour="page-organisations">
           {t('admin.organisations.title', { defaultValue: 'Organisations' })}
         </h1>
         <Button onClick={() => void navigate({ to: '/admin/organisations/new' })}>

@@ -51,6 +51,48 @@ export const HELP_ARTICLES: readonly HelpArticleMeta[] = [
     paths: ['/profile', '/settings', '/my-data'],
     reviewed: DRAFT,
   },
+  { slug: 'students', group: 'teaching', paths: ['/students'], reviewed: DRAFT },
+  {
+    slug: 'grading-conditions',
+    group: 'teaching',
+    paths: ['/gradings/conditions'],
+    reviewed: DRAFT,
+  },
+  {
+    slug: 'requirements',
+    group: 'teaching',
+    paths: ['/admin/requirement-sets', '/admin/rank-requirements'],
+    reviewed: DRAFT,
+  },
+  { slug: 'my-organisation', group: 'club', paths: ['/my-organisation'], reviewed: DRAFT },
+  { slug: 'grading-report', group: 'club', paths: ['/admin/grading-results'], reviewed: DRAFT },
+  {
+    slug: 'terms-and-privacy',
+    group: 'club',
+    paths: ['/admin/legal-documents'],
+    reviewed: DRAFT,
+  },
+  { slug: 'pending-operations', group: 'club', paths: ['/pending-operations'], reviewed: DRAFT },
+  {
+    slug: 'grading-examiners',
+    group: 'federation',
+    paths: ['/admin/grading-examiners'],
+    reviewed: DRAFT,
+  },
+  { slug: 'users', group: 'system', paths: ['/admin/users'], reviewed: DRAFT },
+  { slug: 'organisations', group: 'system', paths: ['/admin/organisations'], reviewed: DRAFT },
+  {
+    slug: 'catalogue',
+    group: 'system',
+    paths: ['/admin/belt-catalog', '/admin/techniques', '/admin/patterns', '/admin/labels'],
+    reviewed: DRAFT,
+  },
+  {
+    slug: 'system-tools',
+    group: 'system',
+    paths: ['/admin/feature-flags', '/admin/statistics', '/admin/audit-log', '/admin/system-docs'],
+    reviewed: DRAFT,
+  },
 ];
 
 /** The article for the overview, shown where no page-specific one exists. */

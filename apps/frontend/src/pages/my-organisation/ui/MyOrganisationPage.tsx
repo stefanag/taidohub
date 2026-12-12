@@ -143,7 +143,7 @@ export function MyOrganisationPage(): React.ReactElement {
   if (orgadminOrgs.length === 0) {
     return (
       <main className="container py-8">
-        <h1 className="text-2xl font-semibold tracking-tight">
+        <h1 className="text-2xl font-semibold tracking-tight" data-tour="page-my-organisation">
           {t('myOrganisation.title', { defaultValue: 'My organisation' })}
         </h1>
         <p className="mt-2 text-on-surface-variant">
@@ -160,7 +160,7 @@ export function MyOrganisationPage(): React.ReactElement {
     const id = orgadminOrgs[0]!;
     return (
       <main className="container py-8">
-        <h1 className="text-2xl font-semibold tracking-tight">
+        <h1 className="text-2xl font-semibold tracking-tight" data-tour="page-my-organisation">
           {t('myOrganisation.title', { defaultValue: 'My organisation' })}
         </h1>
         <p className="mt-2 mb-6 text-on-surface-variant">
@@ -179,7 +179,7 @@ export function MyOrganisationPage(): React.ReactElement {
 
   return (
     <main className="container py-8">
-      <h1 className="text-2xl font-semibold tracking-tight">
+      <h1 className="text-2xl font-semibold tracking-tight" data-tour="page-my-organisation">
         {t('myOrganisation.title', { defaultValue: 'My organisation' })}
       </h1>
       <p className="mt-2 mb-6 text-on-surface-variant">

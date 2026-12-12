@@ -65,7 +65,7 @@ export function AdminUsersPage(): React.ReactElement {
   return (
     <main className="container py-8">
       <div className="mb-6 flex items-center justify-between gap-4">
-        <h1 className="text-2xl font-semibold tracking-tight">
+        <h1 className="text-2xl font-semibold tracking-tight" data-tour="page-users">
           {t('admin.users.title', { defaultValue: 'Users' })}
         </h1>
         <Button onClick={() => setMode({ kind: 'invite' })}>
