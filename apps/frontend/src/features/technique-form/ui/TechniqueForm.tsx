@@ -15,6 +15,7 @@ import {
 import {
   Button,
   ClassificationMultiSelect,
+  FormActions,
   FormField,
   Input,
   Label,
@@ -286,7 +287,7 @@ export function TechniqueForm({
         />
       </FormField>
 
-      <div className="mt-2 flex items-center justify-end gap-2">
+      <FormActions className="mt-2">
         <Button
           type="button"
           variant="outline"
@@ -298,7 +299,7 @@ export function TechniqueForm({
         <Button type="submit" disabled={!canSubmit}>
           {t('common.save', { defaultValue: 'Save' })}
         </Button>
-      </div>
+      </FormActions>
     </form>
   );
 }

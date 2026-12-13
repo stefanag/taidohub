@@ -15,6 +15,7 @@ import { useErrorMessage } from '@/shared/api';
 import { rankLabel } from '@/shared/lib/rank-label';
 import {
   Button,
+  FormActions,
   Input,
   Label,
   Select,
@@ -226,14 +227,14 @@ export function GradingEventForm({
         </p>
       ) : null}
 
-      <div className="flex gap-3">
+      <FormActions className="justify-start gap-3">
         <Button type="submit" disabled={saving}>
           {t('common.save')}
         </Button>
         <Button type="button" variant="outline" onClick={onCancel}>
           {t('common.cancel')}
         </Button>
-      </div>
+      </FormActions>
     </form>
   );
 }

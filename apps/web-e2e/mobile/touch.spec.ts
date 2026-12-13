@@ -50,3 +50,26 @@ test.describe('on a tablet', () => {
     await expect(sidebar).toHaveAttribute('data-state', 'expanded');
   });
 });
+
+test.describe('long forms and lists', () => {
+  test.use({ storageState: storageState.sysadmin });
+
+  test("a long form's buttons stay at the foot of the screen", async ({ page }) => {
+    await page.goto('/admin/techniques/new');
+    const actions = page.locator('[data-slot="form-actions"]');
+    await expect(actions).toBeVisible();
+    // The form is taller than the screen, yet its buttons are on it.
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeGreaterThan(
+      page.viewportSize()!.height,
+    );
+    await expect(actions.getByRole('button', { name: 'Cancel' })).toBeInViewport();
+    const box = (await actions.boundingBox())!;
+    expect(Math.round(box.y + box.height)).toBe(page.viewportSize()!.height);
+  });
+
+  test("the help list's links are 44 px tap targets", async ({ page }) => {
+    await page.goto('/help');
+    const link = page.getByRole('link', { name: 'Getting started' }).first();
+    expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  });
+});

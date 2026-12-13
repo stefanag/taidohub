@@ -12,6 +12,7 @@ import {
 import {
   Button,
   ClassificationMultiSelect,
+  FormActions,
   FormField,
   Input,
   Label,
@@ -285,14 +286,14 @@ export function PatternForm({
         />
       </FormField>
 
-      <div className="mt-2 flex items-center justify-end gap-2">
+      <FormActions className="mt-2">
         <Button type="button" variant="outline" onClick={onCancel} disabled={pending}>
           {t('common.cancel', { defaultValue: 'Cancel' })}
         </Button>
         <Button type="submit" disabled={!canSubmit}>
           {t('common.save', { defaultValue: 'Save' })}
         </Button>
-      </div>
+      </FormActions>
     </form>
   );
 }

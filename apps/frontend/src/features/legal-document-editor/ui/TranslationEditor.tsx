@@ -13,6 +13,7 @@ import { HttpError, errorMessage } from '@/shared/api';
 import {
   Badge,
   Button,
+  FormActions,
   FormField,
   FormMessage,
   Input,
@@ -104,7 +105,7 @@ export function TranslationEditor({ version, locale }: TranslationEditorProps): 
       </FormField>
       <FormMessage message={error} />
       {!locked ? (
-        <div className="flex gap-2">
+        <FormActions className="justify-start">
           <Button type="button" onClick={onSave} disabled={save.isPending}>
             {current?.needsReview ? t('legal.editor.saveReviewed') : t('common.save')}
           </Button>
@@ -118,7 +119,7 @@ export function TranslationEditor({ version, locale }: TranslationEditorProps): 
               {t('legal.editor.removeLanguage')}
             </Button>
           ) : null}
-        </div>
+        </FormActions>
       ) : null}
     </section>
   );
