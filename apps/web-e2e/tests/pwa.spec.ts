@@ -65,6 +65,20 @@ test.describe('installable app', () => {
           .map((e) => e.name)
           .filter((n) => !n.startsWith(location.origin)),
         scripts: [...document.scripts].map((s) => s.src),
+        bundle: await (async () => {
+          const src = [...document.scripts][0]?.src ?? '';
+          const text = await (await fetch(src)).text();
+          const at = (needle: string) => {
+            const i = text.indexOf(needle);
+            return i < 0 ? null : text.slice(Math.max(0, i - 300), i + 200);
+          };
+          return {
+            size: text.length,
+            sw: at('/sw.js'),
+            install: at('beforeinstallprompt'),
+            workbox: text.includes('Workbox'),
+          };
+        })(),
       }));
       console.log('PWA-DIAG', JSON.stringify(diag));
       await expect
