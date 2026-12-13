@@ -68,7 +68,8 @@ export function HelpIndexPage(): React.ReactElement {
                   <Link
                     to="/help/$slug"
                     params={{ slug: a.slug }}
-                    className="text-primary underline"
+                    // A whole row to tap on a touch screen.
+                    className="text-primary underline pointer-coarse:flex pointer-coarse:min-h-11 pointer-coarse:items-center"
                   >
                     {a.title}
                   </Link>

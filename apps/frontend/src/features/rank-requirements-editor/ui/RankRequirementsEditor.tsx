@@ -19,7 +19,7 @@ import {
 } from '@/entities/rank-requirement';
 import { useTechniquesQuery } from '@/entities/technique';
 import { HttpError, errorMessage } from '@/shared/api';
-import { Button, FormMessage, Input, Label } from '@/shared/ui';
+import { Button, FormActions, FormMessage, Input, Label } from '@/shared/ui';
 
 export interface RankRequirementsEditorProps {
   rankId: string;
@@ -454,11 +454,11 @@ export function RankRequirementsEditor({
         </p>
       ) : null}
 
-      <div className="flex items-center justify-end gap-2">
+      <FormActions>
         <Button type="submit" disabled={pending}>
           {t('common.save', { defaultValue: 'Save' })}
         </Button>
-      </div>
+      </FormActions>
     </form>
   );
 }

@@ -3,7 +3,7 @@
 > **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:subagent-driven-development`
 > (recommended) or `superpowers:executing-plans` to implement this plan task-by-task.
 
-Status: **agreed** 2026-12-13 (decisions 1–5). Stages 0–3 shipped (stage 3 awaits its trial at a real grading on staging); stage 4 next.
+Status: **agreed** 2026-12-13 (decisions 1–5). Stages 0–4 shipped; stage 3 awaits its trial at a real grading on staging. Next: the proposal for decision 6.
 
 **Goal:** every page usable on a phone: no sideways scrolling at 320 px, tap targets a thumb can
 hit, no zoom when a field gets focus, and grading usable at the grading table on a phone or
@@ -128,17 +128,24 @@ Swedish, 2026-12-13), with its measurements of every page at 390 px.
 
    Removed the last entry: `mobile/known-issues.ts` is empty. Still to do: try it at a real
    grading on staging, on a phone and a tablet.
-4. **Long forms and the rest:**
-   - fixed action bars on new grading, techniques, patterns, rank requirements and legal texts;
-   - the tour card and help panel at full width;
-   - 44 px rows in the `/help` article list.
-
-   `known-issues.ts` is already empty, so stage 4 is about comfort, not overflow.
+4. **Long forms and the rest**, shipped 2026-12-13:
+   - **`FormActions` in `shared/ui`.** These are the buttons at the end of a long form. Below
+     `md` they stay at the foot of the screen while the form scrolls (bottom safe area
+     included); from `md` they sit at the end of the form as before. Used on the technique and
+     pattern forms, the grading form (new and edit), rank requirements, and the legal text
+     editor.
+   - **Tour card.** On touch screens its buttons and close button are 44 px. The card was
+     already `min(22rem, 100vw - 2rem)` wide, so nearly the full width of a phone.
+   - **Help panel.** It already filled a phone's width (`w-full sm:max-w-md`), so it needed no
+     change.
+   - **`/help`.** Its article links fill a 44 px row on touch screens.
+   - **Playwright.** `mobile/touch.spec.ts` pins the sticky buttons on a long form and the
+     44 px help links.
 
 ## 4. Later
 
-- **Installable app and offline protocols** (decision 6): its own proposal and plan after
-  stage 4.
+- **Installable app and offline protocols** (decision 6): its own proposal and plan, now that
+  stages 1–4 have shipped.
 - **Nested `main`.** The app layout and several pages each render a `<main>`, so signed-in pages
   have two. This was found while measuring; it is an accessibility fix of its own, outside this
   plan.
