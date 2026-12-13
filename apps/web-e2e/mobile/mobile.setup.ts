@@ -8,9 +8,10 @@ import { MOBILE_DATA_PATH } from '../fixtures/mobile.js';
 import { world } from '../fixtures/world.js';
 
 /**
- * A grading today in the test club, with the instructor as head examiner and
- * the student enrolled, so the mobile tests can measure the grading page and
- * the protocol. Runs after the desktop tests, so it uses a rank they do not.
+ * A grading today in the test club, with the instructor as head examiner, the
+ * student enrolled and the examiner's protocol started, so the mobile tests
+ * can measure the grading page and the protocol. Runs after the desktop
+ * tests, so it uses a rank they do not.
  */
 setup('a grading with an enrolment', async () => {
   const w = world();
@@ -30,6 +31,12 @@ setup('a grading with an enrolment', async () => {
     await api.enrolInGrading(event.id, w.users.student.id, rank.id);
     const detail = await api.gradingEvent(event.id);
     const enrolmentId = detail.enrolments.find((e) => e.userId === w.users.student.id)!.id;
+    const examiner = await Api.as(storageState.instructor);
+    try {
+      await examiner.startGradingProtocol(enrolmentId, w.users.instructor.id);
+    } finally {
+      await examiner.dispose();
+    }
     writeFileSync(MOBILE_DATA_PATH, JSON.stringify({ eventId: event.id, enrolmentId }));
   } finally {
     await api.dispose();

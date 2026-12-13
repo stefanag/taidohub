@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 
-import { type Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 
 import { type Role } from '../fixtures/env.js';
 import { MOBILE_DATA_PATH } from '../fixtures/mobile.js';
@@ -51,11 +51,8 @@ export const MOBILE_PAGES: Record<Role | 'public', MobilePage[]> = {
     {
       key: '/gradings/:eventId/enrolments/:enrolmentId/protocol',
       path: () => `/gradings/${data().eventId}/enrolments/${data().enrolmentId}/protocol`,
-      prepare: async (page) => {
-        // The protocol itself, not the button that starts it.
-        const start = page.getByRole('button', { name: 'Start protocol' });
-        if (await start.isVisible()) await start.click();
-      },
+      // mobile-setup started the protocol, so the page opens it.
+      prepare: (page) => expect(page.getByTestId('record-protocol')).toBeVisible(),
     },
   ],
   orgadmin: [

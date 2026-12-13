@@ -58,15 +58,15 @@ Swedish, 2026-12-13), with its measurements of every page at 390 px.
      page and the protocol are measured.
    - `fixtures/mobile.ts` checks three things: sideways scrolling (`overflow`), axe
      `target-size` (`target-size`), and fields under 16 px (`input-zoom`).
-   - `mobile/known-issues.ts` lists what each page still gets wrong, per width. A test fails on
-     a problem not listed, and on a listed problem that is gone. At the start it lists 22 pages
-     at 390 px and 24 at 320 px:
+   - `mobile/known-issues.ts` lists what each page still gets wrong, per width, as CI's data
+     shows it. A test fails on a problem not listed, and on a listed problem that is gone. At
+     the start it lists 23 pages at 390 px and 26 at 320 px:
      - `overflow`: users, audit log, students, organisations and an organisation's page, admin
-       techniques, my data, system documentation and the grading page; at 320 px also
-       techniques, the training log and the belt catalogue.
+       techniques, my data, the grading report, system documentation and the grading page; at
+       320 px also techniques, the training log, the belt catalogue and a student's page.
      - `input-zoom`: the public pages, profile, training log, grading report, legal texts, new
-       grading, users, organisations, technique form, labels and audit log.
-     - No page fails axe `target-size`. The protocol passes at both widths.
+       grading, the protocol, users, organisations, technique form, labels and audit log.
+     - No page fails axe `target-size`.
 1. **The basics in `shared/ui`:**
    - fields at 16 px below `md`;
    - buttons and the dialog close button at 44 px on touch screens;
