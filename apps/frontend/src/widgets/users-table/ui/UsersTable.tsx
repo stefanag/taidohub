@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import type { User } from '@/entities/user';
 
 import { ImpersonateActionButton } from '@/features/user-impersonation';
-import { Badge } from '@/shared/ui';
+import { Badge, DataList } from '@/shared/ui';
 
 export interface UsersTableProps {
   users: User[];
@@ -12,11 +12,9 @@ export interface UsersTableProps {
 }
 
 /**
- * Flat user list. Each row is clickable and opens the edit form. Columns:
- * email, name, role badge, status badge, actions. MD3 brand tokens throughout.
- *
- * The actions cell stops click propagation so the Impersonate button doesn't
- * also trigger the row's onEdit handler.
+ * Flat user list: a table from md, a card per user on a phone. A row (or the
+ * card's e-mail) opens the edit form. Columns: email, name, role badge, status
+ * badge, actions. The actions never open the row (DataList stops the click).
  */
 export function UsersTable({ users, onEdit }: UsersTableProps): React.ReactElement {
   const { t } = useTranslation();
@@ -30,52 +28,48 @@ export function UsersTable({ users, onEdit }: UsersTableProps): React.ReactEleme
   }
 
   return (
-    <table className="w-full text-sm">
-      <thead className="border-b text-left text-xs uppercase text-on-surface-variant">
-        <tr>
-          <th className="px-2 py-2">{t('admin.users.fields.email', { defaultValue: 'Email' })}</th>
-          <th className="px-2 py-2">{t('admin.users.fields.name', { defaultValue: 'Name' })}</th>
-          <th className="px-2 py-2">{t('admin.users.fields.role', { defaultValue: 'Role' })}</th>
-          <th className="px-2 py-2">{t('admin.users.fields.status', { defaultValue: 'Status' })}</th>
-          <th className="px-2 py-2 sr-only">
-            {t('admin.users.fields.actions', { defaultValue: 'Actions' })}
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        {users.map((u) => (
-          <tr
-            key={u.id}
-            onClick={() => onEdit(u)}
-            className="cursor-pointer border-b hover:bg-surface-container-low/50"
-          >
-            <td className="px-2 py-2">{u.email}</td>
-            <td className="px-2 py-2">{u.name ?? '—'}</td>
-            <td className="px-2 py-2">
-              <Badge variant={u.role === 'sysadmin' ? 'default' : 'secondary'}>
-                {t(`admin.users.roles.${u.role}`, { defaultValue: u.role })}
+    <DataList
+      rows={users}
+      rowKey={(u) => u.id}
+      onSelect={onEdit}
+      actionsLabel={t('admin.users.fields.actions', { defaultValue: 'Actions' })}
+      actions={(u) => <ImpersonateActionButton user={u} />}
+      columns={[
+        {
+          id: 'email',
+          header: t('admin.users.fields.email', { defaultValue: 'Email' }),
+          cell: (u) => <span className="break-all">{u.email}</span>,
+          card: 'title',
+        },
+        {
+          id: 'name',
+          header: t('admin.users.fields.name', { defaultValue: 'Name' }),
+          cell: (u) => u.name ?? '—',
+        },
+        {
+          id: 'role',
+          header: t('admin.users.fields.role', { defaultValue: 'Role' }),
+          cell: (u) => (
+            <Badge variant={u.role === 'sysadmin' ? 'default' : 'secondary'}>
+              {t(`admin.users.roles.${u.role}`, { defaultValue: u.role })}
+            </Badge>
+          ),
+        },
+        {
+          id: 'status',
+          header: t('admin.users.fields.status', { defaultValue: 'Status' }),
+          cell: (u) =>
+            u.deactivatedAt ? (
+              <Badge variant="outline">
+                {t('admin.users.status.deactivated', { defaultValue: 'Deactivated' })}
               </Badge>
-            </td>
-            <td className="px-2 py-2">
-              {u.deactivatedAt ? (
-                <Badge variant="outline">
-                  {t('admin.users.status.deactivated', { defaultValue: 'Deactivated' })}
-                </Badge>
-              ) : (
-                <span className="text-on-surface-variant">
-                  {t('admin.users.status.active', { defaultValue: 'Active' })}
-                </span>
-              )}
-            </td>
-            <td
-              className="px-2 py-2 text-right"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <ImpersonateActionButton user={u} />
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+            ) : (
+              <span className="text-on-surface-variant">
+                {t('admin.users.status.active', { defaultValue: 'Active' })}
+              </span>
+            ),
+        },
+      ]}
+    />
   );
 }

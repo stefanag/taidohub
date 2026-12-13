@@ -27,6 +27,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
+  DataList,
 } from '@/shared/ui';
 
 /**
@@ -126,76 +127,69 @@ function Register({ federation }: { federation: GradingEventOrganiserOption }): 
           ) : (examiners.data ?? []).length === 0 ? (
             <p className="text-sm text-on-surface-variant">{t('gradings.examiners.none')}</p>
           ) : (
-            <table className="w-full text-left text-sm">
-              <thead>
-                <tr className="border-b border-outline-variant/40">
-                  <th scope="col" className="py-2 pr-3 font-medium">
-                    {t('gradings.examiners.member')}
-                  </th>
-                  <th scope="col" className="py-2 pr-3 font-medium">
-                    {t('gradings.examiners.cap')}
-                  </th>
-                  <th scope="col" className="py-2 pr-3 font-medium">
-                    {t('gradings.examiners.appointedOn')}
-                  </th>
-                  <th scope="col" className="py-2">
-                    <span className="sr-only">{t('gradings.actions')}</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {examiners.data!.map((a) => (
-                  <tr
-                    key={a.id}
-                    className="border-b border-outline-variant/20"
-                    data-testid="examiner-row"
+            <DataList
+              rows={examiners.data!}
+              rowKey={(a) => a.id}
+              rowTestId="examiner-row"
+              actionsLabel={t('gradings.actions')}
+              actions={(a) =>
+                confirming === a.id ? (
+                  <span className="inline-flex gap-2">
+                    <Button
+                      type="button"
+                      variant="destructive"
+                      size="sm"
+                      disabled={revoke.isPending}
+                      onClick={() => revoke.mutate(a.id, { onSuccess: () => setConfirming(null) })}
+                    >
+                      {t('gradings.examiners.confirmRevoke')}
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setConfirming(null)}
+                    >
+                      {t('common.cancel')}
+                    </Button>
+                  </span>
+                ) : (
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setConfirming(a.id)}
                   >
-                    <td className="py-2 pr-3">
+                    {t('gradings.examiners.revoke')}
+                  </Button>
+                )
+              }
+              columns={[
+                {
+                  id: 'member',
+                  header: t('gradings.examiners.member'),
+                  card: 'title',
+                  cell: (a) => (
+                    <>
                       {a.name ?? a.email}
-                      <span className="block text-xs text-on-surface-variant">{a.email}</span>
-                    </td>
-                    <td className="py-2 pr-3">{rankLabel(a.maxRank, i18n.language)}</td>
-                    <td className="py-2 pr-3">
-                      {formatIsoDate(a.appointedAt.slice(0, 10), i18n.language)}
-                    </td>
-                    <td className="py-2 text-right">
-                      {confirming === a.id ? (
-                        <span className="inline-flex gap-2">
-                          <Button
-                            type="button"
-                            variant="destructive"
-                            size="sm"
-                            disabled={revoke.isPending}
-                            onClick={() =>
-                              revoke.mutate(a.id, { onSuccess: () => setConfirming(null) })
-                            }
-                          >
-                            {t('gradings.examiners.confirmRevoke')}
-                          </Button>
-                          <Button
-                            type="button"
-                            variant="outline"
-                            size="sm"
-                            onClick={() => setConfirming(null)}
-                          >
-                            {t('common.cancel')}
-                          </Button>
-                        </span>
-                      ) : (
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => setConfirming(a.id)}
-                        >
-                          {t('gradings.examiners.revoke')}
-                        </Button>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                      <span className="block text-xs break-all text-on-surface-variant">
+                        {a.email}
+                      </span>
+                    </>
+                  ),
+                },
+                {
+                  id: 'cap',
+                  header: t('gradings.examiners.cap'),
+                  cell: (a) => rankLabel(a.maxRank, i18n.language),
+                },
+                {
+                  id: 'appointedOn',
+                  header: t('gradings.examiners.appointedOn'),
+                  cell: (a) => formatIsoDate(a.appointedAt.slice(0, 10), i18n.language),
+                },
+              ]}
+            />
           )}
           {revoke.isError ? (
             <p role="alert" className="mt-2 text-sm text-error">

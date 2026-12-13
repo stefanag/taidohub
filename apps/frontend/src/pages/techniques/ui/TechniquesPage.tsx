@@ -135,7 +135,7 @@ export function TechniquesPage(): React.ReactElement {
                 key={row.id}
                 className="rounded-lg border border-outline-variant p-4"
               >
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                   <span className="font-medium">
                     {pickLocalisedTechniqueName(row, lang)}
                   </span>

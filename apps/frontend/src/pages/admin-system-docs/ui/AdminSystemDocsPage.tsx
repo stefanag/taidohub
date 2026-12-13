@@ -63,7 +63,7 @@ export function AdminSystemDocsPage({
       </h1>
       <p className="mt-1 text-on-surface-variant">{t('admin.systemDocs.intro')}</p>
 
-      <div className="mt-6 grid gap-8 lg:grid-cols-[16rem_minmax(0,1fr)]">
+      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[16rem_minmax(0,1fr)]">
         <nav aria-label={t('admin.systemDocs.navLabel')} className="text-sm">
           {sections.map((section) => (
             <details

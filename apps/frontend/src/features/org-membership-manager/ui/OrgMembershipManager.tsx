@@ -14,7 +14,7 @@ import {
 } from '@/entities/membership';
 import { HttpError, errorMessage } from '@/shared/api';
 import { AbilityContext } from '@/shared/lib/casl';
-import { Button } from '@/shared/ui';
+import { Button, DataList } from '@/shared/ui';
 
 
 export interface OrgMembershipManagerProps {
@@ -129,76 +129,73 @@ export function OrgMembershipManager({
           })}
         </p>
       ) : (
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="border-b text-left text-xs uppercase text-on-surface-variant">
-              <th className="py-2">
-                {t('admin.organisations.memberships.userColumn', {
-                  defaultValue: 'User',
+        <DataList
+          rows={rows}
+          rowKey={(m) => m.id}
+          actionsLabel={t('admin.users.fields.actions', { defaultValue: 'Actions' })}
+          actions={(m) => {
+            const isOwnOrgadminRow = m.userId === actorId && m.role === 'orgadmin';
+            const canDelete =
+              !!ability &&
+              ability.can('delete', {
+                __caslSubjectType__: 'OrganisationMembership' as const,
+                organisationId: m.organisationId,
+                role: m.role,
+              });
+            return canDelete && !isOwnOrgadminRow ? (
+              <Button
+                size="sm"
+                variant="outline"
+                disabled={remove.isPending}
+                onClick={() => {
+                  if (
+                    window.confirm(
+                      t('admin.organisations.memberships.confirmRemove', {
+                        defaultValue: 'Remove this member?',
+                      }),
+                    )
+                  ) {
+                    void handleRemove(m.id);
+                  }
+                }}
+              >
+                {t('admin.users.memberships.remove', {
+                  defaultValue: 'Remove',
                 })}
-              </th>
-              <th className="py-2">
-                {t('admin.users.memberships.role', { defaultValue: 'Role' })}
-              </th>
-              <th className="py-2 text-right sr-only">
-                {t('admin.users.fields.actions', { defaultValue: 'Actions' })}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((m) => {
-              const isOwnOrgadminRow =
-                m.userId === actorId && m.role === 'orgadmin';
-              const canDelete =
-                !!ability &&
-                ability.can('delete', {
-                  __caslSubjectType__: 'OrganisationMembership' as const,
-                  organisationId: m.organisationId,
-                  role: m.role,
-                });
-              const displayLabel = m.userName ?? m.userEmail ?? m.userId;
-              return (
-                <tr key={m.id} className="border-b">
-                  <td className="py-2">
-                    <div className="font-medium">{displayLabel}</div>
-                    {m.userName && m.userEmail ? (
-                      <div className="text-xs text-on-surface-variant">{m.userEmail}</div>
-                    ) : null}
-                  </td>
-                  <td className="py-2">
-                    <span className="rounded-full bg-muted px-2 py-0.5 text-xs">
-                      {t(`admin.users.roles.${m.role}`, { defaultValue: m.role })}
-                    </span>
-                  </td>
-                  <td className="py-2 text-right">
-                    {canDelete && !isOwnOrgadminRow ? (
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        disabled={remove.isPending}
-                        onClick={() => {
-                          if (
-                            window.confirm(
-                              t('admin.organisations.memberships.confirmRemove', {
-                                defaultValue: 'Remove this member?',
-                              }),
-                            )
-                          ) {
-                            void handleRemove(m.id);
-                          }
-                        }}
-                      >
-                        {t('admin.users.memberships.remove', {
-                          defaultValue: 'Remove',
-                        })}
-                      </Button>
-                    ) : null}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+              </Button>
+            ) : null;
+          }}
+          columns={[
+            {
+              id: 'user',
+              header: t('admin.organisations.memberships.userColumn', {
+                defaultValue: 'User',
+              }),
+              card: 'title',
+              cell: (m) => (
+                <>
+                  <div className="font-medium break-words">
+                    {m.userName ?? m.userEmail ?? m.userId}
+                  </div>
+                  {m.userName && m.userEmail ? (
+                    <div className="text-xs break-all text-on-surface-variant">
+                      {m.userEmail}
+                    </div>
+                  ) : null}
+                </>
+              ),
+            },
+            {
+              id: 'role',
+              header: t('admin.users.memberships.role', { defaultValue: 'Role' }),
+              cell: (m) => (
+                <span className="rounded-full bg-muted px-2 py-0.5 text-xs">
+                  {t(`admin.users.roles.${m.role}`, { defaultValue: m.role })}
+                </span>
+              ),
+            },
+          ]}
+        />
       )}
 
       {actionError ? (

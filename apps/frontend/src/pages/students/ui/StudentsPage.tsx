@@ -7,7 +7,7 @@ import { useStudentsQuery } from '@/entities/student';
 import { CoverageMeter } from '@/features/coverage-meter';
 import { JoinRequestsReview } from '@/features/review-join-requests';
 import { rankLabel } from '@/shared/lib/rank-label';
-import { Badge } from '@/shared/ui';
+import { Badge, DataList } from '@/shared/ui';
 
 /**
  * Compact per-row coverage indicator for the instructor roster. Fires its
@@ -64,64 +64,68 @@ export function StudentsPage(): React.ReactElement {
         ) : students.length === 0 ? (
           <p>{t('students.empty')}</p>
         ) : (
-          <table className="w-full text-sm">
-            <thead className="border-b text-left text-xs uppercase text-on-surface-variant">
-              <tr>
-                <th className="px-2 py-2">{t('students.columns.name')}</th>
-                <th className="px-2 py-2">{t('students.columns.email')}</th>
-                <th className="px-2 py-2">
-                  {t('students.columns.organisations')}
-                </th>
-                <th className="px-2 py-2">{t('students.columns.progress')}</th>
-                <th className="px-2 py-2">{t('students.columns.coverage')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {students.map((s) => (
-                <tr
-                  key={s.userId}
-                  onClick={() =>
-                    navigate({ to: '/students/$userId', params: { userId: s.userId } })
-                  }
-                  className="cursor-pointer border-b hover:bg-surface-container-low/50"
-                >
-                  <td className="px-2 py-2 font-medium">{s.name ?? s.email}</td>
-                  <td className="px-2 py-2 text-on-surface-variant">{s.email}</td>
-                  <td className="px-2 py-2 text-on-surface-variant">
-                    {s.organisations.map((o) => o.name).join(', ')}
-                  </td>
-                  <td className="px-2 py-2">
-                    <div className="flex flex-wrap gap-1.5">
-                      <Badge variant="outline" title={t('students.summary.notStarted')}>
-                        {t('students.summary.notStarted')}: {s.progressSummary.not_started}
-                      </Badge>
-                      <Badge
-                        className="bg-primary-container text-on-primary-container"
-                        title={t('students.summary.learning')}
-                      >
-                        {t('students.summary.learning')}: {s.progressSummary.learning}
-                      </Badge>
-                      <Badge
-                        className="bg-secondary-container text-on-secondary-container"
-                        title={t('students.summary.competent')}
-                      >
-                        {t('students.summary.competent')}: {s.progressSummary.competent}
-                      </Badge>
-                      <Badge
-                        className="bg-tertiary-container text-on-tertiary-container"
-                        title={t('students.summary.gradingReady')}
-                      >
-                        {t('students.summary.gradingReady')}: {s.progressSummary.grading_ready}
-                      </Badge>
-                    </div>
-                  </td>
-                  <td className="px-2 py-2">
-                    <StudentCoverageCell userId={s.userId} />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <DataList
+            rows={students}
+            rowKey={(s) => s.userId}
+            onSelect={(s) =>
+              navigate({ to: '/students/$userId', params: { userId: s.userId } })
+            }
+            columns={[
+              {
+                id: 'name',
+                header: t('students.columns.name'),
+                cell: (s) => s.name ?? s.email,
+                card: 'title',
+                className: 'font-medium',
+              },
+              {
+                id: 'email',
+                header: t('students.columns.email'),
+                cell: (s) => <span className="break-all">{s.email}</span>,
+                className: 'text-on-surface-variant',
+              },
+              {
+                id: 'organisations',
+                header: t('students.columns.organisations'),
+                cell: (s) => s.organisations.map((o) => o.name).join(', '),
+                className: 'text-on-surface-variant',
+              },
+              {
+                id: 'progress',
+                header: t('students.columns.progress'),
+                cell: (s) => (
+                  <div className="flex flex-wrap gap-1.5">
+                    <Badge variant="outline" title={t('students.summary.notStarted')}>
+                      {t('students.summary.notStarted')}: {s.progressSummary.not_started}
+                    </Badge>
+                    <Badge
+                      className="bg-primary-container text-on-primary-container"
+                      title={t('students.summary.learning')}
+                    >
+                      {t('students.summary.learning')}: {s.progressSummary.learning}
+                    </Badge>
+                    <Badge
+                      className="bg-secondary-container text-on-secondary-container"
+                      title={t('students.summary.competent')}
+                    >
+                      {t('students.summary.competent')}: {s.progressSummary.competent}
+                    </Badge>
+                    <Badge
+                      className="bg-tertiary-container text-on-tertiary-container"
+                      title={t('students.summary.gradingReady')}
+                    >
+                      {t('students.summary.gradingReady')}: {s.progressSummary.grading_ready}
+                    </Badge>
+                  </div>
+                ),
+              },
+              {
+                id: 'coverage',
+                header: t('students.columns.coverage'),
+                cell: (s) => <StudentCoverageCell userId={s.userId} />,
+              },
+            ]}
+          />
         )}
       </section>
     </main>

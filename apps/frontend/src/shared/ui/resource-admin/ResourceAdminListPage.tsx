@@ -46,13 +46,13 @@ export function ResourceAdminListPage({
 }: ResourceAdminListPageProps): React.ReactElement {
   return (
     <main className="container py-8">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
           <p className="mt-2 max-w-2xl text-on-surface-variant">{description}</p>
         </div>
         {newAction ? (
-          <Button onClick={newAction.onClick} className="gap-2">
+          <Button onClick={newAction.onClick} className="shrink-0 gap-2">
             <Plus className="size-4" aria-hidden />
             {newAction.label}
           </Button>

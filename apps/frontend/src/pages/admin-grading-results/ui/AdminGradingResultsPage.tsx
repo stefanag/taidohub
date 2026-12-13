@@ -174,33 +174,35 @@ export function AdminGradingResultsPage(): React.ReactElement {
               <p className="mb-2 text-sm text-on-surface-variant">
                 {t('gradings.report.count', { count: report.data.length })}
               </p>
-              <table className="w-full text-left text-sm" data-testid="report-table">
-                <thead>
-                  <tr className="border-b border-outline-variant/40">
-                    {COLUMNS.map((c) => (
-                      <th key={c} scope="col" className="whitespace-nowrap py-2 pr-3 font-medium">
-                        {c}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {report.data.map((r) => (
-                    <tr key={r.enrolmentId} className="border-b border-outline-variant/20">
-                      <td className="py-2 pr-3">{r.firstName ?? ''}</td>
-                      <td className="py-2 pr-3">{r.lastName ?? ''}</td>
-                      <td className="whitespace-nowrap py-2 pr-3">{r.dateOfBirth ?? ''}</td>
-                      <td className="py-2 pr-3">{r.sex ?? ''}</td>
-                      <td className="whitespace-nowrap py-2 pr-3">{r.appliedGrade ?? ''}</td>
-                      <td className="py-2 pr-3">{r.score ?? ''}</td>
-                      <td className="whitespace-nowrap py-2 pr-3">{r.resultGrade}</td>
-                      <td className="py-2 pr-3">{r.club ?? ''}</td>
-                      <td className="py-2 pr-3">{r.location ?? ''}</td>
-                      <td className="whitespace-nowrap py-2 pr-3">{r.date}</td>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-sm" data-testid="report-table">
+                  <thead>
+                    <tr className="border-b border-outline-variant/40">
+                      {COLUMNS.map((c) => (
+                        <th key={c} scope="col" className="whitespace-nowrap py-2 pr-3 font-medium">
+                          {c}
+                        </th>
+                      ))}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {report.data.map((r) => (
+                      <tr key={r.enrolmentId} className="border-b border-outline-variant/20">
+                        <td className="py-2 pr-3">{r.firstName ?? ''}</td>
+                        <td className="py-2 pr-3">{r.lastName ?? ''}</td>
+                        <td className="whitespace-nowrap py-2 pr-3">{r.dateOfBirth ?? ''}</td>
+                        <td className="py-2 pr-3">{r.sex ?? ''}</td>
+                        <td className="whitespace-nowrap py-2 pr-3">{r.appliedGrade ?? ''}</td>
+                        <td className="py-2 pr-3">{r.score ?? ''}</td>
+                        <td className="whitespace-nowrap py-2 pr-3">{r.resultGrade}</td>
+                        <td className="py-2 pr-3">{r.club ?? ''}</td>
+                        <td className="py-2 pr-3">{r.location ?? ''}</td>
+                        <td className="whitespace-nowrap py-2 pr-3">{r.date}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           )}
         </>

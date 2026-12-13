@@ -129,50 +129,52 @@ interface RanksTableBodyProps {
 
 function RanksTableBody({ rows, systemsById, orgNameById, onEdit, onDelete, t }: RanksTableBodyProps): React.ReactElement {
   return (
-    <table className="w-full text-sm">
-      <thead className="text-left text-xs uppercase text-on-surface-variant">
-        <tr>
-          <th className="py-2">{t('admin.beltCatalog.preview')}</th>
-          <th className="py-2">{t('admin.beltCatalog.fields.nameRomaji')}</th>
-          <th className="py-2">{t('admin.beltCatalog.fields.level')}</th>
-          <th className="py-2">{t('admin.beltCatalog.fields.system')}</th>
-          <th className="py-2">{t('admin.beltCatalog.fields.organisation')}</th>
-          <th />
-        </tr>
-      </thead>
-      <tbody className="divide-y divide-outline-variant">
-        {rows.map((r) => {
-          const sys = systemsById.get(r.systemId);
-          return (
-            <tr key={r.id}>
-              <td className="w-32 py-2">
-                <BeltGraphic {...r.visuals} className="w-24" />
-              </td>
-              <td className="py-2">{r.nameRomaji}</td>
-              <td className="py-2">{r.level}</td>
-              <td className="py-2">{sys?.nameEn ?? '—'}</td>
-              <td className="py-2">
-                {r.organisationId === null
-                  ? t('admin.beltCatalog.organisationGlobal')
-                  : (orgNameById.get(r.organisationId) ?? r.organisationId)}
-              </td>
-              <td className="py-2 text-right">
-                <Button variant="outline" size="sm" onClick={() => onEdit(r)}>
-                  {t('admin.beltCatalog.actions.edit')}
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="ml-2"
-                  onClick={() => onDelete(r)}
-                >
-                  {t('admin.beltCatalog.actions.delete')}
-                </Button>
-              </td>
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
+    <div className="overflow-x-auto">
+      <table className="w-full text-sm">
+        <thead className="text-left text-xs uppercase text-on-surface-variant">
+          <tr>
+            <th className="py-2">{t('admin.beltCatalog.preview')}</th>
+            <th className="py-2">{t('admin.beltCatalog.fields.nameRomaji')}</th>
+            <th className="py-2">{t('admin.beltCatalog.fields.level')}</th>
+            <th className="py-2">{t('admin.beltCatalog.fields.system')}</th>
+            <th className="py-2">{t('admin.beltCatalog.fields.organisation')}</th>
+            <th />
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-outline-variant">
+          {rows.map((r) => {
+            const sys = systemsById.get(r.systemId);
+            return (
+              <tr key={r.id}>
+                <td className="w-32 py-2">
+                  <BeltGraphic {...r.visuals} className="w-24" />
+                </td>
+                <td className="py-2">{r.nameRomaji}</td>
+                <td className="py-2">{r.level}</td>
+                <td className="py-2">{sys?.nameEn ?? '—'}</td>
+                <td className="py-2">
+                  {r.organisationId === null
+                    ? t('admin.beltCatalog.organisationGlobal')
+                    : (orgNameById.get(r.organisationId) ?? r.organisationId)}
+                </td>
+                <td className="py-2 text-right">
+                  <Button variant="outline" size="sm" onClick={() => onEdit(r)}>
+                    {t('admin.beltCatalog.actions.edit')}
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="ml-2"
+                    onClick={() => onDelete(r)}
+                  >
+                    {t('admin.beltCatalog.actions.delete')}
+                  </Button>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
   );
 }
