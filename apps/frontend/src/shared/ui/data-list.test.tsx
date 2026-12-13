@@ -87,4 +87,23 @@ describe('<DataList>', () => {
     await userEvent.click(first.getByRole('button', { name: 'Aiko' }));
     expect(onSelect).toHaveBeenCalledWith(rows[0]);
   });
+
+  it('puts the buttons in a row at the card’s foot when asked', () => {
+    isMobile.value = true;
+    render(
+      <DataList
+        rows={rows}
+        columns={columns}
+        rowKey={(r) => r.id}
+        rowTestId="row"
+        cardActionsAt="bottom"
+        actions={(r) => <button type="button">Open {r.name}</button>}
+      />,
+    );
+    const card = screen.getAllByTestId('row')[0]!;
+    const button = within(card).getByRole('button', { name: 'Open Aiko' });
+    // After the details: the card's last element holds the button row.
+    expect(card.lastElementChild).toContainElement(button);
+    expect(card.firstElementChild).not.toContainElement(button);
+  });
 });
