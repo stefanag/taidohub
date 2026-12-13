@@ -8,6 +8,11 @@ import { BASE_URL } from './fixtures/env.js';
  * job in .github/workflows/ci.yml). Locally, point E2E_BASE_URL at whatever
  * serves the frontend; README.md in this folder has the details.
  */
+// Optional: use an installed Chrome instead of Playwright's Chromium.
+const chromiumPath = process.env.E2E_CHROMIUM_PATH
+  ? { launchOptions: { executablePath: process.env.E2E_CHROMIUM_PATH } }
+  : {};
+
 export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
@@ -41,6 +46,36 @@ export default defineConfig({
       dependencies: ['setup'],
     },
     {
+      // Data for the mobile tests: a grading with an enrolment. After the
+      // desktop tests, so it never changes what they set up.
+      name: 'mobile-setup',
+      testDir: './mobile',
+      testMatch: /.*\.setup\.ts/,
+      dependencies: ['chromium'],
+    },
+    {
+      // Every page on a phone, and on the narrowest screen WCAG 1.4.10
+      // (Reflow) asks for. Chromium with a phone's viewport, touch and user
+      // agent: CI installs Chromium only.
+      name: 'mobile-390',
+      testDir: './mobile',
+      testMatch: /.*\.spec\.ts/,
+      use: { ...devices['iPhone 13'], browserName: 'chromium', ...chromiumPath },
+      dependencies: ['mobile-setup'],
+    },
+    {
+      name: 'mobile-320',
+      testDir: './mobile',
+      testMatch: /.*\.spec\.ts/,
+      use: {
+        ...devices['iPhone SE'],
+        viewport: { width: 320, height: 640 },
+        browserName: 'chromium',
+        ...chromiumPath,
+      },
+      dependencies: ['mobile-setup'],
+    },
+    {
       // The guided tour switches the `guided-tour` flag on, which offers the
       // tour to every user who has not answered it. It runs after the other
       // tests, so the offer never covers a page they are using.
@@ -52,7 +87,7 @@ export default defineConfig({
           ? { launchOptions: { executablePath: process.env.E2E_CHROMIUM_PATH } }
           : {}),
       },
-      dependencies: ['chromium'],
+      dependencies: ['chromium', 'mobile-390', 'mobile-320'],
     },
   ],
 });
