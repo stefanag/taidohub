@@ -352,6 +352,7 @@ The footer holds the user menu (`NavUser`: name or email, settings, language, si
 - **Loading.** A one-line muted `Loading…` text (`common.loading`) while data loads; never an empty form.
 - **Error state.** A `text-error` message, worded from the API's error code (`errorMessage()`), replaces the content on fetch failure.
 - **Empty states.** A muted description, optionally with a Lucide icon that matches the entity, not a generic "no data".
+- **Phones and touch screens.** No page scrolls sideways at 320 px; only a wide table may scroll, inside its own frame. Below `md` (768 px) the sidebar is a slide-out panel and dialogs open as bottom sheets with the buttons fixed at the foot. On a touch screen (`pointer-coarse:`) every `Button`, and the close button of dialogs and sheets, is at least 44 × 44 px, and every text field, select and text area has 16 px text, so iOS does not zoom in (a global rule in `app/styles/globals.css`, which covers hand-written fields too). The desktop sizes stay as they are. The `mobile-390` and `mobile-320` Playwright projects check this; see [the mobile plan](docs/superpowers/plans/2026-12-13-mobile-layout.md).
 
 ---
 
