@@ -133,9 +133,13 @@ jobs:
       # and a PlantUML error fails the PR rather than the deploy.
       - name: Render the information-model diagrams
         run: pnpm --filter backend info-model:render
+      # A production build, as deploy/hetzner/Dockerfile makes: the job's
+      # NODE_ENV=test (for the backend) would otherwise give a development
+      # bundle, without the service worker.
       - run: pnpm --filter frontend build
         env:
           VITE_API_URL: http://localhost:8080
+          NODE_ENV: production
       - run: pnpm --filter web-e2e exec playwright install --with-deps chromium
       - name: Start the backend
         run: |
