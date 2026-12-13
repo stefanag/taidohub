@@ -177,6 +177,13 @@ and shadcn/ui, in `apps/frontend/src`, organised by Feature-Sliced Design:
   has not finished or declined in its current version, never while impersonating; "Tour" in the
   user menu starts any of the user's tours again. Each user's outcome is kept in `user_tour`
   through `GET` and `PUT /api/me/tours`.
+- **Installable app**: `vite-plugin-pwa` builds a web app manifest and a Workbox service worker
+  that precaches the app shell (`index.html`, the main bundle, fonts) and caches other built
+  assets on first use. It never caches `/api` or `/.well-known`. `app/pwa/register.ts` registers
+  it in production builds; a new version is offered by `UpdateAvailableBar`, never reloaded
+  automatically. "Install the app" in the user menu (`features/install-app`) uses the browser's
+  prompt where there is one and the help article otherwise. Without a network the app starts
+  from the cache but says it is offline (`app/router/boot.tsx`): it still needs the API.
 - **System documentation**: sysadmins read this document and the rest under
   _Admin → System documentation_.
 

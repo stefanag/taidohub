@@ -1,9 +1,10 @@
 import { createRootRoute, Outlet } from '@tanstack/react-router';
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools';
 import * as React from 'react';
-import { useTranslation } from 'react-i18next';
 
 import { FeatureFlagsProvider } from '@/app/providers/FeatureFlagsProvider';
+import { BootFallback, RootError } from '@/app/router/boot';
+import { UpdateAvailableBar } from '@/features/install-app';
 import { ImpersonationBanner } from '@/widgets/impersonation-banner';
 
 /**
@@ -14,18 +15,16 @@ import { ImpersonationBanner } from '@/widgets/impersonation-banner';
  *
  * The provider suspends at app boot while it fetches the resolved flag map
  * from `GET /api/feature-flags`, so we wrap it in a `<Suspense>` boundary
- * with a minimal loading fallback.
+ * with a minimal loading fallback. `BootFallback` and `RootError` say so
+ * when the installed app starts without a network. `<UpdateAvailableBar>`
+ * offers a new version of the installed app on every page.
  */
 function RootComponent(): React.ReactElement {
-  const { t } = useTranslation();
   return (
-    <React.Suspense
-      fallback={
-        <div className="container py-12 text-center text-on-surface-variant">{t('common.loading')}</div>
-      }
-    >
+    <React.Suspense fallback={<BootFallback />}>
       <FeatureFlagsProvider>
         <ImpersonationBanner />
+        <UpdateAvailableBar />
         <Outlet />
         {import.meta.env.DEV ? (
           <React.Suspense fallback={null}>
@@ -39,6 +38,7 @@ function RootComponent(): React.ReactElement {
 
 export const rootRoute = createRootRoute({
   component: RootComponent,
+  errorComponent: RootError,
 });
 
 export const Route = rootRoute;

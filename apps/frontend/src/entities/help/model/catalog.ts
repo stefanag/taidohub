@@ -37,6 +37,7 @@ const DRAFT = { en: true, sv: false, fi: false } as const;
 
 export const HELP_ARTICLES: readonly HelpArticleMeta[] = [
   { slug: 'getting-started', group: 'start', paths: [], reviewed: DRAFT },
+  { slug: 'install-app', group: 'start', paths: [], reviewed: DRAFT },
   { slug: 'dashboard', group: 'training', paths: ['/dashboard'], reviewed: DRAFT },
   { slug: 'progression', group: 'training', paths: ['/progression'], reviewed: DRAFT },
   { slug: 'grading-history', group: 'training', paths: ['/grading-history'], reviewed: DRAFT },

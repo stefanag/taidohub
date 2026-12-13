@@ -1909,5 +1909,15 @@
         "body": "Du kan ta rundturen igen från din meny längst ner, under Rundtur."
       }
     }
+  },
+  "pwa": {
+    "offline": {
+      "title": "Du är offline",
+      "body": "TaidoHub behöver en nätverksanslutning för att starta. Anslut till internet och försök igen.",
+      "retry": "Försök igen"
+    },
+    "install": "Installera appen",
+    "updateAvailable": "En ny version av TaidoHub är klar.",
+    "reload": "Ladda om"
   }
 }

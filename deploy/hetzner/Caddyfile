@@ -31,6 +31,13 @@
 	@assets path /assets/*
 	header @assets Cache-Control "public, max-age=31536000, immutable"
 
+	# The installed app's service worker and manifest are always checked for a
+	# new version, so a deploy reaches installed apps.
+	@pwa path /sw.js /registerSW.js /manifest.webmanifest
+	header @pwa Cache-Control "no-cache"
+	@manifest path /manifest.webmanifest
+	header @manifest Content-Type "application/manifest+json"
+
 	handle {
 		# Security headers for the SPA. The API sets its own through helmet.
 		# - script-src 'self': Vite emits no inline scripts.

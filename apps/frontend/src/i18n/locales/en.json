@@ -1926,5 +1926,15 @@
         "body": "You can take the tour again from your menu at the bottom, under Tour."
       }
     }
+  },
+  "pwa": {
+    "offline": {
+      "title": "You're offline",
+      "body": "TaidoHub needs a network connection to start. Connect to the internet and try again.",
+      "retry": "Try again"
+    },
+    "install": "Install the app",
+    "updateAvailable": "A new version of TaidoHub is ready.",
+    "reload": "Reload"
   }
 }

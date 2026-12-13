@@ -17,7 +17,8 @@ const config: StorybookConfig = {
     getAbsolutePath("msw-storybook-addon"),
     getAbsolutePath("@storybook/addon-docs")
   ],
-  staticDirs: ['../public'],
+  // MSW's worker lives in .storybook/public, so the app's build holds only its own service worker.
+  staticDirs: ['../public', './public'],
   docs: {},
   typescript: {
     reactDocgen: 'react-docgen-typescript',
