@@ -47,6 +47,19 @@ test.describe('installable app', () => {
 
     test('starts from the cache and says it is offline', async ({ page, context }) => {
       await page.goto('/login');
+      const support = await page.evaluate(() => ({
+        secure: isSecureContext,
+        serviceWorker: 'serviceWorker' in navigator,
+      }));
+      expect(support, 'a secure context with service workers').toEqual({
+        secure: true,
+        serviceWorker: true,
+      });
+      await expect
+        .poll(() =>
+          page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length),
+        )
+        .toBe(1);
       await page.evaluate(async () => {
         await navigator.serviceWorker.ready;
       });
