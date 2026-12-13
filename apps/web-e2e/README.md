@@ -82,6 +82,12 @@ tests are then skipped.
 - `expectAccessible(page, testInfo, label)` from `fixtures/a11y.ts` runs axe
   (WCAG 2.1 A/AA) and fails on serious or critical findings. Add a page to
   `tests/accessibility.spec.ts` when you add a new area.
+- The `mobile-390` and `mobile-320` projects (`mobile/`) open every page in
+  `mobile/pages.ts` at phone width and check for sideways scrolling, tap
+  targets under 24 px (axe `target-size`) and fields under 16 px, which iOS
+  zooms into. Pages still being fixed are listed in `mobile/known-issues.ts`
+  and must match it exactly: remove an entry when you fix it, and never add
+  one for a new page. Add a page to `mobile/pages.ts` when you add a route.
 - Tag a test `{ tag: '@smoke' }` only if it is signed out and read-only: the
   `smoke` job in `.github/workflows/deploy.yml` runs those against staging
   after each deploy (`--project=chromium --no-deps --grep @smoke`).

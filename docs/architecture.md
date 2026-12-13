@@ -184,7 +184,8 @@ and shadcn/ui, in `apps/frontend/src`, organised by Feature-Sliced Design:
 
 - **CI** (`.github/workflows/ci.yml`): lint, typecheck, FSD rules (Steiger), build, unit tests and
   the information-model check; backend e2e tests against Postgres 18; Playwright browser tests with
-  axe against the built app behind the production Caddyfile; and the OpenAPI drift check.
+  axe against the built app behind the production Caddyfile, on desktop and at 390 and 320 px
+  phone widths; and the OpenAPI drift check.
 - **Deploy** (`.github/workflows/deploy.yml`): builds the `app` and `web` images, pushes them to
   GHCR, backs up the database and runs `deploy/hetzner/deploy.sh`, which migrates before starting
   the new app. Production is a manual, approved run; staging deploys after CI on `main` (unless

@@ -1,0 +1,109 @@
+# Mobile Layout Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:subagent-driven-development`
+> (recommended) or `superpowers:executing-plans` to implement this plan task-by-task.
+
+Status: **agreed** 2026-12-13 (decisions 1–5). Stage 0 shipped; stages 1–4 next.
+
+**Goal:** every page usable on a phone: no sideways scrolling at 320 px, tap targets a thumb can
+hit, no zoom when a field gets focus, and grading usable at the grading table on a phone or
+tablet. The desktop layout stays as it is.
+
+**Architecture:** frontend only. Shared fixes in `shared/ui` first (fields, buttons, dialogs, top
+bar), then a shared list component for tables, then the grading pages, then the long forms. No
+database, contract or dependency changes.
+
+**Tech Stack:** React 19, Tailwind 4 (`pointer-coarse:` variant, `md` = 768 px), Radix, the
+existing `Sheet`, Playwright with axe.
+
+**Spec:** the proposal "Mobilanpassning av TaidoHub – förslag och plan" (Claude doc, in
+Swedish, 2026-12-13), with its measurements of every page at 390 px.
+
+## 1. Decisions
+
+1. Narrowest screen: **320 px**, as WCAG 2.1 SC 1.4.10 (Reflow) requires; the tests also run
+   at 390 px (iPhone 13).
+2. Tap targets: **44 px on touch screens** (`pointer-coarse:`), unchanged with a mouse. WCAG
+   2.5.8's 24 px is the floor the tests enforce.
+3. Tables on a phone: **a card per row** for lists people act on (users, students, audit log,
+   members, feature flags, examiners, my data); **scrolling inside their own frame** for wide
+   reference tables (belt systems, ranks, shogo titles, grading report, system documentation).
+4. Ambition: **fully mobile** for training, teaching and grading. Admin pages readable and
+   usable; heavy editors (techniques, patterns, legal texts, rich text, visuals) may stay
+   desktop-first but must not scroll sideways.
+5. **No feature flag**: the changes are layout, and a flag would double the code. Each stage is
+   its own PR from `main`, checked on staging.
+6. Installable app and offline protocols: **not in this plan**. A separate proposal and plan
+   follow once stages 1–4 have shipped.
+
+## 2. Global constraints
+
+- Mobile is `< md` (768 px), as the sidebar already uses (`useIsMobile`). Touch sizes key on
+  `pointer-coarse:`, not on width.
+- Fields, selects and text areas: `text-base md:text-sm` (16 px below `md`, as shadcn does).
+- Keep the native date and time inputs: they open the phone's own picker.
+- No new dependencies. Dialogs become bottom sheets below `md` inside `shared/ui/dialog.tsx`, so
+  the 24 dialogs follow without changes.
+- Every new UI string in en/sv/fi.
+- Each PR attaches before/after screenshots at 390 px and at desktop width for the pages it
+  changes.
+
+## 3. Stages
+
+0. **Measurement and guard**, shipped 2026-12-13:
+   - Playwright projects `mobile-390` (iPhone 13 viewport, touch) and `mobile-320` (320 × 640),
+     Chromium, after the desktop tests and before the tour.
+   - `mobile/pages.ts` lists every page of each role's sidebar, the public pages, and the detail
+     pages the data reaches. `mobile-setup` creates a grading with an enrolment, so the grading
+     page and the protocol are measured.
+   - `fixtures/mobile.ts` checks three things: sideways scrolling (`overflow`), axe
+     `target-size` (`target-size`), and fields under 16 px (`input-zoom`).
+   - `mobile/known-issues.ts` lists what each page still gets wrong, per width. A test fails on
+     a problem not listed, and on a listed problem that is gone. At the start it lists 22 pages
+     at 390 px and 24 at 320 px:
+     - `overflow`: users, audit log, students, organisations and an organisation's page, admin
+       techniques, my data, system documentation and the grading page; at 320 px also
+       techniques, the training log and the belt catalogue.
+     - `input-zoom`: the public pages, profile, training log, grading report, legal texts, new
+       grading, users, organisations, technique form, labels and audit log.
+     - No page fails axe `target-size`. The protocol passes at both widths.
+1. **The basics in `shared/ui`:**
+   - fields at 16 px below `md`;
+   - buttons and the dialog close button at 44 px on touch screens;
+   - dialogs with a maximum height, scrolling content and fixed header and buttons, opening as
+     bottom sheets below `md`;
+   - a sticky top bar with safe-area insets.
+   
+   Removes every `input-zoom` entry.
+2. **Lists and tables:**
+   - a `DataList` in `shared/ui`: columns with a priority; a table from `md`, a card per row
+     below it, with actions in a menu;
+   - used for users, students, the audit log, members, feature flags, the examiner register and
+     my data;
+   - the organisation tree with the type under the name and actions in a menu;
+   - stacked filter rows;
+   - reference tables scrolling in their own frame;
+   - wrapped code in the system documentation.
+   
+   Removes every `overflow` entry outside grading.
+3. **Grading:**
+   - the grading page with a card per enrolment;
+   - the protocol with 44 px score buttons, a fixed bar with Save and Next student, and
+     collapsible sections;
+   - the checklists checked the same way.
+   
+   Tried at a real grading on staging before the stage counts as done.
+4. **Long forms and the rest:**
+   - fixed action bars on new grading, techniques, patterns, rank requirements and legal texts;
+   - the tour card and help panel at full width;
+   - whatever `known-issues.ts` still lists.
+   
+   Ends with an empty list.
+
+## 4. Later
+
+- **Installable app and offline protocols** (decision 6): its own proposal and plan after
+  stage 4.
+- **Nested `main`.** The app layout and several pages each render a `<main>`, so signed-in pages
+  have two. This was found while measuring; it is an accessibility fix of its own, outside this
+  plan.
