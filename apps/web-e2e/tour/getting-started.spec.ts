@@ -53,7 +53,10 @@ test('offers the tour once and walks it to the end', async ({ page }, testInfo) 
   for (const [index, title] of STEPS.entries()) {
     await expect(card.locator('.driver-popover-title')).toHaveText(title);
     await expect(card).toContainText(`Step ${index + 1} of ${STEPS.length}`);
-    if (index === 1) await expectAccessible(page, testInfo, 'tour step');
+    if (index === 1) {
+      await card.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
+      await expectAccessible(page, testInfo, 'tour step');
+    }
     if (title === 'Progression') await expect(page).toHaveURL(/\/progression$/);
     if (title === 'Gradings') await expect(page).toHaveURL(/\/gradings$/);
     await card.getByRole('button', { name: index === STEPS.length - 1 ? 'Done' : 'Next' }).click();
@@ -124,7 +127,11 @@ test.describe('role tours, as a sysadmin', () => {
       await expect(card.locator('.driver-popover-title')).toHaveText(title);
       await expect(card).toContainText(`Step ${index + 1} of ${SYSTEM_STEPS.length}`);
       if (path) await expect(page).toHaveURL(path);
-      if (title === 'Users') await expectAccessible(page, testInfo, 'role tour step');
+      if (title === 'Users') {
+        // The card fades in; checked mid-fade its colours fail the contrast rule.
+        await card.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
+        await expectAccessible(page, testInfo, 'role tour step');
+      }
       const last = index === SYSTEM_STEPS.length - 1;
       await card.getByRole('button', { name: last ? 'Done' : 'Next' }).click();
     }
