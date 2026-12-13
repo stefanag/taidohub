@@ -11,7 +11,7 @@ import { useTechniquesQuery } from '@/entities/technique';
 import { useAccountExportQuery } from '@/features/export-own-data';
 import { formatIsoDate } from '@/shared/lib/grading-readiness';
 import { rankLabel } from '@/shared/lib/rank-label';
-import { Button } from '@/shared/ui';
+import { Button, DataList } from '@/shared/ui';
 
 /**
  * A printable summary of the user's own grading history, grading results and training log,
@@ -40,10 +40,10 @@ export function MyDataPage(): React.ReactElement {
     localName(o, i18n.language);
 
   if (data.isPending)
-    return <main className="p-8 text-on-surface-variant">{t('common.loading')}</main>;
+    return <main className="p-4 md:p-8 text-on-surface-variant">{t('common.loading')}</main>;
   if (data.isError) {
     return (
-      <main className="p-8">
+      <main className="p-4 md:p-8">
         <p role="alert" className="text-sm text-destructive">
           {t('common.unknownError')}
         </p>
@@ -52,16 +52,16 @@ export function MyDataPage(): React.ReactElement {
   }
   const d = data.data;
   const history = [...d.gradingHistory].sort((a, b) => b.date.localeCompare(a.date));
-  const cell = 'border-b border-outline-variant/40 px-2 py-1 text-left align-top';
+  const top = 'align-top';
 
   return (
-    <main className="mx-auto max-w-[900px] space-y-8 p-8 print:max-w-none print:p-0">
-      <header className="flex items-start justify-between gap-4">
-        <div>
+    <main className="mx-auto max-w-[900px] space-y-8 p-4 md:p-8 print:max-w-none print:p-0">
+      <header className="flex flex-wrap items-start justify-between gap-4">
+        <div className="min-w-0">
           <h1 className="font-headline text-3xl font-extrabold tracking-tight text-primary">
             {t('myData.title')}
           </h1>
-          <p className="text-sm text-on-surface-variant">
+          <p className="text-sm break-words text-on-surface-variant">
             {d.account.name ? `${d.account.name} · ` : ''}
             {d.account.email} · {t('myData.exportedAt', { date: date(d.exportedAt) })}
           </p>
@@ -77,33 +77,40 @@ export function MyDataPage(): React.ReactElement {
         {history.length === 0 ? (
           <p className="text-sm text-on-surface-variant">{t('myData.noGradings')}</p>
         ) : (
-          <table className="w-full border-collapse text-sm" data-testid="my-data-gradings">
-            <thead>
-              <tr>
-                <th className={cell}>{t('myData.date')}</th>
-                <th className={cell}>{t('myData.rank')}</th>
-                <th className={cell}>{t('myData.result')}</th>
-                <th className={cell}>{t('myData.status')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {history.map((h) => (
-                <tr key={h.id}>
-                  <td className={cell}>{date(h.date)}</td>
-                  <td className={cell}>
+          <DataList
+            data-testid="my-data-gradings"
+            rows={history}
+            rowKey={(h) => h.id}
+            columns={[
+              { id: 'date', header: t('myData.date'), cell: (h) => date(h.date), className: top },
+              {
+                id: 'rank',
+                header: t('myData.rank'),
+                card: 'title',
+                className: top,
+                cell: (h) => (
+                  <>
                     {rankName(h.rankId)}
                     {h.organisationName ? (
                       <span className="text-on-surface-variant"> · {h.organisationName}</span>
                     ) : null}
-                  </td>
-                  <td className={cell}>{t(`myData.results.${h.result}`)}</td>
-                  <td className={cell}>
-                    {h.verified ? t('myData.verified') : t('myData.selfReported')}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+                  </>
+                ),
+              },
+              {
+                id: 'result',
+                header: t('myData.result'),
+                cell: (h) => t(`myData.results.${h.result}`),
+                className: top,
+              },
+              {
+                id: 'status',
+                header: t('myData.status'),
+                cell: (h) => (h.verified ? t('myData.verified') : t('myData.selfReported')),
+                className: top,
+              },
+            ]}
+          />
         )}
       </section>
 
@@ -112,20 +119,24 @@ export function MyDataPage(): React.ReactElement {
         {d.gradingResults.length === 0 ? (
           <p className="text-sm text-on-surface-variant">{t('myData.noGradingResults')}</p>
         ) : (
-          <table className="w-full border-collapse text-sm" data-testid="my-data-grading-results">
-            <thead>
-              <tr>
-                <th className={cell}>{t('myData.date')}</th>
-                <th className={cell}>{t('myData.grading')}</th>
-                <th className={cell}>{t('myData.rank')}</th>
-                <th className={cell}>{t('myData.result')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {d.gradingResults.map((g) => (
-                <tr key={g.enrolmentId}>
-                  <td className={cell}>{date(g.event.date)}</td>
-                  <td className={cell}>
+          <DataList
+            data-testid="my-data-grading-results"
+            rows={d.gradingResults}
+            rowKey={(g) => g.enrolmentId}
+            columns={[
+              {
+                id: 'date',
+                header: t('myData.date'),
+                cell: (g) => date(g.event.date),
+                className: top,
+              },
+              {
+                id: 'grading',
+                header: t('myData.grading'),
+                card: 'title',
+                className: top,
+                cell: (g) => (
+                  <>
                     {g.event.title ?? orgName(g.event.organisation)}
                     {g.event.title ? (
                       <span className="text-on-surface-variant">
@@ -133,9 +144,21 @@ export function MyDataPage(): React.ReactElement {
                         · {orgName(g.event.organisation)}
                       </span>
                     ) : null}
-                  </td>
-                  <td className={cell}>{rankLabel(g.rank, i18n.language)}</td>
-                  <td className={cell}>
+                  </>
+                ),
+              },
+              {
+                id: 'rank',
+                header: t('myData.rank'),
+                cell: (g) => rankLabel(g.rank, i18n.language),
+                className: top,
+              },
+              {
+                id: 'result',
+                header: t('myData.result'),
+                className: top,
+                cell: (g) => (
+                  <>
                     {g.withdrawnAt
                       ? t('myData.withdrawn')
                       : g.result
@@ -164,11 +187,11 @@ export function MyDataPage(): React.ReactElement {
                         </Link>
                       </span>
                     ) : null}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+                  </>
+                ),
+              },
+            ]}
+          />
         )}
         {d.examinerAppointments.length > 0 ? (
           <p className="text-sm">
@@ -190,32 +213,47 @@ export function MyDataPage(): React.ReactElement {
         {d.trainingSessions.length === 0 ? (
           <p className="text-sm text-on-surface-variant">{t('myData.noSessions')}</p>
         ) : (
-          <table className="w-full border-collapse text-sm" data-testid="my-data-sessions">
-            <thead>
-              <tr>
-                <th className={cell}>{t('myData.date')}</th>
-                <th className={cell}>{t('trainingLog.form.kind')}</th>
-                <th className={cell}>{t('trainingLog.form.duration')}</th>
-                <th className={cell}>{t('trainingLog.form.items')}</th>
-                <th className={cell}>{t('trainingLog.form.notes')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {d.trainingSessions.map((s) => (
-                <tr key={s.id}>
-                  <td className={cell}>{date(s.date)}</td>
-                  <td className={cell}>{t(`trainingLog.kind.${s.kind}`)}</td>
-                  <td className={cell}>{s.durationMinutes ?? ''}</td>
-                  <td className={cell}>
-                    {s.items
-                      .map((i) => names.get(i.contentId) ?? t('trainingLog.removedItem'))
-                      .join(', ')}
-                  </td>
-                  <td className={`${cell} whitespace-pre-wrap`}>{s.notes ?? ''}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <DataList
+            data-testid="my-data-sessions"
+            rows={d.trainingSessions}
+            rowKey={(x) => x.id}
+            columns={[
+              {
+                id: 'date',
+                header: t('myData.date'),
+                cell: (x) => date(x.date),
+                card: 'title',
+                className: top,
+              },
+              {
+                id: 'kind',
+                header: t('trainingLog.form.kind'),
+                cell: (x) => t(`trainingLog.kind.${x.kind}`),
+                className: top,
+              },
+              {
+                id: 'duration',
+                header: t('trainingLog.form.duration'),
+                cell: (x) => x.durationMinutes ?? '',
+                className: top,
+              },
+              {
+                id: 'items',
+                header: t('trainingLog.form.items'),
+                cell: (x) =>
+                  x.items
+                    .map((i) => names.get(i.contentId) ?? t('trainingLog.removedItem'))
+                    .join(', '),
+                className: top,
+              },
+              {
+                id: 'notes',
+                header: t('trainingLog.form.notes'),
+                cell: (x) => x.notes ?? '',
+                className: `${top} whitespace-pre-wrap`,
+              },
+            ]}
+          />
         )}
       </section>
     </main>

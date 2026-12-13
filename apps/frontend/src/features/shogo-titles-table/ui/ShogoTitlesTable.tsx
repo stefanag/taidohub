@@ -37,46 +37,48 @@ export function ShogoTitlesTable({
 
   return (
     <>
-      <table className="w-full text-sm">
-        <thead className="text-left text-xs uppercase text-on-surface-variant">
-          <tr>
-            <th className="py-2">{t('admin.beltCatalog.preview')}</th>
-            <th className="py-2">{t('admin.beltCatalog.fields.code')}</th>
-            <th className="py-2">{t('admin.beltCatalog.fields.nameEn')}</th>
-            <th className="py-2">{t('admin.beltCatalog.fields.nameJa')}</th>
-            <th className="py-2">{t('admin.beltCatalog.fields.minRank')}</th>
-            <th className="py-2">{t('admin.beltCatalog.fields.sortOrder')}</th>
-            <th />
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-outline-variant">
-          {shogos.map((s) => (
-            <tr key={s.code}>
-              <td className="w-32 py-2">
-                <BeltGraphic {...s.visuals} className="w-24" />
-              </td>
-              <td className="py-2 font-mono">{s.code}</td>
-              <td className="py-2">{s.nameEn}</td>
-              <td className="py-2">{s.nameJa}</td>
-              <td className="py-2">{ranksById.get(s.minRankId ?? '')?.nameRomaji ?? '—'}</td>
-              <td className="py-2">{s.sortOrder}</td>
-              <td className="py-2 text-right">
-                <Button variant="outline" size="sm" onClick={() => onEdit(s)}>
-                  {t('admin.beltCatalog.actions.edit')}
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="ml-2"
-                  onClick={() => setPendingDelete(s)}
-                >
-                  {t('admin.beltCatalog.actions.delete')}
-                </Button>
-              </td>
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead className="text-left text-xs uppercase text-on-surface-variant">
+            <tr>
+              <th className="py-2">{t('admin.beltCatalog.preview')}</th>
+              <th className="py-2">{t('admin.beltCatalog.fields.code')}</th>
+              <th className="py-2">{t('admin.beltCatalog.fields.nameEn')}</th>
+              <th className="py-2">{t('admin.beltCatalog.fields.nameJa')}</th>
+              <th className="py-2">{t('admin.beltCatalog.fields.minRank')}</th>
+              <th className="py-2">{t('admin.beltCatalog.fields.sortOrder')}</th>
+              <th />
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody className="divide-y divide-outline-variant">
+            {shogos.map((s) => (
+              <tr key={s.code}>
+                <td className="w-32 py-2">
+                  <BeltGraphic {...s.visuals} className="w-24" />
+                </td>
+                <td className="py-2 font-mono">{s.code}</td>
+                <td className="py-2">{s.nameEn}</td>
+                <td className="py-2">{s.nameJa}</td>
+                <td className="py-2">{ranksById.get(s.minRankId ?? '')?.nameRomaji ?? '—'}</td>
+                <td className="py-2">{s.sortOrder}</td>
+                <td className="py-2 text-right">
+                  <Button variant="outline" size="sm" onClick={() => onEdit(s)}>
+                    {t('admin.beltCatalog.actions.edit')}
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="ml-2"
+                    onClick={() => setPendingDelete(s)}
+                  >
+                    {t('admin.beltCatalog.actions.delete')}
+                  </Button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
       <Dialog open={pendingDelete !== null} onOpenChange={(o) => !o && setPendingDelete(null)}>
         <DialogContent>

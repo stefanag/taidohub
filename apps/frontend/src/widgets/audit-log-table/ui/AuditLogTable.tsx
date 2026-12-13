@@ -10,6 +10,7 @@ import {
   type ListAuditLogQuery,
 } from '@/entities/audit-log';
 import { errorMessage } from '@/shared/api';
+import { DataList } from '@/shared/ui';
 
 export interface AuditLogTableProps {
   query: ListAuditLogQuery;
@@ -79,112 +80,104 @@ export function AuditLogTable({ query }: AuditLogTableProps): React.ReactElement
     );
   }
 
+  const locale = i18n.language;
+  const toggleButton = (row: AuditLogEntry): React.ReactNode => (
+    <button
+      type="button"
+      aria-label={expanded.has(row.id) ? t('common.collapse') : t('common.expand')}
+      onClick={() => toggle(row.id)}
+      className="inline-flex items-center justify-center px-1 pointer-coarse:size-11"
+    >
+      {expanded.has(row.id) ? (
+        <ChevronDown className="size-4" />
+      ) : (
+        <ChevronRight className="size-4" />
+      )}
+    </button>
+  );
+
   return (
-    <table className="w-full text-sm">
-      <thead className="border-b text-left text-xs uppercase text-on-surface-variant">
-        <tr>
-          <th className="w-6" />
-          <th className="px-2 py-2">
-            {t('admin.auditLog.columns.when', { defaultValue: COLUMN_DEFAULTS.when })}
-          </th>
-          <th className="px-2 py-2">
-            {t('admin.auditLog.columns.who', { defaultValue: COLUMN_DEFAULTS.who })}
-          </th>
-          <th className="px-2 py-2">
-            {t('admin.auditLog.columns.entity', { defaultValue: COLUMN_DEFAULTS.entity })}
-          </th>
-          <th className="px-2 py-2">
-            {t('admin.auditLog.columns.action', { defaultValue: COLUMN_DEFAULTS.action })}
-          </th>
-          <th className="px-2 py-2">
-            {t('admin.auditLog.columns.diff', { defaultValue: COLUMN_DEFAULTS.diff })}
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        {data.data.map((row) => (
-          <RowAndDetail
-            key={row.id}
-            row={row}
-            expanded={expanded.has(row.id)}
-            onToggle={() => toggle(row.id)}
-            locale={i18n.language}
-            t={t}
-          />
-        ))}
-      </tbody>
-    </table>
+    <DataList
+      rows={data.data}
+      rowKey={(row) => row.id}
+      cardActions={toggleButton}
+      detail={(row) => (expanded.has(row.id) ? <BeforeAfter row={row} t={t} /> : null)}
+      columns={[
+        {
+          id: 'toggle',
+          header: '',
+          srOnlyHeader: true,
+          cell: toggleButton,
+          card: 'hidden',
+          className: 'w-6 px-0',
+        },
+        {
+          id: 'when',
+          header: t('admin.auditLog.columns.when', { defaultValue: COLUMN_DEFAULTS.when }),
+          cell: (row) => new Date(row.createdAt).toLocaleString(locale),
+          card: 'title',
+          className: 'whitespace-nowrap',
+        },
+        {
+          id: 'who',
+          header: t('admin.auditLog.columns.who', { defaultValue: COLUMN_DEFAULTS.who }),
+          cell: (row) => (row.user ? (row.user.name ?? row.user.email) : '—'),
+        },
+        {
+          id: 'entity',
+          header: t('admin.auditLog.columns.entity', { defaultValue: COLUMN_DEFAULTS.entity }),
+          cell: (row) => (
+            <code className="text-xs break-all">
+              {row.entityType}:{row.entityId}
+            </code>
+          ),
+        },
+        {
+          id: 'action',
+          header: t('admin.auditLog.columns.action', { defaultValue: COLUMN_DEFAULTS.action }),
+          cell: (row) => {
+            const actionKey = ACTION_KEY[row.action];
+            return t(`admin.auditLog.actions.${actionKey}`, {
+              defaultValue: ACTION_DEFAULTS[actionKey],
+            });
+          },
+        },
+        {
+          id: 'diff',
+          header: t('admin.auditLog.columns.diff', { defaultValue: COLUMN_DEFAULTS.diff }),
+          cell: (row) => {
+            const diff = diffFields(row.before, row.after);
+            return `+${diff.created.length} ~${diff.changed.length} -${diff.removed.length}`;
+          },
+          className: 'text-xs text-on-surface-variant',
+        },
+      ]}
+    />
   );
 }
 
-interface RowProps {
+/** The row's values before and after, side by side from md. */
+function BeforeAfter({
+  row,
+  t,
+}: {
   row: AuditLogEntry;
-  expanded: boolean;
-  onToggle: () => void;
-  locale: string;
   t: ReturnType<typeof useTranslation>['t'];
-}
-
-function RowAndDetail({ row, expanded, onToggle, locale, t }: RowProps): React.ReactElement {
-  const diff = diffFields(row.before, row.after);
-  const when = new Date(row.createdAt).toLocaleString(locale);
-  const actionKey = ACTION_KEY[row.action];
-  const actionLabel = t(`admin.auditLog.actions.${actionKey}`, {
-    defaultValue: ACTION_DEFAULTS[actionKey],
-  });
-
+}): React.ReactElement {
   return (
-    <>
-      <tr className="border-b hover:bg-surface-container-low/50">
-        <td>
-          <button
-            type="button"
-            aria-label={expanded ? t('common.collapse') : t('common.expand')}
-            onClick={onToggle}
-            className="px-1"
-          >
-            {expanded ? <ChevronDown className="size-4" /> : <ChevronRight className="size-4" />}
-          </button>
-        </td>
-        <td className="px-2 py-2 whitespace-nowrap">{when}</td>
-        <td className="px-2 py-2">
-          {row.user ? (
-            <span>{row.user.name ?? row.user.email}</span>
-          ) : (
-            <span>—</span>
-          )}
-        </td>
-        <td className="px-2 py-2">
-          <code className="text-xs">
-            {row.entityType}:{row.entityId}
-          </code>
-        </td>
-        <td className="px-2 py-2">{actionLabel}</td>
-        <td className="px-2 py-2 text-xs text-on-surface-variant">
-          +{diff.created.length} ~{diff.changed.length} -{diff.removed.length}
-        </td>
-      </tr>
-      {expanded ? (
-        <tr className="bg-surface-container-low/30">
-          <td />
-          <td colSpan={5} className="px-2 py-3">
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <h4 className="text-xs font-semibold mb-1">{t('admin.auditLog.before')}</h4>
-                <pre className="overflow-auto rounded bg-surface-container-lowest p-2 text-xs">
-                  {row.before === null ? t('admin.auditLog.nullValue') : JSON.stringify(row.before, null, 2)}
-                </pre>
-              </div>
-              <div>
-                <h4 className="text-xs font-semibold mb-1">{t('admin.auditLog.after')}</h4>
-                <pre className="overflow-auto rounded bg-surface-container-lowest p-2 text-xs">
-                  {row.after === null ? t('admin.auditLog.nullValue') : JSON.stringify(row.after, null, 2)}
-                </pre>
-              </div>
-            </div>
-          </td>
-        </tr>
-      ) : null}
-    </>
+    <div className="grid gap-3 md:grid-cols-2">
+      <div className="min-w-0">
+        <h4 className="mb-1 text-xs font-semibold">{t('admin.auditLog.before')}</h4>
+        <pre className="overflow-auto rounded bg-surface-container-lowest p-2 text-xs">
+          {row.before === null ? t('admin.auditLog.nullValue') : JSON.stringify(row.before, null, 2)}
+        </pre>
+      </div>
+      <div className="min-w-0">
+        <h4 className="mb-1 text-xs font-semibold">{t('admin.auditLog.after')}</h4>
+        <pre className="overflow-auto rounded bg-surface-container-lowest p-2 text-xs">
+          {row.after === null ? t('admin.auditLog.nullValue') : JSON.stringify(row.after, null, 2)}
+        </pre>
+      </div>
+    </div>
   );
 }

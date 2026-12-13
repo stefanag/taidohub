@@ -7,14 +7,24 @@ const MOBILE_BREAKPOINT = 768
 // that react-hooks 7 flags and gives us hydration-safe reads via the
 // server-snapshot callback (returns false on the server; browsers get the
 // real matchMedia value).
+const QUERY = `(max-width: ${MOBILE_BREAKPOINT - 1}px)`
+
+// jsdom has no matchMedia: there the hook reads the window's width.
+const hasMatchMedia = (): boolean => typeof window.matchMedia === "function"
+
 function subscribe(cb: () => void): () => void {
-  const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`)
+  if (!hasMatchMedia()) return () => {}
+  const mql = window.matchMedia(QUERY)
   mql.addEventListener("change", cb)
   return () => mql.removeEventListener("change", cb)
 }
 
+// The media query, not innerWidth: on a phone a page wider than the screen
+// widens innerWidth, while the query keeps following the screen.
 function getSnapshot(): boolean {
-  return window.innerWidth < MOBILE_BREAKPOINT
+  return hasMatchMedia()
+    ? window.matchMedia(QUERY).matches
+    : window.innerWidth < MOBILE_BREAKPOINT
 }
 
 function getServerSnapshot(): boolean {

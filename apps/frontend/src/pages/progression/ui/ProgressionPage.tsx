@@ -61,7 +61,7 @@ export function ProgressionPage(): React.ReactElement {
     patProgressQuery.isError;
 
   return (
-    <main className="mx-auto max-w-[900px] space-y-8 p-8">
+    <main className="mx-auto max-w-[900px] space-y-8 p-4 md:p-8">
       <header>
         <h1
           className="font-headline text-3xl font-extrabold tracking-tight text-primary"

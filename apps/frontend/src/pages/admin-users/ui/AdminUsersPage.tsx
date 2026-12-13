@@ -16,6 +16,7 @@ import { useSession } from '@/features/auth-by-email';
 import { InviteUserDialog } from '@/features/invite-user-dialog';
 import { UserDeleteDialog } from '@/features/user-delete-dialog';
 import { UserForm } from '@/features/user-form';
+import { errorMessage } from '@/shared/api';
 import {
   Button,
   Dialog,
@@ -25,7 +26,6 @@ import {
 } from '@/shared/ui';
 import { UsersFilters } from '@/widgets/users-filters';
 import { UsersTable } from '@/widgets/users-table';
-import { errorMessage } from '@/shared/api';
 
 const INITIAL_QUERY: ListUsersQuery = { deactivated: 'false', page: 1, perPage: 25 };
 
@@ -64,7 +64,7 @@ export function AdminUsersPage(): React.ReactElement {
 
   return (
     <main className="container py-8">
-      <div className="mb-6 flex items-center justify-between gap-4">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-2xl font-semibold tracking-tight" data-tour="page-users">
           {t('admin.users.title', { defaultValue: 'Users' })}
         </h1>

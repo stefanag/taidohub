@@ -15,10 +15,10 @@ import { useSession } from '@/features/auth-by-email';
 import { GradingTimeline } from '@/features/grading-timeline';
 import { NextRankCard } from '@/features/next-rank-card';
 import { RankHistoryFormDialog } from '@/features/rank-history-form';
+import { errorMessage } from '@/shared/api';
 import { FeatureFlag, useFeatureFlag } from '@/shared/lib/feature-flags';
 import { Button } from '@/shared/ui';
 import { ClubCard } from '@/widgets/club-card';
-import { errorMessage } from '@/shared/api';
 
 
 /**
@@ -68,7 +68,7 @@ export function GradingHistoryPage(): React.ReactElement {
   const entries = historyQuery.data?.data ?? [];
 
   return (
-    <main className="mx-auto max-w-[1100px] space-y-8 p-8">
+    <main className="mx-auto max-w-[1100px] space-y-8 p-4 md:p-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-headline text-3xl font-extrabold tracking-tight text-primary">

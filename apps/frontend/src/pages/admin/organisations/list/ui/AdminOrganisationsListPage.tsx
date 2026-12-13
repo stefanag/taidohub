@@ -16,6 +16,7 @@ import { LabelsFilterBar } from '@/features/labels';
 import { OrgMembershipManager } from '@/features/org-membership-manager';
 import { OrganisationDeleteDialog } from '@/features/organisation-delete-dialog';
 import { OrganisationMoveDialog } from '@/features/organisation-move-dialog';
+import { errorMessage } from '@/shared/api';
 import { Button } from '@/shared/ui';
 import {
   Sheet,
@@ -24,7 +25,6 @@ import {
   SheetTitle,
 } from '@/shared/ui/sheet.js';
 import { OrganisationTree } from '@/widgets/organisation-tree';
-import { errorMessage } from '@/shared/api';
 
 /**
  * Admin organisations list page. Tree-based (vs flat list) because the
@@ -115,7 +115,7 @@ export function AdminOrganisationsListPage(): React.ReactElement {
 
   return (
     <main className="container py-8">
-      <div className="mb-6 flex items-center justify-between">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-2xl font-semibold tracking-tight" data-tour="page-organisations">
           {t('admin.organisations.title', { defaultValue: 'Organisations' })}
         </h1>

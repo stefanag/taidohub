@@ -133,7 +133,7 @@ export function AdminBeltCatalogPage(): React.ReactElement {
       <p className="mt-2 text-on-surface-variant">{t('admin.beltCatalog.description')}</p>
 
       <Tabs defaultValue="systems" className="mt-6">
-        <TabsList>
+        <TabsList className="max-w-full justify-start overflow-x-auto">
           <TabsTrigger value="systems" className="gap-2">
             <Layers className="size-4" aria-hidden />
             {t('admin.beltCatalog.tabs.systems')}

@@ -31,7 +31,8 @@ function AppLayout(): React.ReactElement {
     <SidebarProvider>
       <TourOffer impersonating={impersonating || !session.data} audience={navContext} />
       <AppSidebar />
-      <main className="min-h-svh flex-1">
+      {/* min-w-0: the page wraps at the screen width instead of growing to its widest content. */}
+      <main className="min-h-svh min-w-0 flex-1">
         <div className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-outline-variant/30 bg-surface/80 px-2 py-1 backdrop-blur">
           <div className="md:hidden">
             <SidebarTrigger />

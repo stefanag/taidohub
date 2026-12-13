@@ -3,7 +3,7 @@
 > **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:subagent-driven-development`
 > (recommended) or `superpowers:executing-plans` to implement this plan task-by-task.
 
-Status: **agreed** 2026-12-13 (decisions 1–5). Stages 0 and 1 shipped; stages 2–4 next.
+Status: **agreed** 2026-12-13 (decisions 1–5). Stages 0–2 shipped; stages 3–4 next.
 
 **Goal:** every page usable on a phone: no sideways scrolling at 320 px, tap targets a thumb can
 hit, no zoom when a field gets focus, and grading usable at the grading table on a phone or
@@ -82,17 +82,30 @@ Swedish, 2026-12-13), with its measurements of every page at 390 px.
      padding.
 
    Removed every `input-zoom` entry; no other entry changed.
-2. **Lists and tables:**
-   - a `DataList` in `shared/ui`: columns with a priority; a table from `md`, a card per row
-     below it, with actions in a menu;
-   - used for users, students, the audit log, members, feature flags, the examiner register and
-     my data;
-   - the organisation tree with the type under the name and actions in a menu;
-   - stacked filter rows;
-   - reference tables scrolling in their own frame;
-   - wrapped code in the system documentation.
-   
-   Removes every `overflow` entry outside grading.
+2. **Lists and tables**, shipped 2026-12-13:
+   - **The root cause.** The app layout's `<main>` is a flex child. Without `min-w-0` it grew to
+     the widest content that could not break, and took the whole page with it, header rows,
+     tabs and filters included. `min-w-0` on it fixed most of the sideways scrolling at once.
+   - **`DataList` in `shared/ui`.** It renders a table from `md` and a card per row below it, from
+     one set of columns. Only the view that fits is rendered, chosen by `useIsMobile`, so jsdom
+     unit tests keep seeing the table. A column is the card's `title`, a `detail` line or
+     `hidden`; it supports actions, card-only actions, an expanded detail row and a test id per
+     row. `useIsMobile` now reads the media query rather than `innerWidth`, which grows on a
+     phone when a page is too wide, and works without `matchMedia`.
+   - **Cards** for users, students, the audit log (before/after under the card), organisation
+     members, my data (three lists; printing from a computer still gives tables), the examiner
+     register and feature flags.
+   - **The organisation tree** puts the type and country under the name on a phone, with less
+     indent per level and a taller name target.
+   - **Scrolling in their own frame:** the belt systems, ranks and shogo titles, the grading
+     report, and the belt catalogue's tabs. The system documentation's grid column no longer
+     grows with its code blocks, and its inline code and links break.
+   - **Page edges.** `container` has 1 rem padding below `sm` (2 rem from `sm`), and pages
+     with `p-8` use `p-4 md:p-8`.
+   - **Headers that wrap.** Page header rows with a title and a button wrap, including
+     `ResourceAdminListPage`, whose New button no longer gets squeezed.
+
+   Removed every `overflow` entry except the grading page.
 3. **Grading:**
    - the grading page with a card per enrolment;
    - the protocol with 44 px score buttons, a fixed bar with Save and Next student, and

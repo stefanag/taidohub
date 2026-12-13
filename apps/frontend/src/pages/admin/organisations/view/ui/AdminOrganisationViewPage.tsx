@@ -128,9 +128,9 @@ export function AdminOrganisationViewPage(): React.ReactElement {
 
   return (
     <main className="container max-w-3xl py-8">
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
-          <h1 className="text-2xl font-semibold tracking-tight">
+          <h1 className="text-2xl font-semibold tracking-tight break-words">
             {displayName(org, i18n.language)}
           </h1>
           <p className="mt-1 text-sm text-on-surface-variant">
@@ -156,7 +156,7 @@ export function AdminOrganisationViewPage(): React.ReactElement {
             ) : null}
           </p>
         </div>
-        <div className="flex shrink-0 flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Button variant="outline" size="sm" onClick={onBack}>
             {t('admin.organisations.backToList', { defaultValue: 'Back to list' })}
           </Button>

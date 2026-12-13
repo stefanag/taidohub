@@ -11,31 +11,9 @@ import { type MobileIssue } from '../fixtures/mobile.js';
  */
 export const KNOWN_ISSUES: Record<'mobile-390' | 'mobile-320', Record<string, MobileIssue[]>> = {
   'mobile-390': {
-    '/my-data': ['overflow'],
-    '/students': ['overflow'],
     '/gradings/:eventId': ['overflow'],
-    '/admin/grading-results': ['overflow'],
-    '/admin/users': ['overflow'],
-    '/admin/organisations': ['overflow'],
-    '/admin/organisations/:organisationId': ['overflow'],
-    '/admin/techniques': ['overflow'],
-    '/admin/audit-log': ['overflow'],
-    '/admin/system-docs': ['overflow'],
   },
   'mobile-320': {
-    '/students/:userId': ['overflow'],
-    '/techniques': ['overflow'],
-    '/training': ['overflow'],
-    '/my-data': ['overflow'],
-    '/students': ['overflow'],
     '/gradings/:eventId': ['overflow'],
-    '/admin/grading-results': ['overflow'],
-    '/admin/users': ['overflow'],
-    '/admin/organisations': ['overflow'],
-    '/admin/organisations/:organisationId': ['overflow'],
-    '/admin/belt-catalog': ['overflow'],
-    '/admin/techniques': ['overflow'],
-    '/admin/audit-log': ['overflow'],
-    '/admin/system-docs': ['overflow'],
   },
 };

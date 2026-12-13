@@ -121,3 +121,4 @@ export {
   ResourceAdminListPage,
   type ResourceAdminListPageProps,
 } from './resource-admin/index.js';
+export { DataList, type DataListColumn, type DataListProps } from './data-list.js';

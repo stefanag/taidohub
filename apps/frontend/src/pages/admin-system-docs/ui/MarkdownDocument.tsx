@@ -123,7 +123,7 @@ export function MarkdownDocument({ path, source }: MarkdownDocumentProps): React
           className={
             className
               ? `${className} font-mono`
-              : 'rounded bg-surface-container-low px-1 font-mono text-[0.9em]'
+              : 'rounded bg-surface-container-low px-1 font-mono text-[0.9em] break-words'
           }
         >
           {children}
@@ -149,7 +149,7 @@ export function MarkdownDocument({ path, source }: MarkdownDocumentProps): React
       ),
       a: ({ href = '', children }) => {
         const link = resolveLink(path, href, hasDocument);
-        const className = 'text-primary-strong underline underline-offset-2';
+        const className = 'text-primary-strong underline underline-offset-2 break-words';
         switch (link.kind) {
           case 'anchor':
             return (

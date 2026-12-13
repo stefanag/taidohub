@@ -20,7 +20,7 @@ export function DashboardPage(): React.ReactElement {
 
   return (
     <main className="container py-8">
-      <div className="mb-6 flex items-center justify-between">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-2xl font-semibold tracking-tight" data-tour="page-dashboard">
           {t('dashboard.title')}
         </h1>

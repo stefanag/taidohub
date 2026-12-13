@@ -44,15 +44,15 @@ export function TrainingPage(): React.ReactElement {
 
   if (!enabled) {
     return (
-      <main className="mx-auto max-w-[900px] p-8">
+      <main className="mx-auto max-w-[900px] p-4 md:p-8">
         <p className="text-on-surface-variant">{t('trainingLog.unavailable')}</p>
       </main>
     );
   }
 
   return (
-    <main className="mx-auto max-w-[900px] space-y-8 p-8">
-      <header className="flex items-center justify-between gap-4">
+    <main className="mx-auto max-w-[900px] space-y-8 p-4 md:p-8">
+      <header className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="font-headline text-3xl font-extrabold tracking-tight text-primary">
           {t('trainingLog.title')}
         </h1>

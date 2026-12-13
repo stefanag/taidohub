@@ -78,7 +78,8 @@ function TreeRow({ node, depth, onEdit, onMove, onDelete, onManageMembers, onSel
   const [expanded, setExpanded] = React.useState(true);
   const [labelsOpen, setLabelsOpen] = React.useState(false);
   const hasChildren = node.children.length > 0;
-  const indent = { paddingLeft: `${depth * 1.25}rem` };
+  // Less indent per level on a phone, where the width is short.
+  const indent = { paddingLeft: `calc(var(--tree-indent) * ${depth})` };
 
   const typeKey =
     node.type === 'international_federation'
@@ -94,7 +95,7 @@ function TreeRow({ node, depth, onEdit, onMove, onDelete, onManageMembers, onSel
       aria-selected={false}
     >
       <div
-        className="flex items-center gap-2 rounded-md py-1.5 pr-2 hover:bg-surface-container-low/50"
+        className="flex items-center gap-2 rounded-md py-1.5 pr-2 [--tree-indent:0.75rem] hover:bg-surface-container-low/50 md:[--tree-indent:1.25rem]"
         style={indent}
       >
         {hasChildren ? (
@@ -110,35 +111,40 @@ function TreeRow({ node, depth, onEdit, onMove, onDelete, onManageMembers, onSel
           <span className="size-5" aria-hidden />
         )}
 
-        {onSelect ? (
-          <button
-            type="button"
-            onClick={() => onSelect(node)}
-            className="flex-1 truncate text-left text-sm hover:underline"
-          >
-            {displayName(node, i18n.language)}
-          </button>
-        ) : (
-          <span className="flex-1 truncate text-sm">{displayName(node, i18n.language)}</span>
-        )}
+        {/* On a phone the type and country sit under the name. */}
+        <div className="flex min-w-0 flex-1 flex-col items-start gap-1 md:flex-row md:items-center md:gap-2">
+          {onSelect ? (
+            <button
+              type="button"
+              onClick={() => onSelect(node)}
+              className="min-h-6 min-w-0 max-w-full truncate text-left text-sm hover:underline pointer-coarse:min-h-11 md:flex-1"
+            >
+              {displayName(node, i18n.language)}
+            </button>
+          ) : (
+            <span className="min-w-0 truncate text-sm md:flex-1">{displayName(node, i18n.language)}</span>
+          )}
 
-        <Badge variant="outline" className="font-mono text-xs">
-          {t(`admin.organisations.types.${typeKey}`, { defaultValue: node.type })}
-        </Badge>
-        {node.country ? (
-          <Badge variant="secondary" className="inline-flex items-center gap-1 font-mono text-xs">
-            {(() => {
-              const alpha2 = countryAlpha2(node.country as IsoAlpha3);
-              return alpha2 ? (
-                <span
-                  className={`fi fi-${alpha2}`}
-                  aria-label={countryName(node.country as IsoAlpha3, i18n.language)}
-                />
-              ) : null;
-            })()}
-            {node.country}
-          </Badge>
-        ) : null}
+          <div className="flex items-center gap-1 md:gap-2">
+            <Badge variant="outline" className="font-mono text-xs">
+              {t(`admin.organisations.types.${typeKey}`, { defaultValue: node.type })}
+            </Badge>
+            {node.country ? (
+              <Badge variant="secondary" className="inline-flex items-center gap-1 font-mono text-xs">
+                {(() => {
+                  const alpha2 = countryAlpha2(node.country as IsoAlpha3);
+                  return alpha2 ? (
+                    <span
+                      className={`fi fi-${alpha2}`}
+                      aria-label={countryName(node.country as IsoAlpha3, i18n.language)}
+                    />
+                  ) : null;
+                })()}
+                {node.country}
+              </Badge>
+            ) : null}
+          </div>
+        </div>
 
         <Button
           variant="ghost"
