@@ -55,6 +55,18 @@ test.describe('installable app', () => {
         secure: true,
         serviceWorker: true,
       });
+      // TEMP diagnostics for CI
+      await page.waitForTimeout(5000);
+      const diag = await page.evaluate(async () => ({
+        readyState: document.readyState,
+        regs: (await navigator.serviceWorker.getRegistrations()).length,
+        external: performance
+          .getEntriesByType('resource')
+          .map((e) => e.name)
+          .filter((n) => !n.startsWith(location.origin)),
+        scripts: [...document.scripts].map((s) => s.src),
+      }));
+      console.log('PWA-DIAG', JSON.stringify(diag));
       await expect
         .poll(() =>
           page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length),
