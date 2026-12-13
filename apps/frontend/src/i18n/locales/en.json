@@ -1456,6 +1456,9 @@
   },
   "gradings": {
     "protocols": {
+      "taidokaNavigation": "Taidoka at this grading",
+      "previousTaidoka": "Previous: {{name}}",
+      "nextTaidoka": "Next: {{name}}",
       "otherMarks": "The other examiners’ faults",
       "showOtherMarks": "Show on the checklist",
       "takeOverHint": "Each examiner has their own colour. Tap a check point another examiner marked to take the fault into your protocol.",

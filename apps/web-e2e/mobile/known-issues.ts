@@ -10,10 +10,6 @@ import { type MobileIssue } from '../fixtures/mobile.js';
  * gradings behind; a local run against other data can differ.
  */
 export const KNOWN_ISSUES: Record<'mobile-390' | 'mobile-320', Record<string, MobileIssue[]>> = {
-  'mobile-390': {
-    '/gradings/:eventId': ['overflow'],
-  },
-  'mobile-320': {
-    '/gradings/:eventId': ['overflow'],
-  },
+  'mobile-390': {},
+  'mobile-320': {},
 };

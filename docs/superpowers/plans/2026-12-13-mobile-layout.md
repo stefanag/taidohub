@@ -3,7 +3,7 @@
 > **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:subagent-driven-development`
 > (recommended) or `superpowers:executing-plans` to implement this plan task-by-task.
 
-Status: **agreed** 2026-12-13 (decisions 1–5). Stages 0–2 shipped; stages 3–4 next.
+Status: **agreed** 2026-12-13 (decisions 1–5). Stages 0–3 shipped (stage 3 awaits its trial at a real grading on staging); stage 4 next.
 
 **Goal:** every page usable on a phone: no sideways scrolling at 320 px, tap targets a thumb can
 hit, no zoom when a field gets focus, and grading usable at the grading table on a phone or
@@ -106,19 +106,34 @@ Swedish, 2026-12-13), with its measurements of every page at 390 px.
      `ResourceAdminListPage`, whose New button no longer gets squeezed.
 
    Removed every `overflow` entry except the grading page.
-3. **Grading:**
-   - the grading page with a card per enrolment;
-   - the protocol with 44 px score buttons, a fixed bar with Save and Next student, and
-     collapsible sections;
-   - the checklists checked the same way.
-   
-   Tried at a real grading on staging before the stage counts as done.
+3. **Grading**, shipped 2026-12-13:
+   - **The grading page** lists its enrolments with `DataList`. On a phone each enrolment is a
+     card, with Protocol, Report result and Withdraw in a row at its foot. `DataList` gained
+     `cardActionsAt="bottom"` for this.
+   - **Previous and next taidoka** on the protocol page. They step through the enrolments
+     whose protocol the caller can open, in the grading page's order. The links are fixed at
+     the foot of a phone screen. Text fields save on blur, so leaving through them loses
+     nothing. The view starts afresh for each taidoka.
+   - **Tablets** (768–1023 px): the sidebar starts folded to its icons on every page, and its
+     button shows in the top bar up to `lg`. The protocol gets about 760 px instead of 460 px
+     at 810 px.
+   - **Changed from the plan, after measuring the protocol:**
+     - **No Save button.** The protocol already saves every mark at once and every text
+       field on blur.
+     - **No collapsible sections.** They would add taps and hide marks.
+     - **No one-column protocol on tablets.** The check points are already at least 56 px
+       high, in two columns on a phone and three on a tablet, and the score bar is already
+       sticky. The 44 px note buttons come from stage 1.
+     - **Checklists page:** it passed at both widths without changes.
+
+   Removed the last entry: `mobile/known-issues.ts` is empty. Still to do: try it at a real
+   grading on staging, on a phone and a tablet.
 4. **Long forms and the rest:**
    - fixed action bars on new grading, techniques, patterns, rank requirements and legal texts;
    - the tour card and help panel at full width;
-   - whatever `known-issues.ts` still lists.
-   
-   Ends with an empty list.
+   - 44 px rows in the `/help` article list.
+
+   `known-issues.ts` is already empty, so stage 4 is about comfort, not overflow.
 
 ## 4. Later
 

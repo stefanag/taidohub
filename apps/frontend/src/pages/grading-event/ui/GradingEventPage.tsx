@@ -25,11 +25,12 @@ import { rankLabel } from '@/shared/lib/rank-label';
 import {
   Badge,
   Button,
+  buttonVariants,
   Card,
   CardContent,
   CardHeader,
   CardTitle,
-  buttonVariants,
+  DataList,
 } from '@/shared/ui';
 
 /**
@@ -211,39 +212,78 @@ function GradingEventView({ event }: { event: GradingEventDetail }): React.React
           {event.enrolments.length === 0 ? (
             <p className="text-sm text-on-surface-variant">{t('gradings.noEnrolmentsVisible')}</p>
           ) : (
-            <table className="w-full text-left text-sm">
-              <thead>
-                <tr className="border-b border-outline-variant/40">
-                  <th scope="col" className="py-2 pr-3 font-medium">
-                    {t('gradings.taidoka')}
-                  </th>
-                  <th scope="col" className="py-2 pr-3 font-medium">
-                    {t('gradings.club')}
-                  </th>
-                  <th scope="col" className="py-2 pr-3 font-medium">
-                    {t('gradings.rankToGrade')}
-                  </th>
-                  <th scope="col" className="py-2 pr-3 font-medium">
-                    {t('gradings.results.title')}
-                  </th>
-                  <th scope="col" className="py-2">
-                    <span className="sr-only">{t('gradings.actions')}</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {event.enrolments.map((en) => (
-                  <tr
-                    key={en.id}
-                    className="border-b border-outline-variant/20 align-top"
-                    data-testid="grading-enrolment"
-                  >
-                    <td className="py-2 pr-3">{en.userName ?? t('gradings.deletedAccount')}</td>
-                    <td className="py-2 pr-3">
-                      {en.club ? localName(en.club, i18n.language) : '—'}
-                    </td>
-                    <td className="py-2 pr-3">{rankLabel(en.rank, i18n.language)}</td>
-                    <td className="py-2 pr-3">
+            <DataList
+              rows={event.enrolments}
+              rowKey={(en) => en.id}
+              rowTestId="grading-enrolment"
+              actionsLabel={t('gradings.actions')}
+              cardActionsAt="bottom"
+              actions={(en) => (
+                <div className="flex flex-wrap justify-end gap-2 max-md:justify-start">
+                  {(event.isExaminer && en.userId !== meId) || en.approvedProtocol ? (
+                    <Link
+                      to="/gradings/$eventId/enrolments/$enrolmentId/protocol"
+                      params={{ eventId: event.id, enrolmentId: en.id }}
+                      className={buttonVariants({ variant: 'outline', size: 'sm' })}
+                    >
+                      {event.isExaminer && en.userId !== meId
+                        ? t('gradings.protocols.open')
+                        : t('gradings.protocols.show')}
+                    </Link>
+                  ) : null}
+                  {en.canReport ? (
+                    <ReportGradingResult
+                      enrolment={en}
+                      gradingDate={event.date}
+                      thresholds={event.gradingThresholds}
+                    />
+                  ) : null}
+                  {en.condition?.canResolve ? (
+                    <ResolveGradingCondition
+                      condition={en.condition}
+                      taidokaName={en.userName ?? t('gradings.deletedAccount')}
+                      rank={rankLabel(en.rank, i18n.language)}
+                    />
+                  ) : null}
+                  {en.canWithdraw ? (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      disabled={withdraw.isPending}
+                      onClick={() => withdraw.mutate({ eventId: event.id, enrolmentId: en.id })}
+                    >
+                      {t('gradings.withdraw')}
+                    </Button>
+                  ) : null}
+                </div>
+              )}
+              columns={[
+                {
+                  id: 'taidoka',
+                  header: t('gradings.taidoka'),
+                  card: 'title',
+                  cell: (en) => en.userName ?? t('gradings.deletedAccount'),
+                  className: 'align-top',
+                },
+                {
+                  id: 'club',
+                  header: t('gradings.club'),
+                  cell: (en) => (en.club ? localName(en.club, i18n.language) : '—'),
+                  className: 'align-top',
+                },
+                {
+                  id: 'rank',
+                  header: t('gradings.rankToGrade'),
+                  cell: (en) => rankLabel(en.rank, i18n.language),
+                  className: 'align-top',
+                },
+                {
+                  id: 'result',
+                  header: t('gradings.results.title'),
+                  className: 'align-top',
+                  cell: (en) => (
+                    <>
                       <span data-testid="grading-result">
                         {en.result ? (
                           <Badge variant={en.result === 'fail' ? 'outline' : 'default'}>
@@ -286,49 +326,11 @@ function GradingEventView({ event }: { event: GradingEventDetail }): React.React
                           )}
                         </div>
                       ) : null}
-                    </td>
-                    <td className="space-x-2 py-2 text-right">
-                      {(event.isExaminer && en.userId !== meId) || en.approvedProtocol ? (
-                        <Link
-                          to="/gradings/$eventId/enrolments/$enrolmentId/protocol"
-                          params={{ eventId: event.id, enrolmentId: en.id }}
-                          className={buttonVariants({ variant: 'outline', size: 'sm' })}
-                        >
-                          {event.isExaminer && en.userId !== meId
-                            ? t('gradings.protocols.open')
-                            : t('gradings.protocols.show')}
-                        </Link>
-                      ) : null}
-                      {en.canReport ? (
-                        <ReportGradingResult
-                          enrolment={en}
-                          gradingDate={event.date}
-                          thresholds={event.gradingThresholds}
-                        />
-                      ) : null}
-                      {en.condition?.canResolve ? (
-                        <ResolveGradingCondition
-                          condition={en.condition}
-                          taidokaName={en.userName ?? t('gradings.deletedAccount')}
-                          rank={rankLabel(en.rank, i18n.language)}
-                        />
-                      ) : null}
-                      {en.canWithdraw ? (
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="sm"
-                          disabled={withdraw.isPending}
-                          onClick={() => withdraw.mutate({ eventId: event.id, enrolmentId: en.id })}
-                        >
-                          {t('gradings.withdraw')}
-                        </Button>
-                      ) : null}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                    </>
+                  ),
+                },
+              ]}
+            />
           )}
           {withdraw.isError ? (
             <p role="alert" className="mt-2 text-sm text-error">

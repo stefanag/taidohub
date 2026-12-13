@@ -74,7 +74,11 @@ const DATA: GradingProtocolsResponse = {
   ],
 };
 
-function renderIt(data: GradingProtocolsResponse, enrolment: Record<string, unknown> = {}) {
+function renderIt(
+  data: GradingProtocolsResponse,
+  enrolment: Record<string, unknown> = {},
+  event: Record<string, unknown> = {},
+) {
   const client = new QueryClient({
     defaultOptions: { queries: { staleTime: Infinity, retry: false } },
   });
@@ -82,6 +86,7 @@ function renderIt(data: GradingProtocolsResponse, enrolment: Record<string, unkn
   client.setQueryData(gradingEventKeys.one(ID), {
     enrolments: [{ id: ID, twoStepRank: null, ...enrolment }],
     gradingThresholds: STF_GRADING_THRESHOLDS,
+    ...event,
   });
   return render(
     <QueryClientProvider client={client}>
@@ -181,5 +186,71 @@ describe('<GradingProtocolPage>', () => {
     expect(fault).toHaveAttribute('data-points', '1');
     await userEvent.click(fault);
     expect(await screen.findByTestId('explanation-sheet')).toBeInTheDocument();
+  });
+
+  describe('previous and next taidoka', () => {
+    const enrolment = (id: string, userName: string, userId = id) => ({
+      id,
+      userId,
+      userName,
+      twoStepRank: null,
+      approvedProtocol: null,
+    });
+    const A = '33333333-3333-4333-8333-333333333333';
+    const B = '44444444-4444-4444-8444-444444444444';
+    const MINE = '55555555-5555-4555-8555-555555555555';
+
+    it('links the taidoka before and after, skipping the examiner’s own enrolment', () => {
+      vi.mocked(httpClient).mockResolvedValue(DATA);
+      renderIt(
+        DATA,
+        {},
+        {
+          id: ID,
+          isExaminer: true,
+          enrolments: [
+            enrolment(A, 'Bo Berg'),
+            enrolment(MINE, 'Me', 'me'),
+            enrolment(ID, 'Aiko Tanaka'),
+            enrolment(B, 'Kenji Sato'),
+          ],
+        },
+      );
+      const nav = screen.getByRole('navigation', { name: 'Taidoka at this grading' });
+      expect(nav).toHaveTextContent('Previous: Bo Berg');
+      expect(nav).toHaveTextContent('Next: Kenji Sato');
+    });
+
+    it('has no previous link for the first taidoka', () => {
+      vi.mocked(httpClient).mockResolvedValue(DATA);
+      renderIt(
+        DATA,
+        {},
+        {
+          id: ID,
+          isExaminer: true,
+          enrolments: [enrolment(ID, 'Aiko Tanaka'), enrolment(B, 'Kenji Sato')],
+        },
+      );
+      const nav = screen.getByRole('navigation', { name: 'Taidoka at this grading' });
+      expect(nav).not.toHaveTextContent('Previous');
+      expect(nav).toHaveTextContent('Next: Kenji Sato');
+    });
+
+    it('is left out when there is no other protocol to open', () => {
+      vi.mocked(httpClient).mockResolvedValue(DATA);
+      renderIt(
+        DATA,
+        {},
+        {
+          id: ID,
+          isExaminer: false,
+          enrolments: [enrolment(ID, 'Aiko Tanaka'), enrolment(B, 'Kenji Sato')],
+        },
+      );
+      expect(
+        screen.queryByRole('navigation', { name: 'Taidoka at this grading' }),
+      ).not.toBeInTheDocument();
+    });
   });
 });
