@@ -264,3 +264,18 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 }
+
+/*
+  iOS Safari zooms into a field whose text is under 16 px when it gets focus.
+  On phones and touch screens every text field, select and text area gets
+  16 px. Outside Tailwind's layers on purpose, so it wins over `text-sm` on
+  any field, the shared Input or a hand-written one.
+  See docs/superpowers/plans/2026-12-13-mobile-layout.md.
+*/
+@media (max-width: 767.98px), (pointer: coarse) {
+  input:not([type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color']),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}

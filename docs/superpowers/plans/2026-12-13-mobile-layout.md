@@ -3,7 +3,7 @@
 > **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:subagent-driven-development`
 > (recommended) or `superpowers:executing-plans` to implement this plan task-by-task.
 
-Status: **agreed** 2026-12-13 (decisions 1–5). Stage 0 shipped; stages 1–4 next.
+Status: **agreed** 2026-12-13 (decisions 1–5). Stages 0 and 1 shipped; stages 2–4 next.
 
 **Goal:** every page usable on a phone: no sideways scrolling at 320 px, tap targets a thumb can
 hit, no zoom when a field gets focus, and grading usable at the grading table on a phone or
@@ -67,14 +67,21 @@ Swedish, 2026-12-13), with its measurements of every page at 390 px.
      - `input-zoom`: the public pages, profile, training log, grading report, legal texts, new
        grading, the protocol, users, organisations, technique form, labels and audit log.
      - No page fails axe `target-size`.
-1. **The basics in `shared/ui`:**
-   - fields at 16 px below `md`;
-   - buttons and the dialog close button at 44 px on touch screens;
-   - dialogs with a maximum height, scrolling content and fixed header and buttons, opening as
-     bottom sheets below `md`;
-   - a sticky top bar with safe-area insets.
-   
-   Removes every `input-zoom` entry.
+1. **The basics in `shared/ui`**, shipped 2026-12-13:
+   - **Fields at 16 px.** Text fields, selects and text areas get 16 px below `md` and on touch
+     screens. This is done through one rule in `app/styles/globals.css`, outside Tailwind's
+     layers, rather than `text-base md:text-sm` in each component: it also covers the
+     hand-written fields and text areas that do not use `Input`.
+   - **Touch-sized buttons.** On touch screens every `Button` gets `pointer-coarse:min-h-11
+     min-w-11`. The dialog and sheet close buttons get a 44 px tap area around their 16 px icon.
+   - **Dialogs as bottom sheets.** Below `md` they open full width from the bottom, at most 90 %
+     of the screen high, scrolling, with `DialogFooter` fixed at the foot (bottom safe area
+     included). From `md` they are centred, at most the screen's height less 2 rem, scrolling.
+   - **No top bar change.** The top bar was already sticky. Without `viewport-fit=cover` iOS
+     keeps the page inside the camera cut-out, so only the bottom sheets need safe-area
+     padding.
+
+   Removed every `input-zoom` entry; no other entry changed.
 2. **Lists and tables:**
    - a `DataList` in `shared/ui`: columns with a priority; a table from `md`, a card per row
      below it, with actions in a menu;

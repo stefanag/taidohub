@@ -1,0 +1,36 @@
+import { storageState } from '../fixtures/env.js';
+import { expect, test } from '../fixtures/test.js';
+
+/**
+ * Stage 1 of the mobile plan: on a phone a dialog opens as a bottom sheet,
+ * full width at the foot of the screen, with 44 px buttons and close button
+ * and 16 px fields. Nothing is deleted: the dialog is cancelled.
+ */
+test.use({ storageState: storageState.student });
+
+test('a dialog is a bottom sheet with touch-sized controls', async ({ page }) => {
+  // Profile fits a 320 px screen, so the sheet's width is the screen's.
+  await page.goto('/profile');
+  const open = page.getByRole('button', { name: 'Delete my account' });
+  expect((await open.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  await open.click();
+
+  const dialog = page.getByRole('dialog', { name: 'Delete your account?' });
+  await expect(dialog).toBeVisible();
+  const viewport = page.viewportSize()!;
+  await expect
+    .poll(async () => {
+      const box = (await dialog.boundingBox())!;
+      return { x: box.x, width: box.width, bottom: Math.round(box.y + box.height) };
+    })
+    .toEqual({ x: 0, width: viewport.width, bottom: viewport.height });
+
+  const close = (await dialog.getByRole('button', { name: 'Close' }).boundingBox())!;
+  expect(close.width).toBeGreaterThanOrEqual(44);
+  expect(close.height).toBeGreaterThanOrEqual(44);
+  await expect(dialog.getByLabel('Password')).toHaveCSS('font-size', '16px');
+
+  await expect(dialog.getByRole('button', { name: 'Delete permanently' })).toBeInViewport();
+  await dialog.getByRole('button', { name: 'Cancel' }).click();
+  await expect(dialog).toBeHidden();
+});
