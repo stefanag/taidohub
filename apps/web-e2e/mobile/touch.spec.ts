@@ -34,3 +34,19 @@ test('a dialog is a bottom sheet with touch-sized controls', async ({ page }) =>
   await dialog.getByRole('button', { name: 'Cancel' }).click();
   await expect(dialog).toBeHidden();
 });
+
+test.describe('on a tablet', () => {
+  test.use({ viewport: { width: 810, height: 1080 } });
+
+  test('the sidebar starts folded to its icons and unfolds from the top bar', async ({ page }) => {
+    await page.goto('/dashboard');
+    const sidebar = page.locator('div[data-side="left"][data-state]');
+    await expect(sidebar).toHaveAttribute('data-state', 'collapsed');
+    await page
+      .locator('main')
+      .first()
+      .getByRole('button', { name: 'Show or hide the menu' })
+      .click();
+    await expect(sidebar).toHaveAttribute('data-state', 'expanded');
+  });
+});

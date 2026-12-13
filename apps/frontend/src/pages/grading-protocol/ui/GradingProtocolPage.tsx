@@ -5,7 +5,12 @@ import { useTranslation } from 'react-i18next';
 
 import { ProtocolReadView } from './ProtocolReadView.js';
 
-import { localName, useGradingEventQuery, type GradingEnrolment } from '@/entities/grading-event';
+import {
+  localName,
+  useGradingEventQuery,
+  type GradingEnrolment,
+  type GradingEventDetail,
+} from '@/entities/grading-event';
 import {
   useGradingProtocolsQuery,
   useStartGradingProtocol,
@@ -17,7 +22,8 @@ import { ReportGradingResult } from '@/features/report-grading-result';
 import { useErrorMessage } from '@/shared/api';
 import { useFeatureFlag } from '@/shared/lib/feature-flags';
 import { rankLabel } from '@/shared/lib/rank-label';
-import { Badge, Button, Card, CardContent } from '@/shared/ui';
+import { cn } from '@/shared/lib/utils';
+import { Badge, Button, buttonVariants, Card, CardContent } from '@/shared/ui';
 
 /**
  * `/gradings/$eventId/enrolments/$enrolmentId/protocol` (plan
@@ -69,7 +75,10 @@ export function GradingProtocolPage(): React.ReactElement {
   const enrolment = event.data.enrolments.find((e) => e.id === enrolmentId);
   return (
     <ProtocolView
+      // A new taidoka starts with a fresh view: no picked protocol, no drafts.
+      key={enrolmentId}
       data={protocols.data}
+      neighbours={<TaidokaNavigation event={event.data} enrolmentId={enrolmentId} />}
       thresholds={event.data.gradingThresholds}
       twoStepsPossible={Boolean(enrolment?.twoStepRank)}
       enrolment={enrolment}
@@ -78,14 +87,73 @@ export function GradingProtocolPage(): React.ReactElement {
   );
 }
 
+/**
+ * Previous and next taidoka at this grading whose protocol the caller can
+ * open, in the grading page's order, so an examiner moves through the
+ * grading without going back to it. Fixed at the foot of the screen on a
+ * phone. Text fields save on blur, so leaving through it loses nothing.
+ */
+function TaidokaNavigation({
+  event,
+  enrolmentId,
+}: {
+  event: GradingEventDetail;
+  enrolmentId: string;
+}): React.ReactElement | null {
+  const { t } = useTranslation();
+  const meId = useSession().data?.user.id;
+  const open = event.enrolments.filter(
+    (e) => (event.isExaminer && e.userId !== meId) || e.approvedProtocol,
+  );
+  const at = open.findIndex((e) => e.id === enrolmentId);
+  if (at < 0 || open.length < 2) return null;
+  const previous = at > 0 ? open[at - 1] : undefined;
+  const next = open[at + 1];
+  const name = (e: GradingEnrolment) => e.userName ?? t('gradings.deletedAccount');
+  const link = (e: GradingEnrolment, label: string, testId: string) => (
+    <Link
+      to="/gradings/$eventId/enrolments/$enrolmentId/protocol"
+      params={{ eventId: event.id, enrolmentId: e.id }}
+      className={cn(buttonVariants({ variant: 'outline' }), 'min-w-0 max-w-[48%] justify-start')}
+      data-testid={testId}
+    >
+      <span className="truncate">{label}</span>
+    </Link>
+  );
+  return (
+    <nav
+      aria-label={t('gradings.protocols.taidokaNavigation')}
+      className="flex items-center justify-between gap-2 border-t border-outline-variant bg-surface/95 py-3 backdrop-blur max-md:sticky max-md:bottom-0 max-md:-mx-4 max-md:px-4 max-md:pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+      data-testid="taidoka-navigation"
+    >
+      {previous ? (
+        link(
+          previous,
+          t('gradings.protocols.previousTaidoka', { name: name(previous) }),
+          'previous-taidoka',
+        )
+      ) : (
+        <span />
+      )}
+      {next ? (
+        link(next, t('gradings.protocols.nextTaidoka', { name: name(next) }), 'next-taidoka')
+      ) : (
+        <span />
+      )}
+    </nav>
+  );
+}
+
 function ProtocolView({
   data,
+  neighbours,
   thresholds,
   twoStepsPossible,
   enrolment,
   gradingDate,
 }: {
   data: GradingProtocolsResponse;
+  neighbours: React.ReactNode;
   thresholds: GradingThresholds;
   twoStepsPossible: boolean;
   enrolment: GradingEnrolment | undefined;
@@ -226,6 +294,7 @@ function ProtocolView({
           </ul>
         </section>
       ) : null}
+      {neighbours}
     </main>
   );
 }

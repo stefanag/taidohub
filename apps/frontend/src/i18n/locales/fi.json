@@ -1439,6 +1439,9 @@
   },
   "gradings": {
     "protocols": {
+      "taidokaNavigation": "Tämän vyökokeen taidokat",
+      "previousTaidoka": "Edellinen: {{name}}",
+      "nextTaidoka": "Seuraava: {{name}}",
       "otherMarks": "Muiden tarkastajien virheet",
       "showOtherMarks": "Näytä tarkistuslistassa",
       "takeOverHint": "Jokaisella tarkastajalla on oma värinsä. Napauta toisen tarkastajan merkitsemää kohtaa ottaaksesi virheen omaan pöytäkirjaasi.",
