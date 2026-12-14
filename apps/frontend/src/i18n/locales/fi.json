@@ -1909,5 +1909,15 @@
         "body": "Voit katsoa esittelyn uudelleen valikon alareunasta kohdasta Esittely."
       }
     }
+  },
+  "pwa": {
+    "offline": {
+      "title": "Olet offline-tilassa",
+      "body": "TaidoHub tarvitsee verkkoyhteyden käynnistyäkseen. Yhdistä internetiin ja yritä uudelleen.",
+      "retry": "Yritä uudelleen"
+    },
+    "install": "Asenna sovellus",
+    "updateAvailable": "TaidoHubin uusi versio on valmis.",
+    "reload": "Lataa uudelleen"
   }
 }

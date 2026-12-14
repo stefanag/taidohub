@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useSession, useSignOut } from '@/features/auth-by-email';
 import { StartTourMenuItem, type TourAudience } from '@/features/guided-tour';
+import { InstallAppMenuItem } from '@/features/install-app';
 import { LOCALE_OPTIONS, type LocaleCode, useChangeLocale } from '@/features/locale-switcher';
 import { useFeatureFlag } from '@/shared/lib/feature-flags';
 import {
@@ -159,6 +160,7 @@ export function NavUser({ audience }: { audience: TourAudience }): React.ReactEl
                   setOpenMobile(false);
                 }}
               />
+              <InstallAppMenuItem />
               {helpEnabled ? (
                 <DropdownMenuItem asChild>
                   <Link to="/help">

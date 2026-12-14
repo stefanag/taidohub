@@ -97,11 +97,14 @@
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "vite": "8.3.8",
-    "vitest": "^4.1.12"
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^4.1.12",
+    "workbox-build": "^7.4.1",
+    "workbox-window": "^7.4.1"
   },
   "msw": {
     "workerDirectory": [
-      "public"
+      ".storybook/public"
     ]
   },
   "imports": {

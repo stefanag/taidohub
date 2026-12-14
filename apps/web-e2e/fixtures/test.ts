@@ -14,6 +14,11 @@ const ALLOWED_CONSOLE_ERRORS: RegExp[] = [
 type Options = {
   /** UI language set before the app loads; tests assert English text from en.json. */
   uiLanguage: 'en' | 'sv' | 'fi';
+  /**
+   * One more console error a test expects, on top of ALLOWED_CONSOLE_ERRORS.
+   * For a test that takes the network away on purpose; say why at the `test.use`.
+   */
+  allowedConsoleError: RegExp | null;
 };
 
 type Fixtures = {
@@ -23,9 +28,10 @@ type Fixtures = {
 
 export const test = base.extend<Options & Fixtures>({
   uiLanguage: ['en', { option: true }],
+  allowedConsoleError: [null, { option: true }],
 
   browserGuards: [
-    async ({ page, uiLanguage }, use) => {
+    async ({ page, uiLanguage, allowedConsoleError }, use) => {
       const problems: string[] = [];
 
       await page.addInitScript((lng) => {
@@ -46,6 +52,7 @@ export const test = base.extend<Options & Fixtures>({
         if (msg.type() !== 'error') return;
         const text = msg.text();
         if (ALLOWED_CONSOLE_ERRORS.some((re) => re.test(text))) return;
+        if (allowedConsoleError?.test(text)) return;
         problems.push(`console.error: ${text}`);
       });
       page.on('response', (res) => {

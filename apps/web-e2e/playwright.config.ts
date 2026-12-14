@@ -27,6 +27,9 @@ export default defineConfig({
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     video: process.env.CI ? 'retain-on-failure' : 'off',
+    // The installed app's service worker caches the app. Tests see the
+    // network as it is; tests/pwa.spec.ts allows the worker to test it.
+    serviceWorkers: 'block',
   },
   projects: [
     {

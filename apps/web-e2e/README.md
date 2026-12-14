@@ -63,6 +63,11 @@ tests are then skipped.
 - Import `test` and `expect` from `fixtures/test.ts`, never from
   `@playwright/test` directly: the fixture fails a test on any CSP violation,
   page error, `console.error` or API 5xx, and sets the UI language to English.
+  A test that takes the network away on purpose names the one console error
+  it expects with `test.use({ allowedConsoleError: /…/ })`.
+- Service workers are blocked in every test (`serviceWorkers: 'block'` in
+  `playwright.config.ts`) except `tests/pwa.spec.ts`, which tests the
+  installed app's worker.
 - Find elements by role and accessible name (`getByRole`, `getByLabel`) and
   assert English text from `en.json`. Avoid CSS selectors and `data-testid`.
 - Create the data a test needs through `fixtures/api.ts` (typed with
