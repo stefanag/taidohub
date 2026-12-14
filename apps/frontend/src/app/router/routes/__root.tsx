@@ -1,9 +1,9 @@
-import { createRootRoute, Outlet } from '@tanstack/react-router';
+import { createRootRoute } from '@tanstack/react-router';
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools';
 import * as React from 'react';
 
 import { FeatureFlagsProvider } from '@/app/providers/FeatureFlagsProvider';
-import { BootFallback, RootError } from '@/app/router/boot';
+import { BootFallback, RootError, RootOutlet } from '@/app/router/boot';
 import { UpdateAvailableBar } from '@/features/install-app';
 import { ImpersonationBanner } from '@/widgets/impersonation-banner';
 
@@ -25,7 +25,7 @@ function RootComponent(): React.ReactElement {
       <FeatureFlagsProvider>
         <ImpersonationBanner />
         <UpdateAvailableBar />
-        <Outlet />
+        <RootOutlet />
         {import.meta.env.DEV ? (
           <React.Suspense fallback={null}>
             <TanStackRouterDevtools position="bottom-right" />

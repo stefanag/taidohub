@@ -23,6 +23,7 @@ describe('FEATURE_FLAG_CODES', () => {
       'grading-events',
       'help',
       'guided-tour',
+      'offline-protocols',
     ]);
   });
 });

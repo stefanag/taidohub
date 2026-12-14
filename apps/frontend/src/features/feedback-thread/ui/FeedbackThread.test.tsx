@@ -126,6 +126,7 @@ function renderThread(studentId = STUDENT_ID) {
           'grading-events': false,
           help: false,
           'guided-tour': false,
+          'offline-protocols': false,
         }}
       >
         <FeedbackThread entityType="technique" entityId="tech-1" studentId={studentId} />
@@ -186,6 +187,7 @@ describe('<FeedbackThread>', () => {
             'grading-events': false,
             help: false,
             'guided-tour': false,
+            'offline-protocols': false,
           }}
         >
           <FeedbackThread entityType="technique" entityId="tech-1" studentId={STUDENT_ID} />

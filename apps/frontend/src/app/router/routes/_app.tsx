@@ -1,10 +1,17 @@
-import { createRoute, Outlet, redirect } from '@tanstack/react-router';
+import { createRoute, Outlet, redirect, useRouter, useRouterState } from '@tanstack/react-router';
+import { WifiOff } from 'lucide-react';
 import * as React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { rootRoute } from './__root.js';
 
+import { OfflineNotice } from '@/app/router/boot';
+import { worksOffline } from '@/app/router/offline';
 import { authClient, useSession } from '@/features/auth-by-email';
 import { TourOffer } from '@/features/guided-tour';
+import { useFeatureFlag } from '@/shared/lib/feature-flags';
+import { forgetSession, isUnreachable, lastKnownSession, rememberSession } from '@/shared/lib/offline';
+import { useOnline } from '@/shared/lib/pwa';
 import { SidebarProvider, SidebarTrigger } from '@/shared/ui/sidebar';
 import { AppSidebar, useNavContext } from '@/widgets/appsidebar';
 import { FeedbackBadge } from '@/widgets/feedback-badge';
@@ -21,9 +28,25 @@ import { HelpPanel } from '@/widgets/help-panel';
  * sticky so the badge stays visible as the page scrolls. The badge
  * self-hides when the `instructor-feedback` feature flag is off. On a tablet
  * the sidebar starts folded to its icons.
+ *
+ * Without a network (or with the server down) the bar says "Offline", and
+ * every page but those in `worksOffline` says it needs a network instead of
+ * loading for ever (offline plan, stage 2).
  */
 function AppLayout(): React.ReactElement {
+  const { t } = useTranslation();
   const session = useSession();
+  const { serverUnreachable } = appLayoutRoute.useRouteContext();
+  const online = useOnline();
+  const offline = !online || serverUnreachable;
+  // When the network comes back, ask the server again rather than waiting
+  // for the next navigation.
+  const router = useRouter();
+  React.useEffect(() => {
+    if (online && serverUnreachable) void router.invalidate();
+  }, [online, serverUnreachable, router]);
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const offlineProtocols = useFeatureFlag('offline-protocols');
   const impersonating = Boolean(
     (session.data?.session as { impersonatedBy?: string | null } | undefined)?.impersonatedBy,
   );
@@ -46,12 +69,22 @@ function AppLayout(): React.ReactElement {
           <div className="lg:hidden">
             <SidebarTrigger />
           </div>
+          {offline && (
+            <span
+              role="status"
+              data-testid="offline-status"
+              className="flex items-center gap-1 rounded-full bg-surface-container-high px-2 py-0.5 text-sm text-on-surface-variant"
+            >
+              <WifiOff aria-hidden className="size-4" />
+              {t('pwa.offline.status')}
+            </span>
+          )}
           <div className="ml-auto flex items-center gap-1">
             <HelpPanel />
             <FeedbackBadge />
           </div>
         </div>
-        <Outlet />
+        {offline && !worksOffline(pathname, offlineProtocols) ? <OfflineNotice page /> : <Outlet />}
       </main>
     </SidebarProvider>
   );
@@ -60,19 +93,24 @@ function AppLayout(): React.ReactElement {
 export const appLayoutRoute = createRoute({
   getParentRoute: () => rootRoute,
   id: '_app',
-  beforeLoad: async () => {
-    // Network/server failure is treated as "no session" so the user lands
-    // on /login rather than a blank error screen.
-    let hasSession = false;
+  beforeLoad: async (): Promise<{ serverUnreachable: boolean }> => {
+    // Without a session the user lands on /login. When the server cannot be
+    // reached, the session the app last saw lets the installed app open; the
+    // layout then shows only the pages that work offline.
+    let unreachable: boolean;
     try {
       const result = await authClient.getSession();
-      hasSession = Boolean(result.data);
-    } catch {
-      /* swallow — `hasSession` stays false */
+      if (result.data) {
+        rememberSession(result.data);
+        return { serverUnreachable: false };
+      }
+      unreachable = Boolean(result.error) && isUnreachable(result.error);
+    } catch (error) {
+      unreachable = isUnreachable(error);
     }
-    if (!hasSession) {
-      throw redirect({ to: '/login' });
-    }
+    if (unreachable && lastKnownSession()) return { serverUnreachable: true };
+    if (!unreachable) forgetSession();
+    throw redirect({ to: '/login' });
   },
   component: AppLayout,
 });

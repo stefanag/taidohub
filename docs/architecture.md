@@ -182,8 +182,13 @@ and shadcn/ui, in `apps/frontend/src`, organised by Feature-Sliced Design:
   assets on first use. It never caches `/api` or `/.well-known`. `app/pwa/register.ts` registers
   it in production builds; a new version is offered by `UpdateAvailableBar`, never reloaded
   automatically. "Install the app" in the user menu (`features/install-app`) uses the browser's
-  prompt where there is one and the help article otherwise. Without a network the app starts
-  from the cache but says it is offline (`app/router/boot.tsx`): it still needs the API.
+  prompt where there is one and the help article otherwise.
+- **Starting without a network**: the app remembers the last feature-flag map and the signed-in
+  user in localStorage (`shared/lib/offline`; the session without its token, never while
+  impersonating, forgotten at sign-out). When the server cannot be reached, the sign-in guard in
+  `_app.tsx` opens with that session, the top bar says "Offline", and every page says it needs a
+  network except a grading and its protocols (`app/router/offline.ts`) with the
+  `offline-protocols` flag on. Signed out, the app says it is offline (`app/router/boot.tsx`).
 - **System documentation**: sysadmins read this document and the rest under
   _Admin → System documentation_.
 

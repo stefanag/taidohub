@@ -125,6 +125,7 @@ function renderBadge(instructorFeedback = true) {
           'grading-events': false,
           help: false,
           'guided-tour': false,
+          'offline-protocols': false,
         }}
       >
         <FeedbackBadge />
