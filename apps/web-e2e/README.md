@@ -66,8 +66,12 @@ tests are then skipped.
   A test that takes the network away on purpose names the one console error
   it expects with `test.use({ allowedConsoleError: /…/ })`.
 - Service workers are blocked in every test (`serviceWorkers: 'block'` in
-  `playwright.config.ts`) except `tests/pwa.spec.ts`, which tests the
-  installed app's worker.
+  `playwright.config.ts`) except `tests/pwa.spec.ts` and `offline/`, which
+  test the installed app's worker.
+- A test that switches a feature flag every user sees on runs in its own
+  project after the others, never beside them: `tour/` (`guided-tour`) and
+  then `offline/` (`offline-protocols`, which also changes what a grading
+  page does with a network).
 - Find elements by role and accessible name (`getByRole`, `getByLabel`) and
   assert English text from `en.json`. Avoid CSS selectors and `data-testid`.
 - Create the data a test needs through `fixtures/api.ts` (typed with
