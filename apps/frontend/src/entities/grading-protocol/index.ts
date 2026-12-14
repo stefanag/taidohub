@@ -21,8 +21,25 @@ export {
   useGradingProtocolsQuery,
   useLockGradingProtocol,
   useMarkCheckpoint,
-  usePendingMarks,
+  usePendingChanges,
+  usePendingProtocolChanges,
+  useResendRejected,
   useSetProtocolForm,
   useStartGradingProtocol,
   useUpdateGradingProtocol,
 } from './lib/hooks.js';
+export {
+  applyChange,
+  protocolChangeKeys,
+  reapplyWaitingChanges,
+  registerProtocolChanges,
+  type ProtocolChange,
+} from './lib/changes.js';
+export {
+  forgetRejected,
+  recordRejected,
+  rejectedError,
+  removeRejected,
+  useRejectedChanges,
+  type RejectedChange,
+} from './lib/rejected.js';

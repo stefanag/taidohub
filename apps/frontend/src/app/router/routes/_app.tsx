@@ -1,5 +1,12 @@
-import { createRoute, Outlet, redirect, useRouter, useRouterState } from '@tanstack/react-router';
-import { WifiOff } from 'lucide-react';
+import {
+  createRoute,
+  Link,
+  Outlet,
+  redirect,
+  useRouter,
+  useRouterState,
+} from '@tanstack/react-router';
+import { TriangleAlert, WifiOff } from 'lucide-react';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -7,6 +14,7 @@ import { rootRoute } from './__root.js';
 
 import { OfflineNotice } from '@/app/router/boot';
 import { worksOffline } from '@/app/router/offline';
+import { usePendingProtocolChanges, useRejectedChanges } from '@/entities/grading-protocol';
 import { authClient, useSession } from '@/features/auth-by-email';
 import { TourOffer } from '@/features/guided-tour';
 import { useFeatureFlag } from '@/shared/lib/feature-flags';
@@ -47,6 +55,9 @@ function AppLayout(): React.ReactElement {
   }, [online, serverUnreachable, router]);
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const offlineProtocols = useFeatureFlag('offline-protocols');
+  const waiting = usePendingProtocolChanges();
+  const rejected = useRejectedChanges();
+  const firstRejected = rejected[0]?.change;
   const impersonating = Boolean(
     (session.data?.session as { impersonatedBy?: string | null } | undefined)?.impersonatedBy,
   );
@@ -76,9 +87,22 @@ function AppLayout(): React.ReactElement {
               className="flex items-center gap-1 rounded-full bg-surface-container-high px-2 py-0.5 text-sm text-on-surface-variant"
             >
               <WifiOff aria-hidden className="size-4" />
-              {t('pwa.offline.status')}
+              {waiting > 0
+                ? t('pwa.offline.waiting', { count: waiting })
+                : t('pwa.offline.status')}
             </span>
           )}
+          {firstRejected ? (
+            <Link
+              to="/gradings/$eventId/enrolments/$enrolmentId/protocol"
+              params={{ eventId: firstRejected.eventId, enrolmentId: firstRejected.enrolmentId }}
+              className="flex items-center gap-1 rounded-full px-2 py-0.5 text-sm text-error underline-offset-4 hover:underline"
+              data-testid="rejected-status"
+            >
+              <TriangleAlert aria-hidden className="size-4" />
+              {t('pwa.rejected', { count: rejected.length })}
+            </Link>
+          ) : null}
           <div className="ml-auto flex items-center gap-1">
             <HelpPanel />
             <FeedbackBadge />

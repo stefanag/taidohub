@@ -9,7 +9,7 @@ import {
   type ChecklistSection,
   type GradingThresholds,
 } from '@repo/contracts/grading-checklists';
-import { Pencil } from 'lucide-react';
+import { Pencil, WifiOff } from 'lucide-react';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -22,13 +22,15 @@ import {
   useApproveGradingProtocol,
   useLockGradingProtocol,
   useMarkCheckpoint,
-  usePendingMarks,
+  usePendingChanges,
   useSetProtocolForm,
+  useRejectedChanges,
   useUpdateGradingProtocol,
   type GradingProtocol,
   type GradingProtocolsResponse,
 } from '@/entities/grading-protocol';
 import { useErrorMessage } from '@/shared/api';
+import { useOnline } from '@/shared/lib/pwa';
 import {
   Button,
   Dialog,
@@ -60,6 +62,8 @@ export interface RecordGradingProtocolProps {
    * approves (plan 2026-12-10-grading-protocols §2 "Approval").
    */
   others?: readonly GradingProtocol[];
+  /** When the protocols were fetched from the server (ms), shown offline. */
+  fetchedAt?: number;
 }
 
 /** Colours that carry white text (contrast ≥ 4.5:1), one per other examiner. */
@@ -92,8 +96,10 @@ export function RecordGradingProtocol({
   thresholds,
   twoStepsPossible,
   others = [],
+  fetchedAt,
 }: RecordGradingProtocolProps): React.ReactElement {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const online = useOnline();
   const errorText = useErrorMessage();
   const form = checklistForm(data.form, data.formVersion) ?? checklistForm(data.form)!;
   const marks = Object.fromEntries(protocol.marks.map((m) => [m.checkpointKey, m.points]));
@@ -101,9 +107,10 @@ export function RecordGradingProtocol({
   const suggestion = suggestGradingResult(score.technical, thresholds, twoStepsPossible);
   const editable = protocol.canEdit;
 
-  const mark = useMarkCheckpoint(data.enrolmentId, protocol.id);
-  const pending = usePendingMarks(protocol.id);
-  const update = useUpdateGradingProtocol(data.enrolmentId, protocol.id);
+  const mark = useMarkCheckpoint(data.eventId, data.enrolmentId, protocol.id);
+  const pending = usePendingChanges(protocol.id);
+  const update = useUpdateGradingProtocol(data.eventId, data.enrolmentId, protocol.id);
+  const rejected = useRejectedChanges(protocol.id);
   const lock = useLockGradingProtocol(data.enrolmentId, protocol.id);
   const setForm = useSetProtocolForm(data.enrolmentId);
   const [explain, setExplain] = React.useState(false);
@@ -207,13 +214,15 @@ export function RecordGradingProtocol({
         <span className="ml-auto text-xs text-on-surface-variant" role="status">
           {!editable
             ? t('gradings.protocols.done')
-            : pending > 0
-              ? t('gradings.protocols.saving')
-              : mark.isError
-                ? ''
-                : t('gradings.protocols.saved')}
+            : !online
+              ? t('gradings.protocols.offline.status', { count: pending })
+              : pending > 0
+                ? t('gradings.protocols.saving')
+                : rejected.length > 0
+                  ? ''
+                  : t('gradings.protocols.saved')}
         </span>
-        {mark.isError ? (
+        {rejected.length > 0 ? (
           <span role="alert" className="text-xs text-error">
             {t('gradings.protocols.notSaved')}
           </span>
@@ -229,11 +238,40 @@ export function RecordGradingProtocol({
         </Button>
       </div>
 
+      {!online ? (
+        <div
+          className="flex items-start gap-2 rounded-lg border border-outline-variant bg-surface-container-low p-3 text-sm"
+          data-testid="protocol-offline"
+        >
+          <WifiOff aria-hidden className="mt-0.5 size-4 shrink-0" />
+          <p>
+            {t('gradings.protocols.offline.line')}
+            {fetchedAt ? (
+              <>
+                {' '}
+                {t(
+                  data.isHead
+                    ? 'gradings.protocols.offline.fetchedHead'
+                    : 'gradings.protocols.offline.fetched',
+                  {
+                    time: new Date(fetchedAt).toLocaleString(i18n.language, {
+                      dateStyle: 'short',
+                      timeStyle: 'short',
+                    }),
+                  },
+                )}
+              </>
+            ) : null}
+          </p>
+        </div>
+      ) : null}
+
       {data.canChangeForm && editable ? (
         <div className="max-w-xs space-y-1">
           <Label htmlFor="protocol-form">{t('gradings.protocols.form')}</Label>
           <Select
             value={data.form}
+            disabled={!online}
             onValueChange={(v) => setForm.mutate({ form: v as ChecklistForm })}
           >
             <SelectTrigger id="protocol-form">
@@ -247,7 +285,11 @@ export function RecordGradingProtocol({
               ))}
             </SelectContent>
           </Select>
-          <p className="text-xs text-on-surface-variant">{t('gradings.protocols.formHint')}</p>
+          <p className="text-xs text-on-surface-variant">
+            {online
+              ? t('gradings.protocols.formHint')
+              : t('gradings.protocols.offline.needsNetwork')}
+          </p>
         </div>
       ) : (
         <p className="text-sm text-on-surface-variant">
@@ -348,15 +390,19 @@ export function RecordGradingProtocol({
           onSave={(v) => update.mutate({ writtenScore: v })}
         />
       </div>
-      {update.isError ? (
-        <p role="alert" className="text-sm text-error">
-          {errorText(update.error)}
-        </p>
-      ) : null}
 
       {editable ? (
-        <div className="flex justify-end">
-          <Button type="button" onClick={() => setConfirmDone(true)} disabled={pending > 0}>
+        <div className="flex flex-wrap items-center justify-end gap-3">
+          {!online ? (
+            <p className="text-sm text-on-surface-variant">
+              {t('gradings.protocols.offline.needsNetwork')}
+            </p>
+          ) : null}
+          <Button
+            type="button"
+            onClick={() => setConfirmDone(true)}
+            disabled={pending > 0 || !online}
+          >
             {t('gradings.protocols.markDone')}
           </Button>
         </div>
@@ -366,8 +412,16 @@ export function RecordGradingProtocol({
 
       {data.canApprove ? (
         <div className="flex flex-wrap items-center justify-end gap-3 border-t border-outline-variant pt-4">
-          <p className="text-sm text-on-surface-variant">{t('gradings.protocols.approveHint')}</p>
-          <Button type="button" onClick={() => setConfirmApprove(true)} disabled={pending > 0}>
+          <p className="text-sm text-on-surface-variant">
+            {online
+              ? t('gradings.protocols.approveHint')
+              : t('gradings.protocols.offline.needsNetwork')}
+          </p>
+          <Button
+            type="button"
+            onClick={() => setConfirmApprove(true)}
+            disabled={pending > 0 || !online}
+          >
             {t('gradings.protocols.approve')}
           </Button>
         </div>
@@ -409,9 +463,11 @@ export function RecordGradingProtocol({
         value={note ? (protocol.notes[note.key] ?? '') : ''}
         disabled={!editable}
         onClose={() => setNote(null)}
-        onSave={(key, value) =>
-          update.mutate({ notes: { [key]: value } }, { onSuccess: () => setNote(null) })
-        }
+        onSave={(key, value) => {
+          // Shown at once and queued, so the dialog closes without waiting.
+          update.mutate({ notes: { [key]: value } });
+          setNote(null);
+        }}
         title={note ? note.title : ''}
       />
 

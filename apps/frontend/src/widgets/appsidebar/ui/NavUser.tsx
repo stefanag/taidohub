@@ -3,6 +3,7 @@ import { CircleHelp, EllipsisVertical, Languages, LogOut, Settings, UserRound } 
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { usePendingProtocolChanges, useRejectedChanges } from '@/entities/grading-protocol';
 import { useSession, useSignOut } from '@/features/auth-by-email';
 import { StartTourMenuItem, type TourAudience } from '@/features/guided-tour';
 import { InstallAppMenuItem } from '@/features/install-app';
@@ -12,6 +13,13 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage,
+  Button,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
@@ -53,6 +61,9 @@ export function NavUser({ audience }: { audience: TourAudience }): React.ReactEl
   const signOut = useSignOut();
   const helpEnabled = useFeatureFlag('help');
   const { current: currentLocale, change: changeLocale } = useChangeLocale();
+  // Protocol changes not on the server yet are lost at sign-out: ask first.
+  const unsent = usePendingProtocolChanges() + useRejectedChanges().length;
+  const [confirmSignOut, setConfirmSignOut] = React.useState(false);
 
   if (!user) return null;
 
@@ -173,7 +184,8 @@ export function NavUser({ audience }: { audience: TourAudience }): React.ReactEl
             <DropdownMenuSeparator />
             <DropdownMenuItem
               onClick={() => {
-                void handleSignOut();
+                if (unsent > 0) setConfirmSignOut(true);
+                else void handleSignOut();
               }}
             >
               <LogOut />
@@ -181,6 +193,31 @@ export function NavUser({ audience }: { audience: TourAudience }): React.ReactEl
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
+        <Dialog open={confirmSignOut} onOpenChange={setConfirmSignOut}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>{t('header.unsentTitle')}</DialogTitle>
+              <DialogDescription>
+                {t('header.unsentDescription', { count: unsent })}
+              </DialogDescription>
+            </DialogHeader>
+            <DialogFooter className="gap-2">
+              <Button type="button" variant="outline" onClick={() => setConfirmSignOut(false)}>
+                {t('common.cancel')}
+              </Button>
+              <Button
+                type="button"
+                variant="destructive"
+                onClick={() => {
+                  setConfirmSignOut(false);
+                  void handleSignOut();
+                }}
+              >
+                {t('header.signOutAnyway')}
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
       </SidebarMenuItem>
     </SidebarMenu>
   );

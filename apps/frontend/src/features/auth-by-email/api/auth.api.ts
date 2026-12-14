@@ -7,7 +7,7 @@ import { AccountRoutes } from '@repo/contracts/routes';
 import { AuthApiError, httpClient } from '@/shared/api';
 
 import { env } from '@/shared/lib/env';
-import { forgetSession, isUnreachable, lastKnownSession } from '@/shared/lib/offline';
+import { forgetKept, forgetSession, isUnreachable, lastKnownSession } from '@/shared/lib/offline';
 
 /**
  * better-auth React client. Points at the backend's `/api/auth/*` mount.
@@ -207,6 +207,7 @@ export async function resendVerificationEmail(email: string): Promise<void> {
 export async function signOut(): Promise<void> {
   await authClient.signOut();
   forgetSession();
+  forgetKept();
 }
 
 export type { Session };

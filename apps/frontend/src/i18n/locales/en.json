@@ -70,6 +70,10 @@
     "pickDate": "Pick a date"
   },
   "header": {
+    "unsentTitle": "Changes not sent yet",
+    "unsentDescription_one": "{{count}} grading protocol change is not on the server yet. It is lost if you sign out now.",
+    "unsentDescription_other": "{{count}} grading protocol changes are not on the server yet. They are lost if you sign out now.",
+    "signOutAnyway": "Sign out anyway",
     "signIn": "Sign in",
     "signOut": "Sign out"
   },
@@ -1455,7 +1459,37 @@
     "slugFormat": "Use only lowercase letters, digits and hyphens."
   },
   "gradings": {
+    "offline": {
+      "preparing": "Preparing for offline use… {{done}} of {{total}} protocols",
+      "ready": "Ready for offline use · fetched {{time}}",
+      "notReady": "This grading is not ready for offline use. Open it with a network first.",
+      "failed_one": "{{count}} protocol could not be prepared for offline use.",
+      "failed_other": "{{count}} protocols could not be prepared for offline use.",
+      "retry": "Try again",
+      "storageNotKept": "This device may delete the saved grading if it runs short of space. Send your changes the same day."
+    },
     "protocols": {
+      "offline": {
+        "notPrepared": "This protocol is not on this device. Open the grading with a network to prepare it for offline use.",
+        "status_one": "Offline – {{count}} change waiting",
+        "status_other": "Offline – {{count}} changes waiting",
+        "line": "You are offline. Your changes are kept on this device and sent when the network is back.",
+        "fetched": "The protocol was fetched {{time}}.",
+        "fetchedHead": "The protocols were fetched {{time}}; the other examiners' marks are as they were then.",
+        "needsNetwork": "Needs a network."
+      },
+      "rejected": {
+        "title_one": "{{count}} change was refused by the server",
+        "title_other": "{{count}} changes were refused by the server",
+        "intro": "They are kept on this device until you send them again or discard them.",
+        "mark": "Mark at {{item}}",
+        "clear": "Cleared mark at {{item}}",
+        "note": "Note on {{item}}",
+        "text": "{{field}}",
+        "resend": "Send again",
+        "discard": "Discard",
+        "signIn": "Sign in again"
+      },
       "taidokaNavigation": "Taidoka at this grading",
       "previousTaidoka": "Previous: {{name}}",
       "nextTaidoka": "Next: {{name}}",
@@ -1501,7 +1535,7 @@
       "faults_other": "{{count}} faults",
       "saving": "Saving…",
       "saved": "Saved",
-      "notSaved": "A change could not be saved. The protocol was reloaded; check the last marks.",
+      "notSaved": "A change was not saved; see below.",
       "explanations": "Explanations",
       "form": "Checklist",
       "formHint": "You can change the checklist until a protocol has its first mark.",
@@ -1928,7 +1962,11 @@
     }
   },
   "pwa": {
+    "rejected_one": "{{count}} change refused",
+    "rejected_other": "{{count}} changes refused",
     "offline": {
+      "waiting_one": "Offline · {{count}} change waiting",
+      "waiting_other": "Offline · {{count}} changes waiting",
       "pageBody": "This page needs a network connection. Connect to the internet and try again.",
       "status": "Offline",
       "title": "You're offline",

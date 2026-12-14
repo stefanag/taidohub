@@ -5,6 +5,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vite
 
 import { AppSidebar } from './AppSidebar.js';
 
+import { forgetRejected, recordRejected } from '@/entities/grading-protocol';
 import * as authApi from '@/features/auth-by-email';
 import i18n from '@/i18n';
 import { AbilityProvider, defineAbilityFor } from '@/shared/lib/casl';
@@ -159,6 +160,39 @@ describe('<AppSidebar>', () => {
     await vi.waitFor(() => {
       expect(navigateMock).toHaveBeenCalledWith({ to: '/' });
     });
+  });
+
+  it('asks before signing out while a protocol change is not on the server', async () => {
+    vi.spyOn(authApi, 'useSession').mockReturnValue({
+      data: { user: { id: 'u1', email: 'ada@example.com' }, session: { id: 's1' } },
+      isPending: false,
+      error: null,
+      refetch: () => Promise.resolve(),
+    } as unknown as ReturnType<typeof authApi.useSession>);
+    recordRejected(
+      {
+        kind: 'mark',
+        eventId: 'e1',
+        enrolmentId: 'n1',
+        protocolId: 'p1',
+        checkpointKey: 'kiso.rei.shui',
+        points: 1,
+      },
+      null,
+    );
+    try {
+      const user = userEvent.setup();
+      renderInProvider();
+      await user.click(screen.getByRole('button', { name: /ada@example\.com/i }));
+      await user.click(await screen.findByRole('menuitem', { name: /Sign out/i }));
+
+      const dialog = await screen.findByRole('dialog', { name: 'Changes not sent yet' });
+      expect(signOutMock).not.toHaveBeenCalled();
+      await user.click(within(dialog).getByRole('button', { name: 'Sign out anyway' }));
+      expect(signOutMock).toHaveBeenCalledTimes(1);
+    } finally {
+      forgetRejected();
+    }
   });
 
   it('renders the admin organisations link when the user is a sysadmin', () => {

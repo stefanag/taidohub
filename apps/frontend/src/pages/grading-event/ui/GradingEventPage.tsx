@@ -16,11 +16,13 @@ import { HelpHint } from '@/entities/help';
 import { useSession } from '@/features/auth-by-email';
 import { EnrolInGrading } from '@/features/enrol-in-grading';
 import { EnrolTaidokaDialog } from '@/features/enrol-taidoka-dialog';
+import { OfflineReadiness } from '@/features/prepare-grading-offline';
 import { ReportGradingResult } from '@/features/report-grading-result';
 import { ResolveGradingCondition } from '@/features/resolve-grading-condition';
 import { SetGradingExaminersDialog } from '@/features/set-grading-examiners';
 import { useErrorMessage } from '@/shared/api';
 import { useFeatureFlag } from '@/shared/lib/feature-flags';
+import { useOnline } from '@/shared/lib/pwa';
 import { rankLabel } from '@/shared/lib/rank-label';
 import {
   Badge,
@@ -43,11 +45,19 @@ export function GradingEventPage(): React.ReactElement {
   const enabled = useFeatureFlag('grading-events');
   const { eventId } = useParams({ from: '/_app/gradings/$eventId/' });
   const { data: event, isPending } = useGradingEventQuery(eventId, { enabled });
+  const online = useOnline();
 
   if (!enabled) {
     return (
       <main className="container py-8">
         <p className="text-on-surface-variant">{t('gradings.unavailable')}</p>
+      </main>
+    );
+  }
+  if (isPending && !online) {
+    return (
+      <main className="container py-8">
+        <p className="text-on-surface-variant">{t('gradings.offline.notReady')}</p>
       </main>
     );
   }
@@ -133,6 +143,7 @@ function GradingEventView({ event }: { event: GradingEventDetail }): React.React
           {errorText(remove.error)}
         </p>
       ) : null}
+      <OfflineReadiness event={event} meId={meId} />
 
       <div className="grid gap-4 md:grid-cols-2">
         <Card>

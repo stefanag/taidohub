@@ -10,7 +10,10 @@ import {
   type GradingExaminerAppointment,
   type SaveGradingEventInput,
 } from '@repo/contracts/grading-events';
-import { GradingProtocolsResponseSchema } from '@repo/contracts/grading-protocols';
+import {
+  GradingProtocolsResponseSchema,
+  type GradingProtocolsResponse,
+} from '@repo/contracts/grading-protocols';
 import {
   GradingRequirementsSchema,
   RequirementSetSchema,
@@ -292,6 +295,18 @@ export class Api {
       await ok(this.ctx.post(GradingProtocolRoutes.forEnrolment(enrolmentId))),
     );
     return res.protocols.find((p) => p.examinerUserId === userId)!.id;
+  }
+
+  /** The enrolment's protocols the caller may see. */
+  async gradingProtocols(enrolmentId: string): Promise<GradingProtocolsResponse> {
+    return GradingProtocolsResponseSchema.parse(
+      await ok(this.ctx.get(GradingProtocolRoutes.forEnrolment(enrolmentId))),
+    );
+  }
+
+  /** Marks the caller's protocol done, which locks it. */
+  async lockGradingProtocol(protocolId: string): Promise<void> {
+    await ok(this.ctx.post(GradingProtocolRoutes.lock(protocolId)));
   }
 
   async markCheckpoint(protocolId: string, checkpointKey: string): Promise<void> {
