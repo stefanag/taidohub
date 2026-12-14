@@ -276,6 +276,26 @@ export class Api {
     return GradingEventDetailSchema.parse(await ok(this.ctx.get(GradingEventRoutes.one(eventId))));
   }
 
+  /**
+   * Cancels a grading, so it stops being anyone's next grading. One with enrolments can't be
+   * deleted, only cancelled.
+   */
+  async cancelGradingEvent(eventId: string): Promise<void> {
+    const e = await this.gradingEvent(eventId);
+    const input: SaveGradingEventInput = {
+      organisationId: e.organisation.id,
+      date: e.date,
+      startsAt: e.startsAt,
+      location: e.location,
+      title: e.title,
+      notes: e.notes,
+      enrolmentClosesOn: e.enrolmentClosesOn,
+      status: 'cancelled',
+      rankIds: e.ranks.map((r) => r.id),
+    };
+    await ok(this.ctx.put(GradingEventRoutes.one(eventId), { data: input }));
+  }
+
   async setGradingExaminers(
     eventId: string,
     examiners: { userId: string; isHead: boolean }[],

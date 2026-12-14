@@ -92,5 +92,20 @@ export default defineConfig({
       },
       dependencies: ['chromium', 'mobile-390', 'mobile-320'],
     },
+    {
+      // Offline protocols switch the `offline-protocols` flag on, which also
+      // changes what a grading page does with a network (it prepares the
+      // grading and starts the examiner's protocols). They run last, after
+      // the tour, so no other test sees the flag on.
+      name: 'offline',
+      testDir: './offline',
+      use: {
+        ...devices['Desktop Chrome'],
+        ...(process.env.E2E_CHROMIUM_PATH
+          ? { launchOptions: { executablePath: process.env.E2E_CHROMIUM_PATH } }
+          : {}),
+      },
+      dependencies: ['tour'],
+    },
   ],
 });
