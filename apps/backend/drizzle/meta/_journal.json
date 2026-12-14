@@ -393,6 +393,13 @@
       "when": 1797011312738,
       "tag": "0055_guided_tour_flag",
       "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1797234719770,
+      "tag": "0056_offline_protocols_flag",
+      "breakpoints": true
     }
   ]
 }

@@ -1929,6 +1929,8 @@
   },
   "pwa": {
     "offline": {
+      "pageBody": "This page needs a network connection. Connect to the internet and try again.",
+      "status": "Offline",
       "title": "You're offline",
       "body": "TaidoHub needs a network connection to start. Connect to the internet and try again.",
       "retry": "Try again"

@@ -7,6 +7,7 @@ import { AccountRoutes } from '@repo/contracts/routes';
 import { AuthApiError, httpClient } from '@/shared/api';
 
 import { env } from '@/shared/lib/env';
+import { forgetSession, isUnreachable, lastKnownSession } from '@/shared/lib/offline';
 
 /**
  * better-auth React client. Points at the backend's `/api/auth/*` mount.
@@ -36,7 +37,22 @@ function redirectTarget(data: unknown): string | undefined {
   return redirect === true && typeof url === 'string' ? url : undefined;
 }
 
-export const { useSession } = authClient;
+/**
+ * The signed-in session, as better-auth's hook gives it. When the server
+ * cannot be reached, the session the app last saw stands in (see
+ * `shared/lib/offline`), so the installed app can open grading protocols
+ * without a network. Changes still go through the server, which checks the
+ * cookie.
+ */
+export function useSession(): ReturnType<typeof authClient.useSession> {
+  const result = authClient.useSession();
+  if (result.data || result.isPending || !result.error || !isUnreachable(result.error)) {
+    return result;
+  }
+  const last = lastKnownSession();
+  if (!last) return result;
+  return { ...result, data: last as unknown as typeof result.data, error: null };
+}
 
 /**
  * Signs in. Resolves with a URL to leave the app for when the sign-in resumes
@@ -190,6 +206,7 @@ export async function resendVerificationEmail(email: string): Promise<void> {
 
 export async function signOut(): Promise<void> {
   await authClient.signOut();
+  forgetSession();
 }
 
 export type { Session };

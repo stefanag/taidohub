@@ -3,7 +3,7 @@
 > **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:subagent-driven-development`
 > (recommended) or `superpowers:executing-plans` to implement this plan task-by-task.
 
-Status: **agreed** 2026-12-13 (decisions 1–7). Stage 1 done.
+Status: **agreed** 2026-12-13 (decisions 1–7). Stages 1 and 2 done.
 
 **Goal:** TaidoHub can be installed as a web app and starts without a network. An examiner can
 record a grading protocol with no network for a whole grading; the changes are kept on the
@@ -83,6 +83,13 @@ Answers to the open questions (2026-12-13):
      cannot be reached;
    - other pages say the app is offline;
    - an offline line in the top bar.
+   - Done as: the last flag map and session in localStorage (`shared/lib/offline`; no token,
+     never while impersonating, forgotten at sign-out and when the server says there is no
+     session). "The server cannot be reached" also covers a 5xx, so a backend that is down
+     behind Caddy counts. Besides the protocol page, the grading's own page opens offline, so an
+     examiner can move between students; only uuid paths count. The `offline-protocols` flag
+     (off, migration 0056) gates both; without it every signed-in page says it needs a network.
+     Offline, those pages open but their data is not there yet ("not found"): stage 3 brings it.
 3. **Offline protocol**, behind `offline-protocols`:
    - preparing a grading;
    - the persisted, ordered queue;

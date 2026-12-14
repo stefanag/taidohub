@@ -5,6 +5,7 @@ import * as React from 'react';
 import { DEFAULT_FLAGS, type FeatureFlagMap } from './flags.js';
 
 import { httpClient } from '@/shared/api';
+import { isUnreachable, lastKnownFlags, rememberFlags } from '@/shared/lib/offline';
 
 
 /**
@@ -50,10 +51,24 @@ function FetchingProvider({ children }: { children: React.ReactNode }): React.Re
   const { data } = useSuspenseQuery({
     queryKey: ['feature-flags'],
     queryFn: async () => {
-      const raw = await httpClient('/api/feature-flags');
-      return FeatureFlagMapSchema.parse(raw);
+      try {
+        const flags = FeatureFlagMapSchema.parse(await httpClient('/api/feature-flags'));
+        rememberFlags(flags);
+        return flags;
+      } catch (error) {
+        // The installed app starting without a network uses the last map
+        // it saw; with none, the boot says it is offline.
+        const last = isUnreachable(error) ? lastKnownFlags() : null;
+        if (last) return { ...DEFAULT_FLAGS, ...last };
+        throw error;
+      }
     },
     staleTime: Infinity,
+    // With a remembered map, ask even offline so it can stand in; without
+    // one, wait for the network (the boot says it is offline meanwhile).
+    // Either way, ask again when the network is back.
+    networkMode: lastKnownFlags() ? 'always' : 'online',
+    refetchOnReconnect: 'always',
   });
   return <FeatureFlagsContext.Provider value={data}>{children}</FeatureFlagsContext.Provider>;
 }
