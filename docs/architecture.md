@@ -189,6 +189,18 @@ and shadcn/ui, in `apps/frontend/src`, organised by Feature-Sliced Design:
   `_app.tsx` opens with that session, the top bar says "Offline", and every page says it needs a
   network except a grading and its protocols (`app/router/offline.ts`) with the
   `offline-protocols` flag on. Signed out, the app says it is offline (`app/router/boot.tsx`).
+- **Offline grading protocols** (`offline-protocols`): opening a grading one examines, from the
+  day before to the day after, with a network prepares it (`features/prepare-grading-offline`):
+  every protocol is fetched, the examiner's own are started, and they are registered as a kept
+  set until three days after the grading (`shared/lib/offline/kept.ts`). Only kept queries and
+  waiting protocol changes are written to IndexedDB (`PersistQueryClientProvider` in
+  `app/providers/QueryProvider.tsx`). Marks and text changes are mutations under
+  `['grading-protocol-changes', protocolId]` whose defaults (`registerProtocolChanges` in
+  `entities/grading-protocol/lib/changes.ts`) send them in order per protocol, wait while the
+  server cannot be reached, and survive a restart. A change the server refuses is kept as
+  rejected until the examiner sends it again or discards it. Marking done, approving, changing
+  the checklist and starting a protocol need a network. Sign-out asks first while changes are
+  unsent, then clears all of it.
 - **System documentation**: sysadmins read this document and the rest under
   _Admin → System documentation_.
 

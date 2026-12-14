@@ -5,12 +5,20 @@ import {
   type UpdateGradingProtocolInput,
 } from '@repo/contracts/grading-protocols';
 import { useIsMutating, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import * as React from 'react';
 
 import * as api from '../api/grading-protocols.api.js';
 
+import {
+  patchProtocol,
+  protocolChangeKeys,
+  protocolScope,
+  type ProtocolChange,
+} from './changes.js';
+import { removeRejected, type RejectedChange } from './rejected.js';
+
 export const gradingProtocolKeys = {
   forEnrolment: (enrolmentId: string) => ['grading-protocols', enrolmentId] as const,
-  marks: (protocolId: string) => ['grading-protocol-marks', protocolId] as const,
 };
 
 export function useGradingProtocolsQuery(enrolmentId: string, options?: { enabled?: boolean }) {
@@ -43,74 +51,83 @@ export function useSetProtocolForm(enrolmentId: string) {
   );
 }
 
-/** Replace one protocol in the cached response. */
-function patchProtocol(
-  data: GradingProtocolsResponse | undefined,
-  protocolId: string,
-  change: (p: GradingProtocol) => GradingProtocol,
-): GradingProtocolsResponse | undefined {
-  if (!data) return data;
-  return { ...data, protocols: data.protocols.map((p) => (p.id === protocolId ? change(p) : p)) };
+/**
+ * Marks or clears a check point. The change shows at once; changes to one
+ * protocol are sent one after another, in order, and wait while the server
+ * cannot be reached (see `changes.ts`).
+ */
+export function useMarkCheckpoint(eventId: string, enrolmentId: string, protocolId: string) {
+  const mutation = useMutation<
+    GradingProtocol | null,
+    unknown,
+    Extract<ProtocolChange, { kind: 'mark' }>
+  >({
+    mutationKey: protocolChangeKeys.ofKind(protocolId, 'mark'),
+    scope: protocolScope(protocolId),
+  });
+  const { mutate } = mutation;
+  return {
+    ...mutation,
+    mutate: React.useCallback(
+      (mark: { checkpointKey: string; points: number; copiedFrom?: string }) =>
+        mutate({ kind: 'mark', eventId, enrolmentId, protocolId, ...mark }),
+      [mutate, eventId, enrolmentId, protocolId],
+    ),
+  };
 }
 
 /**
- * Marks or clears a check point. The change shows at once; requests for one
- * protocol run one after another, in order, and are retried a few times
- * before the protocol is reloaded from the server.
+ * Changes the protocol's notes, texts or written score. Shown at once and
+ * sent in order with the marks, like them.
  */
-export function useMarkCheckpoint(enrolmentId: string, protocolId: string) {
+export function useUpdateGradingProtocol(eventId: string, enrolmentId: string, protocolId: string) {
+  const mutation = useMutation<
+    GradingProtocol | null,
+    unknown,
+    Extract<ProtocolChange, { kind: 'update' }>
+  >({
+    mutationKey: protocolChangeKeys.ofKind(protocolId, 'update'),
+    scope: protocolScope(protocolId),
+  });
+  const { mutate } = mutation;
+  return {
+    ...mutation,
+    mutate: React.useCallback(
+      (input: UpdateGradingProtocolInput) =>
+        mutate({ kind: 'update', eventId, enrolmentId, protocolId, input }),
+      [mutate, eventId, enrolmentId, protocolId],
+    ),
+  };
+}
+
+/** How many changes of the protocol are not saved on the server yet. */
+export function usePendingChanges(protocolId: string): number {
+  return useIsMutating({ mutationKey: protocolChangeKeys.forProtocol(protocolId) });
+}
+
+/** How many protocol changes, of any protocol, are not saved on the server yet. */
+export function usePendingProtocolChanges(): number {
+  return useIsMutating({ mutationKey: protocolChangeKeys.all });
+}
+
+/** Sends a rejected change again, after the others of its protocol. */
+export function useResendRejected(): (rejected: RejectedChange) => void {
   const client = useQueryClient();
-  const key = gradingProtocolKeys.forEnrolment(enrolmentId);
-  return useMutation({
-    mutationKey: gradingProtocolKeys.marks(protocolId),
-    scope: { id: `grading-protocol-${protocolId}` },
-    retry: 3,
-    mutationFn: ({
-      checkpointKey,
-      points,
-      copiedFrom,
-    }: {
-      checkpointKey: string;
-      points: number;
-      /** Another examiner's protocol the head examiner takes the mark over from. */
-      copiedFrom?: string;
-    }) =>
-      points > 0
-        ? api.markCheckpoint(protocolId, checkpointKey, points, copiedFrom)
-        : api.clearCheckpoint(protocolId, checkpointKey),
-    onMutate: ({ checkpointKey, points, copiedFrom }) => {
-      client.setQueryData<GradingProtocolsResponse>(key, (data) =>
-        patchProtocol(data, protocolId, (p) => {
-          const marks = p.marks.filter((m) => m.checkpointKey !== checkpointKey);
-          return {
-            ...p,
-            marks:
-              points > 0
-                ? [...marks, { checkpointKey, points, copiedFromProtocolId: copiedFrom ?? null }]
-                : marks,
-          };
-        }),
-      );
+  return React.useCallback(
+    (rejected: RejectedChange) => {
+      removeRejected(rejected.id);
+      const { change } = rejected;
+      void client
+        .getMutationCache()
+        .build(client, {
+          mutationKey: protocolChangeKeys.ofKind(change.protocolId, change.kind),
+          scope: protocolScope(change.protocolId),
+        })
+        .execute(change)
+        .catch(() => undefined);
     },
-    onError: () => client.invalidateQueries({ queryKey: key }),
-  });
-}
-
-/** How many mark changes of the protocol are not saved yet. */
-export function usePendingMarks(protocolId: string): number {
-  return useIsMutating({ mutationKey: gradingProtocolKeys.marks(protocolId) });
-}
-
-export function useUpdateGradingProtocol(enrolmentId: string, protocolId: string) {
-  const client = useQueryClient();
-  return useMutation({
-    mutationFn: (input: UpdateGradingProtocolInput) => api.updateGradingProtocol(protocolId, input),
-    onSuccess: (protocol) =>
-      client.setQueryData<GradingProtocolsResponse>(
-        gradingProtocolKeys.forEnrolment(enrolmentId),
-        (data) => patchProtocol(data, protocolId, () => protocol),
-      ),
-  });
+    [client],
+  );
 }
 
 export function useLockGradingProtocol(enrolmentId: string, protocolId: string) {

@@ -70,6 +70,10 @@
     "pickDate": "Välj datum"
   },
   "header": {
+    "unsentTitle": "Ändringar som inte skickats",
+    "unsentDescription_one": "{{count}} ändring i ett graderingsprotokoll finns inte på servern än. Den går förlorad om du loggar ut nu.",
+    "unsentDescription_other": "{{count}} ändringar i graderingsprotokoll finns inte på servern än. De går förlorade om du loggar ut nu.",
+    "signOutAnyway": "Logga ut ändå",
     "signIn": "Logga in",
     "signOut": "Logga ut"
   },
@@ -1438,7 +1442,37 @@
     "slugFormat": "Använd bara små bokstäver, siffror och bindestreck."
   },
   "gradings": {
+    "offline": {
+      "preparing": "Förbereder för offline… {{done}} av {{total}} protokoll",
+      "ready": "Klar för offline · hämtad {{time}}",
+      "notReady": "Graderingen är inte förberedd för offline. Öppna den med nät först.",
+      "failed_one": "{{count}} protokoll kunde inte förberedas för offline.",
+      "failed_other": "{{count}} protokoll kunde inte förberedas för offline.",
+      "retry": "Försök igen",
+      "storageNotKept": "Enheten kan radera den sparade graderingen om utrymmet tar slut. Skicka dina ändringar samma dag."
+    },
     "protocols": {
+      "offline": {
+        "notPrepared": "Protokollet finns inte på enheten. Öppna graderingen med nät för att förbereda den för offline.",
+        "status_one": "Offline – {{count}} ändring väntar",
+        "status_other": "Offline – {{count}} ändringar väntar",
+        "line": "Du är offline. Dina ändringar sparas på enheten och skickas när nätet är tillbaka.",
+        "fetched": "Protokollet hämtades {{time}}.",
+        "fetchedHead": "Protokollen hämtades {{time}}; de andra examinatorernas markeringar är som de var då.",
+        "needsNetwork": "Kräver nät."
+      },
+      "rejected": {
+        "title_one": "{{count}} ändring nekades av servern",
+        "title_other": "{{count}} ändringar nekades av servern",
+        "intro": "De ligger kvar på enheten tills du skickar dem igen eller kastar dem.",
+        "mark": "Markering vid {{item}}",
+        "clear": "Borttagen markering vid {{item}}",
+        "note": "Anteckning vid {{item}}",
+        "text": "{{field}}",
+        "resend": "Skicka igen",
+        "discard": "Kasta",
+        "signIn": "Logga in igen"
+      },
       "taidokaNavigation": "Taidoka på den här graderingen",
       "previousTaidoka": "Föregående: {{name}}",
       "nextTaidoka": "Nästa: {{name}}",
@@ -1484,7 +1518,7 @@
       "faults_other": "{{count}} fel",
       "saving": "Sparar…",
       "saved": "Sparat",
-      "notSaved": "En ändring kunde inte sparas. Protokollet har laddats om; kontrollera de senaste markeringarna.",
+      "notSaved": "En ändring sparades inte; se nedan.",
       "explanations": "Förklaringar",
       "form": "Protokoll",
       "formHint": "Du kan byta protokoll tills något protokoll har sin första markering.",
@@ -1911,7 +1945,11 @@
     }
   },
   "pwa": {
+    "rejected_one": "{{count}} ändring nekad",
+    "rejected_other": "{{count}} ändringar nekade",
     "offline": {
+      "waiting_one": "Offline · {{count}} ändring väntar",
+      "waiting_other": "Offline · {{count}} ändringar väntar",
       "pageBody": "Den här sidan behöver en nätverksanslutning. Anslut till internet och försök igen.",
       "status": "Offline",
       "title": "Du är offline",

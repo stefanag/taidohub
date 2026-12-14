@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import { ProtocolReadView } from './ProtocolReadView.js';
 
+import { checklistForm } from '@/entities/grading-checklist';
 import {
   localName,
   useGradingEventQuery,
@@ -13,14 +14,16 @@ import {
 } from '@/entities/grading-event';
 import {
   useGradingProtocolsQuery,
+  useRejectedChanges,
   useStartGradingProtocol,
   type GradingProtocolsResponse,
 } from '@/entities/grading-protocol';
 import { useSession } from '@/features/auth-by-email';
-import { RecordGradingProtocol } from '@/features/record-grading-protocol';
+import { RecordGradingProtocol, RejectedChanges } from '@/features/record-grading-protocol';
 import { ReportGradingResult } from '@/features/report-grading-result';
 import { useErrorMessage } from '@/shared/api';
 import { useFeatureFlag } from '@/shared/lib/feature-flags';
+import { useOnline } from '@/shared/lib/pwa';
 import { rankLabel } from '@/shared/lib/rank-label';
 import { cn } from '@/shared/lib/utils';
 import { Badge, Button, buttonVariants, Card, CardContent } from '@/shared/ui';
@@ -41,6 +44,7 @@ export function GradingProtocolPage(): React.ReactElement {
   });
   const protocols = useGradingProtocolsQuery(enrolmentId, { enabled });
   const event = useGradingEventQuery(eventId, { enabled });
+  const online = useOnline();
   // Approval changes the enrolment (the result dialog starts from the
   // approved protocol's score): reload the grading when it happens.
   const approvedId = protocols.data?.approvedProtocolId ?? null;
@@ -53,6 +57,15 @@ export function GradingProtocolPage(): React.ReactElement {
     return (
       <main className="container py-8">
         <p className="text-on-surface-variant">{t('gradings.unavailable')}</p>
+      </main>
+    );
+  }
+  if (!online && (protocols.isPending || event.isPending)) {
+    return (
+      <main className="container py-8">
+        <p className="text-on-surface-variant" data-testid="protocol-not-prepared">
+          {t('gradings.protocols.offline.notPrepared')}
+        </p>
       </main>
     );
   }
@@ -83,6 +96,7 @@ export function GradingProtocolPage(): React.ReactElement {
       twoStepsPossible={Boolean(enrolment?.twoStepRank)}
       enrolment={enrolment}
       gradingDate={event.data.date}
+      fetchedAt={protocols.dataUpdatedAt}
     />
   );
 }
@@ -151,6 +165,7 @@ function ProtocolView({
   twoStepsPossible,
   enrolment,
   gradingDate,
+  fetchedAt,
 }: {
   data: GradingProtocolsResponse;
   neighbours: React.ReactNode;
@@ -158,8 +173,10 @@ function ProtocolView({
   twoStepsPossible: boolean;
   enrolment: GradingEnrolment | undefined;
   gradingDate: string;
+  fetchedAt: number;
 }): React.ReactElement {
   const { t, i18n } = useTranslation();
+  const online = useOnline();
   const errorText = useErrorMessage();
   const meId = useSession().data?.user.id;
   const start = useStartGradingProtocol(data.enrolmentId);
@@ -177,6 +194,9 @@ function ProtocolView({
   // Examiners and organisers see the protocols that are not approved too.
   const listed = others.filter((p) => p.id !== reading?.id);
   const showList = data.protocols.some((p) => p.id !== data.approvedProtocolId);
+  // Changes to the caller's protocol the server refused, whatever its state now.
+  const rejected = useRejectedChanges(own?.id ?? '');
+  const form = checklistForm(data.form, data.formVersion) ?? checklistForm(data.form);
   const name = data.userName ?? t('gradings.deletedAccount');
 
   return (
@@ -215,6 +235,8 @@ function ProtocolView({
         </dl>
       </div>
 
+      {own && form ? <RejectedChanges rejected={rejected} form={form} /> : null}
+
       {recording ? (
         <RecordGradingProtocol
           data={data}
@@ -222,6 +244,7 @@ function ProtocolView({
           thresholds={thresholds}
           twoStepsPossible={twoStepsPossible}
           others={data.isHead ? others : []}
+          fetchedAt={fetchedAt}
         />
       ) : reading ? (
         <>
@@ -245,9 +268,18 @@ function ProtocolView({
         <Card>
           <CardContent className="space-y-3 pt-6">
             <p className="text-sm">{t('gradings.protocols.startIntro')}</p>
-            <Button type="button" disabled={start.isPending} onClick={() => start.mutate()}>
+            <Button
+              type="button"
+              disabled={start.isPending || !online}
+              onClick={() => start.mutate()}
+            >
               {t('gradings.protocols.start')}
             </Button>
+            {!online ? (
+              <p className="text-sm text-on-surface-variant">
+                {t('gradings.protocols.offline.needsNetwork')}
+              </p>
+            ) : null}
             {start.isError ? (
               <p role="alert" className="text-sm text-error">
                 {errorText(start.error)}

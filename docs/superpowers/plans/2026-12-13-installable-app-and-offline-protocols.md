@@ -3,7 +3,7 @@
 > **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:subagent-driven-development`
 > (recommended) or `superpowers:executing-plans` to implement this plan task-by-task.
 
-Status: **agreed** 2026-12-13 (decisions 1–7). Stages 1 and 2 done.
+Status: **agreed** 2026-12-13 (decisions 1–7). Stages 1–3 done.
 
 **Goal:** TaidoHub can be installed as a web app and starts without a network. An examiner can
 record a grading protocol with no network for a whole grading; the changes are kept on the
@@ -97,5 +97,18 @@ Answers to the open questions (2026-12-13):
    - done, approve and changing the checklist disabled offline;
    - clean-up and persistent storage;
    - Playwright with `context.setOffline`.
+   - Done as: preparing a grading also **starts the examiner's own protocols** that are not
+     started yet (decided 2026-12-14), since a protocol is created by the server and the marks
+     need its id. What is kept is a "kept set" per grading (`shared/lib/offline/kept.ts`) of
+     the grading's and its protocols' query keys, until three days after; only those queries
+     and the waiting changes are written to IndexedDB, and nothing at all with the flag off.
+     The persister writes at once (no throttle) and marks a change that was being sent as
+     paused, so it is sent again at the next start; restored waiting changes are applied on
+     top of the restored protocols. Changes wait (retry) while the server cannot be reached
+     or answers 429; any other 4xx is final at once and the change is kept as rejected
+     (localStorage), shown on the protocol page and in the top bar until sent again or
+     discarded. Starting a protocol needs a network too. Sign-out asks first while changes
+     are unsent or rejected. Each change carries the grading id, for the link to it, not an
+     app version: the server's error is shown instead, which says the same.
 4. **Trial at a real grading** on staging, in airplane mode, on a tablet and a computer; then
    `offline-protocols` on in production.

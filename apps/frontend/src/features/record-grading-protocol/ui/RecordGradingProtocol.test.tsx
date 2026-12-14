@@ -13,7 +13,11 @@ vi.mock('@/shared/api', async (orig) => {
 
 import { RecordGradingProtocol } from './RecordGradingProtocol.js';
 
-import { gradingProtocolKeys, useGradingProtocolsQuery } from '@/entities/grading-protocol';
+import {
+  gradingProtocolKeys,
+  registerProtocolChanges,
+  useGradingProtocolsQuery,
+} from '@/entities/grading-protocol';
 import i18n from '@/i18n';
 import { httpClient } from '@/shared/api';
 
@@ -91,6 +95,7 @@ function renderIt(data: GradingProtocolsResponse) {
   const client = new QueryClient({
     defaultOptions: { queries: { retry: false, staleTime: Infinity } },
   });
+  registerProtocolChanges(client);
   client.setQueryData(gradingProtocolKeys.forEnrolment(ID), data);
   return render(
     <QueryClientProvider client={client}>
@@ -135,8 +140,9 @@ describe('<RecordGradingProtocol>', () => {
     await userEvent.click(box('kiso.rei.shui'));
     expect(box('kiso.rei.shui')).toHaveAttribute('aria-pressed', 'false');
     expect(screen.getByTestId('protocol-score')).toHaveTextContent('100');
+    // Once nothing more waits, the protocol is fetched again; the clear went first.
     await waitFor(() =>
-      expect(http).toHaveBeenLastCalledWith(
+      expect(http).toHaveBeenCalledWith(
         `/api/grading-protocols/${PROTOCOL_ID}/marks/kiso.rei.shui`,
         { method: 'DELETE' },
       ),

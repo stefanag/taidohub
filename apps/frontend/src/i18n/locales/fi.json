@@ -70,6 +70,10 @@
     "pickDate": "Valitse päivä"
   },
   "header": {
+    "unsentTitle": "Lähettämättömiä muutoksia",
+    "unsentDescription_one": "{{count}} vyökokeen pöytäkirjan muutos ei ole vielä palvelimella. Se menetetään, jos kirjaudut ulos nyt.",
+    "unsentDescription_other": "{{count}} vyökokeen pöytäkirjan muutosta ei ole vielä palvelimella. Ne menetetään, jos kirjaudut ulos nyt.",
+    "signOutAnyway": "Kirjaudu ulos silti",
     "signIn": "Kirjaudu sisään",
     "signOut": "Kirjaudu ulos"
   },
@@ -1438,7 +1442,37 @@
     "slugFormat": "Käytä vain pieniä kirjaimia, numeroita ja yhdysmerkkejä."
   },
   "gradings": {
+    "offline": {
+      "preparing": "Valmistellaan offline-käyttöön… {{done}}/{{total}} pöytäkirjaa",
+      "ready": "Valmis offline-käyttöön · haettu {{time}}",
+      "notReady": "Vyökoetta ei ole valmisteltu offline-käyttöön. Avaa se ensin verkkoyhteydellä.",
+      "failed_one": "{{count}} pöytäkirjaa ei voitu valmistella offline-käyttöön.",
+      "failed_other": "{{count}} pöytäkirjaa ei voitu valmistella offline-käyttöön.",
+      "retry": "Yritä uudelleen",
+      "storageNotKept": "Laite voi poistaa tallennetun vyökokeen, jos tila loppuu. Lähetä muutoksesi samana päivänä."
+    },
     "protocols": {
+      "offline": {
+        "notPrepared": "Pöytäkirja ei ole tällä laitteella. Avaa vyökoe verkkoyhteydellä valmistellaksesi sen offline-käyttöön.",
+        "status_one": "Offline – {{count}} muutos odottaa",
+        "status_other": "Offline – {{count}} muutosta odottaa",
+        "line": "Olet offline-tilassa. Muutoksesi säilyvät tällä laitteella ja lähetetään, kun verkkoyhteys palaa.",
+        "fetched": "Pöytäkirja haettiin {{time}}.",
+        "fetchedHead": "Pöytäkirjat haettiin {{time}}; muiden tarkastajien merkinnät ovat sellaisina kuin ne olivat silloin.",
+        "needsNetwork": "Vaatii verkkoyhteyden."
+      },
+      "rejected": {
+        "title_one": "Palvelin hylkäsi {{count}} muutoksen",
+        "title_other": "Palvelin hylkäsi {{count}} muutosta",
+        "intro": "Ne säilyvät tällä laitteella, kunnes lähetät ne uudelleen tai hylkäät ne.",
+        "mark": "Merkintä kohdassa {{item}}",
+        "clear": "Poistettu merkintä kohdassa {{item}}",
+        "note": "Huomautus kohdassa {{item}}",
+        "text": "{{field}}",
+        "resend": "Lähetä uudelleen",
+        "discard": "Hylkää",
+        "signIn": "Kirjaudu uudelleen"
+      },
       "taidokaNavigation": "Tämän vyökokeen taidokat",
       "previousTaidoka": "Edellinen: {{name}}",
       "nextTaidoka": "Seuraava: {{name}}",
@@ -1484,7 +1518,7 @@
       "faults_other": "{{count}} virhettä",
       "saving": "Tallennetaan…",
       "saved": "Tallennettu",
-      "notSaved": "Muutosta ei voitu tallentaa. Pöytäkirja ladattiin uudelleen; tarkista viimeisimmät merkinnät.",
+      "notSaved": "Muutosta ei tallennettu; katso alta.",
       "explanations": "Selitykset",
       "form": "Tarkistuslista",
       "formHint": "Voit vaihtaa tarkistuslistan, kunnes jossakin pöytäkirjassa on ensimmäinen merkintä.",
@@ -1911,7 +1945,11 @@
     }
   },
   "pwa": {
+    "rejected_one": "{{count}} muutos hylätty",
+    "rejected_other": "{{count}} muutosta hylätty",
     "offline": {
+      "waiting_one": "Offline-tila · {{count}} muutos odottaa",
+      "waiting_other": "Offline-tila · {{count}} muutosta odottaa",
       "pageBody": "Tämä sivu tarvitsee verkkoyhteyden. Yhdistä internetiin ja yritä uudelleen.",
       "status": "Offline-tila",
       "title": "Olet offline-tilassa",

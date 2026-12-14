@@ -3,6 +3,8 @@ import * as React from 'react';
 
 import { signOut } from '../api/auth.api.js';
 
+import { forgetRejected } from '@/entities/grading-protocol';
+
 /**
  * Sign out hook that ALSO clears the React Query cache.
  *
@@ -25,6 +27,9 @@ export function useSignOut(): () => Promise<void> {
   const queryClient = useQueryClient();
   return React.useCallback(async () => {
     await signOut();
+    // Nothing of the examiner's protocols stays on the device: the cache
+    // (and with it what was written to the device) and refused changes.
+    forgetRejected();
     queryClient.clear();
   }, [queryClient]);
 }
