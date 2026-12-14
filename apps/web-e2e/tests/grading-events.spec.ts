@@ -33,44 +33,65 @@ test('an instructor publishes a club grading and a student enrols from the dashb
   browser,
 }) => {
   const title = `E2E grading ${unique()}`;
-  const date = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  // The dashboard card shows the club's earliest published grading, by date and then start
+  // time (none last). Other tests publish club gradings for today without a start time, so this
+  // one is today and starts earliest. It is cancelled at the end, even on failure, so a retry or
+  // a later test never sees it.
+  const date = new Date().toISOString().slice(0, 10);
+  const startsAt = '00:00';
+  let eventId: string | undefined;
 
-  await test.step('the instructor publishes a grading for the club', async () => {
-    const instructor = await pageAs(browser, 'instructor');
-    await instructor.goto('/gradings/new');
-    // The instructor organises for one club only, so it is preselected.
-    const ranks = instructor.getByRole('group', { name: 'Ranks that can be graded to' });
-    await ranks.getByRole('checkbox').first().check();
-    await instructor.getByLabel('Date').fill(date);
-    await instructor.getByLabel('Title').fill(title);
-    await instructor.getByRole('combobox', { name: 'Status' }).click();
-    await instructor.getByRole('option', { name: 'Published' }).click();
-    await instructor.getByRole('button', { name: 'Save' }).click();
-    await expect(instructor.getByRole('heading', { name: title, level: 1 })).toBeVisible();
-    await instructor.context().close();
-  });
+  try {
+    await test.step('the instructor publishes a grading for the club', async () => {
+      const instructor = await pageAs(browser, 'instructor');
+      await instructor.goto('/gradings/new');
+      // The instructor organises for one club only, so it is preselected.
+      const ranks = instructor.getByRole('group', { name: 'Ranks that can be graded to' });
+      // The highest rank: other tests pass the student in the lowest ones, and a rank they
+      // hold can't be enrolled to.
+      await ranks.getByRole('checkbox').last().check();
+      await instructor.getByLabel('Date').fill(date);
+      await instructor.getByLabel('Start time').fill(startsAt);
+      await instructor.getByLabel('Title').fill(title);
+      await instructor.getByRole('combobox', { name: 'Status' }).click();
+      await instructor.getByRole('option', { name: 'Published' }).click();
+      await instructor.getByRole('button', { name: 'Save' }).click();
+      await expect(instructor.getByRole('heading', { name: title, level: 1 })).toBeVisible();
+      eventId = /\/gradings\/([0-9a-f-]{36})/.exec(instructor.url())?.[1];
+      await instructor.context().close();
+    });
 
-  await test.step('a student of the club enrols from the dashboard card', async () => {
-    await page.goto('/dashboard');
-    const card = page.getByTestId('next-grading-card');
-    await expect(card).toContainText(title);
-    await card.getByRole('button', { name: 'Enrol' }).click();
-    await expect(card.getByTestId('grading-enrolled')).toBeVisible();
-    await page.reload();
-    await expect(card.getByTestId('grading-enrolled')).toBeVisible();
-    await expect(card.getByRole('button', { name: 'Enrol' })).toHaveCount(0);
-  });
+    await test.step('a student of the club enrols from the dashboard card', async () => {
+      await page.goto('/dashboard');
+      const card = page.getByTestId('next-grading-card');
+      await expect(card).toContainText(title);
+      await card.getByRole('button', { name: 'Enrol' }).click();
+      await expect(card.getByTestId('grading-enrolled')).toBeVisible();
+      await page.reload();
+      await expect(card.getByTestId('grading-enrolled')).toBeVisible();
+      await expect(card.getByRole('button', { name: 'Enrol' })).toHaveCount(0);
+    });
 
-  await test.step('a student of another club does not see it', async () => {
-    const outsider = await pageAs(browser, 'outsider');
-    await outsider.goto('/gradings');
-    const loaded = outsider
-      .getByTestId('gradings-empty')
-      .or(outsider.getByRole('list', { name: 'Gradings' }));
-    await expect(loaded).toBeVisible();
-    await expect(outsider.getByText(title)).toHaveCount(0);
-    await outsider.context().close();
-  });
+    await test.step('a student of another club does not see it', async () => {
+      const outsider = await pageAs(browser, 'outsider');
+      await outsider.goto('/gradings');
+      const loaded = outsider
+        .getByTestId('gradings-empty')
+        .or(outsider.getByRole('list', { name: 'Gradings' }));
+      await expect(loaded).toBeVisible();
+      await expect(outsider.getByText(title)).toHaveCount(0);
+      await outsider.context().close();
+    });
+  } finally {
+    if (eventId) {
+      const api = await Api.as(storageState.sysadmin);
+      try {
+        await api.cancelGradingEvent(eventId);
+      } finally {
+        await api.dispose();
+      }
+    }
+  }
 });
 
 test('an appointed examiner reports a pass, which the taidoka sees', async ({ page, browser }) => {
