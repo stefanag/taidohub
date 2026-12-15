@@ -4,16 +4,15 @@ import { Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import { type NestExpressApplication } from '@nestjs/platform-express';
-import { BELT_IMAGE_MAX_BYTES, BELT_IMAGE_TYPES } from '@repo/contracts/ranks';
 import { toNodeHandler } from 'better-auth/node';
 import compression from 'compression';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
 
-
 import { AppModule } from './app.module.js';
 import { type Env } from './config/env.schema.js';
 import { BETTER_AUTH, type Auth } from './infrastructure/auth/better-auth.js';
+import { setUpUploads } from './modules/files/upload-http.js';
 import { McpHttpService } from './modules/mcp/mcp-http.handler.js';
 import { setupSwagger } from './openapi/swagger.js';
 
@@ -32,15 +31,14 @@ async function bootstrap(): Promise<void> {
   app.use(helmet({ crossOriginResourcePolicy: false }));
   app.use(compression());
   app.use(cookieParser());
-  // Belt pictures are uploaded as the picture itself (PUT /api/ranks/:id/image),
-  // so their types are read as raw bytes, up to the limit the contract sets.
-  app.useBodyParser('raw', { type: [...BELT_IMAGE_TYPES], limit: BELT_IMAGE_MAX_BYTES });
+  // Uploads arrive as raw bytes; public files are served at /files/* (files module).
+  setUpUploads(app);
 
   app.enableCors({
     origin: origins,
     credentials: true,
     methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-File-Name'],
   });
 
   // --- better-auth handler ------------------------------------------------

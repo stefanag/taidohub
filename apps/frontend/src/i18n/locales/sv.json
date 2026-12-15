@@ -668,14 +668,8 @@
     },
     "beltCatalog": {
       "image": {
-        "choose": "Välj bild",
-        "replace": "Byt bild",
-        "remove": "Ta bort bild",
-        "none": "Ingen bild",
         "preview": "Bältesbilden",
         "hint": "PNG, JPEG, WebP eller SVG, högst 1 MB. Sparas med graden.",
-        "wrongType": "Välj en bild i PNG, JPEG, WebP eller SVG.",
-        "tooLarge": "Bilden är större än 1 MB.",
         "alt": "Bälte för {{name}}"
       },
       "twoStepAllowedHint": "Bara mon-grader och kyu-grader upp till och med 3 kyu kan graderas två steg, med poäng som når förbundets gräns för två steg.",
@@ -1302,7 +1296,7 @@
     "network": "Det gick inte att nå servern. Kontrollera anslutningen och försök igen.",
     "generic": "Något gick fel. Försök igen.",
     "api": {
-      "BELT_IMAGE_INVALID": "Bilden gick inte att använda. Välj en bild i PNG, JPEG eller WebP, eller en SVG utan skript och länkar utåt.",
+      "FILE_INVALID": "Filen gick inte att använda. Kontrollera att filtypen är tillåten här och att en SVG saknar skript och länkar utåt.",
       "PAYLOAD_TOO_LARGE": "Filen är för stor.",
       "PROTOCOL_ALREADY_APPROVED": "Ett protokoll för den här graderingen är redan godkänt.",
       "PROTOCOL_LOCKED": "Protokollet är markerat klart och kan inte längre ändras.",
@@ -2101,5 +2095,20 @@
     "footer": {
       "tagline": "Träningsstöd för taido"
     }
+  },
+  "files": {
+    "choose": "Välj fil",
+    "chooseImage": "Välj bild",
+    "replace": "Byt fil",
+    "replaceImage": "Byt bild",
+    "remove": "Ta bort fil",
+    "removeImage": "Ta bort bild",
+    "none": "Ingen fil",
+    "noneImage": "Ingen bild",
+    "open": "Öppna filen",
+    "preview": "Förhandsvisning",
+    "hint": "{{types}}, högst {{size}}.",
+    "wrongType": "Välj en fil av typen {{types}}.",
+    "tooLarge": "Filen är större än {{size}}."
   }
 }

@@ -8,7 +8,7 @@ import {
 } from '@repo/contracts/ranks';
 import { BeltRanksRoutes, PublicRoutes } from '@repo/contracts/routes';
 
-import { apiUrl, httpClient } from '@/shared/api';
+import { apiUrl, httpClient, uploadFile } from '@/shared/api';
 
 /** Network surface for the BeltRank entity. */
 
@@ -52,11 +52,7 @@ export async function getPublicRank(slug: string): Promise<PublicRankResponse> {
 
 /** Sets or replaces a rank's picture: the file itself, as its own type. */
 export async function setBeltRankImage(id: string, file: File): Promise<BeltRank> {
-  const raw = await httpClient(BeltRanksRoutes.image(id), {
-    method: 'PUT',
-    rawBody: file,
-    headers: { 'Content-Type': file.type, Accept: 'application/json' },
-  });
+  const raw = await uploadFile(BeltRanksRoutes.image(id), file);
   return withPictureUrl(BeltRankSchema.parse(raw));
 }
 

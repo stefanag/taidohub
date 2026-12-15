@@ -67,6 +67,8 @@ export const ErrorCodes = {
   CONFLICT: 'CONFLICT',
   UNPROCESSABLE: 'UNPROCESSABLE',
   PAYLOAD_TOO_LARGE: 'PAYLOAD_TOO_LARGE',
+  /** An uploaded file whose type is not allowed for its purpose, or whose content does not match its type. */
+  FILE_INVALID: 'FILE_INVALID',
   RATE_LIMITED: 'RATE_LIMITED',
   INTERNAL: 'INTERNAL',
 
@@ -122,8 +124,6 @@ export const ErrorCodes = {
   SLUG_REQUIRED: 'SLUG_REQUIRED',
   RANK_SELF_REFERENCE: 'RANK_SELF_REFERENCE',
   RANK_IN_USE: 'RANK_IN_USE',
-  /** A belt picture that is not PNG, JPEG, WebP or a safe SVG. */
-  BELT_IMAGE_INVALID: 'BELT_IMAGE_INVALID',
   SHOGO_IN_USE: 'SHOGO_IN_USE',
   SYSTEM_IN_USE: 'SYSTEM_IN_USE',
   INVALID_CATEGORY: 'INVALID_CATEGORY',

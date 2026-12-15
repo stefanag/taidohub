@@ -77,25 +77,36 @@ export abstract class LookupTableService<
    */
   protected abstract assertCanDelete(existing: TRow): Promise<void>;
 
+  /**
+   * Runs before rows are mapped with {@link toApi}, for subclasses whose API
+   * shape needs something looked up for the rows first (e.g. a rank's
+   * picture URL). Does nothing by default.
+   */
+  protected async beforeToApi(_rows: TRow[]): Promise<void> {}
+
   async list(): Promise<TApi[]> {
     const rows = await this.repo.findAll();
+    await this.beforeToApi(rows);
     return rows.map((r) => this.toApi(r));
   }
 
   async findByKey(key: TKey): Promise<TApi> {
     const row = await this.lookupByKey(key);
     if (!row) throw this.notFound(key);
+    await this.beforeToApi([row]);
     return this.toApi(row);
   }
 
   async create(input: TCreate): Promise<TApi> {
     const row = await this.repo.insert(this.inputToInsertValues(input));
+    await this.beforeToApi([row]);
     return this.toApi(row);
   }
 
   async update(key: TKey, input: TUpdate): Promise<TApi> {
     const row = await this.repo.update(key, this.inputToPatch(input));
     if (!row) throw this.notFound(key);
+    await this.beforeToApi([row]);
     return this.toApi(row);
   }
 

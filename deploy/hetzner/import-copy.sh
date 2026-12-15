@@ -1,18 +1,22 @@
 #!/usr/bin/env bash
-# Replace staging's database with a copy from export-copy.sh, read on stdin.
+# Replace staging's database and uploaded files with a copy from
+# export-copy.sh, read on stdin.
 # The copy-production-to-staging workflow runs it over SSH with a key locked
 # to this script in ~deploy/.ssh/authorized_keys:
 #
 #   restrict,command="/opt/taidohub/import-copy.sh" ssh-ed25519 AAAA… copy-import
 #
-# Steps: check the header, take a dump of the current database (for rollback
-# only), save the feature flags, stop the app, load the copy into an emptied
-# database, migrate with staging's image, put the flags back, start. Any
-# failure restores the dump taken first. A raw copy is refused while
+# Steps: check the header, take a dump of the current database and a tar of
+# the current files (for rollback only), save the feature flags, stop the
+# app, load the copy into an emptied database, migrate with staging's image,
+# put the flags back, replace the files with the copy's, start. Any failure
+# restores the dump and the files taken first. A copy from an export-copy.sh
+# older than uploads (version 1) has no files; staging's are then kept. A raw copy is refused while
 # staging can send e-mail (SMTP_HOST set).
 #
 #   import-copy.sh --expire   (deploy's crontab, daily) pseudonymises a raw
-#                             copy in place once it is 7 days old.
+#                             copy in place once it is 7 days old, and deletes
+#                             its private files.
 #
 # Afterwards nobody from production can sign in (passwords and sessions are
 # never copied). Create a staging sysadmin with ./seed.sh <address>, using an
@@ -57,6 +61,8 @@ if [[ "${1:-}" == "--expire" ]]; then
     -e COPY_TARGET=staging-in-place -e COPY_MODE=pseudonymised -e COPY_SITE_DOMAIN="$SITE_DOMAIN" \
     -e COPY_DATABASE_URL="postgres://taidohub:${POSTGRES_PASSWORD}@db:5432/taidohub" \
     app node dist/src/infrastructure/database/copy/copy-clean.cli.js >&2
+  # A pseudonymised copy carries no private files (see export-copy.sh).
+  dc run --rm --no-deps -T --entrypoint sh app -c 'find /uploads/private -mindepth 1 -delete'
   # Rewrite the tables so the old values do not linger in dead row versions.
   psql_db -c 'VACUUM FULL' -c 'CHECKPOINT'
   printf 'mode=pseudonymised\nimported_at=%s\npseudonymised_at=%s\nsource=%q\n' \
@@ -69,19 +75,41 @@ fi
 
 # ---------------------------------------------------------------- import
 IFS= read -r header || fail "no copy on stdin"
-read -r magic version mode source exported_at <<< "$header"
-[[ "$magic" == "TAIDOHUB-COPY" && "$version" == "1" ]] || fail "stdin is not a copy from export-copy.sh"
+read -r magic version mode source exported_at dump_bytes files_bytes <<< "$header"
+[[ "$magic" == "TAIDOHUB-COPY" && ( "$version" == "1" || "$version" == "2" ) ]] \
+  || fail "stdin is not a copy from export-copy.sh"
+if [[ "$version" == "2" ]]; then
+  [[ "$dump_bytes" =~ ^[0-9]+$ && "$files_bytes" =~ ^[0-9]+$ ]] || fail "bad sizes in the header"
+fi
 [[ "$mode" == "pseudonymised" || "$mode" == "raw" ]] || fail "unknown mode: $mode"
 if [[ "$mode" == "raw" && -n "${SMTP_HOST:-}" ]]; then
   fail "refusing a raw copy: SMTP_HOST is set, so staging could e-mail real members. Unset it in .env and restart first."
 fi
 log "importing a $mode copy of $source exported $exported_at"
 
-# Rollback dumps of earlier imports that failed: kept three days, like backups.
-find /var/backups/taidohub -name 'copy-before-*.dump' -mtime +3 -delete
+# The copy is read off the stream first: the dump, then (version 2) the files.
+incoming="$(mktemp -d -p /var/backups/taidohub copy-incoming.XXXXXX)"
+trap 'rm -rf "$incoming"' EXIT
+copy_files=""
+if [[ "$version" == "2" ]]; then
+  head -c "$dump_bytes" > "$incoming/copy.dump"
+  head -c "$files_bytes" > "$incoming/files.tar"
+  [[ "$(wc -c < "$incoming/copy.dump")" -eq "$dump_bytes" && "$(wc -c < "$incoming/files.tar")" -eq "$files_bytes" ]] \
+    || fail "the copy was cut short"
+  copy_files="$incoming/files.tar"
+else
+  cat > "$incoming/copy.dump"
+  log "a version 1 copy has no files: staging's uploaded files are kept"
+fi
+
+# Rollback dumps and files of earlier imports that failed: kept three days, like backups.
+find /var/backups/taidohub \( -name 'copy-before-*.dump' -o -name 'copy-before-*.files.tar' \) -mtime +3 -delete
 before="/var/backups/taidohub/copy-before-$(date -u +%Y%m%dT%H%M%SZ).dump"
+before_files="${before%.dump}.files.tar"
 dc exec -T db pg_dump -U taidohub -d taidohub --format=custom --no-owner > "$before.partial"
 mv "$before.partial" "$before"
+dc run --rm --no-deps -T --entrypoint tar app -C /uploads -cf - . > "$before_files.partial"
+mv "$before_files.partial" "$before_files"
 flags="$(psql_db -c "SELECT code, CASE WHEN enabled THEN 't' ELSE 'f' END FROM feature_flag" -F ' ')"
 
 empty_database() {
@@ -96,11 +124,17 @@ load() {
 migrate() {
   dc run --rm --no-deps -T app node dist/src/infrastructure/database/migrate.js >&2
 }
+replace_files() {
+  dc run --rm --no-deps -T --entrypoint sh app \
+    -c 'find /uploads -mindepth 1 -delete && tar -C /uploads -xf - && mkdir -p /uploads/public /uploads/private' \
+    < "$1"
+}
 rollback() {
   trap - ERR
   log "import failed: restoring staging as it was before ($before)"
   load < "$before"
   migrate
+  replace_files "$before_files"
   dc up -d
   wait_healthy
   log "rolled back; the copy was not imported"
@@ -109,7 +143,7 @@ rollback() {
 trap rollback ERR
 
 dc stop app web
-load
+load < "$incoming/copy.dump"
 
 # Staging's image must know every migration the copy has been through.
 copied="$(psql_db -c 'SELECT count(*) FROM drizzle.__drizzle_migrations')"
@@ -127,9 +161,11 @@ while read -r code enabled; do
               ON CONFLICT (code) DO UPDATE SET enabled = excluded.enabled, updated_by_id = NULL"
 done <<< "$flags"
 
+if [[ -n "$copy_files" ]]; then replace_files "$copy_files"; fi
+
 trap - ERR
 printf 'mode=%s\nimported_at=%s\nsource=%q\n' "$mode" "$(date +%s)" "$source" > "$STATE"
-rm -f "$before"
+rm -f "$before" "$before_files"
 dc up -d
 wait_healthy
 log "done: staging runs a $mode copy of $source"

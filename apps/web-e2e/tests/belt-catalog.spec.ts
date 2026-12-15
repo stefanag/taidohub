@@ -1,5 +1,5 @@
 import { Api } from '../fixtures/api.js';
-import { storageState } from '../fixtures/env.js';
+import { BEHIND_CADDY, storageState } from '../fixtures/env.js';
 import { expect, test } from '../fixtures/test.js';
 import { unique } from '../fixtures/world.js';
 
@@ -32,18 +32,28 @@ test.describe('the belt catalog', () => {
         mimeType: 'image/png',
         buffer: PNG,
       });
-      await expect(page.getByTestId('belt-image-preview')).toBeVisible();
+      await expect(page.getByTestId('br-image-preview')).toBeVisible();
       await page.getByRole('button', { name: /save/i }).click();
 
       await expect(row.getByRole('img', { name: `${name} belt` })).toBeVisible();
       const src = await row.getByRole('img', { name: `${name} belt` }).getAttribute('src');
-      expect(src).toMatch(new RegExp(`/api/ranks/${rank.id}/image\\?v=\\d+$`));
-      // The picture itself loads, for the signed-in admin.
+      // A public file, served by the web server (Caddy in CI) at /files/….
+      expect(src).toMatch(/\/files\/[0-9a-f-]{36}\.png$/);
+      // The picture itself loads.
       expect(
         await row
           .getByRole('img', { name: `${name} belt` })
           .evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth),
       ).toBe(1);
+      if (BEHIND_CADDY) {
+        // Caddy serves the file itself, with the stored-file headers.
+        const file = await page.request.get(src!);
+        expect(file.status()).toBe(200);
+        expect(file.headers()['content-type']).toBe('image/png');
+        expect(file.headers()['cache-control']).toBe('public, max-age=31536000, immutable');
+        expect(file.headers()['content-security-policy']).toContain('sandbox');
+        expect(file.headers()['x-content-type-options']).toBe('nosniff');
+      }
 
       // Signed out, as anyone reading the public page.
       const { baseURL } = test.info().project.use;

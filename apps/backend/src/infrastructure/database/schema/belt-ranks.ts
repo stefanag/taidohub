@@ -3,7 +3,6 @@ import {
   type AnyPgColumn,
   boolean,
   check,
-  customType,
   index,
   integer,
   jsonb,
@@ -15,6 +14,7 @@ import {
 } from 'drizzle-orm/pg-core';
 
 import { beltSystems } from './belt-systems.js';
+import { storedFiles } from './files.js';
 import { organisations } from './organisations.js';
 
 /**
@@ -51,12 +51,10 @@ export const beltRanks = pgTable(
     visuals: jsonb('visuals')
       .notNull()
       .default(sql`'{"gradient":"white"}'::jsonb`),
-    /**
-     * When the rank's picture (`belt_rank_images`) last changed; null = no
-     * picture. Kept here so listing ranks needs no join, and so the picture's
-     * URL can carry it as a version for caching.
-     */
-    imageUpdatedAt: timestamp('image_updated_at', { withTimezone: true, mode: 'date' }),
+    /** The rank's uploaded picture (purpose `belt-image`); null = none, draw the belt. */
+    imageFileId: uuid('image_file_id').references(() => storedFiles.id, {
+      onDelete: 'set null',
+    }),
     descriptionEn: text('description_en'),
     descriptionSv: text('description_sv'),
     descriptionFi: text('description_fi'),
@@ -105,26 +103,3 @@ export const beltRanks = pgTable(
 
 export type DbBeltRank = typeof beltRanks.$inferSelect;
 export type DbNewBeltRank = typeof beltRanks.$inferInsert;
-
-/** PostgreSQL `bytea`, read and written as a Node Buffer. */
-const bytea = customType<{ data: Buffer; driverData: Buffer }>({
-  dataType: () => 'bytea',
-});
-
-/**
- * A belt rank's picture, uploaded in the belt catalog: PNG, JPEG, WebP or SVG,
- * at most 1 MB. One per rank, gone with the rank. Kept in the database so it
- * is in the backups and the copy to staging without other storage.
- */
-export const beltRankImages = pgTable('belt_rank_images', {
-  rankId: uuid('rank_id')
-    .primaryKey()
-    .references(() => beltRanks.id, { onDelete: 'cascade' }),
-  contentType: text('content_type').notNull(),
-  data: bytea('data').notNull(),
-  updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'date' })
-    .notNull()
-    .defaultNow(),
-});
-
-export type DbBeltRankImage = typeof beltRankImages.$inferSelect;

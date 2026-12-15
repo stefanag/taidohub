@@ -323,6 +323,75 @@
         ]
       }
     },
+    "/api/files/{id}": {
+      "get": {
+        "description": "The file itself, with its own Content-Type. Its purpose decides who may read it.",
+        "operationId": "FilesController_read",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "File UUID.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The file, as its own type.",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Read a stored file's content.",
+        "tags": [
+          "files"
+        ]
+      }
+    },
     "/api/belt-systems": {
       "get": {
         "operationId": "BeltSystemsController_list",
@@ -893,85 +962,8 @@
       }
     },
     "/api/ranks/{id}/image": {
-      "get": {
-        "operationId": "BeltRanksController_getImage",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "description": "Rank UUID.",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The rank's picture."
-          },
-          "401": {
-            "description": "",
-            "content": {
-              "image/png": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
-                }
-              },
-              "image/jpeg": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
-                }
-              },
-              "image/webp": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
-                }
-              },
-              "image/svg+xml": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "",
-            "content": {
-              "image/png": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
-                }
-              },
-              "image/jpeg": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
-                }
-              },
-              "image/webp": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
-                }
-              },
-              "image/svg+xml": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "session": []
-          }
-        ],
-        "summary": "Get a rank's picture.",
-        "tags": [
-          "belt-ranks"
-        ]
-      },
       "put": {
+        "description": "Stored as a public file; the response carries its URL in `imageUrl`.",
         "operationId": "BeltRanksController_setImage",
         "parameters": [
           {
@@ -986,7 +978,7 @@
         ],
         "requestBody": {
           "required": true,
-          "description": "The picture itself, at most 1 MB: PNG, JPEG, WebP or SVG.",
+          "description": "The picture itself, at most 1 MB: PNG, JPEG, WebP or SVG. Its name may be sent URL-encoded in `X-File-Name`.",
           "content": {
             "image/png": {
               "schema": {
@@ -1426,56 +1418,6 @@
           }
         },
         "summary": "Public rank lookup by slug. Returns 404 when not publicly visible.",
-        "tags": [
-          "public-ranks"
-        ]
-      }
-    },
-    "/api/public/ranks/{slug}/image": {
-      "get": {
-        "operationId": "PublicBeltRanksController_findImageBySlug",
-        "parameters": [
-          {
-            "name": "slug",
-            "required": true,
-            "in": "path",
-            "description": "URL slug.",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The rank's picture."
-          },
-          "404": {
-            "description": "",
-            "content": {
-              "image/png": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
-                }
-              },
-              "image/jpeg": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
-                }
-              },
-              "image/webp": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
-                }
-              },
-              "image/svg+xml": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "A publicly visible rank's picture, by slug. 404 when it has none or is not public.",
         "tags": [
           "public-ranks"
         ]

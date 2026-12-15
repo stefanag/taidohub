@@ -10,6 +10,7 @@ document or the code, they are out of date.
 
 ```
 browser ──HTTPS──▶ Caddy (web) ──┬── /                     SPA: static files (React build)
+                                 ├── /files/*              public uploaded files (uploads volume, read-only)
                                  ├── /api/*                ┐
                                  ├── /api/auth/*           │ NestJS backend (app) ──▶ PostgreSQL 18 (db)
                                  ├── /api/mcp              │        │
@@ -22,7 +23,8 @@ AI client (MCP) ──HTTPS + OAuth bearer token──▶ /api/mcp
   the SPA with its security headers and Content-Security-Policy, and proxies the rest to the
   backend. There is no separate API domain and no cross-site cookie.
 - **Three containers per server** (Docker Compose on one Hetzner server): `web` (Caddy with the
-  built SPA), `app` (the backend) and `db` (PostgreSQL). Backups go nightly to a Storage Box. See
+  built SPA), `app` (the backend) and `db` (PostgreSQL), plus the `uploads` volume the app writes
+  uploaded files to and Caddy reads. Backups (database and files) go nightly to a Storage Box. See
   [deploy/hetzner/README.md](../deploy/hetzner/README.md).
 - **Monorepo**: `apps/backend`, `apps/frontend`, `apps/web-e2e` (browser tests) and
   `packages/contracts` (the HTTP boundary), plus shared TypeScript and ESLint presets.
@@ -80,12 +82,19 @@ same spec as committed files.
   through verification tokens, the admin plugin for impersonation, and the JWT and MCP plugins
   that make it the OAuth server for AI clients), `AuthGuard`, `AuthUserCache`, `UserContextService` and its interceptor.
 - `ability/`: `AbilityFactory`, `AbilityGuard`, `@CheckAbility`, `@AbilityContributor`.
-- **Uploaded files**: the app has one kind, a belt rank's picture (PNG, JPEG, WebP or SVG, at
-  most 1 MB). It is kept in the database (`belt_rank_images`, `bytea`), so it is in the backups and
-  the copy to staging with no other storage. It is sent as the file itself (`PUT
-/api/ranks/:id/image`; `main.ts` reads those types as raw bytes), its bytes must match its type,
-  an SVG may hold no script, handler or outside link, and it is served with a sandboxing CSP under
-  a URL that carries its version, so it is cached for good.
+- **Uploaded files** (`modules/files`): the bytes are files on a file area (`UPLOAD_DIR`; the
+  `uploads` volume, `/uploads` in the image), the metadata a `stored_files` row. Every file has a
+  purpose (`FILE_PURPOSES` in `@repo/contracts/files`) that sets its types, size and visibility; the
+  backend adds who may read it (`file-purposes.ts`). Public files (today: belt pictures) are
+  `public/<id>.<ext>`, served by Caddy at `/files/<id>.<ext>` (by the app itself where there is no
+  Caddy); private files are `private/<id>.<ext>`, read only through `GET /api/files/:id` with a
+  session and the purpose's rule. A file is uploaded through the endpoint of what it belongs to
+  (`PUT /api/ranks/:id/image`, with that owner's CASL rule), as the file itself; `upload-http.ts`
+  reads the allowed types as raw bytes. `FilesService` checks type, size and content (bytes must
+  match the type; an SVG may hold no script, handler or outside link), writes the file and lets the
+  owner link it; replacing or removing deletes the old file. A file never changes (a new upload is a
+  new id), so it is served with a sandboxing CSP and cached for good. The web app's
+  `FileUploadField` (`shared/ui`) and `uploadFile` (`shared/api`) do the client side.
 - `email/`: SMTP (`SMTP_HOST` set) or console output (unset), with templates for invitations,
   verification, password resets and admin-initiated resets, in the recipient's language.
 
@@ -227,4 +236,5 @@ and shadcn/ui, in `apps/frontend/src`, organised by Feature-Sliced Design:
   approved run that streams production's database to staging, pseudonymised by default or raw.
   `deploy/hetzner/export-copy.sh` cleans the copy on production with the rules in
   `apps/backend/src/infrastructure/database/copy/copy-policy.ts`; `import-copy.sh` loads it on
-  staging, with rollback.
+  staging, with rollback. The uploaded files travel with it: public ones always, private ones in a
+  raw copy only.

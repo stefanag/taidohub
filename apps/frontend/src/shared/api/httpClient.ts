@@ -47,8 +47,8 @@ function buildUrl(path: string, query?: HttpRequestOptions['query']): string {
 }
 
 /**
- * The full address of something the API serves directly, such as a picture
- * (`/api/ranks/:id/image`), for an `<img src>`: the API may be on another
+ * The full address of something the API serves directly, such as an uploaded
+ * picture (`/files/<id>.png`), for an `<img src>`: the API may be on another
  * origin than the app (in development, and with `VITE_API_URL`).
  */
 export function apiUrl(path: string): string {

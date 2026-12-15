@@ -58,6 +58,10 @@ services:
       # Google sign-in (README, section 8). Both empty: no Google button.
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      # Uploaded files (the image sets UPLOAD_DIR=/uploads): public/ is served
+      # by Caddy at /files/*, private/ only through the API.
+    volumes:
+      - uploads:/uploads
     depends_on:
       db:
         condition: service_healthy
@@ -77,6 +81,8 @@ services:
     volumes:
       - caddy_data:/data
       - caddy_config:/config
+      # The app's uploads, read-only; the Caddyfile serves only public/.
+      - uploads:/uploads:ro
     depends_on:
       app:
         condition: service_healthy
@@ -84,6 +90,9 @@ services:
 
 volumes:
   pgdata:
+  # Uploaded files. Created from the image's /uploads (owned by the app's
+  # user) on first start; in backup.sh, restore.sh and the copy to staging.
+  uploads:
   caddy_data:
   caddy_config:
 

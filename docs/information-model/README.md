@@ -33,7 +33,7 @@ The organisation tree from international federation down to club, who belongs wh
 
 ## Ranks and titles
 
-Belt systems and their ranks, shogo titles, and each user’s rank history. 5 tables, from `belt-systems.ts`, `belt-ranks.ts`, `shogo-titles.ts`, `rank-history.ts`.
+Belt systems and their ranks, shogo titles, and each user’s rank history. 4 tables, from `belt-systems.ts`, `belt-ranks.ts`, `shogo-titles.ts`, `rank-history.ts`.
 
 ![Ranks and titles](ranks.svg)
 
@@ -69,6 +69,6 @@ Terms, privacy notices and the cookie policy: their versions and translations, a
 
 ## Platform
 
-The audit log, feature flags, and the current and monthly statistics. 4 tables, from `audit-log.ts`, `feature-flag.ts`, `statistics.ts`.
+The audit log, feature flags, uploaded files, and the current and monthly statistics. 5 tables, from `audit-log.ts`, `feature-flag.ts`, `files.ts`, `statistics.ts`.
 
 ![Platform](platform.svg)

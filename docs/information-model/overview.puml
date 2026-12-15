@@ -42,7 +42,6 @@ package "Organisations and memberships" {
 }
 
 package "Ranks and titles" {
-  entity "belt_rank_images" as t_belt_rank_images
   entity "belt_ranks" as t_belt_ranks
   entity "belt_systems" as t_belt_systems
   entity "rank_history" as t_rank_history
@@ -106,14 +105,15 @@ package "Platform" {
   entity "feature_flag" as t_feature_flag
   entity "stat_current" as t_stat_current
   entity "stat_snapshot_monthly" as t_stat_snapshot_monthly
+  entity "stored_files" as t_stored_files
 }
 
 t_account }o--|| t_user
 t_audit_log }o--o| t_user
-t_belt_rank_images ||--|| t_belt_ranks
 t_belt_ranks }o--o| t_belt_ranks
 t_belt_ranks }o--|| t_belt_systems
 t_belt_ranks }o--o| t_organisations
+t_belt_ranks }o--o| t_stored_files
 t_category }o--o| t_category
 t_category }o--o| t_organisations
 t_category }o--o| t_user
@@ -205,6 +205,7 @@ t_rank_requirement_technique }o--|| t_technique
 t_requirement_set }o--o| t_organisations
 t_session }o--|| t_user
 t_shogo_titles }o--o| t_belt_ranks
+t_stored_files }o--o| t_user
 t_tag }o--o| t_organisations
 t_tag }o--o| t_user
 t_tag_attachment }o--|| t_tag

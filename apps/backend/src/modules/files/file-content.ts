@@ -1,31 +1,43 @@
-import { BELT_IMAGE_TYPES, type BeltImageType } from '@repo/contracts/ranks';
+/** The bare media type of a `Content-Type` header: lower case, without parameters. */
+export function mediaType(contentType: string | undefined): string {
+  return (contentType ?? '').split(';')[0]!.trim().toLowerCase();
+}
 
 /**
- * Checks an uploaded belt picture: its bytes must be the type it claims
- * (PNG, JPEG, WebP or SVG). An SVG must be a plain drawing: no script, event
- * handler, embedded document, entity or link out of the file. It is also
- * served with a sandboxing Content-Security-Policy and shown with `<img>`, so
- * this is the first of two guards, not the only one.
+ * Checks an uploaded file against the types its purpose allows: the type it
+ * claims must be allowed, and for the types recognised here (PNG, JPEG,
+ * WebP, SVG, PDF) its bytes must really be that type. An SVG must be a plain
+ * drawing: no script, event handler, embedded document, entity or link out
+ * of the file. Files are also served with a sandboxing
+ * Content-Security-Policy, so this is the first of two guards, not the only
+ * one.
  *
  * Returns the reason it is refused, or null when it is fine.
  */
-export function checkBeltImage(contentType: string, data: Buffer): string | null {
-  const type = contentType.split(';')[0]!.trim().toLowerCase();
-  if (!(BELT_IMAGE_TYPES as readonly string[]).includes(type)) {
-    return `Unsupported picture type "${type}".`;
+export function checkFileContent(
+  type: string,
+  data: Buffer,
+  allowedTypes: readonly string[],
+): string | null {
+  if (!allowedTypes.includes(type)) return `The type "${type}" is not allowed here.`;
+  if (data.length === 0) return 'The file is empty.';
+  if (SIGNED_TYPES.includes(type) && detect(data) !== type) {
+    return `The file is not ${type}.`;
   }
-  if (data.length === 0) return 'The picture is empty.';
-  if (detect(data) !== type) return `The file is not a ${type} picture.`;
   if (type === 'image/svg+xml') return checkSvg(data.toString('utf8'));
   return null;
 }
 
-/** The picture type the bytes are, by their signature; null when none fits. */
-function detect(data: Buffer): BeltImageType | null {
+/** Types whose content is checked by its signature. Add a type here and to `detect` together. */
+const SIGNED_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml', 'application/pdf'];
+
+/** The type the bytes are, by their signature; null when none fits. */
+function detect(data: Buffer): string | null {
   if (data.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) {
     return 'image/png';
   }
   if (data[0] === 0xff && data[1] === 0xd8 && data[2] === 0xff) return 'image/jpeg';
+  if (data.subarray(0, 5).toString('latin1') === '%PDF-') return 'application/pdf';
   if (
     data.subarray(0, 4).toString('latin1') === 'RIFF' &&
     data.subarray(8, 12).toString('latin1') === 'WEBP'

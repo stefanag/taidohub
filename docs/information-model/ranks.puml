@@ -15,14 +15,6 @@ skinparam entity<<external>> {
 }
 title Ranks and titles
 
-entity "belt_rank_images" as t_belt_rank_images {
-  * **rank_id** : uuid <<PK>> <<FK>>
-  --
-  * content_type : text
-  * data : bytea
-  * updated_at : timestamp with time zone
-}
-
 entity "belt_ranks" as t_belt_ranks {
   * **id** : uuid <<PK>>
   --
@@ -37,7 +29,7 @@ entity "belt_ranks" as t_belt_ranks {
   * name_fi : text
   * belt_color : text
   * visuals : jsonb
-  image_updated_at : timestamp with time zone
+  image_file_id : uuid <<FK>>
   description_en : text
   description_sv : text
   description_fi : text
@@ -107,14 +99,15 @@ entity "grading_event" as t_grading_event <<external>>
 entity "organisations" as t_organisations <<external>>
 entity "rank_requirement_age_group" as t_rank_requirement_age_group <<external>>
 entity "requirement_set" as t_requirement_set <<external>>
+entity "stored_files" as t_stored_files <<external>>
 entity "user" as t_user <<external>>
 hide <<external>> members
 hide <<external>> stereotype
 
-t_belt_rank_images ||--|| t_belt_ranks : rank_id
 t_belt_ranks }o--o| t_belt_ranks : next_rank_id
 t_belt_ranks }o--|| t_belt_systems : system_id
 t_belt_ranks }o--o| t_organisations : organisation_id
+t_belt_ranks }o--o| t_stored_files : image_file_id
 t_rank_history }o--|| t_belt_ranks : rank_id
 t_rank_history }o--o| t_grading_event : event_id
 t_rank_history }o--o| t_rank_requirement_age_group : judged_age_group_id

@@ -4,20 +4,19 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { BeltRanksRoutes, PublicRoutes } from '@repo/contracts/routes';
+
 
 import { type AuthenticatedUser } from '../../infrastructure/auth/auth.types.js';
 import {
   type DbBeltRank,
   type DbNewBeltRank,
 } from '../../infrastructure/database/schema/index.js';
+import { FilesService, type Upload } from '../files/files.service.js';
 import { RankRequirementsService } from '../grading-requirements/rank-requirements.service.js';
 import { RequirementSetsService } from '../grading-requirements/requirement-sets.service.js';
 
-import { checkBeltImage } from './belt-image.js';
 import { BeltRankPatch, BeltRanksRepository } from './belt-ranks.repository.js';
 import { LookupTableService } from './lookup-table.service.js';
-
 
 import type {
   BeltRank,
@@ -66,8 +65,58 @@ export class BeltRanksService extends LookupTableService<
     protected readonly repo: BeltRanksRepository,
     private readonly rankRequirements: RankRequirementsService,
     private readonly requirementSets: RequirementSetsService,
+    private readonly files: FilesService,
   ) {
     super();
+  }
+
+  /**
+   * Picture URLs by file id, filled before rows are mapped. A file never
+   * changes (a new picture is a new file), so an entry stays true for good.
+   */
+  private readonly imageUrls = new Map<string, string>();
+
+  protected override async beforeToApi(rows: DbBeltRank[]): Promise<void> {
+    const missing = rows
+      .map((r) => r.imageFileId)
+      .filter((id): id is string => id !== null && !this.imageUrls.has(id));
+    if (missing.length === 0) return;
+    for (const [id, url] of await this.files.urls(missing)) this.imageUrls.set(id, url);
+  }
+
+  /**
+   * Stores an uploaded picture (purpose `belt-image`) as the rank's picture
+   * and removes the one it replaces. Sysadmin only, like every rank change
+   * (`manage BeltRank`, checked by the controller).
+   */
+  async setImage(id: string, upload: Upload, actor: AuthenticatedUser): Promise<BeltRank> {
+    const existing = await this.repo.findById(id);
+    if (!existing) throw this.notFound(id);
+    const { linked } = await this.files.store('belt-image', upload, actor.id, async (file) => {
+      const row = await this.repo.update(id, { imageFileId: file.id });
+      if (!row) throw this.notFound(id);
+      return row;
+    });
+    await this.files.remove(existing.imageFileId);
+    await this.beforeToApi([linked]);
+    return this.toApi(linked);
+  }
+
+  /** Removes the rank's picture; the rank is drawn from its colours again. */
+  async removeImage(id: string): Promise<BeltRank> {
+    const existing = await this.repo.findById(id);
+    if (!existing) throw this.notFound(id);
+    if (!existing.imageFileId) return this.findByKey(id);
+    const row = await this.repo.update(id, { imageFileId: null });
+    await this.files.remove(existing.imageFileId);
+    return this.toApi(row ?? { ...existing, imageFileId: null });
+  }
+
+  /** Deletes the rank, then its picture. */
+  override async delete(id: string): Promise<void> {
+    const existing = await this.repo.findById(id);
+    await super.delete(id);
+    await this.files.remove(existing?.imageFileId ?? null);
   }
 
   findById(id: string): Promise<BeltRank> {
@@ -163,13 +212,9 @@ export class BeltRanksService extends LookupTableService<
       });
     }
     const { systemCode, systemNameEn, systemNameSv, systemNameFi, orgShortCode, orgNameEn, orgNameSv, orgNameFi, ...rankRow } = row;
-    const rank = this.toApi(rankRow);
+    await this.beforeToApi([rankRow]);
     return {
-      rank: {
-        ...rank,
-        // The public page can't use the signed-in route for the picture.
-        imageUrl: rank.imageUrl && row.slug ? imageUrl(PublicRoutes.rankImageBySlug(row.slug), row.imageUpdatedAt) : null,
-      },
+      rank: this.toApi(rankRow),
       system: {
         id: row.systemId,
         code: systemCode,
@@ -230,7 +275,7 @@ export class BeltRanksService extends LookupTableService<
       nameFi: row.nameFi,
       beltColor: row.beltColor,
       visuals: row.visuals as BeltRank['visuals'],
-      imageUrl: imageUrl(BeltRanksRoutes.image(row.id), row.imageUpdatedAt),
+      imageUrl: row.imageFileId ? (this.imageUrls.get(row.imageFileId) ?? null) : null,
       descriptionEn: row.descriptionEn,
       descriptionSv: row.descriptionSv,
       descriptionFi: row.descriptionFi,
@@ -295,53 +340,6 @@ export class BeltRanksService extends LookupTableService<
     return patch;
   }
 
-  /** Sets or replaces the rank's picture (sysadmin; the controller gates it). */
-  async setImage(id: string, contentType: string | undefined, body: unknown): Promise<BeltRank> {
-    const data = Buffer.isBuffer(body) ? body : null;
-    const refusal = data
-      ? checkBeltImage(contentType ?? '', data)
-      : 'Send the picture itself as the request body, with its type as Content-Type.';
-    if (refusal) {
-      throw new BadRequestException({ error: { code: 'BELT_IMAGE_INVALID', message: refusal } });
-    }
-    const row = await this.repo.setImage(id, (contentType ?? '').split(';')[0]!.trim().toLowerCase(), data!);
-    if (!row) throw this.rankNotFound(id);
-    return this.toApi(row);
-  }
-
-  /** Removes the rank's picture. */
-  async removeImage(id: string): Promise<BeltRank> {
-    const row = await this.repo.deleteImage(id);
-    if (!row) throw this.rankNotFound(id);
-    return this.toApi(row);
-  }
-
-  /** The rank's picture, for any signed-in user. */
-  async getImage(id: string): Promise<{ contentType: string; data: Buffer }> {
-    const image = await this.repo.findImage(id);
-    if (!image) {
-      throw new NotFoundException({
-        error: { code: 'NOT_FOUND', message: `Rank ${id} has no picture.` },
-      });
-    }
-    return image;
-  }
-
-  /** The picture of a publicly visible rank, by its slug. */
-  async getPublicImage(slug: string): Promise<{ contentType: string; data: Buffer }> {
-    const image = await this.repo.findPublicImage(slug);
-    if (!image) {
-      throw new NotFoundException({
-        error: { code: 'NOT_FOUND', message: `No picture for rank "${slug}".` },
-      });
-    }
-    return image;
-  }
-
-  private rankNotFound(id: string): NotFoundException {
-    return new NotFoundException({ error: { code: 'NOT_FOUND', message: `Rank ${id} not found.` } });
-  }
-
   /**
    * RANK_IN_USE delete guard.
    * v1 covers three of the four reference types: `rank_history.rank_id`,
@@ -365,9 +363,4 @@ export class BeltRanksService extends LookupTableService<
       });
     }
   }
-}
-
-/** A picture's URL, versioned by when it changed so it can be cached for good. */
-function imageUrl(path: string, updatedAt: Date | null): string | null {
-  return updatedAt ? `${path}?v=${updatedAt.getTime()}` : null;
 }

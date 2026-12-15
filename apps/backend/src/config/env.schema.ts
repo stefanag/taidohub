@@ -114,6 +114,15 @@ export const EnvSchema = z.object({
    * existing active account, so a stolen link must expire quickly. Default 1h.
    */
   RESET_TOKEN_TTL_HOURS: z.coerce.number().int().min(1).default(1),
+
+  /**
+   * The file area for uploads (see the files module). Public files go under
+   * `public/` and are served at `/files/*` (by Caddy in staging and
+   * production, by the app itself elsewhere); private files go under
+   * `private/` and are read only through the API. Relative paths are taken
+   * from the working directory. The Docker image sets `/uploads`.
+   */
+  UPLOAD_DIR: unsetIfEmpty(z.string().min(1).default('uploads')),
 });
 
 export type Env = z.infer<typeof EnvSchema>;

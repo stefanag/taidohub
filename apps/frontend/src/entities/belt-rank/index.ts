@@ -1,4 +1,3 @@
-export { BELT_IMAGE_MAX_BYTES, BELT_IMAGE_TYPES } from '@repo/contracts/ranks';
 export type {
   BeltRank,
   CreateBeltRankInput,

@@ -685,14 +685,8 @@
     },
     "beltCatalog": {
       "image": {
-        "choose": "Choose picture",
-        "replace": "Replace picture",
-        "remove": "Remove picture",
-        "none": "No picture",
         "preview": "The belt picture",
         "hint": "PNG, JPEG, WebP or SVG, at most 1 MB. Saved with the rank.",
-        "wrongType": "Choose a PNG, JPEG, WebP or SVG picture.",
-        "tooLarge": "The picture is over 1 MB.",
         "alt": "{{name}} belt"
       },
       "twoStepAllowedHint": "Only mon grades and kyu grades up to 3 kyu can pass two steps, with a score that reaches the federation’s two-step threshold.",
@@ -1319,7 +1313,7 @@
     "network": "Couldn't reach the server. Check your connection and try again.",
     "generic": "Something went wrong. Try again.",
     "api": {
-      "BELT_IMAGE_INVALID": "The picture could not be used. Choose a PNG, JPEG or WebP picture, or an SVG without scripts or outside links.",
+      "FILE_INVALID": "The file could not be used. Check that its type is allowed here, and that an SVG has no scripts or outside links.",
       "PAYLOAD_TOO_LARGE": "The file is too large.",
       "PROTOCOL_ALREADY_APPROVED": "A protocol of this grading is already approved.",
       "PROTOCOL_LOCKED": "The protocol is marked done and can no longer change.",
@@ -2118,5 +2112,20 @@
     "footer": {
       "tagline": "Training companion for taido"
     }
+  },
+  "files": {
+    "choose": "Choose file",
+    "chooseImage": "Choose picture",
+    "replace": "Replace file",
+    "replaceImage": "Replace picture",
+    "remove": "Remove file",
+    "removeImage": "Remove picture",
+    "none": "No file",
+    "noneImage": "No picture",
+    "open": "Open the file",
+    "preview": "Preview",
+    "hint": "{{types}}, at most {{size}}.",
+    "wrongType": "Choose a file of type {{types}}.",
+    "tooLarge": "The file is over {{size}}."
   }
 }

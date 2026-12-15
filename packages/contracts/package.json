@@ -149,6 +149,16 @@
         "default": "./dist/ranks.cjs"
       }
     },
+    "./files": {
+      "import": {
+        "types": "./dist/files.d.ts",
+        "default": "./dist/files.js"
+      },
+      "require": {
+        "types": "./dist/files.d.cts",
+        "default": "./dist/files.cjs"
+      }
+    },
     "./shogo-titles": {
       "import": {
         "types": "./dist/shogo-titles.d.ts",

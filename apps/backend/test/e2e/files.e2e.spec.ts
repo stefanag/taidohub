@@ -9,14 +9,18 @@ import { DRIZZLE, type DrizzleDb } from '../../src/infrastructure/database/clien
 import {
   beltRanks,
   beltSystems,
+  storedFiles,
   user as userTable,
 } from '../../src/infrastructure/database/schema/index.js';
 import { buildTestApp, hasDatabase } from '../helpers/app-factory.js';
 
 /**
- * Belt pictures against the real app and database: only a sysadmin sets or
- * removes one, any signed-in user reads it, anyone reads a publicly visible
- * rank's by slug, and what isn't a safe picture is refused.
+ * Stored files against the real app, database and file area, through the
+ * first purpose that uses them (belt pictures): only a sysadmin sets or
+ * removes a rank's picture, the picture is a public file anyone reads at
+ * /files/… (here served by the app; Caddy in staging and production), any
+ * signed-in user also reads it through /api/files/:id, and what isn't a safe
+ * picture is refused. Replacing or removing a picture deletes its file.
  */
 const PASSWORD = 'belt-image-e2e-password-123';
 const ORIGIN = (process.env.WEB_ORIGIN ?? 'http://localhost:5173').split(',')[0]!.trim();
@@ -25,7 +29,7 @@ const PNG = Buffer.concat([
   Buffer.from('not really the rest of a png'),
 ]);
 
-describe.skipIf(!hasDatabase())('Belt pictures (integration)', () => {
+describe.skipIf(!hasDatabase())('Stored files: belt pictures (integration)', () => {
   let app: NestExpressApplication;
   let close: () => Promise<void>;
   let db: DrizzleDb;
@@ -92,32 +96,64 @@ describe.skipIf(!hasDatabase())('Belt pictures (integration)', () => {
     expect(res.status).toBe(403);
   });
 
-  it('stores a picture, which any signed-in user and the public page can read', async () => {
+  let firstUrl: string;
+  let firstFileId: string;
+
+  it('stores a picture as a public file that anyone can read at /files/…', async () => {
+    const set = await agents.admin
+      .put(`/api/ranks/${rankId}/image`)
+      .set('Origin', ORIGIN)
+      .set('Content-Type', 'image/png')
+      .set('X-File-Name', encodeURIComponent('shodan bälte.png'))
+      .send(PNG);
+    expect(set.status).toBe(200);
+    const rank = BeltRankSchema.parse(set.body);
+    expect(rank.imageUrl).toMatch(/^\/files\/[0-9a-f-]{36}\.png$/);
+    firstUrl = rank.imageUrl!;
+    firstFileId = firstUrl.slice('/files/'.length, -'.png'.length);
+
+    const [row] = await db.select().from(storedFiles).where(eq(storedFiles.id, firstFileId));
+    expect(row).toMatchObject({
+      purpose: 'belt-image',
+      visibility: 'public',
+      contentType: 'image/png',
+      sizeBytes: PNG.length,
+      originalName: 'shodan bälte.png',
+    });
+
+    const read = await request(app.getHttpServer()).get(firstUrl).buffer(true);
+    expect(read.status).toBe(200);
+    expect(read.headers['content-type']).toBe('image/png');
+    expect(read.headers['content-security-policy']).toContain('sandbox');
+    expect(read.headers['cache-control']).toBe('public, max-age=31536000, immutable');
+    expect(read.headers['x-content-type-options']).toBe('nosniff');
+    expect(Buffer.compare(read.body as Buffer, PNG)).toBe(0);
+
+    const publicRank = await request(app.getHttpServer()).get(`/api/public/ranks/${slug}`);
+    expect(publicRank.body.rank.imageUrl).toBe(firstUrl);
+  });
+
+  it('lets a signed-in user read the file through the API, and no one else', async () => {
+    const viaApi = await agents.member.get(`/api/files/${firstFileId}`).buffer(true);
+    expect(viaApi.status).toBe(200);
+    expect(viaApi.headers['content-type']).toBe('image/png');
+    expect(viaApi.headers['content-disposition']).toContain('shodan%20b%C3%A4lte.png');
+    expect(Buffer.compare(viaApi.body as Buffer, PNG)).toBe(0);
+
+    expect((await request(app.getHttpServer()).get(`/api/files/${firstFileId}`)).status).toBe(401);
+  });
+
+  it('replacing the picture deletes the old file', async () => {
     const set = await agents.admin
       .put(`/api/ranks/${rankId}/image`)
       .set('Origin', ORIGIN)
       .set('Content-Type', 'image/png')
       .send(PNG);
     expect(set.status).toBe(200);
-    const rank = BeltRankSchema.parse(set.body);
-    expect(rank.imageUrl).toMatch(new RegExp(`^/api/ranks/${rankId}/image\\?v=\\d+$`));
-
-    const read = await agents.member.get(rank.imageUrl!).buffer(true);
-    expect(read.status).toBe(200);
-    expect(read.headers['content-type']).toBe('image/png');
-    expect(read.headers['content-security-policy']).toContain('sandbox');
-    expect(read.headers['cache-control']).toContain('immutable');
-    expect(Buffer.compare(read.body as Buffer, PNG)).toBe(0);
-
-    const publicRank = await request(app.getHttpServer()).get(`/api/public/ranks/${slug}`);
-    expect(publicRank.body.rank.imageUrl).toMatch(
-      new RegExp(`^/api/public/ranks/${slug}/image\\?v=`),
-    );
-    const publicImage = await request(app.getHttpServer())
-      .get(`/api/public/ranks/${slug}/image`)
-      .buffer(true);
-    expect(publicImage.status).toBe(200);
-    expect(publicImage.headers['cache-control']).toContain('public');
+    expect(set.body.imageUrl).not.toBe(firstUrl);
+    expect((await request(app.getHttpServer()).get(firstUrl)).status).toBe(404);
+    expect(await db.select().from(storedFiles).where(eq(storedFiles.id, firstFileId))).toEqual([]);
+    firstUrl = set.body.imageUrl as string;
   });
 
   it('refuses an SVG with a script, and a picture over 1 MB', async () => {
@@ -127,7 +163,7 @@ describe.skipIf(!hasDatabase())('Belt pictures (integration)', () => {
       .set('Content-Type', 'image/svg+xml')
       .send(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>'));
     expect(svg.status).toBe(400);
-    expect(svg.body.error.code).toBe('BELT_IMAGE_INVALID');
+    expect(svg.body.error.code).toBe('FILE_INVALID');
 
     const big = await agents.admin
       .put(`/api/ranks/${rankId}/image`)
@@ -135,15 +171,15 @@ describe.skipIf(!hasDatabase())('Belt pictures (integration)', () => {
       .set('Content-Type', 'image/png')
       .send(Buffer.concat([PNG, Buffer.alloc(1024 * 1024)]));
     expect(big.status).toBe(413);
+    expect(big.body.error.code).toBe('PAYLOAD_TOO_LARGE');
   });
 
   it('removes the picture', async () => {
     const removed = await agents.admin.delete(`/api/ranks/${rankId}/image`).set('Origin', ORIGIN);
     expect(removed.status).toBe(200);
     expect(BeltRankSchema.parse(removed.body).imageUrl).toBeNull();
-    expect((await agents.member.get(`/api/ranks/${rankId}/image`)).status).toBe(404);
-    expect((await request(app.getHttpServer()).get(`/api/public/ranks/${slug}/image`)).status).toBe(
-      404,
-    );
+    expect((await request(app.getHttpServer()).get(firstUrl)).status).toBe(404);
+    const publicRank = await request(app.getHttpServer()).get(`/api/public/ranks/${slug}`);
+    expect(publicRank.body.rank.imageUrl).toBeNull();
   });
 });

@@ -150,7 +150,13 @@ export const BeltSystemsRoutes = {
 export const BeltRanksRoutes = {
   base: '/api/ranks',
   byId: (id: string) => `/api/ranks/${id}` as const,
+  /** PUT the picture itself (body = the file, Content-Type = its type); DELETE removes it. */
   image: (id: string) => `/api/ranks/${id}/image` as const,
+} as const;
+
+export const FilesRoutes = {
+  /** GET a stored file's content, with a session; private files are only read here. */
+  byId: (id: string) => `/api/files/${id}` as const,
 } as const;
 
 export const ShogoTitlesRoutes = {
@@ -168,7 +174,6 @@ export const RankHistoryRoutes = {
 
 export const PublicRoutes = {
   rankBySlug: (slug: string) => `/api/public/ranks/${slug}` as const,
-  rankImageBySlug: (slug: string) => `/api/public/ranks/${slug}/image` as const,
 } as const;
 
 export const FeedbackRoutes = {

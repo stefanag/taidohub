@@ -14,8 +14,6 @@ import * as React from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import { BeltImageField, type BeltImageChange } from './BeltImageField.js';
-
 import type { z } from 'zod';
 
 import {
@@ -30,7 +28,15 @@ import { listOrganisationsQueryOptions } from '@/entities/organisation';
 import { HttpError, errorMessage } from '@/shared/api';
 import { getBeltVisuals } from '@/shared/lib/belt-visuals';
 import { rankLabel } from '@/shared/lib/rank-label';
-import { Button, FormField, FormMessage, Input, Label } from '@/shared/ui';
+import {
+  Button,
+  FileUploadField,
+  FormField,
+  FormMessage,
+  Input,
+  Label,
+  type FileChange,
+} from '@/shared/ui';
 import { BeltGraphic } from '@/shared/ui/belt-graphic';
 import {
   Select,
@@ -93,7 +99,7 @@ export function BeltRankForm({
   const create = useCreateBeltRank();
   const update = useUpdateBeltRank();
   const setImage = useSetBeltRankImage();
-  const [image, setImageChange] = React.useState<BeltImageChange>({ kind: 'keep' });
+  const [image, setImageChange] = React.useState<FileChange>({ kind: 'keep' });
   const [submitError, setSubmitError] = React.useState<string | undefined>();
 
   const pending = create.isPending || update.isPending || setImage.isPending;
@@ -262,10 +268,16 @@ export function BeltRankForm({
         <FormMessage message={form.formState.errors.beltColor?.message} />
       </FormField>
 
-      <BeltImageField
-        currentUrl={rank?.imageUrl ?? null}
+      <FileUploadField
+        id="br-image"
+        label={t('admin.beltCatalog.fields.image')}
+        purpose="belt-image"
+        kind="image"
+        current={rank?.imageUrl ? { url: rank.imageUrl } : null}
         value={image}
         onChange={setImageChange}
+        hint={t('admin.beltCatalog.image.hint')}
+        previewAlt={t('admin.beltCatalog.image.preview')}
       />
 
       <FormField>

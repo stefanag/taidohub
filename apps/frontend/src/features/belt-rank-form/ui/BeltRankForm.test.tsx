@@ -131,7 +131,7 @@ describe('<BeltRankForm>', () => {
       type: 'image/svg+xml',
     });
     await user.upload(screen.getByLabelText('Belt picture'), file);
-    expect(screen.getByTestId('belt-image-preview')).toBeInTheDocument();
+    expect(screen.getByTestId('br-image-preview')).toBeInTheDocument();
     expect(mockedSetImage).not.toHaveBeenCalled();
 
     await user.click(screen.getByRole('button', { name: /save/i }));
@@ -150,12 +150,14 @@ describe('<BeltRankForm>', () => {
     const user = userEvent.setup({ applyAccept: false });
     const input = screen.getByLabelText('Belt picture');
     await user.upload(input, new File(['GIF89a'], 'belt.gif', { type: 'image/gif' }));
-    expect(screen.getByText('Choose a PNG, JPEG, WebP or SVG picture.')).toBeInTheDocument();
+    expect(
+      screen.getByText('Choose a file of type PNG, JPEG, WebP, or SVG.'),
+    ).toBeInTheDocument();
     await user.upload(
       input,
       new File([new Uint8Array(1024 * 1024 + 1)], 'big.png', { type: 'image/png' }),
     );
-    expect(screen.getByText('The picture is over 1 MB.')).toBeInTheDocument();
-    expect(screen.queryByTestId('belt-image-preview')).toBeNull();
+    expect(screen.getByText('The file is over 1 MB.')).toBeInTheDocument();
+    expect(screen.queryByTestId('br-image-preview')).toBeNull();
   });
 });

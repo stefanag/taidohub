@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/shared/api', async (orig) => {
   const actual = await orig<typeof import('@/shared/api')>();
-  return { ...actual, httpClient: vi.fn() };
+  return { ...actual, httpClient: vi.fn(), uploadFile: vi.fn() };
 });
 
 import {
@@ -16,7 +16,7 @@ import {
   updateBeltRank,
 } from './belt-rank.api.js';
 
-import { httpClient } from '@/shared/api';
+import { httpClient, uploadFile } from '@/shared/api';
 
 const ROW = {
   id: '7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5',
@@ -115,17 +115,14 @@ describe('belt-rank api', () => {
     expect(out.requirements).toBeNull();
   });
 
-  it('setBeltRankImage PUTs the file itself, as its own type', async () => {
-    mockedHttp.mockResolvedValueOnce({ ...ROW, imageUrl: `/api/ranks/${ROW.id}/image?v=1` });
+  it('setBeltRankImage uploads the file to the rank picture endpoint', async () => {
+    const mockedUpload = vi.mocked(uploadFile);
+    mockedUpload.mockResolvedValueOnce({ ...ROW, imageUrl: '/files/abc.png' });
     const file = new File(['png'], 'belt.png', { type: 'image/png' });
     const out = await setBeltRankImage(ROW.id, file);
-    expect(mockedHttp).toHaveBeenCalledWith(`/api/ranks/${ROW.id}/image`, {
-      method: 'PUT',
-      rawBody: file,
-      headers: { 'Content-Type': 'image/png', Accept: 'application/json' },
-    });
+    expect(mockedUpload).toHaveBeenCalledWith(`/api/ranks/${ROW.id}/image`, file);
     // Made absolute against the API's address, for an <img src>.
-    expect(out.imageUrl).toBe(`http://localhost:3001/api/ranks/${ROW.id}/image?v=1`);
+    expect(out.imageUrl).toBe('http://localhost:3001/files/abc.png');
   });
 
   it('removeBeltRankImage DELETEs the picture', async () => {

@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 
+import { FilesModule } from '../files/files.module.js';
 import { GradingRequirementsModule } from '../grading-requirements/grading-requirements.module.js';
 
 import { BeltRanksController } from './belt-ranks.controller.js';
@@ -19,9 +20,12 @@ import { ShogoTitlesService } from './shogo-titles.service.js';
  * `requirements` field of `findPublicBySlug`'s response (Task 25). No
  * reverse dependency exists — `GradingRequirementsModule` does not import
  * `BeltCatalogModule` — so this does not introduce a cycle.
+ *
+ * `FilesModule` is imported for `FilesService`: a rank's picture is a stored
+ * file (purpose `belt-image`), uploaded through `PUT /api/ranks/:id/image`.
  */
 @Module({
-  imports: [GradingRequirementsModule],
+  imports: [GradingRequirementsModule, FilesModule],
   providers: [
     BeltSystemsRepository,
     BeltSystemsService,

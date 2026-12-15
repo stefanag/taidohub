@@ -70,7 +70,8 @@ export const INFO_MODEL_AREAS: readonly InfoModelArea[] = [
   {
     id: 'platform',
     title: 'Platform',
-    description: 'The audit log, feature flags, and the current and monthly statistics.',
-    files: ['audit-log.ts', 'feature-flag.ts', 'statistics.ts'],
+    description:
+      'The audit log, feature flags, uploaded files, and the current and monthly statistics.',
+    files: ['audit-log.ts', 'feature-flag.ts', 'files.ts', 'statistics.ts'],
   },
 ];
