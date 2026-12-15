@@ -400,6 +400,13 @@
       "when": 1797234719770,
       "tag": "0056_offline_protocols_flag",
       "breakpoints": true
+    },
+    {
+      "idx": 57,
+      "version": "7",
+      "when": 1797349682853,
+      "tag": "0057_whole_anthem",
+      "breakpoints": true
     }
   ]
 }

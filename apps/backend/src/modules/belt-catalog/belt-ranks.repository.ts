@@ -31,7 +31,7 @@ export type BeltRankPatch = Partial<
     | 'nameFi'
     | 'beltColor'
     | 'visuals'
-    | 'imageUrl'
+    | 'imageFileId'
     | 'descriptionEn'
     | 'descriptionSv'
     | 'descriptionFi'
@@ -170,7 +170,7 @@ export class BeltRanksRepository {
         nameFi: beltRanks.nameFi,
         beltColor: beltRanks.beltColor,
         visuals: beltRanks.visuals,
-        imageUrl: beltRanks.imageUrl,
+        imageFileId: beltRanks.imageFileId,
         descriptionEn: beltRanks.descriptionEn,
         descriptionSv: beltRanks.descriptionSv,
         descriptionFi: beltRanks.descriptionFi,

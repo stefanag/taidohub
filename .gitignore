@@ -76,3 +76,7 @@ tmp/
 .gitignore
 # Rendered when the app is built; only the .puml sources are committed.
 docs/information-model/*.svg
+
+# Uploaded files (UPLOAD_DIR) in development and tests
+apps/backend/uploads/
+uploads/

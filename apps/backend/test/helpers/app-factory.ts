@@ -10,6 +10,7 @@ import helmet from 'helmet';
 import { AppModule } from '../../src/app.module.js';
 import { type Env } from '../../src/config/env.schema.js';
 import { BETTER_AUTH, type Auth } from '../../src/infrastructure/auth/better-auth.js';
+import { setUpUploads } from '../../src/modules/files/upload-http.js';
 import { McpHttpService } from '../../src/modules/mcp/mcp-http.handler.js';
 import { setupSwagger } from '../../src/openapi/swagger.js';
 
@@ -40,11 +41,13 @@ export async function buildTestApp(): Promise<{
   app.use(helmet({ crossOriginResourcePolicy: false }));
   app.use(compression());
   app.use(cookieParser());
+  // Uploads arrive as raw bytes; public files are served at /files/* (files module).
+  setUpUploads(app);
   app.enableCors({
     origin: origins,
     credentials: true,
     methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-File-Name'],
   });
 
   const auth = app.get<Auth>(BETTER_AUTH);

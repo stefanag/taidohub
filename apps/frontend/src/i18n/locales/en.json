@@ -684,6 +684,11 @@
       }
     },
     "beltCatalog": {
+      "image": {
+        "preview": "The belt picture",
+        "hint": "PNG, JPEG, WebP or SVG, at most 1 MB. Saved with the rank.",
+        "alt": "{{name}} belt"
+      },
       "twoStepAllowedHint": "Only mon grades and kyu grades up to 3 kyu can pass two steps, with a score that reaches the federation’s two-step threshold.",
       "defaultProtocolFormHint": "The checklist a grading to this rank starts from. The head examiner can choose another one at the grading.",
       "title": "Belt catalog",
@@ -700,6 +705,7 @@
       "organisationGlobal": "Global (all organisations)",
       "noNextRank": "No next rank",
       "fields": {
+        "image": "Belt picture",
         "twoStepAllowed": "A taidoka holding this rank may pass two steps",
         "defaultProtocolForm": "Grading checklist",
         "code": "Code",
@@ -717,7 +723,6 @@
         "level": "Level",
         "beltColor": "Belt color",
         "beltColorHex": "Belt color (hex)",
-        "imageUrl": "Image URL",
         "publiclyVisible": "Publicly visible",
         "slug": "URL slug",
         "minAge": "Minimum age",
@@ -830,6 +835,7 @@
     }
   },
   "publicRank": {
+    "beltPicture": "The {{name}} belt",
     "notFoundTitle": "Rank not available",
     "notFoundBody": "This rank is not public, or the link is invalid.",
     "signIn": "Sign in",
@@ -1307,6 +1313,8 @@
     "network": "Couldn't reach the server. Check your connection and try again.",
     "generic": "Something went wrong. Try again.",
     "api": {
+      "FILE_INVALID": "The file could not be used. Check that its type is allowed here, and that an SVG has no scripts or outside links.",
+      "PAYLOAD_TOO_LARGE": "The file is too large.",
       "PROTOCOL_ALREADY_APPROVED": "A protocol of this grading is already approved.",
       "PROTOCOL_LOCKED": "The protocol is marked done and can no longer change.",
       "UNKNOWN_CHECKPOINT": "That check point is not on this protocol’s checklist.",
@@ -2104,5 +2112,20 @@
     "footer": {
       "tagline": "Training companion for taido"
     }
+  },
+  "files": {
+    "choose": "Choose file",
+    "chooseImage": "Choose picture",
+    "replace": "Replace file",
+    "replaceImage": "Replace picture",
+    "remove": "Remove file",
+    "removeImage": "Remove picture",
+    "none": "No file",
+    "noneImage": "No picture",
+    "open": "Open the file",
+    "preview": "Preview",
+    "hint": "{{types}}, at most {{size}}.",
+    "wrongType": "Choose a file of type {{types}}.",
+    "tooLarge": "The file is over {{size}}."
   }
 }

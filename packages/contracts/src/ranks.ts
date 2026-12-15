@@ -61,7 +61,6 @@ export const CreateBeltRankSchema = z
     nameFi: z.string().max(100).default(''),
     beltColor: z.string().regex(HEX_COLOR_REGEX, VALIDATION_MESSAGES.hexColour),
     visuals: BeltVisualsSchema.default({ gradient: 'white' }),
-    imageUrl: z.string().url().nullable().optional(),
     descriptionEn: z.string().nullable().default(null),
     descriptionSv: z.string().nullable().default(null),
     descriptionFi: z.string().nullable().default(null),
@@ -100,7 +99,6 @@ export const UpdateBeltRankSchema = z
       .regex(HEX_COLOR_REGEX, VALIDATION_MESSAGES.hexColour)
       .optional(),
     visuals: BeltVisualsSchema.optional(),
-    imageUrl: z.string().url().nullable().optional(),
     descriptionEn: z.string().nullable().optional(),
     descriptionSv: z.string().nullable().optional(),
     descriptionFi: z.string().nullable().optional(),
@@ -137,6 +135,10 @@ export const BeltRankSchema = z
     nameFi: z.string(),
     beltColor: z.string(),
     visuals: BeltVisualsSchema,
+    /**
+     * The rank's uploaded picture, served by the web server (`/files/<id>.<ext>`);
+     * null when it has none. Set it with `PUT /api/ranks/:id/image`.
+     */
     imageUrl: z.string().nullable(),
     descriptionEn: z.string().nullable(),
     descriptionSv: z.string().nullable(),

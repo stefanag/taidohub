@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Write a cleaned copy of the production database to stdout, for
-# import-copy.sh on staging. The copy-production-to-staging workflow runs it
+# Write a cleaned copy of the production database, and its uploaded files,
+# to stdout, for import-copy.sh on staging. The copy-production-to-staging workflow runs it
 # over SSH with keys locked to one mode each in ~deploy/.ssh/authorized_keys:
 #
 #   restrict,command="/opt/taidohub/export-copy.sh pseudonymised" ssh-ed25519 AAAA… copy-pseudonymised
@@ -11,8 +11,15 @@
 # the production app image (copy-clean.cli.js, see copy-policy.ts), streamed
 # out and removed with the container. Nothing is written to disk.
 #
-# stdout: one header line, "TAIDOHUB-COPY 1 <mode> <source domain> <UTC time>",
-# then a pg_dump in custom format. Everything else goes to stderr.
+# Uploaded files: a pseudonymised copy carries the public ones only (belt
+# pictures, public anyway); a raw copy carries the private ones too. They
+# are packed in the same in-memory container before streaming.
+#
+# stdout: one header line,
+#   "TAIDOHUB-COPY 2 <mode> <source domain> <UTC time> <dump bytes> <files bytes>",
+# then a pg_dump in custom format of <dump bytes>, then a tar of the files of
+# <files bytes> (public/ and, raw only, private/). Everything else goes to
+# stderr.
 set -Eeuo pipefail
 
 mode="${1:?usage: export-copy.sh pseudonymised|raw}"
@@ -51,7 +58,19 @@ dc run --rm --no-deps -T \
   -e COPY_DATABASE_URL="postgres://copy:${password}@${name}:5432/taidohub_copy" \
   app node dist/src/infrastructure/database/copy/copy-clean.cli.js >&2
 
+log "packing the copy and the files"
+mem=/var/lib/postgresql
+docker exec "$name" sh -c "pg_dump -U copy -d taidohub_copy --format=custom --no-owner --no-privileges > $mem/copy.dump"
+folders=(public)
+[[ "$mode" == "raw" ]] && folders=(public private)
+dc run --rm --no-deps -T --entrypoint tar app -C /uploads -cf - "${folders[@]}" \
+  | docker exec -i "$name" sh -c "cat > $mem/files.tar"
+dump_bytes="$(docker exec "$name" sh -c "wc -c < $mem/copy.dump")"
+files_bytes="$(docker exec "$name" sh -c "wc -c < $mem/files.tar")"
+
 log "streaming the copy"
-printf 'TAIDOHUB-COPY 1 %s %s %s\n' "$mode" "$SITE_DOMAIN" "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-docker exec "$name" pg_dump -U copy -d taidohub_copy --format=custom --no-owner --no-privileges
+printf 'TAIDOHUB-COPY 2 %s %s %s %s %s\n' "$mode" "$SITE_DOMAIN" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+  "$dump_bytes" "$files_bytes"
+docker exec "$name" cat "$mem/copy.dump"
+docker exec "$name" cat "$mem/files.tar"
 log "done"

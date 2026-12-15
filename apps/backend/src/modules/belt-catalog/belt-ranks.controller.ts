@@ -9,9 +9,12 @@ import {
   ParseUUIDPipe,
   Patch,
   Post,
+  Put,
+  Req,
 } from '@nestjs/common';
 import {
   ApiBody,
+  ApiConsumes,
   ApiCookieAuth,
   ApiCreatedResponse,
   ApiNoContentResponse,
@@ -19,13 +22,14 @@ import {
   ApiParam,
   ApiTags,
 } from '@nestjs/swagger';
-
+import { FILE_PURPOSES } from '@repo/contracts/files';
 
 import { ErrorEnvelopeDto } from '../../common/dto/error-envelope.dto.js';
 import { ApiEndpoint } from '../../common/swagger/api-endpoint.decorator.js';
 import { CheckAbility } from '../../infrastructure/ability/check-ability.decorator.js';
 import { type AuthenticatedUser } from '../../infrastructure/auth/auth.types.js';
 import { CurrentUser } from '../../infrastructure/auth/current-user.decorator.js';
+import { uploadFromRequest } from '../files/upload-request.js';
 
 import { BeltRanksService } from './belt-ranks.service.js';
 import { BeltRankDto } from './dto/belt-rank.dto.js';
@@ -33,6 +37,7 @@ import { CreateBeltRankDto } from './dto/create-belt-rank.dto.js';
 import { UpdateBeltRankDto } from './dto/update-belt-rank.dto.js';
 
 import type { BeltRank } from '@repo/contracts/ranks';
+import type { Request } from 'express';
 
 @ApiTags('belt-ranks')
 @ApiCookieAuth('session')
@@ -114,5 +119,46 @@ export class BeltRanksController {
   })
   async remove(@Param('id', new ParseUUIDPipe()) id: string): Promise<void> {
     await this.ranks.delete(id);
+  }
+
+  @Put(':id/image')
+  @CheckAbility('manage', 'BeltRank')
+  @ApiParam({ name: 'id', description: 'Rank UUID.' })
+  @ApiConsumes(...FILE_PURPOSES['belt-image'].types)
+  @ApiBody({
+    description:
+      'The picture itself, at most 1 MB: PNG, JPEG, WebP or SVG. Its name may be sent URL-encoded in `X-File-Name`.',
+    schema: { type: 'string', format: 'binary' },
+  })
+  @ApiOkResponse({ type: BeltRankDto })
+  @ApiEndpoint({
+    summary: "Set a rank's picture (sysadmin only).",
+    description: 'Stored as a public file; the response carries its URL in `imageUrl`.',
+    operationId: 'BeltRanksController_setImage',
+    ok: BeltRankDto,
+    errorType: ErrorEnvelopeDto,
+    errors: ['400', '401', '403', '404'],
+  })
+  setImage(
+    @Param('id', new ParseUUIDPipe()) id: string,
+    @Req() req: Request,
+    @CurrentUser() user: AuthenticatedUser,
+  ): Promise<BeltRank> {
+    return this.ranks.setImage(id, uploadFromRequest(req), user);
+  }
+
+  @Delete(':id/image')
+  @CheckAbility('manage', 'BeltRank')
+  @ApiParam({ name: 'id', description: 'Rank UUID.' })
+  @ApiOkResponse({ type: BeltRankDto })
+  @ApiEndpoint({
+    summary: "Remove a rank's picture (sysadmin only).",
+    operationId: 'BeltRanksController_removeImage',
+    ok: BeltRankDto,
+    errorType: ErrorEnvelopeDto,
+    errors: ['401', '403', '404'],
+  })
+  removeImage(@Param('id', new ParseUUIDPipe()) id: string): Promise<BeltRank> {
+    return this.ranks.removeImage(id);
   }
 }

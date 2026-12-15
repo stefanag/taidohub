@@ -59,6 +59,18 @@ entity "stat_snapshot_monthly" as t_stat_snapshot_monthly {
   * value : numeric
 }
 
+entity "stored_files" as t_stored_files {
+  * **id** : uuid <<PK>>
+  --
+  * purpose : text
+  * visibility : text
+  * content_type : text
+  * size_bytes : integer
+  original_name : text
+  created_by_user_id : text <<FK>>
+  * created_at : timestamp with time zone
+}
+
 entity "user" as t_user <<external>>
 hide <<external>> members
 hide <<external>> stereotype
@@ -67,4 +79,5 @@ t_audit_log }o--o| t_user : acting_user_id
 t_audit_log }o--o| t_user : impersonated_by_id
 t_audit_log }o--o| t_user : user_id
 t_feature_flag }o--o| t_user : updated_by_id
+t_stored_files }o--o| t_user : created_by_user_id
 @enduml

@@ -14,6 +14,7 @@ import {
 } from 'drizzle-orm/pg-core';
 
 import { beltSystems } from './belt-systems.js';
+import { storedFiles } from './files.js';
 import { organisations } from './organisations.js';
 
 /**
@@ -50,7 +51,10 @@ export const beltRanks = pgTable(
     visuals: jsonb('visuals')
       .notNull()
       .default(sql`'{"gradient":"white"}'::jsonb`),
-    imageUrl: text('image_url'),
+    /** The rank's uploaded picture (purpose `belt-image`); null = none, draw the belt. */
+    imageFileId: uuid('image_file_id').references(() => storedFiles.id, {
+      onDelete: 'set null',
+    }),
     descriptionEn: text('description_en'),
     descriptionSv: text('description_sv'),
     descriptionFi: text('description_fi'),

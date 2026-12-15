@@ -116,6 +116,18 @@ describe('<PublicRankPage>', () => {
     expect(await screen.findByText('10th Kyu')).toBeInTheDocument();
   });
 
+  it('shows the uploaded belt picture in place of the drawn belt', async () => {
+    (getPublicRank as GetPublicRankMock).mockResolvedValueOnce({
+      ...MOCK_PAYLOAD,
+      rank: { ...MOCK_PAYLOAD.rank, imageUrl: '/files/0b6f8a52-3f41-4d47-9a39-3a0f6f7b2c11.png' },
+    });
+
+    renderPage();
+
+    const img = await screen.findByRole('img', { name: 'The 10th Kyu belt' });
+    expect(img).toHaveAttribute('src', '/files/0b6f8a52-3f41-4d47-9a39-3a0f6f7b2c11.png');
+  });
+
   it('renders the Japanese name when present', async () => {
     (getPublicRank as GetPublicRankMock).mockResolvedValueOnce(MOCK_PAYLOAD);
 

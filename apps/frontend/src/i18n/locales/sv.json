@@ -98,7 +98,7 @@
     "dashboard": "Översikt",
     "adminOrganisations": "Organisationer",
     "adminAuditLog": "Granskningslogg",
-    "adminBeltCatalog": "Beltkatalog",
+    "adminBeltCatalog": "Bälteskatalog",
     "adminLabels": "Etiketter",
     "adminFeatureFlags": "Funktionsflaggor",
     "statistics": "Statistik",
@@ -667,9 +667,14 @@
       }
     },
     "beltCatalog": {
+      "image": {
+        "preview": "Bältesbilden",
+        "hint": "PNG, JPEG, WebP eller SVG, högst 1 MB. Sparas med graden.",
+        "alt": "Bälte för {{name}}"
+      },
       "twoStepAllowedHint": "Bara mon-grader och kyu-grader upp till och med 3 kyu kan graderas två steg, med poäng som når förbundets gräns för två steg.",
       "defaultProtocolFormHint": "Protokollet som en gradering till graden börjar med. Huvudexaminatorn kan välja ett annat vid graderingen.",
-      "title": "Beltkatalog",
+      "title": "Bälteskatalog",
       "description": "Hantera beltsystem, grader och shogo-titlar.",
       "tabs": {
         "systems": "System",
@@ -683,6 +688,7 @@
       "organisationGlobal": "Global (alla organisationer)",
       "noNextRank": "Ingen nästa grad",
       "fields": {
+        "image": "Bältesbild",
         "twoStepAllowed": "En taidoka med den här graden kan graderas två steg",
         "defaultProtocolForm": "Graderingsprotokoll",
         "code": "Kod",
@@ -700,7 +706,6 @@
         "level": "Nivå",
         "beltColor": "Beltfärg",
         "beltColorHex": "Beltfärg (hex)",
-        "imageUrl": "Bild-URL",
         "publiclyVisible": "Publikt synlig",
         "slug": "URL-slug",
         "minAge": "Minimiålder",
@@ -813,6 +818,7 @@
     }
   },
   "publicRank": {
+    "beltPicture": "Bältet för {{name}}",
     "notFoundTitle": "Graden är inte tillgänglig",
     "notFoundBody": "Den här graden är inte publik, eller länken är ogiltig.",
     "signIn": "Logga in",
@@ -1290,6 +1296,8 @@
     "network": "Det gick inte att nå servern. Kontrollera anslutningen och försök igen.",
     "generic": "Något gick fel. Försök igen.",
     "api": {
+      "FILE_INVALID": "Filen gick inte att använda. Kontrollera att filtypen är tillåten här och att en SVG saknar skript och länkar utåt.",
+      "PAYLOAD_TOO_LARGE": "Filen är för stor.",
       "PROTOCOL_ALREADY_APPROVED": "Ett protokoll för den här graderingen är redan godkänt.",
       "PROTOCOL_LOCKED": "Protokollet är markerat klart och kan inte längre ändras.",
       "UNKNOWN_CHECKPOINT": "Punkten finns inte i det här protokollet.",
@@ -2087,5 +2095,20 @@
     "footer": {
       "tagline": "Träningsstöd för taido"
     }
+  },
+  "files": {
+    "choose": "Välj fil",
+    "chooseImage": "Välj bild",
+    "replace": "Byt fil",
+    "replaceImage": "Byt bild",
+    "remove": "Ta bort fil",
+    "removeImage": "Ta bort bild",
+    "none": "Ingen fil",
+    "noneImage": "Ingen bild",
+    "open": "Öppna filen",
+    "preview": "Förhandsvisning",
+    "hint": "{{types}}, högst {{size}}.",
+    "wrongType": "Välj en fil av typen {{types}}.",
+    "tooLarge": "Filen är större än {{size}}."
   }
 }

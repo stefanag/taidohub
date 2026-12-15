@@ -180,6 +180,35 @@ describe('AllExceptionsFilter.catch', () => {
     });
   });
 
+  it('answers a client error from Express middleware with its own status', () => {
+    const filter = new AllExceptionsFilter();
+    const { host, statusCalls, jsonCalls } = makeHost();
+
+    // As body-parser throws it for a body over the limit.
+    const tooLarge = Object.assign(new Error('request entity too large'), {
+      status: 413,
+      statusCode: 413,
+      expose: true,
+      type: 'entity.too.large',
+    });
+
+    filter.catch(tooLarge, host);
+
+    expect(statusCalls).toEqual([HttpStatus.PAYLOAD_TOO_LARGE]);
+    expect(jsonCalls[0]).toEqual({
+      error: { code: 'PAYLOAD_TOO_LARGE', message: 'request entity too large' },
+    });
+  });
+
+  it('keeps a server-side error with a status opaque unless it is meant to be shown', () => {
+    const filter = new AllExceptionsFilter();
+    const { host, statusCalls } = makeHost();
+
+    filter.catch(Object.assign(new Error('boom'), { status: 400, expose: false }), host);
+
+    expect(statusCalls).toEqual([HttpStatus.INTERNAL_SERVER_ERROR]);
+  });
+
   it('logs the full cause chain on a 5xx, including the inner Postgres message + code', () => {
     const filter = new AllExceptionsFilter();
     const { host } = makeHost();

@@ -172,6 +172,26 @@ export class AllExceptionsFilter implements ExceptionFilter {
       };
     }
 
+    // Express middleware (body-parser) throws http-errors: a client error it
+    // means to show, such as a body over the limit (413). Answer with that.
+    const clientError = exception as { status?: unknown; expose?: unknown; message?: unknown };
+    if (
+      typeof clientError?.status === 'number' &&
+      clientError.status >= 400 &&
+      clientError.status < 500 &&
+      clientError.expose === true
+    ) {
+      return {
+        status: clientError.status,
+        body: {
+          error: {
+            code: this.codeFromStatus(clientError.status),
+            message: typeof clientError.message === 'string' ? clientError.message : 'Bad request.',
+          },
+        },
+      };
+    }
+
     return {
       status: HttpStatus.INTERNAL_SERVER_ERROR,
       body: {
@@ -195,6 +215,8 @@ export class AllExceptionsFilter implements ExceptionFilter {
         return ErrorCodes.NOT_FOUND;
       case HttpStatus.CONFLICT:
         return ErrorCodes.CONFLICT;
+      case HttpStatus.PAYLOAD_TOO_LARGE:
+        return ErrorCodes.PAYLOAD_TOO_LARGE;
       case HttpStatus.UNPROCESSABLE_ENTITY:
         return ErrorCodes.UNPROCESSABLE;
       case HttpStatus.TOO_MANY_REQUESTS:

@@ -11,6 +11,7 @@ import {
   type DbBeltRank,
   type DbNewBeltRank,
 } from '../../infrastructure/database/schema/index.js';
+import { FilesService, type Upload } from '../files/files.service.js';
 import { RankRequirementsService } from '../grading-requirements/rank-requirements.service.js';
 import { RequirementSetsService } from '../grading-requirements/requirement-sets.service.js';
 
@@ -64,8 +65,58 @@ export class BeltRanksService extends LookupTableService<
     protected readonly repo: BeltRanksRepository,
     private readonly rankRequirements: RankRequirementsService,
     private readonly requirementSets: RequirementSetsService,
+    private readonly files: FilesService,
   ) {
     super();
+  }
+
+  /**
+   * Picture URLs by file id, filled before rows are mapped. A file never
+   * changes (a new picture is a new file), so an entry stays true for good.
+   */
+  private readonly imageUrls = new Map<string, string>();
+
+  protected override async beforeToApi(rows: DbBeltRank[]): Promise<void> {
+    const missing = rows
+      .map((r) => r.imageFileId)
+      .filter((id): id is string => id !== null && !this.imageUrls.has(id));
+    if (missing.length === 0) return;
+    for (const [id, url] of await this.files.urls(missing)) this.imageUrls.set(id, url);
+  }
+
+  /**
+   * Stores an uploaded picture (purpose `belt-image`) as the rank's picture
+   * and removes the one it replaces. Sysadmin only, like every rank change
+   * (`manage BeltRank`, checked by the controller).
+   */
+  async setImage(id: string, upload: Upload, actor: AuthenticatedUser): Promise<BeltRank> {
+    const existing = await this.repo.findById(id);
+    if (!existing) throw this.notFound(id);
+    const { linked } = await this.files.store('belt-image', upload, actor.id, async (file) => {
+      const row = await this.repo.update(id, { imageFileId: file.id });
+      if (!row) throw this.notFound(id);
+      return row;
+    });
+    await this.files.remove(existing.imageFileId);
+    await this.beforeToApi([linked]);
+    return this.toApi(linked);
+  }
+
+  /** Removes the rank's picture; the rank is drawn from its colours again. */
+  async removeImage(id: string): Promise<BeltRank> {
+    const existing = await this.repo.findById(id);
+    if (!existing) throw this.notFound(id);
+    if (!existing.imageFileId) return this.findByKey(id);
+    const row = await this.repo.update(id, { imageFileId: null });
+    await this.files.remove(existing.imageFileId);
+    return this.toApi(row ?? { ...existing, imageFileId: null });
+  }
+
+  /** Deletes the rank, then its picture. */
+  override async delete(id: string): Promise<void> {
+    const existing = await this.repo.findById(id);
+    await super.delete(id);
+    await this.files.remove(existing?.imageFileId ?? null);
   }
 
   findById(id: string): Promise<BeltRank> {
@@ -161,6 +212,7 @@ export class BeltRanksService extends LookupTableService<
       });
     }
     const { systemCode, systemNameEn, systemNameSv, systemNameFi, orgShortCode, orgNameEn, orgNameSv, orgNameFi, ...rankRow } = row;
+    await this.beforeToApi([rankRow]);
     return {
       rank: this.toApi(rankRow),
       system: {
@@ -223,7 +275,7 @@ export class BeltRanksService extends LookupTableService<
       nameFi: row.nameFi,
       beltColor: row.beltColor,
       visuals: row.visuals as BeltRank['visuals'],
-      imageUrl: row.imageUrl,
+      imageUrl: row.imageFileId ? (this.imageUrls.get(row.imageFileId) ?? null) : null,
       descriptionEn: row.descriptionEn,
       descriptionSv: row.descriptionSv,
       descriptionFi: row.descriptionFi,
@@ -251,7 +303,6 @@ export class BeltRanksService extends LookupTableService<
       nameFi: input.nameFi ?? '',
       beltColor: input.beltColor,
       visuals: input.visuals,
-      imageUrl: input.imageUrl ?? null,
       descriptionEn: input.descriptionEn ?? null,
       descriptionSv: input.descriptionSv ?? null,
       descriptionFi: input.descriptionFi ?? null,
@@ -277,7 +328,6 @@ export class BeltRanksService extends LookupTableService<
     if ('nameFi' in input) patch.nameFi = input.nameFi!;
     if ('beltColor' in input) patch.beltColor = input.beltColor!;
     if ('visuals' in input) patch.visuals = input.visuals!;
-    if ('imageUrl' in input) patch.imageUrl = input.imageUrl ?? null;
     if ('descriptionEn' in input) patch.descriptionEn = input.descriptionEn ?? null;
     if ('descriptionSv' in input) patch.descriptionSv = input.descriptionSv ?? null;
     if ('descriptionFi' in input) patch.descriptionFi = input.descriptionFi ?? null;

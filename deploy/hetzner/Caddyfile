@@ -26,6 +26,23 @@
 		reverse_proxy app:3001
 	}
 
+	# Uploaded public files (belt pictures), straight from the file area the
+	# app writes (the uploads volume, read-only here). A file never changes, a
+	# new upload is a new name, so it is cached for good. The policy
+	# sandboxes a file opened on its own: an SVG can't run anything. Private
+	# files live beside them in /uploads/private and are only read through
+	# the API. The app sets the same headers where it serves /files itself.
+	handle_path /files/* {
+		header {
+			Cache-Control "public, max-age=31536000, immutable"
+			Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; sandbox"
+			X-Content-Type-Options "nosniff"
+			Cross-Origin-Resource-Policy "same-origin"
+		}
+		root * /uploads/public
+		file_server
+	}
+
 	# Frontend: hashed assets are immutable; everything else falls back to
 	# index.html so deep links like /admin/users load the SPA.
 	@assets path /assets/*
@@ -43,8 +60,8 @@
 		# - script-src 'self': Vite emits no inline scripts.
 		# - style-src 'unsafe-inline': Radix injects <style> elements and the
 		#   rich-text editor writes style attributes.
-		# - img-src https:: Google profile pictures and belt images are
-		#   external URLs.
+		# - img-src https:: Google profile pictures are external URLs;
+		#   uploaded pictures are on this origin (/files/*).
 		header {
 			Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 			X-Content-Type-Options "nosniff"

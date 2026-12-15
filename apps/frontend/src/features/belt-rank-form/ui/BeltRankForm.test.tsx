@@ -40,6 +40,7 @@ vi.mock('@/entities/belt-rank/api/belt-rank.api.js', async (orig) => {
       updatedAt: '2026-05-24T08:00:00.000Z',
     }),
     getBeltRanks: vi.fn().mockResolvedValue([]),
+    setBeltRankImage: vi.fn().mockImplementation(async (id: string) => ({ id })),
   };
 });
 vi.mock('@/entities/belt-system/api/belt-system.api.js', async (orig) => {
@@ -68,10 +69,11 @@ vi.mock('@/entities/organisation/api/organisation.api.js', async (orig) => {
 
 import { BeltRankForm } from './BeltRankForm.js';
 
-import { createBeltRank } from '@/entities/belt-rank/api/belt-rank.api.js';
+import { createBeltRank, setBeltRankImage } from '@/entities/belt-rank/api/belt-rank.api.js';
 import i18n from '@/i18n';
 
 const mockedCreate = vi.mocked(createBeltRank);
+const mockedSetImage = vi.mocked(setBeltRankImage);
 
 function renderForm() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -90,6 +92,7 @@ describe('<BeltRankForm>', () => {
   beforeEach(async () => {
     await i18n.changeLanguage('en');
     mockedCreate.mockClear();
+    mockedSetImage.mockClear();
   });
 
   it('rejects publiclyVisible=true with no slug', async () => {
@@ -116,5 +119,45 @@ describe('<BeltRankForm>', () => {
       expect(mockedCreate).toHaveBeenCalled();
     });
     expect(onSaved).toHaveBeenCalled();
+  });
+
+  it('uploads a chosen picture once the new rank is saved', async () => {
+    const { user, onSaved } = renderForm();
+    await user.click(screen.getByRole('combobox', { name: /system/i }));
+    await user.click(await screen.findByRole('option', { name: /Kyu \(kyu\)/i }));
+    await user.type(screen.getByLabelText(/romaji/i), 'Jukyu');
+
+    const file = new File(['<svg xmlns="http://www.w3.org/2000/svg"/>'], 'belt.svg', {
+      type: 'image/svg+xml',
+    });
+    await user.upload(screen.getByLabelText('Belt picture'), file);
+    expect(screen.getByTestId('br-image-preview')).toBeInTheDocument();
+    expect(mockedSetImage).not.toHaveBeenCalled();
+
+    await user.click(screen.getByRole('button', { name: /save/i }));
+    await waitFor(() => {
+      expect(mockedSetImage).toHaveBeenCalledWith('b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e', file);
+    });
+    expect(mockedCreate.mock.invocationCallOrder[0]).toBeLessThan(
+      mockedSetImage.mock.invocationCallOrder[0]!,
+    );
+    expect(onSaved).toHaveBeenCalled();
+  });
+
+  it('refuses a picture of another type or over 1 MB, before anything is sent', async () => {
+    renderForm();
+    // Without the file picker's own filter, as a browser may let any file through.
+    const user = userEvent.setup({ applyAccept: false });
+    const input = screen.getByLabelText('Belt picture');
+    await user.upload(input, new File(['GIF89a'], 'belt.gif', { type: 'image/gif' }));
+    expect(
+      screen.getByText('Choose a file of type PNG, JPEG, WebP, or SVG.'),
+    ).toBeInTheDocument();
+    await user.upload(
+      input,
+      new File([new Uint8Array(1024 * 1024 + 1)], 'big.png', { type: 'image/png' }),
+    );
+    expect(screen.getByText('The file is over 1 MB.')).toBeInTheDocument();
+    expect(screen.queryByTestId('br-image-preview')).toBeNull();
   });
 });

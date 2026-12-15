@@ -42,9 +42,12 @@ RUN cd apps/backend/src \
  && find . -name '*.seed.json' -exec sh -c 'mkdir -p "/out/backend/dist/src/$(dirname "$1")" && cp "$1" "/out/backend/dist/src/$1"' _ {} \;
 
 FROM node:${NODE_VERSION}-slim AS app
-ENV NODE_ENV=production PORT=3001
+ENV NODE_ENV=production PORT=3001 UPLOAD_DIR=/uploads
 WORKDIR /app
 COPY --from=build --chown=node:node /out/backend ./
+# The file area for uploads (the compose volume `uploads` is mounted here and
+# takes this folder's owner on first start).
+RUN mkdir -p /uploads/public /uploads/private && chown -R node:node /uploads
 USER node
 EXPOSE 3001
 HEALTHCHECK --interval=15s --timeout=5s --start-period=30s --retries=5 \

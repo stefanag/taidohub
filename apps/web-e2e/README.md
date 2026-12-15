@@ -26,14 +26,16 @@ SYSADMIN_EMAIL=e2e-sysadmin@example.com SYSADMIN_PASSWORD=e2e-sysadmin-password 
 
 # 2. Backend on :3001, with BETTER_AUTH_URL / WEB_ORIGIN / WEB_APP_URL = http://localhost:8080
 #    and NODE_ENV=test (plain-HTTP cookies). No mail provider: e-mails go to the log.
-node apps/backend/dist/src/main.js > backend.log 2>&1
+#    Uploaded files go to ./uploads, which Caddy serves at /files/*.
+mkdir -p uploads/public uploads/private
+UPLOAD_DIR="$PWD/uploads" node apps/backend/dist/src/main.js > backend.log 2>&1
 
 # 3. Frontend through Caddy on :8080 (Docker).
 VITE_API_URL=http://localhost:8080 pnpm --filter frontend build
 docker run --rm --network host --add-host app:127.0.0.1 \
   -e SITE_DOMAIN=:8080 -e ACME_EMAIL=e2e@example.com \
   -v "$PWD/deploy/hetzner/Caddyfile:/etc/caddy/Caddyfile:ro" \
-  -v "$PWD/apps/frontend/dist:/srv:ro" caddy:2
+  -v "$PWD/apps/frontend/dist:/srv:ro" -v "$PWD/uploads:/uploads:ro" caddy:2
 
 # 4. Tests.
 pnpm --filter web-e2e exec playwright install chromium   # once

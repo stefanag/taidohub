@@ -147,7 +147,16 @@ function RanksTableBody({ rows, systemsById, orgNameById, onEdit, onDelete, t }:
             return (
               <tr key={r.id}>
                 <td className="w-32 py-2">
-                  <BeltGraphic {...r.visuals} className="w-24" />
+                  {r.imageUrl ? (
+                    <img
+                      src={r.imageUrl}
+                      alt={t('admin.beltCatalog.image.alt', { name: r.nameRomaji })}
+                      className="h-10 w-24 object-contain"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <BeltGraphic {...r.visuals} className="w-24" />
+                  )}
                 </td>
                 <td className="py-2">{r.nameRomaji}</td>
                 <td className="py-2">{r.level}</td>

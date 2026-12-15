@@ -40,7 +40,7 @@ export const COPY_POLICY: Record<string, TablePolicy> = {
       name_sv: 'keep',
       name_fi: 'keep',
       belt_color: 'keep',
-      image_url: 'keep',
+      image_file_id: 'keep',
       description_en: 'keep',
       description_sv: 'keep',
       description_fi: 'keep',
@@ -571,6 +571,22 @@ export const COPY_POLICY: Record<string, TablePolicy> = {
       year: 'keep',
       month: 'keep',
       value: 'keep',
+    },
+  },
+  stored_files: {
+    kind: 'rows',
+    // Public files (belt pictures) are public anyway and are copied. Private
+    // files are copied only in raw mode (export-copy.sh); a pseudonymised
+    // copy keeps their rows, and reading one gives 404.
+    columns: {
+      id: 'keep',
+      purpose: 'keep',
+      visibility: 'keep',
+      content_type: 'keep',
+      size_bytes: 'keep',
+      original_name: 'clear',
+      created_by_user_id: 'keep',
+      created_at: 'keep',
     },
   },
   tag: {

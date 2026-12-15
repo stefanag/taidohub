@@ -11,6 +11,8 @@ export {
   getBeltRank,
   getBeltRanks,
   getPublicRank,
+  removeBeltRankImage,
+  setBeltRankImage,
   updateBeltRank,
 } from './api/belt-rank.api.js';
 
@@ -21,6 +23,7 @@ export {
   publicRankQueryOptions,
   useCreateBeltRank,
   useDeleteBeltRank,
+  useSetBeltRankImage,
   useUpdateBeltRank,
 } from './lib/hooks.js';
 

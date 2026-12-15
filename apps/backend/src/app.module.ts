@@ -18,6 +18,7 @@ import { ClassificationCategoryModule } from './modules/classification-category/
 import { ClubJoinRequestsModule } from './modules/club-join-requests/club-join-requests.module.js';
 import { FeatureFlagsModule } from './modules/feature-flags/feature-flags.module.js';
 import { FeedbackModule } from './modules/feedback/feedback.module.js';
+import { FilesModule } from './modules/files/files.module.js';
 import { GradingEventsModule } from './modules/grading-events/grading-events.module.js';
 import { GradingHistoryProjectionModule } from './modules/grading-history-projection/grading-history.module.js';
 import { GradingRequirementsModule } from './modules/grading-requirements/grading-requirements.module.js';
@@ -50,6 +51,7 @@ import { UsersModule } from './modules/users/users.module.js';
     AbilityModule,
     ScheduleModule.forRoot(),
     AuthDocsModule,
+    FilesModule,
     BeltCatalogModule,
     RankHistoryModule,
     GradingHistoryProjectionModule,

@@ -9,12 +9,13 @@ Two servers in Helsinki, one per environment. Each runs the same three container
 | `db` | PostgreSQL 18 | Only on the server's `127.0.0.1` (reach it through an SSH tunnel) |
 
 Each environment is a single origin: `https://www.taidohub.se` and `https://staging.taidohub.se`.
-Caddy sends `/api/*` and `/.well-known/oauth-*` to the backend and everything else to the SPA. On
+Caddy sends `/api/*` and `/.well-known/oauth-*` to the backend, serves uploaded public files at
+`/files/*` from the `uploads` volume, and everything else to the SPA. On
 production, Caddy also answers `taidohub.se` and redirects every request there to
 `https://www.taidohub.se`.
 
-**Backups:** `pg_dump` every night and before every deploy, encrypted and sent to a Hetzner Storage
-Box with restic. Hetzner Backup also takes a daily snapshot of the whole production server.
+**Backups:** `pg_dump` and a tar of the uploaded files every night and before every deploy,
+encrypted and sent to a Hetzner Storage Box with restic. Hetzner Backup also takes a daily snapshot of the whole production server.
 
 **Deploys:** GitHub Actions builds two images per environment, pushes them to GitHub Container
 Registry (GHCR) and runs `deploy.sh` on the server over SSH. Staging deploys automatically when CI
@@ -282,10 +283,13 @@ pending operations. Every table and column is classified in
 schema gains a column that is not.
 
 How it runs: `export-copy.sh` on production copies the database into a throwaway Postgres container
-kept in memory, cleans it there with the production app image and streams it out. The workflow
-pipes the stream straight into `import-copy.sh` on staging, which dumps staging's database for
-rollback, loads the copy, migrates it with staging's image, puts staging's feature flags back and
-starts the app. Any failure restores the dump. Nothing is stored on GitHub.
+kept in memory, cleans it there with the production app image and streams it out, followed by the
+uploaded files: the public ones (belt pictures) in both modes, the private ones in a raw copy only.
+The workflow pipes the stream straight into `import-copy.sh` on staging, which dumps staging's
+database and files for rollback, loads the copy, migrates it with staging's image, puts staging's
+feature flags back, replaces the files and starts the app. Any failure restores the dump and the
+files. When a raw copy is pseudonymised after 7 days, its private files are deleted. Nothing is
+stored on GitHub.
 
 ### One-time setup
 
@@ -350,7 +354,7 @@ docker compose --env-file .env --env-file .image.env logs -f app
 docker compose --env-file .env --env-file .image.env exec db psql -U taidohub
 
 # as root (see Root access below)
-/opt/taidohub/restore.sh /var/backups/taidohub/taidohub-<timestamp>.dump
+/opt/taidohub/restore.sh /var/backups/taidohub/taidohub-<timestamp>.dump   # and the .files.tar beside it
 
 # from your machine: Postgres through an SSH tunnel, e.g. for Drizzle Studio or TablePlus
 ssh -N -L 5433:127.0.0.1:5432 deploy@<ip>
@@ -384,7 +388,8 @@ the password manager.
 | Seed fix (`nest-cli.json` assets, `SEED_CLUB_MEMBERS`) | Typecheck, lint, unit tests |
 | `compose.yaml` | Validated with `docker compose config` |
 | Shell scripts | `bash -n` and shellcheck with no warnings |
-| Copy scripts (`export-copy.sh`, `import-copy.sh`) and `copy-clean.cli.js` | Run end to end against two local PostgreSQL 16 databases, with a stand-in for `docker`: both modes, the SMTP refusal, the backup skip, the 7-day expiry and the rollback. Not run on the servers yet |
+| Copy scripts (`export-copy.sh`, `import-copy.sh`) and `copy-clean.cli.js` | Run end to end against two local PostgreSQL 16 databases, with a stand-in for `docker`: both modes, the SMTP refusal, the backup skip, the 7-day expiry and the rollback. With uploaded files (December 2026): public only in a pseudonymised copy, private too in a raw one, private deleted at expiry, rollback of files, a stream cut short, and a version 1 copy from an older production. Not run on the servers yet |
+| `backup.sh` and `restore.sh` with uploaded files | Run with the same stand-in: the dump and the `.files.tar` pair, restore of both, and an older dump without files. Not run on the servers yet |
 | Docker images | Not built yet: Docker Hub was not reachable from the environment that wrote this |
 | `Caddyfile`, `cloud-init.yaml`, `provision.sh` against the Hetzner API, the workflow | Not run; YAML syntax checked |
 

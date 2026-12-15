@@ -19,6 +19,13 @@ export {
   CardTitle,
 } from './card.js';
 export { FormField, FormMessage, useZodForm, type FormMessageProps } from './form.js';
+export {
+  FileUploadField,
+  fileSizeText,
+  fileTypesText,
+  type FileChange,
+  type FileUploadFieldProps,
+} from './file-upload-field.js';
 export { Badge, badgeVariants, type BadgeProps } from './badge.js';
 export {
   Dialog,
