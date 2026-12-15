@@ -303,9 +303,6 @@
       "forbidden": "Du har inte åtkomst till denna student."
     }
   },
-  "home": {
-    "tagline": "En Feature-Sliced Design-mall för en Vite + React + TypeScript-app, kopplad till en NestJS-backend över ett typat `@repo/contracts`-HTTP-gränssnitt."
-  },
   "patterns": {
     "title": "Mönster",
     "description": "Bläddra i mönsterkatalogen. Filtrera på mönstertyp och (för hokei) på undertyp.",
@@ -1959,5 +1956,136 @@
     "install": "Installera appen",
     "updateAvailable": "En ny version av TaidoHub är klar.",
     "reload": "Ladda om"
+  },
+  "landing": {
+    "nav": {
+      "label": "Avsnitt",
+      "club": "Klubben",
+      "taidoka": "Taidokan",
+      "grading": "Graderingen",
+      "trust": "Trygghet"
+    },
+    "hero": {
+      "eyebrow": "Träningsstöd för klubbar och taidoka",
+      "title": "Hela klubbens taido – på ett ställe.",
+      "lead": "TaidoHub samlar grader, krav, tekniker och graderingar i en app. Instruktören ser var varje elev står, och varje taidoka vet vad som krävs för nästa grad – och vad som återstår.",
+      "start": "Kom igång",
+      "more": "Se vad det ger"
+    },
+    "example": {
+      "label": "Exempel på en taidokas väg mot nästa grad",
+      "next": "Nästa grad",
+      "badge": "Redo snart",
+      "hokei": "Hokei – välj 2 av 5",
+      "jissen": "Minuter jissen",
+      "mastered": "Behärskas",
+      "tested": "Testas",
+      "learning": "Lär sig",
+      "caption": "Exempel på vad en taidoka ser i appen."
+    },
+    "wins": {
+      "label": "Det klubben vinner",
+      "requirements": {
+        "title": "Alla vet vad som krävs",
+        "text": "Kraven för varje grad finns i appen, för elever och instruktörer."
+      },
+      "paperwork": {
+        "title": "Mindre pappersarbete i klubben",
+        "text": "Anmälan, protokoll och resultat sköts i appen, inte i listor och mejl."
+      },
+      "mat": {
+        "title": "Mer tid på mattan",
+        "text": "Träningen kan läggas på det som återstår, inte på att reda ut var man står."
+      }
+    },
+    "club": {
+      "eyebrow": "01 · För klubben",
+      "title": "Se var varje elev står.",
+      "lead": "Instruktörer ser sina elevers väg mot nästa grad och vet vem som är redo att graderas. Klubben sköter medlemmar, roller och graderingar själv – utan kalkylark.",
+      "students": {
+        "title": "Elevöversikt",
+        "text": "Ej påbörjat, lär sig, behärskar eller redo för gradering – per elev, med teknikerna och mönstren som återstår."
+      },
+      "gradings": {
+        "title": "Graderingar utan listor",
+        "text": "Publicera en gradering, så anmäler sig eleverna i appen. Instruktören kan anmäla åt sina elever."
+      },
+      "members": {
+        "title": "Medlemmar och roller",
+        "text": "Elev, instruktör eller administratör. Var och en ser bara det rollen behöver."
+      },
+      "requirements": {
+        "title": "Kraven på plats från start",
+        "text": "Klubben följer förbundets graderingskrav utan att göra något. Vill ni ha egna krav kan ni lägga upp dem."
+      },
+      "report": {
+        "title": "Rapporten till förbundet är klar",
+        "text": "Godkända graderingar samlas i en rapport med de kolumner förbunden efterfrågar. Ladda ner och skicka vidare."
+      },
+      "statistics": {
+        "title": "Klubbens egen statistik",
+        "text": "Antal elever, aktiva medlemmar, graderingar och gradfördelning, med historik."
+      }
+    },
+    "taidoka": {
+      "eyebrow": "02 · För taidokan",
+      "title": "Vet vad som krävs. Öva på rätt saker.",
+      "progress": {
+        "title": "Väg mot nästa grad",
+        "text": "Varje teknik och mönster som graden kräver, och om det testas eller behärskas."
+      },
+      "training": {
+        "title": "Träningsdagbok",
+        "text": "Logga pass och vad du övade. Du ser vad du inte tränat på ett tag."
+      },
+      "terms": {
+        "title": "Japanska namn, på riktigt",
+        "text": "Teknik- och mönsterkatalog med beskrivningar, och ett självtest för terminologin."
+      },
+      "history": {
+        "title": "Graderingshistorik",
+        "text": "Alla dina grader på ett ställe, registrerade av den som graderade dig."
+      },
+      "enrol": {
+        "title": "Anmälan med ett tryck",
+        "text": "Kommande graderingar syns på startsidan. Välj grad och anmäl dig."
+      },
+      "language": {
+        "title": "På ditt språk",
+        "text": "Svenska, finska eller engelska – och de japanska namnen som de är."
+      }
+    },
+    "grading": {
+      "eyebrow": "03 · Graderingsdagen",
+      "title": "Protokollet förs på plattan – resultatet finns direkt.",
+      "lead": "Varje graderingsförrättare för sitt eget protokoll efter checklistan. Poängen räknas medan man markerar, huvudförrättaren ser allas markeringar och godkänner, och resultatet går rakt in i elevens historik.",
+      "step1": "Digitala checklistor med poäng som räknas direkt",
+      "step2": "Godkänt, godkänt med förbehåll eller underkänt – med datum för förbehållet",
+      "step3": "Installeras som app på surfplatta, dator och telefon"
+    },
+    "trust": {
+      "eyebrow": "04 · Trygghet",
+      "title": "Medlemmarnas uppgifter i trygga händer.",
+      "access": {
+        "title": "Rätt person ser rätt sak",
+        "text": "Instruktörer ser bara sina egna organisationers elever. Behörigheten kontrolleras på servern, för varje uppgift."
+      },
+      "data": {
+        "title": "Din data är din",
+        "text": "Varje medlem kan se och ladda ner allt TaidoHub sparar om dem."
+      },
+      "audit": {
+        "title": "Spårbart",
+        "text": "Ändringar i grader och resultat loggas, så att det går att se vem som gjorde vad och när."
+      }
+    },
+    "cta": {
+      "title": "Ta med klubben in i TaidoHub.",
+      "lead": "Skapa ett konto och gå med i din klubb.",
+      "create": "Skapa konto"
+    },
+    "footer": {
+      "tagline": "Träningsstöd för taido"
+    }
   }
 }

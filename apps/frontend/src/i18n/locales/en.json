@@ -303,9 +303,6 @@
       "forbidden": "You don't have access to this student."
     }
   },
-  "home": {
-    "tagline": "A Feature-Sliced Design seed for a Vite + React + TypeScript app, wired to a NestJS backend over a typed `@repo/contracts` HTTP boundary."
-  },
   "patterns": {
     "title": "Patterns",
     "description": "Browse the pattern catalogue. Filter by pattern type and (for hokei) by subtype.",
@@ -1976,5 +1973,136 @@
     "install": "Install the app",
     "updateAvailable": "A new version of TaidoHub is ready.",
     "reload": "Reload"
+  },
+  "landing": {
+    "nav": {
+      "label": "Sections",
+      "club": "The club",
+      "taidoka": "The taidoka",
+      "grading": "The grading",
+      "trust": "Trust"
+    },
+    "hero": {
+      "eyebrow": "Training companion for clubs and taidoka",
+      "title": "Your club's taido – all in one place.",
+      "lead": "TaidoHub brings ranks, requirements, techniques and gradings together in one app. Instructors see where every student stands, and every taidoka knows what the next rank takes – and what is left.",
+      "start": "Get started",
+      "more": "See what you get"
+    },
+    "example": {
+      "label": "Example of a taidoka's way to the next rank",
+      "next": "Next rank",
+      "badge": "Almost ready",
+      "hokei": "Hokei – choose 2 of 5",
+      "jissen": "Minutes of jissen",
+      "mastered": "Mastered",
+      "tested": "Tested",
+      "learning": "Learning",
+      "caption": "An example of what a taidoka sees in the app."
+    },
+    "wins": {
+      "label": "What the club gains",
+      "requirements": {
+        "title": "Everyone knows what it takes",
+        "text": "The requirements for every rank are in the app, for students and instructors."
+      },
+      "paperwork": {
+        "title": "Less paperwork in the club",
+        "text": "Enrolment, protocols and results are handled in the app, not in lists and e-mails."
+      },
+      "mat": {
+        "title": "More time on the mat",
+        "text": "Training can go to what is left, not to working out where everyone stands."
+      }
+    },
+    "club": {
+      "eyebrow": "01 · For the club",
+      "title": "See where every student stands.",
+      "lead": "Instructors see their students' way to the next rank and know who is ready to grade. The club runs its members, roles and gradings itself – no spreadsheets.",
+      "students": {
+        "title": "Student overview",
+        "text": "Not started, learning, mastered or ready to grade – per student, with the techniques and patterns still to go."
+      },
+      "gradings": {
+        "title": "Gradings without lists",
+        "text": "Publish a grading and the students enrol in the app. Instructors can enrol their students."
+      },
+      "members": {
+        "title": "Members and roles",
+        "text": "Student, instructor or administrator. Each sees only what the role needs."
+      },
+      "requirements": {
+        "title": "Requirements in place from the start",
+        "text": "The club follows the federation's grading requirements without doing anything. If you want your own, you can add them."
+      },
+      "report": {
+        "title": "The report to the federation is ready",
+        "text": "Passed gradings come together in a report with the columns the federations ask for. Download it and send it on."
+      },
+      "statistics": {
+        "title": "The club's own statistics",
+        "text": "Number of students, active members, gradings and ranks, with their history."
+      }
+    },
+    "taidoka": {
+      "eyebrow": "02 · For the taidoka",
+      "title": "Know what it takes. Practise the right things.",
+      "progress": {
+        "title": "Way to the next rank",
+        "text": "Every technique and pattern the rank requires, and whether it is tested or mastered."
+      },
+      "training": {
+        "title": "Training log",
+        "text": "Log your sessions and what you practised. You see what you haven't trained for a while."
+      },
+      "terms": {
+        "title": "The Japanese names, properly",
+        "text": "A catalogue of techniques and patterns with descriptions, and a self-test for the terminology."
+      },
+      "history": {
+        "title": "Grading history",
+        "text": "All your ranks in one place, recorded by whoever graded you."
+      },
+      "enrol": {
+        "title": "Enrol in one tap",
+        "text": "Upcoming gradings show on your dashboard. Choose the rank and enrol."
+      },
+      "language": {
+        "title": "In your language",
+        "text": "Swedish, Finnish or English – and the Japanese names as they are."
+      }
+    },
+    "grading": {
+      "eyebrow": "03 · Grading day",
+      "title": "The protocol is kept on the tablet – the result is there at once.",
+      "lead": "Each examiner keeps their own protocol from the checklist. The score adds up while marking, the head examiner sees everyone's marks and approves, and the result goes straight into the student's history.",
+      "step1": "Digital checklists with a score that adds up at once",
+      "step2": "Passed, passed with conditions or failed – with a date for the conditions",
+      "step3": "Installs as an app on tablet, computer and phone"
+    },
+    "trust": {
+      "eyebrow": "04 · Trust",
+      "title": "Members' details in safe hands.",
+      "access": {
+        "title": "The right person sees the right thing",
+        "text": "Instructors see only their own organisations' students. Access is checked on the server, for every item."
+      },
+      "data": {
+        "title": "Your data is yours",
+        "text": "Every member can see and download everything TaidoHub keeps about them."
+      },
+      "audit": {
+        "title": "Traceable",
+        "text": "Changes to ranks and results are logged, so you can see who did what and when."
+      }
+    },
+    "cta": {
+      "title": "Bring your club into TaidoHub.",
+      "lead": "Create an account and join your club.",
+      "create": "Create an account"
+    },
+    "footer": {
+      "tagline": "Training companion for taido"
+    }
   }
 }

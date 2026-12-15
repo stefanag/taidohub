@@ -368,9 +368,6 @@
       "forbidden": "Sinulla ei ole pääsyä tähän opiskelijaan."
     }
   },
-  "home": {
-    "tagline": "Feature-Sliced Design -pohja Vite + React + TypeScript -sovellukselle, joka on kytketty NestJS-taustaan typitetyn `@repo/contracts`-HTTP-rajapinnan kautta."
-  },
   "admin": {
     "systemDocs": {
       "title": "Järjestelmädokumentaatio",
@@ -1959,5 +1956,136 @@
     "install": "Asenna sovellus",
     "updateAvailable": "TaidoHubin uusi versio on valmis.",
     "reload": "Lataa uudelleen"
+  },
+  "landing": {
+    "nav": {
+      "label": "Osiot",
+      "club": "Seura",
+      "taidoka": "Taidoka",
+      "grading": "Vyökoe",
+      "trust": "Turvallisuus"
+    },
+    "hero": {
+      "eyebrow": "Harjoittelun tuki seuroille ja taidokoille",
+      "title": "Koko seuran taido – yhdessä paikassa.",
+      "lead": "TaidoHub kokoaa vyöarvot, vaatimukset, tekniikat ja vyökokeet yhteen sovellukseen. Ohjaaja näkee, missä kukin oppilas on, ja jokainen taidoka tietää, mitä seuraava vyöarvo vaatii – ja mitä on vielä jäljellä.",
+      "start": "Aloita",
+      "more": "Katso mitä saat"
+    },
+    "example": {
+      "label": "Esimerkki taidokan tiestä seuraavaan vyöarvoon",
+      "next": "Seuraava vyöarvo",
+      "badge": "Pian valmis",
+      "hokei": "Hokei – valitse 2/5",
+      "jissen": "Jissen-minuutit",
+      "mastered": "Hallitsee",
+      "tested": "Testattu",
+      "learning": "Opettelee",
+      "caption": "Esimerkki siitä, mitä taidoka näkee sovelluksessa."
+    },
+    "wins": {
+      "label": "Mitä seura hyötyy",
+      "requirements": {
+        "title": "Kaikki tietävät vaatimukset",
+        "text": "Jokaisen vyöarvon vaatimukset ovat sovelluksessa oppilaille ja ohjaajille."
+      },
+      "paperwork": {
+        "title": "Vähemmän paperityötä seurassa",
+        "text": "Ilmoittautumiset, pöytäkirjat ja tulokset hoidetaan sovelluksessa, ei listoilla ja sähköposteilla."
+      },
+      "mat": {
+        "title": "Enemmän aikaa tatamilla",
+        "text": "Harjoittelun voi käyttää siihen, mitä on jäljellä, eikä sen selvittämiseen, missä kukin on."
+      }
+    },
+    "club": {
+      "eyebrow": "01 · Seuralle",
+      "title": "Näe, missä kukin oppilas on.",
+      "lead": "Ohjaajat näkevät oppilaidensa tien seuraavaan vyöarvoon ja tietävät, kuka on valmis vyökokeeseen. Seura hoitaa jäsenet, roolit ja vyökokeet itse – ilman taulukoita.",
+      "students": {
+        "title": "Oppilaiden yleiskuva",
+        "text": "Ei aloitettu, opettelee, hallitsee tai valmis vyökokeeseen – oppilaskohtaisesti, ja jäljellä olevat tekniikat ja liikesarjat."
+      },
+      "gradings": {
+        "title": "Vyökokeet ilman listoja",
+        "text": "Julkaise vyökoe, niin oppilaat ilmoittautuvat sovelluksessa. Ohjaaja voi ilmoittaa oppilaansa."
+      },
+      "members": {
+        "title": "Jäsenet ja roolit",
+        "text": "Oppilas, ohjaaja tai ylläpitäjä. Kukin näkee vain sen, mitä rooli vaatii."
+      },
+      "requirements": {
+        "title": "Vaatimukset valmiina alusta asti",
+        "text": "Seura noudattaa liiton vyökoevaatimuksia ilman toimenpiteitä. Omat vaatimukset voi lisätä halutessaan."
+      },
+      "report": {
+        "title": "Raportti liitolle on valmis",
+        "text": "Hyväksytyt vyökokeet kootaan raporttiin, jossa on liittojen pyytämät sarakkeet. Lataa ja lähetä eteenpäin."
+      },
+      "statistics": {
+        "title": "Seuran omat tilastot",
+        "text": "Oppilaiden ja aktiivisten jäsenten määrä, vyökokeet ja vyöarvojakauma historioineen."
+      }
+    },
+    "taidoka": {
+      "eyebrow": "02 · Taidokalle",
+      "title": "Tiedä mitä vaaditaan. Harjoittele oikeita asioita.",
+      "progress": {
+        "title": "Tie seuraavaan vyöarvoon",
+        "text": "Jokainen vyöarvon vaatima tekniikka ja liikesarja, ja onko se testattu vai hallittu."
+      },
+      "training": {
+        "title": "Harjoituspäiväkirja",
+        "text": "Kirjaa harjoitukset ja mitä harjoittelit. Näet, mitä et ole harjoitellut vähään aikaan."
+      },
+      "terms": {
+        "title": "Japanilaiset nimet oikein",
+        "text": "Tekniikka- ja liikesarjaluettelo kuvauksineen sekä itsetesti termistölle."
+      },
+      "history": {
+        "title": "Vyökoehistoria",
+        "text": "Kaikki vyöarvosi yhdessä paikassa, kirjattuna sen toimesta, joka arvioi sinut."
+      },
+      "enrol": {
+        "title": "Ilmoittautuminen yhdellä painalluksella",
+        "text": "Tulevat vyökokeet näkyvät etusivulla. Valitse vyöarvo ja ilmoittaudu."
+      },
+      "language": {
+        "title": "Omalla kielelläsi",
+        "text": "Ruotsiksi, suomeksi tai englanniksi – ja japanilaiset nimet sellaisinaan."
+      }
+    },
+    "grading": {
+      "eyebrow": "03 · Vyökoepäivä",
+      "title": "Pöytäkirja täytetään tabletilla – tulos on heti valmis.",
+      "lead": "Jokainen tarkastaja täyttää oman pöytäkirjansa tarkistuslistan mukaan. Pisteet lasketaan merkintöjen aikana, päätarkastaja näkee kaikkien merkinnät ja hyväksyy, ja tulos menee suoraan oppilaan historiaan.",
+      "step1": "Digitaaliset tarkistuslistat, joiden pisteet lasketaan heti",
+      "step2": "Hyväksytty, hyväksytty ehdoin tai hylätty – ehdoille päivämäärä",
+      "step3": "Asennetaan sovellukseksi tabletille, tietokoneelle ja puhelimeen"
+    },
+    "trust": {
+      "eyebrow": "04 · Turvallisuus",
+      "title": "Jäsenten tiedot turvassa.",
+      "access": {
+        "title": "Oikea henkilö näkee oikeat asiat",
+        "text": "Ohjaajat näkevät vain omien organisaatioidensa oppilaat. Oikeudet tarkistetaan palvelimella jokaisen tiedon kohdalla."
+      },
+      "data": {
+        "title": "Tietosi ovat sinun",
+        "text": "Jokainen jäsen voi nähdä ja ladata kaiken, mitä TaidoHub hänestä tallentaa."
+      },
+      "audit": {
+        "title": "Jäljitettävä",
+        "text": "Vyöarvojen ja tulosten muutokset kirjataan, joten näkee kuka teki mitä ja milloin."
+      }
+    },
+    "cta": {
+      "title": "Tuo seurasi TaidoHubiin.",
+      "lead": "Luo tili ja liity seuraasi.",
+      "create": "Luo tili"
+    },
+    "footer": {
+      "tagline": "Harjoittelun tuki taidoon"
+    }
   }
 }
