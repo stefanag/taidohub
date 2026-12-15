@@ -80,6 +80,12 @@ same spec as committed files.
   through verification tokens, the admin plugin for impersonation, and the JWT and MCP plugins
   that make it the OAuth server for AI clients), `AuthGuard`, `AuthUserCache`, `UserContextService` and its interceptor.
 - `ability/`: `AbilityFactory`, `AbilityGuard`, `@CheckAbility`, `@AbilityContributor`.
+- **Uploaded files**: the app has one kind, a belt rank's picture (PNG, JPEG, WebP or SVG, at
+  most 1 MB). It is kept in the database (`belt_rank_images`, `bytea`), so it is in the backups and
+  the copy to staging with no other storage. It is sent as the file itself (`PUT
+/api/ranks/:id/image`; `main.ts` reads those types as raw bytes), its bytes must match its type,
+  an SVG may hold no script, handler or outside link, and it is served with a sandboxing CSP under
+  a URL that carries its version, so it is cached for good.
 - `email/`: SMTP (`SMTP_HOST` set) or console output (unset), with templates for invitations,
   verification, password resets and admin-initiated resets, in the recipient's language.
 

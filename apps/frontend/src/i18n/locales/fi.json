@@ -667,6 +667,17 @@
       }
     },
     "beltCatalog": {
+      "image": {
+        "choose": "Valitse kuva",
+        "replace": "Vaihda kuva",
+        "remove": "Poista kuva",
+        "none": "Ei kuvaa",
+        "preview": "Vyön kuva",
+        "hint": "PNG, JPEG, WebP tai SVG, enintään 1 Mt. Tallennetaan vyöarvon mukana.",
+        "wrongType": "Valitse PNG-, JPEG-, WebP- tai SVG-kuva.",
+        "tooLarge": "Kuva on yli 1 Mt.",
+        "alt": "Vyöarvon {{name}} vyö"
+      },
       "twoStepAllowedHint": "Vain mon-asteet ja kyu-asteet 3. kyuhun asti voivat edetä kaksi askelta, kun pisteet ylittävät liiton kahden askeleen rajan.",
       "defaultProtocolFormHint": "Tarkistuslista, jolla tähän asteeseen tähtäävä vyökoe alkaa. Päätarkastaja voi valita toisen vyökokeessa.",
       "title": "Vyökatalogi",
@@ -683,6 +694,7 @@
       "organisationGlobal": "Yleinen (kaikki organisaatiot)",
       "noNextRank": "Ei seuraavaa astetta",
       "fields": {
+        "image": "Vyön kuva",
         "twoStepAllowed": "Tämän asteen taidoka voi edetä kaksi askelta",
         "defaultProtocolForm": "Vyökokeen tarkistuslista",
         "code": "Koodi",
@@ -700,7 +712,6 @@
         "level": "Taso",
         "beltColor": "Vyön väri",
         "beltColorHex": "Vyön väri (hex)",
-        "imageUrl": "Kuvan URL",
         "publiclyVisible": "Julkisesti näkyvä",
         "slug": "URL-slug",
         "minAge": "Vähimmäisikä",
@@ -813,6 +824,7 @@
     }
   },
   "publicRank": {
+    "beltPicture": "Vyöarvon {{name}} vyö",
     "notFoundTitle": "Aste ei ole saatavilla",
     "notFoundBody": "Tämä aste ei ole julkinen tai linkki on virheellinen.",
     "signIn": "Kirjaudu sisään",
@@ -1290,6 +1302,8 @@
     "network": "Palvelimeen ei saatu yhteyttä. Tarkista yhteys ja yritä uudelleen.",
     "generic": "Jokin meni vikaan. Yritä uudelleen.",
     "api": {
+      "BELT_IMAGE_INVALID": "Kuvaa ei voitu käyttää. Valitse PNG-, JPEG- tai WebP-kuva tai SVG ilman skriptejä ja ulkoisia linkkejä.",
+      "PAYLOAD_TOO_LARGE": "Tiedosto on liian suuri.",
       "PROTOCOL_ALREADY_APPROVED": "Tämän vyökokeen pöytäkirja on jo hyväksytty.",
       "PROTOCOL_LOCKED": "Pöytäkirja on merkitty valmiiksi, eikä sitä voi enää muuttaa.",
       "UNKNOWN_CHECKPOINT": "Tarkistuskohta ei ole tämän pöytäkirjan tarkistuslistalla.",

@@ -11,6 +11,8 @@ import {
   getBeltRank,
   getBeltRanks,
   getPublicRank,
+  removeBeltRankImage,
+  setBeltRankImage,
   updateBeltRank,
 } from '../api/belt-rank.api.js';
 
@@ -86,6 +88,24 @@ export function useDeleteBeltRank(
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (id: string) => deleteBeltRank(id),
+    ...options,
+    onSuccess: (...args) => {
+      void queryClient.invalidateQueries({ queryKey: beltRankKeys.all });
+      options?.onSuccess?.(...args);
+    },
+  });
+}
+
+/** Sets (a file) or removes (null) a rank's picture. */
+export function useSetBeltRankImage(
+  options?: Omit<
+    UseMutationOptions<BeltRank, Error, { id: string; file: File | null }>,
+    'mutationFn'
+  >,
+) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, file }) => (file ? setBeltRankImage(id, file) : removeBeltRankImage(id)),
     ...options,
     onSuccess: (...args) => {
       void queryClient.invalidateQueries({ queryKey: beltRankKeys.all });

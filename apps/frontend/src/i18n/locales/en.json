@@ -684,6 +684,17 @@
       }
     },
     "beltCatalog": {
+      "image": {
+        "choose": "Choose picture",
+        "replace": "Replace picture",
+        "remove": "Remove picture",
+        "none": "No picture",
+        "preview": "The belt picture",
+        "hint": "PNG, JPEG, WebP or SVG, at most 1 MB. Saved with the rank.",
+        "wrongType": "Choose a PNG, JPEG, WebP or SVG picture.",
+        "tooLarge": "The picture is over 1 MB.",
+        "alt": "{{name}} belt"
+      },
       "twoStepAllowedHint": "Only mon grades and kyu grades up to 3 kyu can pass two steps, with a score that reaches the federation’s two-step threshold.",
       "defaultProtocolFormHint": "The checklist a grading to this rank starts from. The head examiner can choose another one at the grading.",
       "title": "Belt catalog",
@@ -700,6 +711,7 @@
       "organisationGlobal": "Global (all organisations)",
       "noNextRank": "No next rank",
       "fields": {
+        "image": "Belt picture",
         "twoStepAllowed": "A taidoka holding this rank may pass two steps",
         "defaultProtocolForm": "Grading checklist",
         "code": "Code",
@@ -717,7 +729,6 @@
         "level": "Level",
         "beltColor": "Belt color",
         "beltColorHex": "Belt color (hex)",
-        "imageUrl": "Image URL",
         "publiclyVisible": "Publicly visible",
         "slug": "URL slug",
         "minAge": "Minimum age",
@@ -830,6 +841,7 @@
     }
   },
   "publicRank": {
+    "beltPicture": "The {{name}} belt",
     "notFoundTitle": "Rank not available",
     "notFoundBody": "This rank is not public, or the link is invalid.",
     "signIn": "Sign in",
@@ -1307,6 +1319,8 @@
     "network": "Couldn't reach the server. Check your connection and try again.",
     "generic": "Something went wrong. Try again.",
     "api": {
+      "BELT_IMAGE_INVALID": "The picture could not be used. Choose a PNG, JPEG or WebP picture, or an SVG without scripts or outside links.",
+      "PAYLOAD_TOO_LARGE": "The file is too large.",
       "PROTOCOL_ALREADY_APPROVED": "A protocol of this grading is already approved.",
       "PROTOCOL_LOCKED": "The protocol is marked done and can no longer change.",
       "UNKNOWN_CHECKPOINT": "That check point is not on this protocol’s checklist.",

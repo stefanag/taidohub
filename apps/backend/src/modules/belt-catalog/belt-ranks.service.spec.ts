@@ -36,7 +36,7 @@ const ROW = {
   nameFi: '10. Kyu',
   beltColor: '#FFFFFF',
   visuals: { gradient: 'white' as const },
-  imageUrl: null,
+  imageUpdatedAt: null as Date | null,
   descriptionEn: null,
   descriptionSv: null,
   descriptionFi: null,
@@ -62,6 +62,10 @@ function repoStub() {
     countNextRankPointers: vi.fn().mockResolvedValue(0),
     countShogosUsingRank: vi.fn().mockResolvedValue(0),
     countUserProfilesUsingRank: vi.fn().mockResolvedValue(0),
+    findImage: vi.fn(),
+    findPublicImage: vi.fn(),
+    setImage: vi.fn(),
+    deleteImage: vi.fn(),
   } satisfies Record<keyof BeltRanksRepository, ReturnType<typeof vi.fn>>;
 }
 
@@ -338,5 +342,65 @@ describe('BeltRanksService.findPublicBySlug', () => {
 
     expect(rankRequirements.resolveForSetOrNull).toHaveBeenCalledWith(RANK_UUID, 'set-1');
     expect(out.requirements).toBe(projected);
+  });
+});
+
+describe('BeltRanksService pictures', () => {
+  const PNG = Buffer.concat([
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    Buffer.from('rest'),
+  ]);
+
+  it('stores a picture and gives the rank a versioned picture URL', async () => {
+    const repo = repoStub();
+    const at = new Date('2026-12-15T10:00:00.000Z');
+    repo.setImage.mockResolvedValue({ ...ROW, imageUpdatedAt: at });
+    const service = await makeService(repo);
+
+    const rank = await service.setImage(RANK_UUID, 'image/png', PNG);
+
+    expect(repo.setImage).toHaveBeenCalledWith(RANK_UUID, 'image/png', PNG);
+    expect(rank.imageUrl).toBe(`/api/ranks/${RANK_UUID}/image?v=${at.getTime()}`);
+  });
+
+  it('refuses a picture whose bytes are not what it claims', async () => {
+    const repo = repoStub();
+    const service = await makeService(repo);
+    await expect(service.setImage(RANK_UUID, 'image/jpeg', PNG)).rejects.toMatchObject({
+      response: { error: { code: 'BELT_IMAGE_INVALID' } },
+    });
+    expect(repo.setImage).not.toHaveBeenCalled();
+  });
+
+  it('refuses a body that is not the picture itself', async () => {
+    const service = await makeService(repoStub());
+    await expect(service.setImage(RANK_UUID, 'application/json', { a: 1 })).rejects.toBeInstanceOf(
+      BadRequestException,
+    );
+  });
+
+  it('404s setting a picture on a rank that does not exist', async () => {
+    const repo = repoStub();
+    repo.setImage.mockResolvedValue(null);
+    const service = await makeService(repo);
+    await expect(service.setImage(RANK_UUID, 'image/png', PNG)).rejects.toBeInstanceOf(
+      NotFoundException,
+    );
+  });
+
+  it('removes a picture, leaving the rank without one', async () => {
+    const repo = repoStub();
+    repo.deleteImage.mockResolvedValue({ ...ROW, imageUpdatedAt: null });
+    const service = await makeService(repo);
+    expect((await service.removeImage(RANK_UUID)).imageUrl).toBeNull();
+  });
+
+  it('404s a picture that is not there', async () => {
+    const repo = repoStub();
+    repo.findImage.mockResolvedValue(null);
+    repo.findPublicImage.mockResolvedValue(null);
+    const service = await makeService(repo);
+    await expect(service.getImage(RANK_UUID)).rejects.toBeInstanceOf(NotFoundException);
+    await expect(service.getPublicImage('jukyu')).rejects.toBeInstanceOf(NotFoundException);
   });
 });

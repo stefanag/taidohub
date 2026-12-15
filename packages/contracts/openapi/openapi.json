@@ -892,6 +892,256 @@
         ]
       }
     },
+    "/api/ranks/{id}/image": {
+      "get": {
+        "operationId": "BeltRanksController_getImage",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Rank UUID.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The rank's picture."
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              },
+              "image/jpeg": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              },
+              "image/webp": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              },
+              "image/svg+xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              },
+              "image/jpeg": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              },
+              "image/webp": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              },
+              "image/svg+xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Get a rank's picture.",
+        "tags": [
+          "belt-ranks"
+        ]
+      },
+      "put": {
+        "operationId": "BeltRanksController_setImage",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Rank UUID.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "The picture itself, at most 1 MB: PNG, JPEG, WebP or SVG.",
+          "content": {
+            "image/png": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "image/jpeg": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "image/webp": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "image/svg+xml": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BeltRankDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Set a rank's picture (sysadmin only).",
+        "tags": [
+          "belt-ranks"
+        ]
+      },
+      "delete": {
+        "operationId": "BeltRanksController_removeImage",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Rank UUID.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BeltRankDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Remove a rank's picture (sysadmin only).",
+        "tags": [
+          "belt-ranks"
+        ]
+      }
+    },
     "/api/shogo-titles": {
       "get": {
         "operationId": "ShogoTitlesController_list",
@@ -1176,6 +1426,56 @@
           }
         },
         "summary": "Public rank lookup by slug. Returns 404 when not publicly visible.",
+        "tags": [
+          "public-ranks"
+        ]
+      }
+    },
+    "/api/public/ranks/{slug}/image": {
+      "get": {
+        "operationId": "PublicBeltRanksController_findImageBySlug",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "description": "URL slug.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The rank's picture."
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              },
+              "image/jpeg": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              },
+              "image/webp": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              },
+              "image/svg+xml": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "A publicly visible rank's picture, by slug. 404 when it has none or is not public.",
         "tags": [
           "public-ranks"
         ]
@@ -13161,99 +13461,6 @@
               "description": "Create-belt-rank payload."
             }
           },
-          "imageUrl": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "uri"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "x-nestjs_zod-uses-3-point-1-syntax": true,
-            "x-nestjs_zod-parent-has-refs": true,
-            "x-nestjs_zod-empty-type": true,
-            "x-nestjs_zod-$defs": {
-              "BeltVisuals": {
-                "type": "object",
-                "properties": {
-                  "gradient": {
-                    "type": "string",
-                    "enum": [
-                      "yellow",
-                      "magenta",
-                      "green",
-                      "brown",
-                      "black",
-                      "white"
-                    ]
-                  },
-                  "badge": {
-                    "type": "boolean"
-                  },
-                  "stripe": {
-                    "type": "string",
-                    "enum": [
-                      "yellow",
-                      "magenta",
-                      "green",
-                      "brown",
-                      "black",
-                      "white"
-                    ]
-                  },
-                  "midLine": {
-                    "type": "string",
-                    "enum": [
-                      "yellow",
-                      "magenta",
-                      "green",
-                      "brown",
-                      "black",
-                      "white"
-                    ]
-                  },
-                  "midLineGradient": {
-                    "type": "boolean"
-                  },
-                  "overlayTopHalf": {
-                    "type": "string",
-                    "enum": [
-                      "yellow",
-                      "magenta",
-                      "green",
-                      "brown",
-                      "black",
-                      "white"
-                    ]
-                  }
-                },
-                "required": [
-                  "gradient"
-                ],
-                "description": "Visual specification for a belt rank graphic.",
-                "example": {
-                  "gradient": "yellow",
-                  "badge": true
-                }
-              },
-              "ChecklistForm": {
-                "type": "string",
-                "enum": [
-                  "tai_in",
-                  "sei",
-                  "mei"
-                ],
-                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
-                "example": "tai_in"
-              }
-            },
-            "x-nestjs_zod-parent-id": "CreateBeltRankInput",
-            "x-nestjs_zod-parent-metadata": {
-              "description": "Create-belt-rank payload."
-            }
-          },
           "descriptionEn": {
             "default": null,
             "type": "",
@@ -14956,99 +15163,6 @@
           "visuals": {
             "$ref": "#/$defs/BeltVisuals",
             "type": "",
-            "x-nestjs_zod-uses-3-point-1-syntax": true,
-            "x-nestjs_zod-parent-has-refs": true,
-            "x-nestjs_zod-empty-type": true,
-            "x-nestjs_zod-$defs": {
-              "BeltVisuals": {
-                "type": "object",
-                "properties": {
-                  "gradient": {
-                    "type": "string",
-                    "enum": [
-                      "yellow",
-                      "magenta",
-                      "green",
-                      "brown",
-                      "black",
-                      "white"
-                    ]
-                  },
-                  "badge": {
-                    "type": "boolean"
-                  },
-                  "stripe": {
-                    "type": "string",
-                    "enum": [
-                      "yellow",
-                      "magenta",
-                      "green",
-                      "brown",
-                      "black",
-                      "white"
-                    ]
-                  },
-                  "midLine": {
-                    "type": "string",
-                    "enum": [
-                      "yellow",
-                      "magenta",
-                      "green",
-                      "brown",
-                      "black",
-                      "white"
-                    ]
-                  },
-                  "midLineGradient": {
-                    "type": "boolean"
-                  },
-                  "overlayTopHalf": {
-                    "type": "string",
-                    "enum": [
-                      "yellow",
-                      "magenta",
-                      "green",
-                      "brown",
-                      "black",
-                      "white"
-                    ]
-                  }
-                },
-                "required": [
-                  "gradient"
-                ],
-                "description": "Visual specification for a belt rank graphic.",
-                "example": {
-                  "gradient": "yellow",
-                  "badge": true
-                }
-              },
-              "ChecklistForm": {
-                "type": "string",
-                "enum": [
-                  "tai_in",
-                  "sei",
-                  "mei"
-                ],
-                "description": "Which grading checklist: -tai/-in hokei (and kyu grades), -sei hokei or -mei hokei.",
-                "example": "tai_in"
-              }
-            },
-            "x-nestjs_zod-parent-id": "UpdateBeltRankInput",
-            "x-nestjs_zod-parent-metadata": {
-              "description": "Update-belt-rank patch — omit a field to leave it unchanged."
-            }
-          },
-          "imageUrl": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "uri"
-              },
-              {
-                "type": "null"
-              }
-            ],
             "x-nestjs_zod-uses-3-point-1-syntax": true,
             "x-nestjs_zod-parent-has-refs": true,
             "x-nestjs_zod-empty-type": true,

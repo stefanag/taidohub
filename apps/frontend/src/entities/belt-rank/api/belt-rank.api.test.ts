@@ -11,6 +11,8 @@ import {
   getBeltRank,
   getBeltRanks,
   getPublicRank,
+  removeBeltRankImage,
+  setBeltRankImage,
   updateBeltRank,
 } from './belt-rank.api.js';
 
@@ -111,5 +113,24 @@ describe('belt-rank api', () => {
     expect(mockedHttp).toHaveBeenCalledWith('/api/public/ranks/jukyu');
     expect(out.rank.nameRomaji).toBe('Jukyu');
     expect(out.requirements).toBeNull();
+  });
+
+  it('setBeltRankImage PUTs the file itself, as its own type', async () => {
+    mockedHttp.mockResolvedValueOnce({ ...ROW, imageUrl: `/api/ranks/${ROW.id}/image?v=1` });
+    const file = new File(['png'], 'belt.png', { type: 'image/png' });
+    const out = await setBeltRankImage(ROW.id, file);
+    expect(mockedHttp).toHaveBeenCalledWith(`/api/ranks/${ROW.id}/image`, {
+      method: 'PUT',
+      rawBody: file,
+      headers: { 'Content-Type': 'image/png', Accept: 'application/json' },
+    });
+    // Made absolute against the API's address, for an <img src>.
+    expect(out.imageUrl).toBe(`http://localhost:3001/api/ranks/${ROW.id}/image?v=1`);
+  });
+
+  it('removeBeltRankImage DELETEs the picture', async () => {
+    mockedHttp.mockResolvedValueOnce(ROW);
+    await removeBeltRankImage(ROW.id);
+    expect(mockedHttp).toHaveBeenCalledWith(`/api/ranks/${ROW.id}/image`, { method: 'DELETE' });
   });
 });

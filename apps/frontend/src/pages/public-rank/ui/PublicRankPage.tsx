@@ -129,7 +129,16 @@ export function PublicRankPage(): React.ReactElement {
         {rank.nameRomaji && rank.nameRomaji !== localised ? (
           <div className="mt-2 text-lg text-on-surface-variant">{rank.nameRomaji}</div>
         ) : null}
-        <BeltGraphic {...rank.visuals} className="mt-6 w-full max-w-md" />
+        {rank.imageUrl ? (
+          <img
+            src={rank.imageUrl}
+            alt={t('publicRank.beltPicture', { name: localised })}
+            className="mt-6 max-h-48 w-full max-w-md object-contain object-left"
+            data-testid="public-rank-image"
+          />
+        ) : (
+          <BeltGraphic {...rank.visuals} className="mt-6 w-full max-w-md" />
+        )}
       </header>
 
       {description ? (

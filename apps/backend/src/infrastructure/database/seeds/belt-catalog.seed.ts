@@ -46,7 +46,6 @@ interface SeedRank {
   nameFi: string;
   beltColor: string;
   visuals?: Record<string, unknown>;
-  imageUrl?: string | null;
   descriptionEn?: string | null;
   descriptionSv?: string | null;
   descriptionFi?: string | null;
@@ -186,7 +185,6 @@ export async function seedBeltCatalog(db: DrizzleDb): Promise<BeltCatalogSeedRes
           nameFi: rank.nameFi,
           beltColor: rank.beltColor,
           visuals: rank.visuals ?? { gradient: 'white' },
-          imageUrl: rank.imageUrl ?? null,
           descriptionEn: rank.descriptionEn ?? null,
           descriptionSv: rank.descriptionSv ?? null,
           descriptionFi: rank.descriptionFi ?? null,
@@ -211,7 +209,6 @@ export async function seedBeltCatalog(db: DrizzleDb): Promise<BeltCatalogSeedRes
         nameFi: rank.nameFi,
         beltColor: rank.beltColor,
         visuals: rank.visuals ?? { gradient: 'white' },
-        imageUrl: rank.imageUrl ?? null,
         descriptionEn: rank.descriptionEn ?? null,
         descriptionSv: rank.descriptionSv ?? null,
         descriptionFi: rank.descriptionFi ?? null,

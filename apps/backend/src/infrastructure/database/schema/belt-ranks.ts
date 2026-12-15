@@ -3,6 +3,7 @@ import {
   type AnyPgColumn,
   boolean,
   check,
+  customType,
   index,
   integer,
   jsonb,
@@ -50,7 +51,12 @@ export const beltRanks = pgTable(
     visuals: jsonb('visuals')
       .notNull()
       .default(sql`'{"gradient":"white"}'::jsonb`),
-    imageUrl: text('image_url'),
+    /**
+     * When the rank's picture (`belt_rank_images`) last changed; null = no
+     * picture. Kept here so listing ranks needs no join, and so the picture's
+     * URL can carry it as a version for caching.
+     */
+    imageUpdatedAt: timestamp('image_updated_at', { withTimezone: true, mode: 'date' }),
     descriptionEn: text('description_en'),
     descriptionSv: text('description_sv'),
     descriptionFi: text('description_fi'),
@@ -99,3 +105,26 @@ export const beltRanks = pgTable(
 
 export type DbBeltRank = typeof beltRanks.$inferSelect;
 export type DbNewBeltRank = typeof beltRanks.$inferInsert;
+
+/** PostgreSQL `bytea`, read and written as a Node Buffer. */
+const bytea = customType<{ data: Buffer; driverData: Buffer }>({
+  dataType: () => 'bytea',
+});
+
+/**
+ * A belt rank's picture, uploaded in the belt catalog: PNG, JPEG, WebP or SVG,
+ * at most 1 MB. One per rank, gone with the rank. Kept in the database so it
+ * is in the backups and the copy to staging without other storage.
+ */
+export const beltRankImages = pgTable('belt_rank_images', {
+  rankId: uuid('rank_id')
+    .primaryKey()
+    .references(() => beltRanks.id, { onDelete: 'cascade' }),
+  contentType: text('content_type').notNull(),
+  data: bytea('data').notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'date' })
+    .notNull()
+    .defaultNow(),
+});
+
+export type DbBeltRankImage = typeof beltRankImages.$inferSelect;

@@ -42,6 +42,7 @@ package "Organisations and memberships" {
 }
 
 package "Ranks and titles" {
+  entity "belt_rank_images" as t_belt_rank_images
   entity "belt_ranks" as t_belt_ranks
   entity "belt_systems" as t_belt_systems
   entity "rank_history" as t_rank_history
@@ -109,6 +110,7 @@ package "Platform" {
 
 t_account }o--|| t_user
 t_audit_log }o--o| t_user
+t_belt_rank_images ||--|| t_belt_ranks
 t_belt_ranks }o--o| t_belt_ranks
 t_belt_ranks }o--|| t_belt_systems
 t_belt_ranks }o--o| t_organisations

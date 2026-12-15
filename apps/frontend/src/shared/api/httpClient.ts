@@ -46,6 +46,15 @@ function buildUrl(path: string, query?: HttpRequestOptions['query']): string {
   return url.toString();
 }
 
+/**
+ * The full address of something the API serves directly, such as a picture
+ * (`/api/ranks/:id/image`), for an `<img src>`: the API may be on another
+ * origin than the app (in development, and with `VITE_API_URL`).
+ */
+export function apiUrl(path: string): string {
+  return buildUrl(path);
+}
+
 async function parseError(response: Response): Promise<ErrorPayload> {
   let body: unknown;
   try {

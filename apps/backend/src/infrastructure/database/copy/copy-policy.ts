@@ -40,7 +40,7 @@ export const COPY_POLICY: Record<string, TablePolicy> = {
       name_sv: 'keep',
       name_fi: 'keep',
       belt_color: 'keep',
-      image_url: 'keep',
+      image_updated_at: 'keep',
       description_en: 'keep',
       description_sv: 'keep',
       description_fi: 'keep',
@@ -54,6 +54,10 @@ export const COPY_POLICY: Record<string, TablePolicy> = {
       default_protocol_form: 'keep',
       two_step_allowed: 'keep',
     },
+  },
+  belt_rank_images: {
+    kind: 'rows',
+    columns: { rank_id: 'keep', content_type: 'keep', data: 'keep', updated_at: 'keep' },
   },
   belt_systems: {
     kind: 'rows',

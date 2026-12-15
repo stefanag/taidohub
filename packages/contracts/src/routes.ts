@@ -150,6 +150,7 @@ export const BeltSystemsRoutes = {
 export const BeltRanksRoutes = {
   base: '/api/ranks',
   byId: (id: string) => `/api/ranks/${id}` as const,
+  image: (id: string) => `/api/ranks/${id}/image` as const,
 } as const;
 
 export const ShogoTitlesRoutes = {
@@ -167,6 +168,7 @@ export const RankHistoryRoutes = {
 
 export const PublicRoutes = {
   rankBySlug: (slug: string) => `/api/public/ranks/${slug}` as const,
+  rankImageBySlug: (slug: string) => `/api/public/ranks/${slug}/image` as const,
 } as const;
 
 export const FeedbackRoutes = {

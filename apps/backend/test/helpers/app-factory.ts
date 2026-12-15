@@ -2,6 +2,7 @@ import { Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { type NestExpressApplication } from '@nestjs/platform-express';
 import { Test, type TestingModule } from '@nestjs/testing';
+import { BELT_IMAGE_MAX_BYTES, BELT_IMAGE_TYPES } from '@repo/contracts/ranks';
 import { toNodeHandler } from 'better-auth/node';
 import compression from 'compression';
 import cookieParser from 'cookie-parser';
@@ -40,6 +41,8 @@ export async function buildTestApp(): Promise<{
   app.use(helmet({ crossOriginResourcePolicy: false }));
   app.use(compression());
   app.use(cookieParser());
+  // As main.ts: belt pictures arrive as raw bytes.
+  app.useBodyParser('raw', { type: [...BELT_IMAGE_TYPES], limit: BELT_IMAGE_MAX_BYTES });
   app.enableCors({
     origin: origins,
     credentials: true,

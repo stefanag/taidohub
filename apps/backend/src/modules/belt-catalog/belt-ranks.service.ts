@@ -4,7 +4,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-
+import { BeltRanksRoutes, PublicRoutes } from '@repo/contracts/routes';
 
 import { type AuthenticatedUser } from '../../infrastructure/auth/auth.types.js';
 import {
@@ -14,8 +14,10 @@ import {
 import { RankRequirementsService } from '../grading-requirements/rank-requirements.service.js';
 import { RequirementSetsService } from '../grading-requirements/requirement-sets.service.js';
 
+import { checkBeltImage } from './belt-image.js';
 import { BeltRankPatch, BeltRanksRepository } from './belt-ranks.repository.js';
 import { LookupTableService } from './lookup-table.service.js';
+
 
 import type {
   BeltRank,
@@ -161,8 +163,13 @@ export class BeltRanksService extends LookupTableService<
       });
     }
     const { systemCode, systemNameEn, systemNameSv, systemNameFi, orgShortCode, orgNameEn, orgNameSv, orgNameFi, ...rankRow } = row;
+    const rank = this.toApi(rankRow);
     return {
-      rank: this.toApi(rankRow),
+      rank: {
+        ...rank,
+        // The public page can't use the signed-in route for the picture.
+        imageUrl: rank.imageUrl && row.slug ? imageUrl(PublicRoutes.rankImageBySlug(row.slug), row.imageUpdatedAt) : null,
+      },
       system: {
         id: row.systemId,
         code: systemCode,
@@ -223,7 +230,7 @@ export class BeltRanksService extends LookupTableService<
       nameFi: row.nameFi,
       beltColor: row.beltColor,
       visuals: row.visuals as BeltRank['visuals'],
-      imageUrl: row.imageUrl,
+      imageUrl: imageUrl(BeltRanksRoutes.image(row.id), row.imageUpdatedAt),
       descriptionEn: row.descriptionEn,
       descriptionSv: row.descriptionSv,
       descriptionFi: row.descriptionFi,
@@ -251,7 +258,6 @@ export class BeltRanksService extends LookupTableService<
       nameFi: input.nameFi ?? '',
       beltColor: input.beltColor,
       visuals: input.visuals,
-      imageUrl: input.imageUrl ?? null,
       descriptionEn: input.descriptionEn ?? null,
       descriptionSv: input.descriptionSv ?? null,
       descriptionFi: input.descriptionFi ?? null,
@@ -277,7 +283,6 @@ export class BeltRanksService extends LookupTableService<
     if ('nameFi' in input) patch.nameFi = input.nameFi!;
     if ('beltColor' in input) patch.beltColor = input.beltColor!;
     if ('visuals' in input) patch.visuals = input.visuals!;
-    if ('imageUrl' in input) patch.imageUrl = input.imageUrl ?? null;
     if ('descriptionEn' in input) patch.descriptionEn = input.descriptionEn ?? null;
     if ('descriptionSv' in input) patch.descriptionSv = input.descriptionSv ?? null;
     if ('descriptionFi' in input) patch.descriptionFi = input.descriptionFi ?? null;
@@ -288,6 +293,53 @@ export class BeltRanksService extends LookupTableService<
     if ('defaultProtocolForm' in input) patch.defaultProtocolForm = input.defaultProtocolForm ?? null;
     if ('twoStepAllowed' in input) patch.twoStepAllowed = input.twoStepAllowed ?? null;
     return patch;
+  }
+
+  /** Sets or replaces the rank's picture (sysadmin; the controller gates it). */
+  async setImage(id: string, contentType: string | undefined, body: unknown): Promise<BeltRank> {
+    const data = Buffer.isBuffer(body) ? body : null;
+    const refusal = data
+      ? checkBeltImage(contentType ?? '', data)
+      : 'Send the picture itself as the request body, with its type as Content-Type.';
+    if (refusal) {
+      throw new BadRequestException({ error: { code: 'BELT_IMAGE_INVALID', message: refusal } });
+    }
+    const row = await this.repo.setImage(id, (contentType ?? '').split(';')[0]!.trim().toLowerCase(), data!);
+    if (!row) throw this.rankNotFound(id);
+    return this.toApi(row);
+  }
+
+  /** Removes the rank's picture. */
+  async removeImage(id: string): Promise<BeltRank> {
+    const row = await this.repo.deleteImage(id);
+    if (!row) throw this.rankNotFound(id);
+    return this.toApi(row);
+  }
+
+  /** The rank's picture, for any signed-in user. */
+  async getImage(id: string): Promise<{ contentType: string; data: Buffer }> {
+    const image = await this.repo.findImage(id);
+    if (!image) {
+      throw new NotFoundException({
+        error: { code: 'NOT_FOUND', message: `Rank ${id} has no picture.` },
+      });
+    }
+    return image;
+  }
+
+  /** The picture of a publicly visible rank, by its slug. */
+  async getPublicImage(slug: string): Promise<{ contentType: string; data: Buffer }> {
+    const image = await this.repo.findPublicImage(slug);
+    if (!image) {
+      throw new NotFoundException({
+        error: { code: 'NOT_FOUND', message: `No picture for rank "${slug}".` },
+      });
+    }
+    return image;
+  }
+
+  private rankNotFound(id: string): NotFoundException {
+    return new NotFoundException({ error: { code: 'NOT_FOUND', message: `Rank ${id} not found.` } });
   }
 
   /**
@@ -313,4 +365,9 @@ export class BeltRanksService extends LookupTableService<
       });
     }
   }
+}
+
+/** A picture's URL, versioned by when it changed so it can be cached for good. */
+function imageUrl(path: string, updatedAt: Date | null): string | null {
+  return updatedAt ? `${path}?v=${updatedAt.getTime()}` : null;
 }

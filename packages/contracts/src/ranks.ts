@@ -10,6 +10,13 @@ const SLUG_REGEX = /^[a-z0-9-]+$/;
 const HEX_COLOR_REGEX = /^#[0-9a-fA-F]{6}$/;
 
 /** Named colours the BeltGraphic component understands. */
+/** The picture types a belt rank's picture may be. */
+export const BELT_IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml'] as const;
+export type BeltImageType = (typeof BELT_IMAGE_TYPES)[number];
+
+/** The largest picture a belt rank may have, in bytes (1 MB). */
+export const BELT_IMAGE_MAX_BYTES = 1024 * 1024;
+
 export const BELT_COLORS = ['yellow', 'magenta', 'green', 'brown', 'black', 'white'] as const;
 export const BeltColorSchema = z.enum(BELT_COLORS);
 export type BeltColor = z.infer<typeof BeltColorSchema>;
@@ -61,7 +68,6 @@ export const CreateBeltRankSchema = z
     nameFi: z.string().max(100).default(''),
     beltColor: z.string().regex(HEX_COLOR_REGEX, VALIDATION_MESSAGES.hexColour),
     visuals: BeltVisualsSchema.default({ gradient: 'white' }),
-    imageUrl: z.string().url().nullable().optional(),
     descriptionEn: z.string().nullable().default(null),
     descriptionSv: z.string().nullable().default(null),
     descriptionFi: z.string().nullable().default(null),
@@ -100,7 +106,6 @@ export const UpdateBeltRankSchema = z
       .regex(HEX_COLOR_REGEX, VALIDATION_MESSAGES.hexColour)
       .optional(),
     visuals: BeltVisualsSchema.optional(),
-    imageUrl: z.string().url().nullable().optional(),
     descriptionEn: z.string().nullable().optional(),
     descriptionSv: z.string().nullable().optional(),
     descriptionFi: z.string().nullable().optional(),
@@ -137,6 +142,10 @@ export const BeltRankSchema = z
     nameFi: z.string(),
     beltColor: z.string(),
     visuals: BeltVisualsSchema,
+    /**
+     * Where the rank's picture is served, with its version as `?v=`; null when
+     * it has none. Uploaded in the belt catalog (`PUT /api/ranks/:id/image`).
+     */
     imageUrl: z.string().nullable(),
     descriptionEn: z.string().nullable(),
     descriptionSv: z.string().nullable(),

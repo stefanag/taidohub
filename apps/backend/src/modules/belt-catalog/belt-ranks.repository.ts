@@ -7,12 +7,14 @@ import {
   type DrizzleExecutor,
 } from '../../infrastructure/database/client.js';
 import {
+  beltRankImages,
   beltRanks,
   beltSystems,
   organisations,
   rankHistory,
   shogoTitles,
   type DbBeltRank,
+  type DbBeltRankImage,
   type DbNewBeltRank,
 } from '../../infrastructure/database/schema/index.js';
 
@@ -31,7 +33,6 @@ export type BeltRankPatch = Partial<
     | 'nameFi'
     | 'beltColor'
     | 'visuals'
-    | 'imageUrl'
     | 'descriptionEn'
     | 'descriptionSv'
     | 'descriptionFi'
@@ -170,7 +171,7 @@ export class BeltRanksRepository {
         nameFi: beltRanks.nameFi,
         beltColor: beltRanks.beltColor,
         visuals: beltRanks.visuals,
-        imageUrl: beltRanks.imageUrl,
+        imageUpdatedAt: beltRanks.imageUpdatedAt,
         descriptionEn: beltRanks.descriptionEn,
         descriptionSv: beltRanks.descriptionSv,
         descriptionFi: beltRanks.descriptionFi,
@@ -199,5 +200,64 @@ export class BeltRanksRepository {
       .where(and(eq(beltRanks.slug, slug), eq(beltRanks.publiclyVisible, true)))
       .limit(1);
     return rows[0] ?? null;
+  }
+
+  /** The rank's picture, or null when it has none. */
+  async findImage(rankId: string): Promise<DbBeltRankImage | null> {
+    const rows = await this.db
+      .select()
+      .from(beltRankImages)
+      .where(eq(beltRankImages.rankId, rankId))
+      .limit(1);
+    return rows[0] ?? null;
+  }
+
+  /** The picture of a publicly visible rank, by its slug; null otherwise. */
+  async findPublicImage(slug: string): Promise<DbBeltRankImage | null> {
+    const rows = await this.db
+      .select({
+        rankId: beltRankImages.rankId,
+        contentType: beltRankImages.contentType,
+        data: beltRankImages.data,
+        updatedAt: beltRankImages.updatedAt,
+      })
+      .from(beltRankImages)
+      .innerJoin(beltRanks, eq(beltRanks.id, beltRankImages.rankId))
+      .where(and(eq(beltRanks.slug, slug), eq(beltRanks.publiclyVisible, true)))
+      .limit(1);
+    return rows[0] ?? null;
+  }
+
+  /** Sets (or replaces) the rank's picture and records when; returns the rank. */
+  async setImage(rankId: string, contentType: string, data: Buffer): Promise<DbBeltRank | null> {
+    return this.db.transaction(async (tx) => {
+      const now = new Date();
+      await tx
+        .insert(beltRankImages)
+        .values({ rankId, contentType, data, updatedAt: now })
+        .onConflictDoUpdate({
+          target: beltRankImages.rankId,
+          set: { contentType, data, updatedAt: now },
+        });
+      const rows = await tx
+        .update(beltRanks)
+        .set({ imageUpdatedAt: now, updatedAt: now })
+        .where(eq(beltRanks.id, rankId))
+        .returning();
+      return rows[0] ?? null;
+    });
+  }
+
+  /** Removes the rank's picture; returns the rank. */
+  async deleteImage(rankId: string): Promise<DbBeltRank | null> {
+    return this.db.transaction(async (tx) => {
+      await tx.delete(beltRankImages).where(eq(beltRankImages.rankId, rankId));
+      const rows = await tx
+        .update(beltRanks)
+        .set({ imageUpdatedAt: null, updatedAt: new Date() })
+        .where(eq(beltRanks.id, rankId))
+        .returning();
+      return rows[0] ?? null;
+    });
   }
 }

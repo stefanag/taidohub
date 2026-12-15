@@ -15,6 +15,14 @@ skinparam entity<<external>> {
 }
 title Ranks and titles
 
+entity "belt_rank_images" as t_belt_rank_images {
+  * **rank_id** : uuid <<PK>> <<FK>>
+  --
+  * content_type : text
+  * data : bytea
+  * updated_at : timestamp with time zone
+}
+
 entity "belt_ranks" as t_belt_ranks {
   * **id** : uuid <<PK>>
   --
@@ -29,7 +37,7 @@ entity "belt_ranks" as t_belt_ranks {
   * name_fi : text
   * belt_color : text
   * visuals : jsonb
-  image_url : text
+  image_updated_at : timestamp with time zone
   description_en : text
   description_sv : text
   description_fi : text
@@ -103,6 +111,7 @@ entity "user" as t_user <<external>>
 hide <<external>> members
 hide <<external>> stereotype
 
+t_belt_rank_images ||--|| t_belt_ranks : rank_id
 t_belt_ranks }o--o| t_belt_ranks : next_rank_id
 t_belt_ranks }o--|| t_belt_systems : system_id
 t_belt_ranks }o--o| t_organisations : organisation_id

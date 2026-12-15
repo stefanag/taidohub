@@ -14,12 +14,15 @@ import * as React from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
+import { BeltImageField, type BeltImageChange } from './BeltImageField.js';
+
 import type { z } from 'zod';
 
 import {
   listBeltRanksQueryOptions,
   ranksForOrganisation,
   useCreateBeltRank,
+  useSetBeltRankImage,
   useUpdateBeltRank,
 } from '@/entities/belt-rank';
 import { listBeltSystemsQueryOptions } from '@/entities/belt-system';
@@ -37,6 +40,7 @@ import {
   SelectValue,
 } from '@/shared/ui/select.js';
 import { VisualsEditor } from '@/shared/ui/visuals-editor';
+
 
 /** Use the schema's input type so RHF sees optional/defaulted fields correctly. */
 type BeltRankFormValues = z.input<typeof CreateBeltRankSchema>;
@@ -74,7 +78,6 @@ export function BeltRankForm({
       nameFi: rank?.nameFi ?? '',
       beltColor: rank?.beltColor ?? '#FFFFFF',
       visuals: rank?.visuals ?? { gradient: 'white' },
-      imageUrl: rank?.imageUrl ?? null,
       descriptionEn: rank?.descriptionEn ?? null,
       descriptionSv: rank?.descriptionSv ?? null,
       descriptionFi: rank?.descriptionFi ?? null,
@@ -89,9 +92,11 @@ export function BeltRankForm({
 
   const create = useCreateBeltRank();
   const update = useUpdateBeltRank();
+  const setImage = useSetBeltRankImage();
+  const [image, setImageChange] = React.useState<BeltImageChange>({ kind: 'keep' });
   const [submitError, setSubmitError] = React.useState<string | undefined>();
 
-  const pending = create.isPending || update.isPending;
+  const pending = create.isPending || update.isPending || setImage.isPending;
   const systems = systemsQuery.data ?? [];
   const ranks = ranksQuery.data ?? [];
   const orgs = orgsQuery.data?.data ?? [];
@@ -106,7 +111,7 @@ export function BeltRankForm({
   // react-hook-form's `form.watch(...)` returns non-stable function/value
   // references that React Compiler can't memoize; the rule warns but
   // behaviour is fine (Compiler just skips auto-memo for this component).
-  // eslint-disable-next-line react-hooks/incompatible-library
+   
   const watchedSystemId = form.watch('systemId');
   const watchedLevel = form.watch('level');
   const watchedColor = form.watch('beltColor');
@@ -129,10 +134,15 @@ export function BeltRankForm({
     }
     const parsed = CreateBeltRankSchema.parse(values);
     try {
-      if (rank) {
-        await update.mutateAsync({ id: rank.id, input: parsed });
-      } else {
-        await create.mutateAsync(parsed);
+      const saved = rank
+        ? await update.mutateAsync({ id: rank.id, input: parsed })
+        : await create.mutateAsync(parsed);
+      // The picture goes up once the rank exists.
+      if (image.kind !== 'keep') {
+        await setImage.mutateAsync({
+          id: saved.id,
+          file: image.kind === 'set' ? image.file : null,
+        });
       }
       onSaved?.();
     } catch (err) {
@@ -252,13 +262,11 @@ export function BeltRankForm({
         <FormMessage message={form.formState.errors.beltColor?.message} />
       </FormField>
 
-      <FormField>
-        <Label htmlFor="br-image">{t('admin.beltCatalog.fields.imageUrl')}</Label>
-        <Input
-          id="br-image"
-          {...form.register('imageUrl', { setValueAs: (v: string) => (v ? v : null) })}
-        />
-      </FormField>
+      <BeltImageField
+        currentUrl={rank?.imageUrl ?? null}
+        value={image}
+        onChange={setImageChange}
+      />
 
       <FormField>
         <Label htmlFor="br-desc-en">{t('admin.beltCatalog.fields.descriptionEn')}</Label>

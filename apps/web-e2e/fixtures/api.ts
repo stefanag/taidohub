@@ -31,6 +31,7 @@ import { BeltRankSchema, type BeltRank } from '@repo/contracts/ranks';
 import {
   AccountRoutes,
   BeltRanksRoutes,
+  BeltSystemsRoutes,
   ClubJoinRequestRoutes,
   GradingEventRoutes,
   GradingExaminerRoutes,
@@ -91,6 +92,40 @@ export class Api {
     const rank = (await this.ranks()).find((r) => r.organisationId !== null && r.nameEn === nameEn);
     if (!rank?.organisationId) throw new Error(`No organisation rank named ${nameEn}`);
     return { ...rank, organisationId: rank.organisationId };
+  }
+
+  /** A throwaway global belt system with one publicly visible rank; delete it after. */
+  async createPublicRank(
+    code: string,
+    nameRomaji: string,
+  ): Promise<{ systemId: string; rank: BeltRank }> {
+    const system = (await ok(
+      this.ctx.post(BeltSystemsRoutes.base, {
+        data: { code, nameEn: nameRomaji, nameSv: nameRomaji, nameFi: nameRomaji },
+      }),
+    )) as { id: string };
+    const rank = BeltRankSchema.parse(
+      await ok(
+        this.ctx.post(BeltRanksRoutes.base, {
+          data: {
+            systemId: system.id,
+            level: 1,
+            nameRomaji,
+            nameEn: nameRomaji,
+            beltColor: '#FFFFFF',
+            visuals: { gradient: 'white' },
+            publiclyVisible: true,
+            slug: nameRomaji.toLowerCase(),
+          },
+        }),
+      ),
+    );
+    return { systemId: system.id, rank };
+  }
+
+  async deleteRankAndSystem(rankId: string, systemId: string): Promise<void> {
+    await ok(this.ctx.delete(BeltRanksRoutes.byId(rankId)));
+    await ok(this.ctx.delete(BeltSystemsRoutes.byId(systemId)));
   }
 
   async createGlobalRequirementSet(name: string): Promise<RequirementSet> {
