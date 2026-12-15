@@ -14,7 +14,9 @@ import { Header } from '@/widgets/header';
  */
 function PublicLayout(): React.ReactElement {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  // The start page and the sign-in pages bring their own header.
   const isAuthPage =
+    pathname === '/' ||
     pathname === '/login' ||
     pathname === '/signup' ||
     pathname === '/set-password' ||

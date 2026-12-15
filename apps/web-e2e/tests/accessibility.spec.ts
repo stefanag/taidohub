@@ -18,6 +18,7 @@ const heading = (name: string) => async (page: Page) => {
 
 const PAGES: Partial<Record<Role | 'anonymous', Check[]>> = {
   anonymous: [
+    { path: '/', ready: heading("Your club's taido – all in one place.") },
     {
       path: '/login',
       ready: async (p) =>

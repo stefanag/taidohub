@@ -163,6 +163,9 @@ and shadcn/ui, in `apps/frontend/src`, organised by Feature-Sliced Design:
 - **Languages**: i18next with `en`, `sv` and `fi`. Signed in, the language is the user's saved
   `locale`; before that, the last choice in this browser, then the browser's language.
   `keys.test.ts` keeps the three files in step.
+- **Start page**: `/` is a public page for clubs and their taidoka (`pages/landing`) on what the
+  app gives them, with sign-up and sign-in; a signed-in user goes straight to `/dashboard`. It
+  brings its own header. It only claims what the app does today.
 - **Feature flags**: `FeatureFlagsProvider` loads the enabled flags; `<FeatureFlag code="…">` and
   `useFeatureFlag()` hide what is off.
 - **Help** (flag `help`): articles in Markdown per language under `entities/help/content/`, with a
