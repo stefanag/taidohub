@@ -12,20 +12,20 @@ test.describe('club quotes', () => {
   test.describe('as instructor', () => {
     test.use({ storageState: storageState.instructor });
 
-    test('adds a quote with a private background picture, then deletes it', async ({ page }) => {
-      const text = `Persevere ${unique()}.`;
+    test('adds a quote in three languages with a private background picture, then deletes it', async ({
+      page,
+    }) => {
+      const id = unique();
+      const text = `Persevere ${id}.`;
       await page.goto('/club/quotes');
       await expect(page.getByRole('heading', { name: 'Club quotes', level: 1 })).toBeVisible();
-      // The interface language's tab is open.
-      await expect(page.getByRole('button', { name: /English/ })).toHaveAttribute(
-        'aria-pressed',
-        'true',
-      );
 
       await page.getByRole('button', { name: 'Add quote' }).click();
       const editor = page.getByRole('region', { name: 'New quote' });
-      await editor.getByLabel('Quote').fill(text);
-      await editor.getByLabel('Source').fill('Japanese proverb');
+      await editor.getByLabel('Quote in Swedish').fill(`Håll i ${id}.`);
+      await editor.getByLabel('Quote in English').fill(text);
+      await editor.getByLabel('Quote in Finnish').fill(`Sinnikkyys ${id}.`);
+      await editor.getByLabel(/Source in English/).fill('Japanese proverb');
       await editor.getByLabel('Background picture').setInputFiles({
         name: 'dojo.jpg',
         mimeType: 'image/jpeg',
@@ -34,7 +34,9 @@ test.describe('club quotes', () => {
       await editor.getByRole('button', { name: 'Save' }).click();
       await expect(page.getByRole('status')).toHaveText('The quote is saved.');
 
+      // Listed in the interface language, with the source given in English.
       const row = page.getByTestId('quote-row').filter({ hasText: text });
+      await expect(row.getByText('— Japanese proverb')).toBeVisible();
       await expect(row.getByText('Own picture')).toBeVisible();
       // The picture is a private file, read with the session.
       const picture = row.locator('img');
@@ -47,6 +49,24 @@ test.describe('club quotes', () => {
       const dialog = page.getByRole('dialog');
       await dialog.getByRole('button', { name: 'Delete the quote' }).click();
       await expect(row).toHaveCount(0);
+    });
+
+    test("turns the standard quotes off for the club's members, and on again", async ({ page }) => {
+      await page.goto('/club/quotes');
+      const toggle = page.getByRole('checkbox', {
+        name: "Show the standard quotes to the club's members",
+      });
+      await expect(toggle).toBeEnabled();
+      // On by default; a retry may find it off from the attempt before.
+      await toggle.check();
+      await expect(toggle).toBeChecked();
+      await toggle.uncheck();
+      await expect(toggle).not.toBeChecked();
+      await page.reload();
+      await expect(toggle).not.toBeChecked();
+      await expect(toggle).toBeEnabled();
+      await toggle.check();
+      await expect(toggle).toBeChecked();
     });
   });
 

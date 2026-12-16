@@ -5,9 +5,9 @@ import { quoteLangOf } from '@/entities/quote';
 import { QuoteManager } from '@/features/quote-manager';
 
 /**
- * `/admin/quotes` (sysadmin): the system standard quotes, shown to users
- * without a club and to club members whose club has no quote in their
- * language.
+ * `/admin/quotes` (sysadmin): the system standard quotes, shown to everyone:
+ * to club members together with their club's own quotes (unless the club
+ * turned them off), and to everyone else on their own.
  */
 export function AdminQuotesPage(): React.ReactElement {
   const { t, i18n } = useTranslation();
@@ -20,7 +20,7 @@ export function AdminQuotesPage(): React.ReactElement {
         </h1>
         <p className="m-0 max-w-[680px] text-on-surface-variant">{t('quotes.intro.system')}</p>
       </header>
-      <QuoteManager scope={{ scope: 'system' }} initialLang={lang} />
+      <QuoteManager scope={{ scope: 'system' }} lang={lang} />
     </main>
   );
 }

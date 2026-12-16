@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
 import { FILE_PURPOSES } from '../files.js';
-import { QuoteSchema, QuoteScopeQuerySchema, SaveQuoteSchema } from '../quotes.js';
+import {
+  QuoteSchema,
+  QuoteScopeQuerySchema,
+  QuoteSettingsSchema,
+  SaveQuoteSchema,
+  SaveQuoteSettingsSchema,
+} from '../quotes.js';
 
 describe('quotes contract', () => {
   it('round-trips the Quote example', () => {
@@ -9,18 +15,48 @@ describe('quotes contract', () => {
     expect(QuoteSchema.parse(example)).toEqual(example);
   });
 
-  it('accepts the SaveQuoteInput example and trims the text', () => {
-    expect(SaveQuoteSchema.parse(SaveQuoteSchema.meta()?.example)).toMatchObject({ lang: 'sv' });
+  const texts = { sv: 'Fall', en: 'Fall', fi: 'Kaadu' };
+
+  it('accepts the SaveQuoteInput example and trims the texts', () => {
+    expect(SaveQuoteSchema.parse(SaveQuoteSchema.meta()?.example).text.sv).toBe(
+      'Fall sju gånger, res dig åtta.',
+    );
     expect(
-      SaveQuoteSchema.parse({ lang: 'fi', text: '  Kaadu  ', fallbackBackground: 'gradient' }).text,
+      SaveQuoteSchema.parse({
+        text: { ...texts, fi: '  Kaadu  ' },
+        fallbackBackground: 'gradient',
+      }).text.fi,
     ).toBe('Kaadu');
   });
 
-  it('refuses an empty or too long quote and an unknown language', () => {
-    const base = { lang: 'sv', fallbackBackground: 'gradient' };
-    expect(SaveQuoteSchema.safeParse({ ...base, text: '   ' }).success).toBe(false);
-    expect(SaveQuoteSchema.safeParse({ ...base, text: 'x'.repeat(301) }).success).toBe(false);
-    expect(SaveQuoteSchema.safeParse({ ...base, lang: 'de', text: 'x' }).success).toBe(false);
+  it('needs the text in all three languages', () => {
+    const base = { fallbackBackground: 'gradient' };
+    expect(SaveQuoteSchema.safeParse({ ...base, text: texts }).success).toBe(true);
+    expect(SaveQuoteSchema.safeParse({ ...base, text: { ...texts, en: '   ' } }).success).toBe(
+      false,
+    );
+    expect(SaveQuoteSchema.safeParse({ ...base, text: { sv: 'x', en: 'x' } }).success).toBe(false);
+    expect(
+      SaveQuoteSchema.safeParse({ ...base, text: { ...texts, sv: 'x'.repeat(301) } }).success,
+    ).toBe(false);
+  });
+
+  it('takes the source per language, each optional', () => {
+    const parsed = SaveQuoteSchema.parse({
+      text: texts,
+      source: { en: 'Zeami Motokiyo' },
+      fallbackBackground: 'standard',
+    });
+    expect(parsed.source).toEqual({ en: 'Zeami Motokiyo' });
+    expect(SaveQuoteSchema.safeParse({ text: texts, fallbackBackground: 'standard' }).success).toBe(
+      true,
+    );
+  });
+
+  it('round-trips the quote settings', () => {
+    const example = QuoteSettingsSchema.meta()?.example;
+    expect(QuoteSettingsSchema.parse(example)).toEqual(example);
+    expect(SaveQuoteSettingsSchema.safeParse({ includeSystemQuotes: 'no' }).success).toBe(false);
   });
 
   it('asks for exactly one of organisationId and scope=system', () => {

@@ -38,14 +38,24 @@ entity "feature_flag" as t_feature_flag {
   updated_by_id : text <<FK>>
 }
 
+entity "quote_settings" as t_quote_settings {
+  * **organisation_id** : uuid <<PK>> <<FK>>
+  --
+  * include_system_quotes : boolean
+  * updated_at : timestamp with time zone
+}
+
 entity "quotes" as t_quotes {
   * **id** : uuid <<PK>>
   --
   organisation_id : uuid <<FK>>
-  * lang : text
-  * text : text
+  * text_sv : text
+  * text_en : text
+  * text_fi : text
   original_text : text
-  source : text
+  source_sv : text
+  source_en : text
+  source_fi : text
   background_file_id : uuid <<FK>>
   * fallback_background : text
   created_by_user_id : text <<FK>>
@@ -95,6 +105,7 @@ t_audit_log }o--o| t_user : acting_user_id
 t_audit_log }o--o| t_user : impersonated_by_id
 t_audit_log }o--o| t_user : user_id
 t_feature_flag }o--o| t_user : updated_by_id
+t_quote_settings ||--|| t_organisations : organisation_id
 t_quotes }o--o| t_organisations : organisation_id
 t_quotes }o--o| t_stored_files : background_file_id
 t_quotes }o--o| t_user : created_by_user_id

@@ -5,20 +5,23 @@ import {
   deleteQuote,
   getQuoteClubs,
   getQuotes,
+  getQuoteSettings,
   getRandomQuote,
   removeQuoteBackground,
+  saveQuoteSettings,
   setQuoteBackground,
   updateQuote,
 } from '../api/quote.api.js';
 
-import type { QuoteLang, QuoteScopeQuery, SaveQuoteInput } from '@repo/contracts/quotes';
+import type { QuoteScopeQuery, SaveQuoteInput } from '@repo/contracts/quotes';
 
 export const quoteKeys = {
   all: ['quotes'] as const,
   list: (scope: QuoteScopeQuery) =>
     [...quoteKeys.all, 'list', scope.scope ?? scope.organisationId ?? ''] as const,
-  random: (lang: QuoteLang) => [...quoteKeys.all, 'random', lang] as const,
+  random: () => [...quoteKeys.all, 'random'] as const,
   clubs: () => [...quoteKeys.all, 'clubs'] as const,
+  settings: (organisationId: string) => [...quoteKeys.all, 'settings', organisationId] as const,
 };
 
 export function quotesQueryOptions(scope: QuoteScopeQuery) {
@@ -29,14 +32,23 @@ export function quoteClubsQueryOptions() {
   return queryOptions({ queryKey: quoteKeys.clubs(), queryFn: getQuoteClubs });
 }
 
-/**
- * A random quote for the dashboard. Kept for the session (no refetch on
- * focus), so the card does not change under the reader; "new quote" refetches.
- */
-export function randomQuoteQueryOptions(lang: QuoteLang) {
+export function quoteSettingsQueryOptions(organisationId: string) {
   return queryOptions({
-    queryKey: quoteKeys.random(lang),
-    queryFn: () => getRandomQuote(lang),
+    queryKey: quoteKeys.settings(organisationId),
+    queryFn: () => getQuoteSettings(organisationId),
+  });
+}
+
+/**
+ * A random quote for the dashboard, in all three languages: a change of
+ * interface language shows the same quote in the new language. Kept for the
+ * session (no refetch on focus), so the card does not change under the
+ * reader; "new quote" refetches.
+ */
+export function randomQuoteQueryOptions() {
+  return queryOptions({
+    queryKey: quoteKeys.random(),
+    queryFn: getRandomQuote,
     staleTime: Infinity,
     refetchOnWindowFocus: false,
   });
@@ -77,4 +89,26 @@ export function useSaveQuote() {
 export function useDeleteQuote() {
   const invalidate = useInvalidateQuotes();
   return useMutation({ mutationFn: (id: string) => deleteQuote(id), onSettled: invalidate });
+}
+
+/**
+ * Turns the system standard quotes on or off for a club's members. The saved
+ * settings go straight into the cache, so a switch bound to them does not
+ * show the old value while they are fetched again.
+ */
+export function useSaveQuoteSettings() {
+  const queryClient = useQueryClient();
+  const invalidate = useInvalidateQuotes();
+  return useMutation({
+    mutationFn: ({
+      organisationId,
+      includeSystemQuotes,
+    }: {
+      organisationId: string;
+      includeSystemQuotes: boolean;
+    }) => saveQuoteSettings(organisationId, includeSystemQuotes),
+    onSuccess: (settings) =>
+      queryClient.setQueryData(quoteKeys.settings(settings.organisationId), settings),
+    onSettled: invalidate,
+  });
 }

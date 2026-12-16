@@ -2174,13 +2174,17 @@
     "tooLarge": "Filen är större än {{size}}."
   },
   "quotes": {
+    "settings": {
+      "includeSystem": "Visa standardcitaten för klubbens medlemmar",
+      "hint": "När det är på slumpas citatet ur klubbens citat och standardcitaten tillsammans. När det är av visas bara klubbens egna, så länge den har några."
+    },
     "title": {
       "club": "Klubbens citat",
       "system": "Standardcitat"
     },
     "intro": {
-      "club": "Ett slumpat citat på medlemmens språk visas på översikten. Klubbens orgadmins och instruktörer kan lägga till, ändra och ta bort citat.",
-      "system": "Standardcitaten visas för användare utan klubb och för medlemmar vars klubb saknar citat på deras språk. Bara sysadmin hanterar dem."
+      "club": "På översikten visas ett slumpat citat på varje medlems språk, ur klubbens citat tillsammans med standardcitaten. Klubbens orgadmins och instruktörer kan lägga till, ändra och ta bort citat.",
+      "system": "Standardcitaten visas för alla: för klubbmedlemmar tillsammans med klubbens egna citat (om inte klubben har stängt av dem) och för alla andra på egen hand. Bara sysadmins hanterar dem."
     },
     "add": "Lägg till citat",
     "club": "Klubb",
@@ -2190,11 +2194,10 @@
       "en": "English",
       "fi": "Suomi"
     },
-    "langNote": "Varje citat har ett språk. Översikten visar citat på det språk användaren valt.",
     "listLabel": "Citat",
     "empty": {
-      "club": "Inga citat på det här språket. Medlemmar som läser på det här språket ser då standardcitaten.",
-      "system": "Inga standardcitat på det här språket."
+      "club": "Klubben har inga egna citat än. Medlemmarna ser standardcitaten.",
+      "system": "Inga standardcitat än."
     },
     "background": {
       "image": "Egen bild",
@@ -2206,7 +2209,16 @@
       "edit": "Ändra citat"
     },
     "fields": {
-      "lang": "Språk",
+      "textIn": {
+        "sv": "Citat på svenska",
+        "en": "Citat på engelska",
+        "fi": "Citat på finska"
+      },
+      "sourceIn": {
+        "sv": "Källa på svenska",
+        "en": "Källa på engelska",
+        "fi": "Källa på finska"
+      },
       "text": "Citat",
       "originalText": "På originalspråket",
       "optional": "(valfritt)",
@@ -2222,7 +2234,7 @@
     "preview": "Förhandsvisning",
     "save": "Spara",
     "saved": "Citatet är sparat.",
-    "textRequired": "Skriv citatet.",
+    "textRequired": "Skriv citatet på svenska, engelska och finska.",
     "edit": "Ändra citatet",
     "delete": "Ta bort citatet",
     "confirmDelete": {

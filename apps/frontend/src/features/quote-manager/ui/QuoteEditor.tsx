@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import {
   QUOTE_LANGS,
   QuoteFace,
+  quoteSource,
   useSaveQuote,
   type Quote,
   type QuoteFallbackBackground,
@@ -26,8 +27,8 @@ export interface QuoteEditorProps {
   scope: QuoteScopeQuery;
   /** The quote to change; null adds a new one. */
   quote: Quote | null;
-  /** The language a new quote starts in (the tab the user is on). */
-  defaultLang: QuoteLang;
+  /** The language the preview shows (the user's own). */
+  lang: QuoteLang;
   onSaved: (quote: Quote) => void;
   onCancel: () => void;
 }
@@ -35,26 +36,35 @@ export interface QuoteEditorProps {
 const fieldClass =
   'w-full rounded-sm border border-outline-variant/40 bg-surface px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-secondary';
 
+type PerLang = Record<QuoteLang, string>;
+
+const empty: PerLang = { sv: '', en: '', fi: '' };
+
 /**
- * Adds or changes a quote: its language, text, original text and source,
- * an optional background picture (a private file: only signed-in users see
- * it) and what shows without one. A preview shows the card as members will
- * see it.
+ * Adds or changes a quote: its text in Swedish, English and Finnish (all
+ * required), its source in each (optional), its original text, an optional
+ * background picture (a private file: only signed-in users see it, the same
+ * for every language) and what shows without one. A preview shows the card
+ * as members will see it in the user's language.
  */
 export function QuoteEditor({
   scope,
   quote,
-  defaultLang,
+  lang,
   onSaved,
   onCancel,
 }: QuoteEditorProps): React.ReactElement {
   const { t } = useTranslation();
   const toMessage = useErrorMessage();
   const save = useSaveQuote();
-  const [lang, setLang] = React.useState<QuoteLang>(quote?.lang ?? defaultLang);
-  const [text, setText] = React.useState(quote?.text ?? '');
+  const [text, setText] = React.useState<PerLang>(quote ? { ...quote.text } : empty);
   const [originalText, setOriginalText] = React.useState(quote?.originalText ?? '');
-  const [source, setSource] = React.useState(quote?.source ?? '');
+  const [source, setSource] = React.useState<PerLang>({
+    sv: quote?.source.sv ?? '',
+    en: quote?.source.en ?? '',
+    fi: quote?.source.fi ?? '',
+  });
+  const [missing, setMissing] = React.useState<QuoteLang[]>([]);
   const [fallback, setFallback] = React.useState<QuoteFallbackBackground>(
     quote?.fallbackBackground ?? 'standard',
   );
@@ -77,7 +87,9 @@ export function QuoteEditor({
 
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
-    if (!text.trim()) {
+    const blank = QUOTE_LANGS.filter((l) => !text[l].trim());
+    setMissing(blank);
+    if (blank.length > 0) {
       setError(t('quotes.textRequired'));
       return;
     }
@@ -86,7 +98,7 @@ export function QuoteEditor({
       {
         id: quote?.id ?? null,
         scope,
-        input: { lang, text, originalText, source, fallbackBackground: fallback },
+        input: { text, originalText, source, fallbackBackground: fallback },
         file: image.kind === 'set' ? image.file : image.kind === 'remove' ? null : undefined,
       },
       {
@@ -105,34 +117,44 @@ export function QuoteEditor({
         {quote ? t('quotes.editor.edit') : t('quotes.editor.new')}
       </h2>
 
-      <FormField>
-        <Label htmlFor="quote-lang">{t('quotes.fields.lang')}</Label>
-        <select
-          id="quote-lang"
-          className={fieldClass}
-          value={lang}
-          onChange={(e) => setLang(e.target.value as QuoteLang)}
+      {QUOTE_LANGS.map((l) => (
+        <fieldset
+          key={l}
+          className="m-0 flex flex-col gap-3 rounded-md border-0 bg-surface-container-low p-3"
         >
-          {QUOTE_LANGS.map((l) => (
-            <option key={l} value={l}>
-              {t(`quotes.languages.${l}`)}
-            </option>
-          ))}
-        </select>
-      </FormField>
-
-      <FormField>
-        <Label htmlFor="quote-text">{t('quotes.fields.text')}</Label>
-        <textarea
-          id="quote-text"
-          rows={3}
-          maxLength={QUOTE_TEXT_MAX}
-          className={fieldClass}
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          aria-invalid={error === t('quotes.textRequired') || undefined}
-        />
-      </FormField>
+          <legend className="float-left mb-1 p-0 text-sm font-semibold text-primary">
+            {t(`quotes.languages.${l}`)}
+          </legend>
+          <FormField>
+            <Label htmlFor={`quote-text-${l}`}>{t(`quotes.fields.textIn.${l}`)}</Label>
+            <textarea
+              id={`quote-text-${l}`}
+              lang={l}
+              rows={3}
+              maxLength={QUOTE_TEXT_MAX}
+              className={fieldClass}
+              value={text[l]}
+              onChange={(e) => setText({ ...text, [l]: e.target.value })}
+              aria-invalid={missing.includes(l) || undefined}
+            />
+          </FormField>
+          <FormField>
+            <Label htmlFor={`quote-source-${l}`}>
+              {t(`quotes.fields.sourceIn.${l}`)}{' '}
+              <span className="font-normal text-on-surface-variant">
+                {t('quotes.fields.optional')}
+              </span>
+            </Label>
+            <Input
+              id={`quote-source-${l}`}
+              lang={l}
+              maxLength={QUOTE_SOURCE_MAX}
+              value={source[l]}
+              onChange={(e) => setSource({ ...source, [l]: e.target.value })}
+            />
+          </FormField>
+        </fieldset>
+      ))}
 
       <FormField>
         <Label htmlFor="quote-original">
@@ -145,19 +167,6 @@ export function QuoteEditor({
           maxLength={QUOTE_ORIGINAL_MAX}
           value={originalText}
           onChange={(e) => setOriginalText(e.target.value)}
-        />
-      </FormField>
-
-      <FormField>
-        <Label htmlFor="quote-source">
-          {t('quotes.fields.source')}{' '}
-          <span className="font-normal text-on-surface-variant">{t('quotes.fields.optional')}</span>
-        </Label>
-        <Input
-          id="quote-source"
-          maxLength={QUOTE_SOURCE_MAX}
-          value={source}
-          onChange={(e) => setSource(e.target.value)}
         />
       </FormField>
 
@@ -201,9 +210,9 @@ export function QuoteEditor({
         <QuoteFace
           size="preview"
           className="h-56"
-          text={text || '…'}
+          text={text[lang] || '…'}
           originalText={originalText || null}
-          source={source || null}
+          source={quoteSource({ source: { ...source } }, lang)}
           imageUrl={previewImage}
           fallbackBackground={fallback}
         />
