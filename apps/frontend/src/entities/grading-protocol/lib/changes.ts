@@ -20,8 +20,12 @@ import { isUnreachable } from '@/shared/lib/offline';
  * Changes to one protocol are sent one at a time, in order (a mutation
  * scope per protocol). While the server cannot be reached a change waits;
  * one the server refuses is kept as rejected (`rejected.ts`), never dropped.
+ *
+ * `changeId` names one change made by the examiner, also when it is sent
+ * again after a restart, so its refusal is kept once. Changes written to the
+ * device by an earlier version have none.
  */
-export type ProtocolChange =
+export type ProtocolChange = { changeId?: string } & (
   | {
       kind: 'mark';
       eventId: string;
@@ -38,7 +42,13 @@ export type ProtocolChange =
       enrolmentId: string;
       protocolId: string;
       input: UpdateGradingProtocolInput;
-    };
+    }
+);
+
+/** A new change's id, unique on the device. */
+export function newChangeId(): string {
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
 
 export const protocolChangeKeys = {
   all: ['grading-protocol-changes'] as const,

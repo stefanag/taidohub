@@ -135,4 +135,26 @@ describe('the change queue', () => {
       error: { code: 'GRADING_PROTOCOL_LOCKED' },
     });
   });
+
+  it('records a refusal once, when the same change is sent again after a restart', async () => {
+    // The refusal is kept at once, but the change can still be written to the
+    // device as waiting when the app closes right then; at the next start it
+    // is sent again and refused again.
+    http.mockRejectedValue(
+      new HttpError(409, { code: 'GRADING_PROTOCOL_LOCKED', message: 'locked' }),
+    );
+    const change: ProtocolChange = { ...mark('c', 1), changeId: 'change-1' };
+    await run(change);
+    await run(change);
+    expect(rejectedChanges()).toHaveLength(1);
+  });
+
+  it('records separate refusals of separate changes', async () => {
+    http.mockRejectedValue(
+      new HttpError(409, { code: 'GRADING_PROTOCOL_LOCKED', message: 'locked' }),
+    );
+    await run({ ...mark('c', 1), changeId: 'change-1' });
+    await run({ ...mark('c', 1), changeId: 'change-2' });
+    expect(rejectedChanges()).toHaveLength(2);
+  });
 });

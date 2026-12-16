@@ -56,6 +56,11 @@ test.describe('signed in, without a network', () => {
     expect(
       await page.evaluate(() => localStorage.getItem('taidohub.offline.session')),
     ).not.toContain('token');
+    // Let the dashboard finish loading first. Some of what it shows loads late (the quote
+    // card's enso picture and Japanese font, after its quote arrives), through the service
+    // worker's runtime cache; cut off half-way, such a load fails as net::ERR_FAILED, an
+    // error that says nothing about working offline.
+    await page.waitForLoadState('networkidle');
     await context.setOffline(true);
   }
 
