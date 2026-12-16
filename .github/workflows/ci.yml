@@ -43,7 +43,10 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:18-alpine
+        # Docker's official image, pulled from Amazon's public mirror of the
+        # Docker Hub library: anonymous pulls from Docker Hub were refused on
+        # GitHub's runners (2026-12-16, "authentication required").
+        image: public.ecr.aws/docker/library/postgres:18-alpine
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
@@ -82,7 +85,8 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:18-alpine
+        # Same image and mirror as backend-e2e.
+        image: public.ecr.aws/docker/library/postgres:18-alpine
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
@@ -155,7 +159,7 @@ jobs:
           docker run --rm -e SITE_DOMAIN=www.example.com -e SITE_REDIRECT_FROM=example.com \
             -e ACME_EMAIL=e2e@example.com \
             -v "$PWD/deploy/hetzner/Caddyfile:/etc/caddy/Caddyfile:ro" \
-            caddy:2 caddy adapt --config /etc/caddy/Caddyfile --validate > caddy.json
+            public.ecr.aws/docker/library/caddy:2 caddy adapt --config /etc/caddy/Caddyfile --validate > caddy.json
           grep -q '"https://www.example.com{http.request.uri}"' caddy.json
           grep -q '"example.com"' caddy.json
       - name: Serve the frontend through the production Caddyfile
@@ -165,7 +169,7 @@ jobs:
             -v "$PWD/deploy/hetzner/Caddyfile:/etc/caddy/Caddyfile:ro" \
             -v "$PWD/apps/frontend/dist:/srv:ro" \
             -v "$PWD/uploads:/uploads:ro" \
-            caddy:2
+            public.ecr.aws/docker/library/caddy:2
           for i in $(seq 1 30); do curl -fsS http://localhost:8080/api/health >/dev/null && curl -fsS http://localhost:8080/login >/dev/null && exit 0; sleep 1; done
           docker logs caddy; exit 1
       - run: pnpm --filter web-e2e test:web
