@@ -171,11 +171,36 @@ describe('<RankStatusCard>', () => {
         minRankId: null,
         sortOrder: 1,
         visuals: { gradient: 'black', overlayTopHalf: 'magenta' },
+        imageUrl: null,
       },
     };
     renderCard();
     expect(screen.getByTestId('current-shogo')).toHaveTextContent('Renshi');
     expect(screen.getByRole('img', { name: 'The belt for Renshi' })).toBeInTheDocument();
+    expect(screen.queryByTestId('current-rank-image')).not.toBeInTheDocument();
+  });
+
+  it("shows a shogo title's uploaded belt picture when it has one", () => {
+    s.nextRank = {
+      ...s.nextRank,
+      currentShogo: {
+        code: 'kyoshi',
+        nameEn: 'Kyoshi',
+        nameSv: 'Kyoshi',
+        nameFi: 'Kyoshi',
+        nameJa: '教士',
+        minRankId: null,
+        sortOrder: 2,
+        visuals: { gradient: 'black', overlayTopHalf: 'green' },
+        imageUrl: 'https://example.test/files/kyoshi.png',
+      },
+    };
+    renderCard();
+    expect(screen.getByTestId('current-shogo-image')).toHaveAttribute(
+      'src',
+      'https://example.test/files/kyoshi.png',
+    );
+    expect(screen.queryByTestId('current-shogo-belt')).not.toBeInTheDocument();
     expect(screen.queryByTestId('current-rank-image')).not.toBeInTheDocument();
   });
 

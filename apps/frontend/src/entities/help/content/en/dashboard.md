@@ -2,7 +2,7 @@
 
 The dashboard is the first page after you sign in. It gathers what matters most right now.
 
-**Your status.** The large card shows your current rank with the rank's picture from the belt catalog, when you were graded and whether a club has verified the grading. Below it is how far you have come towards the next rank: how many of its requirements you have marked as ready. Follow the link to the progression page to see what is left. When the training log and gradings are in use, the foot of the card shows this week's sessions and the date of the next grading.
+**Your status.** The large card shows your current rank with the rank's picture from the belt catalog (or, if you hold a shogo title, the title and its belt), when you were graded and whether a club has verified the grading. Below it is how far you have come towards the next rank: how many of its requirements you have marked as ready. Follow the link to the progression page to see what is left. When the training log and gradings are in use, the foot of the card shows this week's sessions and the date of the next grading.
 
 **Quote.** Beside your status is a random quote in your language from your club. If your club has no quotes in your language, or you are not in a club, a standard quote is shown instead. Press "New quote" to draw another. Club administrators and instructors manage the club's quotes.
 

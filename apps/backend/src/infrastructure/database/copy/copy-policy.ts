@@ -566,6 +566,7 @@ export const COPY_POLICY: Record<string, TablePolicy> = {
       min_rank_id: 'keep',
       sort_order: 'keep',
       visuals: 'keep',
+      image_file_id: 'keep',
     },
   },
   stat_current: {

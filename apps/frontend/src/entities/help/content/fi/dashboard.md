@@ -2,7 +2,7 @@
 
 Kojelauta on ensimmäinen sivu kirjautumisen jälkeen. Siihen on koottu tärkein juuri nyt.
 
-**Tilanteesi.** Suuri kortti näyttää nykyisen vyöarvosi ja sen kuvan vyökatalogista, vyökokeesi päivämäärän ja sen, onko seura vahvistanut sen. Sen alla näet, kuinka pitkälle olet edennyt kohti seuraavaa vyöarvoa: kuinka monta sen vaatimuksista olet merkinnyt valmiiksi. Linkki vie edistymissivulle, jossa näet, mitä on jäljellä. Kun harjoituspäiväkirja ja vyökokeet ovat käytössä, kortin alaosa näyttää tämän viikon harjoituskerrat ja seuraavan vyökokeen päivämäärän.
+**Tilanteesi.** Suuri kortti näyttää nykyisen vyöarvosi ja sen kuvan vyökatalogista (tai, jos sinulla on shogo-arvonimi, arvonimen ja sen vyön), vyökokeesi päivämäärän ja sen, onko seura vahvistanut sen. Sen alla näet, kuinka pitkälle olet edennyt kohti seuraavaa vyöarvoa: kuinka monta sen vaatimuksista olet merkinnyt valmiiksi. Linkki vie edistymissivulle, jossa näet, mitä on jäljellä. Kun harjoituspäiväkirja ja vyökokeet ovat käytössä, kortin alaosa näyttää tämän viikon harjoituskerrat ja seuraavan vyökokeen päivämäärän.
 
 **Sitaatti.** Tilanteesi vieressä näkyy satunnainen sitaatti kielelläsi seuraltasi. Jos seurallasi ei ole sitaatteja kielelläsi tai et kuulu seuraan, näytetään sen sijaan vakiositaatti. Paina "Uusi sitaatti" saadaksesi toisen. Seuran ylläpitäjät ja ohjaajat hallinnoivat seuran sitaatteja.
 

@@ -179,6 +179,8 @@ export const FilesRoutes = {
 export const ShogoTitlesRoutes = {
   base: '/api/shogo-titles',
   byCode: (code: string) => `/api/shogo-titles/${code}` as const,
+  /** PUT the belt picture itself (body = the file, Content-Type = its type); DELETE removes it. */
+  image: (code: string) => `/api/shogo-titles/${code}/image` as const,
 } as const;
 
 export const RankHistoryRoutes = {

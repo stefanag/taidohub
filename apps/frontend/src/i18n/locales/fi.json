@@ -729,6 +729,7 @@
     },
     "beltCatalog": {
       "image": {
+        "hintShogo": "PNG, JPEG, WebP tai SVG, enintään 1 Mt. Tallennetaan arvonimen mukana; ilman kuvaa vyö piirretään sen väreillä.",
         "preview": "Vyön kuva",
         "hint": "PNG, JPEG, WebP tai SVG, enintään 1 Mt. Tallennetaan vyöarvon mukana.",
         "alt": "Vyöarvon {{name}} vyö"

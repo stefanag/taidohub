@@ -209,6 +209,7 @@ t_rank_requirement_technique }o--|| t_technique
 t_requirement_set }o--o| t_organisations
 t_session }o--|| t_user
 t_shogo_titles }o--o| t_belt_ranks
+t_shogo_titles }o--o| t_stored_files
 t_stored_files }o--o| t_user
 t_tag }o--o| t_organisations
 t_tag }o--o| t_user

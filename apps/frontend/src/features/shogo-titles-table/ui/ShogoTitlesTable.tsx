@@ -54,7 +54,16 @@ export function ShogoTitlesTable({
             {shogos.map((s) => (
               <tr key={s.code}>
                 <td className="w-32 py-2">
-                  <BeltGraphic {...s.visuals} className="w-24" />
+                  {s.imageUrl ? (
+                    <img
+                      src={s.imageUrl}
+                      alt={t('admin.beltCatalog.image.alt', { name: s.nameEn })}
+                      className="h-10 w-24 object-contain"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <BeltGraphic {...s.visuals} className="w-24" />
+                  )}
                 </td>
                 <td className="py-2 font-mono">{s.code}</td>
                 <td className="py-2">{s.nameEn}</td>

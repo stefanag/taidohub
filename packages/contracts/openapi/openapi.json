@@ -2061,6 +2061,179 @@
         ]
       }
     },
+    "/api/shogo-titles/{code}/image": {
+      "put": {
+        "description": "Stored as a public file; the response carries its URL in `imageUrl`.",
+        "operationId": "ShogoTitlesController_setImage",
+        "parameters": [
+          {
+            "name": "code",
+            "required": true,
+            "in": "path",
+            "description": "Shogo code.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "The picture itself, at most 1 MB: PNG, JPEG, WebP or SVG. Its name may be sent URL-encoded in `X-File-Name`.",
+          "content": {
+            "image/png": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "image/jpeg": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "image/webp": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "image/svg+xml": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShogoTitleDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Set a shogo title's belt picture (sysadmin only).",
+        "tags": [
+          "shogo-titles"
+        ]
+      },
+      "delete": {
+        "operationId": "ShogoTitlesController_removeImage",
+        "parameters": [
+          {
+            "name": "code",
+            "required": true,
+            "in": "path",
+            "description": "Shogo code.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShogoTitleDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Remove a shogo title's belt picture (sysadmin only).",
+        "tags": [
+          "shogo-titles"
+        ]
+      }
+    },
     "/api/public/ranks/{slug}": {
       "get": {
         "operationId": "PublicBeltRanksController_findBySlug",
@@ -18341,7 +18514,8 @@
                 "visuals": {
                   "gradient": "black",
                   "overlayTopHalf": "magenta"
-                }
+                },
+                "imageUrl": null
               }
             }
           },
@@ -18430,7 +18604,8 @@
                 "visuals": {
                   "gradient": "black",
                   "overlayTopHalf": "magenta"
-                }
+                },
+                "imageUrl": null
               }
             }
           },
@@ -18519,7 +18694,8 @@
                 "visuals": {
                   "gradient": "black",
                   "overlayTopHalf": "magenta"
-                }
+                },
+                "imageUrl": null
               }
             }
           },
@@ -18608,7 +18784,8 @@
                 "visuals": {
                   "gradient": "black",
                   "overlayTopHalf": "magenta"
-                }
+                },
+                "imageUrl": null
               }
             }
           },
@@ -18697,7 +18874,8 @@
                 "visuals": {
                   "gradient": "black",
                   "overlayTopHalf": "magenta"
-                }
+                },
+                "imageUrl": null
               }
             }
           },
@@ -18794,7 +18972,8 @@
                 "visuals": {
                   "gradient": "black",
                   "overlayTopHalf": "magenta"
-                }
+                },
+                "imageUrl": null
               }
             }
           },
@@ -18883,7 +19062,8 @@
                 "visuals": {
                   "gradient": "black",
                   "overlayTopHalf": "magenta"
-                }
+                },
+                "imageUrl": null
               }
             }
           },
@@ -18972,7 +19152,101 @@
                 "visuals": {
                   "gradient": "black",
                   "overlayTopHalf": "magenta"
+                },
+                "imageUrl": null
+              }
+            }
+          },
+          "imageUrl": {
+            "type": "",
+            "x-nestjs_zod-type-array": [
+              "string",
+              "null"
+            ],
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "BeltVisuals": {
+                "type": "object",
+                "properties": {
+                  "gradient": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  },
+                  "badge": {
+                    "type": "boolean"
+                  },
+                  "stripe": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  },
+                  "midLine": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  },
+                  "midLineGradient": {
+                    "type": "boolean"
+                  },
+                  "overlayTopHalf": {
+                    "type": "string",
+                    "enum": [
+                      "yellow",
+                      "magenta",
+                      "green",
+                      "brown",
+                      "black",
+                      "white"
+                    ]
+                  }
+                },
+                "required": [
+                  "gradient"
+                ],
+                "description": "Visual specification for a belt rank graphic.",
+                "example": {
+                  "gradient": "yellow",
+                  "badge": true
                 }
+              }
+            },
+            "x-nestjs_zod-parent-id": "ShogoTitle",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "Honorary title (Renshi / Kyoshi / Hanshi).",
+              "example": {
+                "code": "renshi",
+                "nameEn": "Renshi",
+                "nameSv": "Renshi",
+                "nameFi": "Renshi",
+                "nameJa": "錬士",
+                "minRankId": "7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5",
+                "sortOrder": 1,
+                "visuals": {
+                  "gradient": "black",
+                  "overlayTopHalf": "magenta"
+                },
+                "imageUrl": null
               }
             }
           }
@@ -18985,7 +19259,8 @@
           "nameJa",
           "minRankId",
           "sortOrder",
-          "visuals"
+          "visuals",
+          "imageUrl"
         ]
       },
       "UpdateShogoTitleDto": {

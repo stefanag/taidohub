@@ -746,6 +746,7 @@
     },
     "beltCatalog": {
       "image": {
+        "hintShogo": "PNG, JPEG, WebP or SVG, at most 1 MB. Saved with the title; without one the belt is drawn from its colours.",
         "preview": "The belt picture",
         "hint": "PNG, JPEG, WebP or SVG, at most 1 MB. Saved with the rank.",
         "alt": "{{name}} belt"

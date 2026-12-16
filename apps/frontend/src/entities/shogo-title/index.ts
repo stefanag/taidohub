@@ -8,6 +8,8 @@ export {
   createShogoTitle,
   deleteShogoTitle,
   getShogoTitles,
+  removeShogoTitleImage,
+  setShogoTitleImage,
   updateShogoTitle,
 } from './api/shogo-title.api.js';
 
@@ -17,5 +19,6 @@ export {
   shogoTitleQueryOptions,
   useCreateShogoTitle,
   useDeleteShogoTitle,
+  useSetShogoTitleImage,
   useUpdateShogoTitle,
 } from './lib/hooks.js';

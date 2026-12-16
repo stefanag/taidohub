@@ -30,7 +30,10 @@ export interface FilePurposePolicy {
 }
 
 export const FILE_PURPOSES = {
-  /** A belt rank's picture, shown in the belt catalog and on the public rank page. */
+  /**
+   * A belt rank's or a shogo title's belt picture, shown in the belt catalog,
+   * on the public rank page and on the dashboard.
+   */
   'belt-image': { types: IMAGE_TYPES, maxBytes: 1024 * 1024, visibility: 'public' },
   /** A quote's background picture; seen only by signed-in users. No SVG: it is a photo. */
   'quote-background': {

@@ -729,6 +729,7 @@
     },
     "beltCatalog": {
       "image": {
+        "hintShogo": "PNG, JPEG, WebP eller SVG, högst 1 MB. Sparas med titeln; utan bild ritas bältet med dess färger.",
         "preview": "Bältesbilden",
         "hint": "PNG, JPEG, WebP eller SVG, högst 1 MB. Sparas med graden.",
         "alt": "Bälte för {{name}}"

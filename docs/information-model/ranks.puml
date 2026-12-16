@@ -93,6 +93,7 @@ entity "shogo_titles" as t_shogo_titles {
   min_rank_id : uuid <<FK>>
   * sort_order : integer
   * visuals : jsonb
+  image_file_id : uuid <<FK>>
 }
 
 entity "grading_event" as t_grading_event <<external>>
@@ -118,4 +119,5 @@ t_rank_history }o--o| t_user : updated_by_user_id
 t_rank_history }o--|| t_user : user_id
 t_rank_history }o--o| t_user : verified_by_user_id
 t_shogo_titles }o--o| t_belt_ranks : min_rank_id
+t_shogo_titles }o--o| t_stored_files : image_file_id
 @enduml

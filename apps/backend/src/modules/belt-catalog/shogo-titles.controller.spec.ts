@@ -38,6 +38,7 @@ const sample: ShogoTitle = {
   minRankId: 'r-1',
   sortOrder: 1,
   visuals: { gradient: 'white' as const },
+  imageUrl: null,
 };
 
 function serviceStub() {
@@ -48,6 +49,8 @@ function serviceStub() {
     create: vi.fn(),
     update: vi.fn(),
     delete: vi.fn(),
+    setImage: vi.fn(),
+    removeImage: vi.fn(),
   } as unknown as Record<keyof ShogoTitlesService, ReturnType<typeof vi.fn>>;
 }
 
@@ -124,5 +127,26 @@ describe('ShogoTitlesController', () => {
         sysadmin,
       ),
     ).rejects.toBe(error);
+  });
+
+  it('setImage passes the request body as an upload, with the user', async () => {
+    service.setImage.mockResolvedValue({ ...sample, imageUrl: '/files/f.png' });
+    const req = {
+      body: Buffer.from('png'),
+      headers: { 'content-type': 'image/png', 'x-file-name': 'renshi.png' },
+    };
+    const out = await controller.setImage('renshi', req as never, sysadmin);
+    expect(service.setImage).toHaveBeenCalledWith(
+      'renshi',
+      expect.objectContaining({ contentType: 'image/png' }),
+      sysadmin,
+    );
+    expect(out.imageUrl).toBe('/files/f.png');
+  });
+
+  it('removeImage forwards the code', async () => {
+    service.removeImage.mockResolvedValue(sample);
+    await controller.removeImage('renshi');
+    expect(service.removeImage).toHaveBeenCalledWith('renshi');
   });
 });

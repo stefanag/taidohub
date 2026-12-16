@@ -41,8 +41,10 @@ import {
   OrganisationsRoutes,
   RankRequirementsRoutes,
   RequirementSetsRoutes,
+  ShogoTitlesRoutes,
   UsersRoutes,
 } from '@repo/contracts/routes';
+import { ShogoTitleSchema, type ShogoTitle } from '@repo/contracts/shogo-titles';
 import { AddUserResponseSchema, type User } from '@repo/contracts/users';
 import { z } from 'zod';
 
@@ -126,6 +128,32 @@ export class Api {
   async deleteRankAndSystem(rankId: string, systemId: string): Promise<void> {
     await ok(this.ctx.delete(BeltRanksRoutes.byId(rankId)));
     await ok(this.ctx.delete(BeltSystemsRoutes.byId(systemId)));
+  }
+
+  /** A throwaway shogo title, from the first global rank up. */
+  async createShogoTitle(code: string, name: string): Promise<ShogoTitle> {
+    const minRank = (await this.ranks()).find((r) => r.organisationId === null)!;
+    return ShogoTitleSchema.parse(
+      await ok(
+        this.ctx.post(ShogoTitlesRoutes.base, {
+          data: {
+            code,
+            nameEn: name,
+            nameSv: name,
+            nameFi: name,
+            nameJa: name,
+            minRankId: minRank.id,
+            sortOrder: 99,
+            visuals: { gradient: 'black', overlayTopHalf: 'magenta' },
+          },
+        }),
+      ),
+    );
+  }
+
+  /** Deletes a shogo title, and with it its picture. */
+  async deleteShogoTitle(code: string): Promise<void> {
+    await ok(this.ctx.delete(ShogoTitlesRoutes.byCode(code)));
   }
 
   async createGlobalRequirementSet(name: string): Promise<RequirementSet> {

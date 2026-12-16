@@ -2,17 +2,19 @@ import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/shared/api', async (orig) => {
   const actual = await orig<typeof import('@/shared/api')>();
-  return { ...actual, httpClient: vi.fn() };
+  return { ...actual, httpClient: vi.fn(), uploadFile: vi.fn() };
 });
 
 import {
   createShogoTitle,
   deleteShogoTitle,
   getShogoTitles,
+  removeShogoTitleImage,
+  setShogoTitleImage,
   updateShogoTitle,
 } from './shogo-title.api.js';
 
-import { httpClient } from '@/shared/api';
+import { httpClient, uploadFile } from '@/shared/api';
 
 const ROW = {
   code: 'renshi',
@@ -23,6 +25,7 @@ const ROW = {
   minRankId: '7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f4',
   sortOrder: 1,
   visuals: { gradient: 'black', overlayTopHalf: 'magenta' },
+  imageUrl: null,
 };
 
 const mockedHttp = vi.mocked(httpClient);
@@ -67,6 +70,29 @@ describe('shogo-title api', () => {
     mockedHttp.mockResolvedValueOnce(undefined);
     await deleteShogoTitle('renshi');
     expect(mockedHttp).toHaveBeenCalledWith('/api/shogo-titles/renshi', {
+      method: 'DELETE',
+    });
+  });
+
+  it('getShogoTitles makes a picture address absolute', async () => {
+    mockedHttp.mockResolvedValueOnce([{ ...ROW, imageUrl: '/files/abc.png' }]);
+    const [title] = await getShogoTitles();
+    expect(title?.imageUrl).toBe('http://localhost:3001/files/abc.png');
+  });
+
+  it('setShogoTitleImage uploads the file to the title picture endpoint', async () => {
+    const mockedUpload = vi.mocked(uploadFile);
+    mockedUpload.mockResolvedValueOnce({ ...ROW, imageUrl: '/files/abc.png' });
+    const file = new File(['png'], 'renshi.png', { type: 'image/png' });
+    const out = await setShogoTitleImage('renshi', file);
+    expect(mockedUpload).toHaveBeenCalledWith('/api/shogo-titles/renshi/image', file);
+    expect(out.imageUrl).toBe('http://localhost:3001/files/abc.png');
+  });
+
+  it('removeShogoTitleImage DELETEs the picture', async () => {
+    mockedHttp.mockResolvedValueOnce(ROW);
+    await removeShogoTitleImage('renshi');
+    expect(mockedHttp).toHaveBeenCalledWith('/api/shogo-titles/renshi/image', {
       method: 'DELETE',
     });
   });

@@ -71,4 +71,45 @@ test.describe('the belt catalog', () => {
       await api.dispose();
     }
   });
+
+  test("a sysadmin uploads a shogo title's belt picture, shown in the catalog", async ({
+    page,
+  }) => {
+    const id = unique();
+    const code = `e2e-${id}`;
+    const name = `Shogo${id}`;
+    const api = await Api.as(storageState.sysadmin);
+    await api.createShogoTitle(code, name);
+    try {
+      await page.goto('/admin/belt-catalog');
+      await page.getByRole('tab', { name: 'Shogo titles' }).click();
+      const row = page.getByRole('row').filter({ hasText: code });
+      await row.getByRole('button', { name: /edit/i }).click();
+
+      await page.getByLabel('Belt picture').setInputFiles({
+        name: 'shogo.png',
+        mimeType: 'image/png',
+        buffer: PNG,
+      });
+      await expect(page.getByTestId('sh-image-preview')).toBeVisible();
+      await page.getByRole('button', { name: /save/i }).click();
+
+      const picture = row.getByRole('img', { name: `${name} belt` });
+      await expect(picture).toBeVisible();
+      // A public file, like a rank's picture, and it loads.
+      expect(await picture.getAttribute('src')).toMatch(/\/files\/[0-9a-f-]{36}\.png$/);
+      await expect
+        .poll(() => picture.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth))
+        .toBe(1);
+
+      // Removed again, the belt is drawn from its colours.
+      await row.getByRole('button', { name: /edit/i }).click();
+      await page.getByRole('button', { name: 'Remove picture' }).click();
+      await page.getByRole('button', { name: /save/i }).click();
+      await expect(picture).toHaveCount(0);
+    } finally {
+      await api.deleteShogoTitle(code);
+      await api.dispose();
+    }
+  });
 });

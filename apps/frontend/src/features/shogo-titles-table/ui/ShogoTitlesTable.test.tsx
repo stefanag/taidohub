@@ -56,14 +56,15 @@ const SHOGO_FIXTURE = {
   minRankId: '7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5',
   sortOrder: 1,
   visuals: { gradient: 'black' as const, overlayTopHalf: 'magenta' as const },
+  imageUrl: null as string | null,
 };
 
-function renderTable(onEdit = vi.fn()) {
+function renderTable(onEdit = vi.fn(), shogo = SHOGO_FIXTURE) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
     <QueryClientProvider client={client}>
       <I18nextProvider i18n={i18n}>
-        <ShogoTitlesTable shogos={[SHOGO_FIXTURE]} ranks={[RANK_FIXTURE]} onEdit={onEdit} />
+        <ShogoTitlesTable shogos={[shogo]} ranks={[RANK_FIXTURE]} onEdit={onEdit} />
       </I18nextProvider>
     </QueryClientProvider>,
   );
@@ -74,6 +75,14 @@ describe('<ShogoTitlesTable>', () => {
   beforeEach(async () => {
     await i18n.changeLanguage('en');
     mockedDelete.mockClear();
+  });
+
+  it('shows an uploaded belt picture in place of the drawn belt', () => {
+    renderTable(vi.fn(), { ...SHOGO_FIXTURE, imageUrl: 'http://localhost:3001/files/r.png' });
+    expect(screen.getByRole('img', { name: /Renshi/ })).toHaveAttribute(
+      'src',
+      'http://localhost:3001/files/r.png',
+    );
   });
 
   it('renders a row with the shogo code', () => {
