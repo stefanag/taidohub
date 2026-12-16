@@ -2174,6 +2174,17 @@
     "tooLarge": "Tiedosto on yli {{size}}."
   },
   "quotes": {
+    "exportFile": {
+      "action": "Vie"
+    },
+    "importFile": {
+      "action": "Tuo",
+      "choose": "Valitse tuotava sitaattitiedosto",
+      "done_one": "{{count}} sitaatti tuotiin, {{skipped}} oli jo täällä.",
+      "done_other": "{{count}} sitaattia tuotiin, {{skipped}} oli jo täällä.",
+      "notJson": "Tiedosto ei ole JSON-tiedosto.",
+      "invalid": "Tiedosto ei ole TaidoHubin sitaattitiedosto, tai siinä olevalta sitaatilta puuttuu teksti ruotsiksi, englanniksi tai suomeksi."
+    },
     "settings": {
       "includeSystem": "Näytä vakiositaatit seuran jäsenille",
       "hint": "Kun asetus on päällä, sitaatti arvotaan seuran sitaateista ja vakiositaateista yhdessä. Kun se on pois päältä, näytetään vain seuran omat, kunhan niitä on."

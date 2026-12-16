@@ -4,6 +4,8 @@ import { FILE_PURPOSES } from '../files.js';
 import {
   QuoteSchema,
   QuoteScopeQuerySchema,
+  ImportQuotesSchema,
+  QuoteFileSchema,
   QuoteSettingsSchema,
   SaveQuoteSchema,
   SaveQuoteSettingsSchema,
@@ -75,5 +77,24 @@ describe('quotes contract', () => {
       maxBytes: 2 * 1024 * 1024,
       visibility: 'private',
     });
+  });
+
+  it('round-trips the quote file example, and refuses a file of another kind', () => {
+    const example = QuoteFileSchema.meta()?.example;
+    expect(QuoteFileSchema.parse(example)).toEqual(example);
+    expect(QuoteFileSchema.safeParse({ ...(example as object), format: 'other' }).success).toBe(
+      false,
+    );
+    expect(QuoteFileSchema.safeParse({ ...(example as object), version: 2 }).success).toBe(false);
+  });
+
+  it('takes an import batch of 1 to 50 complete quotes', () => {
+    const quote = { text: texts, fallbackBackground: 'gradient' };
+    expect(ImportQuotesSchema.safeParse({ quotes: [] }).success).toBe(false);
+    expect(ImportQuotesSchema.safeParse({ quotes: Array(50).fill(quote) }).success).toBe(true);
+    expect(ImportQuotesSchema.safeParse({ quotes: Array(51).fill(quote) }).success).toBe(false);
+    expect(
+      ImportQuotesSchema.safeParse({ quotes: [{ ...quote, text: { sv: 'x', en: 'x' } }] }).success,
+    ).toBe(false);
   });
 });

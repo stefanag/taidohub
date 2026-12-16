@@ -7,8 +7,11 @@ import {
 } from '@nestjs/common';
 import { ErrorCodes } from '@repo/contracts/errors';
 import {
+  QUOTE_FILE_FORMAT,
+  type ImportQuotesResult,
   type Quote,
   type QuoteClub,
+  type QuoteFile,
   type QuoteScopeQuery,
   type QuoteSettings,
   type SaveQuoteInput,
@@ -79,6 +82,53 @@ export class QuotesService {
     const organisationId = await this.manageableScope(actor, scope);
     const row = await this.repo.insert(organisationId, fields(input), actor.id);
     return (await this.toApiList([row]))[0]!;
+  }
+
+  /**
+   * The scope's quotes as a file: texts, original text, sources and fallback
+   * background, without pictures or ids.
+   */
+  async exportFile(actor: AuthenticatedUser, scope: QuoteScopeQuery): Promise<QuoteFile> {
+    const organisationId = await this.manageableScope(actor, scope);
+    const rows = await this.repo.listByScope(organisationId);
+    return {
+      format: QUOTE_FILE_FORMAT,
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      quotes: rows.map((r) => ({
+        text: { sv: r.textSv, en: r.textEn, fi: r.textFi },
+        originalText: r.originalText,
+        source: { sv: r.sourceSv, en: r.sourceEn, fi: r.sourceFi },
+        fallbackBackground: r.fallbackBackground,
+      })),
+    };
+  }
+
+  /**
+   * Adds a batch of a file's quotes to the scope, all or none. A quote whose
+   * three texts equal an existing quote's in the scope, or an earlier one's in
+   * the batch, is skipped, so importing the same file twice adds nothing.
+   */
+  async importQuotes(
+    actor: AuthenticatedUser,
+    scope: QuoteScopeQuery,
+    quotesToImport: SaveQuoteInput[],
+  ): Promise<ImportQuotesResult> {
+    const organisationId = await this.manageableScope(actor, scope);
+    const seen = new Set(
+      (await this.repo.listByScope(organisationId)).map((r) =>
+        textKey(r.textSv, r.textEn, r.textFi),
+      ),
+    );
+    const fresh: QuoteFields[] = [];
+    for (const input of quotesToImport) {
+      const key = textKey(input.text.sv, input.text.en, input.text.fi);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      fresh.push(fields(input));
+    }
+    const imported = await this.repo.insertMany(organisationId, fresh, actor.id);
+    return { imported, skipped: quotesToImport.length - imported };
   }
 
   async update(actor: AuthenticatedUser, id: string, input: SaveQuoteInput): Promise<Quote> {
@@ -241,6 +291,11 @@ export class QuotesService {
       updatedAt: r.updatedAt.toISOString(),
     }));
   }
+}
+
+/** What makes two quotes the same for an import: the three texts, trimmed. */
+function textKey(sv: string, en: string, fi: string): string {
+  return JSON.stringify([sv.trim(), en.trim(), fi.trim()]);
 }
 
 function fields(input: SaveQuoteInput): QuoteFields {

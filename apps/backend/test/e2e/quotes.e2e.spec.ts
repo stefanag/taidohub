@@ -1,5 +1,5 @@
 import { type NestExpressApplication } from '@nestjs/platform-express';
-import { QuoteSchema } from '@repo/contracts/quotes';
+import { QuoteFileSchema, QuoteSchema } from '@repo/contracts/quotes';
 import { eq, inArray } from 'drizzle-orm';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -249,6 +249,72 @@ describe.skipIf(!hasDatabase())('Quotes (integration)', () => {
       .set('Origin', ORIGIN)
       .send({ includeSystemQuotes: true })
       .expect(200);
+  });
+
+  it("exports a club's quotes as a file and imports it into another club, once", async () => {
+    const exported = await agents.instructor
+      .get(`/api/quotes/export?organisationId=${clubId}`)
+      .expect(200);
+    const file = QuoteFileSchema.parse(exported.body);
+    expect(file.quotes.length).toBeGreaterThan(0);
+    expect(JSON.stringify(file)).not.toMatch(/imageUrl|"id"/);
+    expect((await agents.student.get(`/api/quotes/export?organisationId=${clubId}`)).status).toBe(
+      403,
+    );
+
+    const importInto = (agent: request.Agent, org: string, quotesToImport: unknown[]) =>
+      agent
+        .post(`/api/quotes/import?organisationId=${org}`)
+        .set('Origin', ORIGIN)
+        .send({ quotes: quotesToImport });
+    // Not into a club one does not manage.
+    expect((await importInto(agents.instructor, otherClubId, file.quotes)).status).toBe(403);
+
+    const first = await importInto(agents.otherAdmin, otherClubId, file.quotes).expect(200);
+    expect(first.body).toEqual({ imported: file.quotes.length, skipped: 0 });
+    // The same file again adds nothing.
+    const again = await importInto(agents.otherAdmin, otherClubId, file.quotes).expect(200);
+    expect(again.body).toEqual({ imported: 0, skipped: file.quotes.length });
+    const listed = await agents.otherAdmin
+      .get(`/api/quotes?organisationId=${otherClubId}`)
+      .expect(200);
+    expect(listed.body).toHaveLength(file.quotes.length);
+
+    // A batch is 1 to 50 complete quotes.
+    expect((await importInto(agents.otherAdmin, otherClubId, [])).status).toBe(400);
+    expect(
+      (await importInto(agents.otherAdmin, otherClubId, Array(51).fill(file.quotes[0]))).status,
+    ).toBe(400);
+    expect(
+      (
+        await importInto(agents.otherAdmin, otherClubId, [
+          { text: { sv: 'x', en: 'x' }, fallbackBackground: 'gradient' },
+        ])
+      ).status,
+    ).toBe(400);
+  });
+
+  it('lets only sysadmin export and import the system standard quotes', async () => {
+    expect((await agents.instructor.get('/api/quotes/export?scope=system')).status).toBe(403);
+    const file = QuoteFileSchema.parse(
+      (await agents.admin.get('/api/quotes/export?scope=system').expect(200)).body,
+    );
+    const fresh = {
+      text: { sv: `Ny ${stamp}`, en: `New ${stamp}`, fi: `Uusi ${stamp}` },
+      fallbackBackground: 'gradient' as const,
+    };
+    const res = await agents.admin
+      .post('/api/quotes/import?scope=system')
+      .set('Origin', ORIGIN)
+      .send({ quotes: [...file.quotes.slice(0, 49), fresh] })
+      .expect(200);
+    expect(res.body).toEqual({ imported: 1, skipped: Math.min(file.quotes.length, 49) });
+    const list = await agents.admin.get('/api/quotes?scope=system').expect(200);
+    const added = (list.body as { id: string; text: { en: string } }[]).find(
+      (q) => q.text.en === fresh.text.en,
+    );
+    expect(added).toBeDefined();
+    systemQuoteIds.push(added!.id);
   });
 
   it('lists the clubs one may manage quotes for', async () => {

@@ -79,6 +79,20 @@ export class QuotesRepository {
     return row!;
   }
 
+  /** Adds several quotes to the scope in one statement: all of them or none. */
+  async insertMany(
+    organisationId: string | null,
+    items: QuoteFields[],
+    createdByUserId: string,
+  ): Promise<number> {
+    if (items.length === 0) return 0;
+    const rows = await this.db
+      .insert(quotes)
+      .values(items.map((fields) => ({ ...fields, organisationId, createdByUserId })))
+      .returning({ id: quotes.id });
+    return rows.length;
+  }
+
   async update(id: string, fields: QuoteFields): Promise<DbQuote | null> {
     const rows = await this.db
       .update(quotes)

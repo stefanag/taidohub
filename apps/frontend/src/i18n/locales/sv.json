@@ -2174,6 +2174,17 @@
     "tooLarge": "Filen är större än {{size}}."
   },
   "quotes": {
+    "exportFile": {
+      "action": "Exportera"
+    },
+    "importFile": {
+      "action": "Importera",
+      "choose": "Välj en citatfil att importera",
+      "done_one": "{{count}} citat importerades, {{skipped}} fanns redan.",
+      "done_other": "{{count}} citat importerades, {{skipped}} fanns redan.",
+      "notJson": "Filen är inte en JSON-fil.",
+      "invalid": "Filen är inte en citatfil från TaidoHub, eller så saknar ett citat i den text på svenska, engelska eller finska."
+    },
     "settings": {
       "includeSystem": "Visa standardcitaten för klubbens medlemmar",
       "hint": "När det är på slumpas citatet ur klubbens citat och standardcitaten tillsammans. När det är av visas bara klubbens egna, så länge den har några."

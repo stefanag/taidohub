@@ -12,6 +12,8 @@ describe('QuotesController', () => {
   const service = {
     random: vi.fn().mockResolvedValue(null),
     setBackground: vi.fn().mockResolvedValue({ id: 'q-1' }),
+    exportFile: vi.fn().mockResolvedValue({ format: 'taidohub-quotes', quotes: [] }),
+    importQuotes: vi.fn().mockResolvedValue({ imported: 1, skipped: 0 }),
     settings: vi.fn().mockResolvedValue({ organisationId: 'c', includeSystemQuotes: true }),
     saveSettings: vi.fn().mockResolvedValue({ organisationId: 'c', includeSystemQuotes: false }),
   };
@@ -40,5 +42,17 @@ describe('QuotesController', () => {
     expect(service.settings).toHaveBeenCalledWith(user, 'c');
     await controller.saveSettings({ organisationId: 'c' }, { includeSystemQuotes: false }, user);
     expect(service.saveSettings).toHaveBeenCalledWith(user, 'c', false);
+  });
+
+  it('passes the scope and the batch to export and import', async () => {
+    await controller.exportFile({ scope: 'system' }, user);
+    expect(service.exportFile).toHaveBeenCalledWith(user, { scope: 'system' });
+    const quotes = [
+      { text: { sv: 'a', en: 'b', fi: 'c' }, fallbackBackground: 'gradient' as const },
+    ];
+    await expect(
+      controller.importQuotes({ organisationId: 'c' }, { quotes }, user),
+    ).resolves.toEqual({ imported: 1, skipped: 0 });
+    expect(service.importQuotes).toHaveBeenCalledWith(user, { organisationId: 'c' }, quotes);
   });
 });

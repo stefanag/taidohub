@@ -1,10 +1,15 @@
 import {
+  ImportQuotesResultSchema,
+  QUOTE_IMPORT_BATCH,
   QuoteClubSchema,
+  QuoteFileSchema,
   QuoteSchema,
   QuoteSettingsSchema,
   RandomQuoteSchema,
+  type ImportQuotesResult,
   type Quote,
   type QuoteClub,
+  type QuoteFile,
   type QuoteScopeQuery,
   type QuoteSettings,
   type SaveQuoteInput,
@@ -88,4 +93,69 @@ export async function saveQuoteSettings(
     body: { includeSystemQuotes },
   });
   return QuoteSettingsSchema.parse(raw);
+}
+
+/** The scope's quotes as a file: texts and fallback backgrounds, no pictures. */
+export async function exportQuotes(scope: QuoteScopeQuery): Promise<QuoteFile> {
+  const raw = await httpClient(QuotesRoutes.export, { query: scopeQuery(scope) });
+  return QuoteFileSchema.parse(raw);
+}
+
+/**
+ * Adds a file's quotes to the scope, in batches the API accepts. Quotes the
+ * scope already has (the same three texts) are skipped, so importing a file
+ * again after a batch failed adds only what is still missing.
+ */
+export async function importQuotes(
+  scope: QuoteScopeQuery,
+  file: QuoteFile,
+): Promise<ImportQuotesResult> {
+  const total = { imported: 0, skipped: 0 };
+  for (let i = 0; i < file.quotes.length; i += QUOTE_IMPORT_BATCH) {
+    const raw = await httpClient(QuotesRoutes.import, {
+      method: 'POST',
+      query: scopeQuery(scope),
+      body: { quotes: file.quotes.slice(i, i + QUOTE_IMPORT_BATCH) },
+    });
+    const batch = ImportQuotesResultSchema.parse(raw);
+    total.imported += batch.imported;
+    total.skipped += batch.skipped;
+  }
+  return total;
+}
+
+/**
+ * Reads a chosen file as a quote file. Throws `QuoteFileError` when it is not
+ * JSON (`notJson`) or not a quote file with every quote complete (`invalid`).
+ */
+export async function readQuoteFile(file: File): Promise<QuoteFile> {
+  let json: unknown;
+  try {
+    json = JSON.parse(await file.text());
+  } catch {
+    throw new QuoteFileError('notJson');
+  }
+  const parsed = QuoteFileSchema.safeParse(json);
+  if (!parsed.success) throw new QuoteFileError('invalid');
+  return parsed.data;
+}
+
+export class QuoteFileError extends Error {
+  constructor(readonly reason: 'notJson' | 'invalid') {
+    super(`Not a quote file (${reason}).`);
+    this.name = 'QuoteFileError';
+  }
+}
+
+/** Saves a quote file to the user's device. */
+export function downloadQuoteFile(file: QuoteFile, scope: QuoteScopeQuery): void {
+  const blob = new Blob([JSON.stringify(file, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `taidohub-quotes-${scope.scope === 'system' ? 'system' : 'club'}-${file.exportedAt.slice(0, 10)}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
 }
