@@ -48,6 +48,22 @@ export class MembershipsService {
   }
 
   /**
+   * A user's memberships with their role and last change, for another
+   * module's resolution logic (which club's quotes a user sees). Not an
+   * authorization check.
+   */
+  async listForUser(
+    userId: string,
+  ): Promise<{ organisationId: string; role: string; updatedAt: Date }[]> {
+    const { data } = await this.repo.list({ userId });
+    return data.map((m) => ({
+      organisationId: m.organisationId,
+      role: m.role,
+      updatedAt: m.updatedAt,
+    }));
+  }
+
+  /**
    * Adds a student membership for an approved club join request, inside the
    * caller's transaction. Authorization is the join request's (the club's
    * orgadmin or instructor decides): this method does not check it. Returns

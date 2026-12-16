@@ -78,6 +78,8 @@
     "signOut": "Kirjaudu ulos"
   },
   "nav": {
+    "clubQuotes": "Seuran sitaatit",
+    "systemQuotes": "Vakiositaatit",
     "group": {
       "training": "Oma harjoittelu",
       "teaching": "Ohjaaja ja vastaanottaja",
@@ -2110,5 +2112,62 @@
     "hint": "{{types}}, enintään {{size}}.",
     "wrongType": "Valitse tiedosto, jonka tyyppi on {{types}}.",
     "tooLarge": "Tiedosto on yli {{size}}."
+  },
+  "quotes": {
+    "title": {
+      "club": "Seuran sitaatit",
+      "system": "Vakiositaatit"
+    },
+    "intro": {
+      "club": "Yleiskatsauksessa näytetään satunnainen sitaatti jäsenen kielellä. Seuran orgadminit ja ohjaajat voivat lisätä, muuttaa ja poistaa sitaatteja.",
+      "system": "Vakiositaatit näytetään käyttäjille, joilla ei ole seuraa, ja jäsenille, joiden seuralla ei ole sitaattia heidän kielellään. Vain sysadmin hallinnoi niitä."
+    },
+    "add": "Lisää sitaatti",
+    "club": "Seura",
+    "noClubs": "Et ole orgadmin tai ohjaaja missään seurassa.",
+    "languages": {
+      "sv": "Svenska",
+      "en": "English",
+      "fi": "Suomi"
+    },
+    "langNote": "Jokainen sitaatti on yhdellä kielellä. Yleiskatsaus näyttää sitaatit käyttäjän valitsemalla kielellä.",
+    "listLabel": "Sitaatit",
+    "empty": {
+      "club": "Tällä kielellä ei ole sitaatteja. Tätä kieltä käyttävät jäsenet näkevät silloin vakiositaatit.",
+      "system": "Tällä kielellä ei ole vakiositaatteja."
+    },
+    "background": {
+      "image": "Oma kuva",
+      "gradient": "Liukuväri",
+      "standard": "Vakiokuva"
+    },
+    "editor": {
+      "new": "Uusi sitaatti",
+      "edit": "Muuta sitaattia"
+    },
+    "fields": {
+      "lang": "Kieli",
+      "text": "Sitaatti",
+      "originalText": "Alkuperäisellä kielellä",
+      "optional": "(valinnainen)",
+      "source": "Lähde",
+      "background": "Taustakuva",
+      "fallback": "Ilman omaa kuvaa näytetään:"
+    },
+    "fallback": {
+      "gradient": "Sininen liukuväri",
+      "standard": "Vakiokuva (enso)"
+    },
+    "imageHint": "PNG, JPEG tai WebP, enintään 2 Mt. Näkyy vain kirjautuneille.",
+    "preview": "Esikatselu",
+    "save": "Tallenna",
+    "saved": "Sitaatti on tallennettu.",
+    "textRequired": "Kirjoita sitaatti.",
+    "edit": "Muuta sitaattia",
+    "delete": "Poista sitaatti",
+    "confirmDelete": {
+      "title": "Poistetaanko sitaatti?",
+      "body": "Sitaatti ja sen taustakuva poistetaan. Tätä ei voi perua."
+    }
   }
 }

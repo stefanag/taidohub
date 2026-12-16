@@ -423,6 +423,24 @@ export const COPY_POLICY: Record<string, TablePolicy> = {
     kind: 'truncate',
     reason: 'Parameters and previews of pending changes, with personal data.',
   },
+  quotes: {
+    kind: 'rows',
+    // Club content, not personal data. A quote's background is a private
+    // file: a pseudonymised copy does not carry it, so the card falls back.
+    columns: {
+      id: 'keep',
+      organisation_id: 'keep',
+      lang: 'keep',
+      text: 'keep',
+      original_text: 'keep',
+      source: 'keep',
+      background_file_id: 'keep',
+      fallback_background: 'keep',
+      created_by_user_id: 'keep',
+      created_at: 'keep',
+      updated_at: 'keep',
+    },
+  },
   rank_grading_requirement: {
     kind: 'rows',
     columns: {

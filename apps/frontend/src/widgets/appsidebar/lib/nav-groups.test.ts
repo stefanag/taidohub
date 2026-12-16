@@ -67,7 +67,12 @@ describe('buildNavGroups', () => {
       '/admin/rank-requirements',
       '/admin/legal-documents',
       '/pending-operations',
+      '/club/quotes',
     ]);
+  });
+
+  it('gives an instructor the club quotes', () => {
+    expect(layout({ isInstructor: true }).club).toEqual(['/club/quotes']);
   });
 
   it('gives a federation admin the federation group, with examiners', () => {
@@ -88,7 +93,8 @@ describe('buildNavGroups', () => {
   it('shows a page once, in the most administrative of the roles that offer it', () => {
     const groups = layout({ isInstructor: true, isClubAdmin: true, isFederationAdmin: true });
     expect(groups.teaching).toEqual(['/students']);
-    expect(groups.club).toBeUndefined();
+    // Only the club's quotes stay in the club group.
+    expect(groups.club).toEqual(['/club/quotes']);
     expect(groups.federation).toContain('/admin/requirement-sets');
     expect(groups.federation).toContain('/my-organisation');
   });
@@ -104,6 +110,7 @@ describe('buildNavGroups', () => {
       '/admin/users',
       '/admin/organisations',
       '/admin/belt-catalog',
+      '/admin/quotes',
       '/admin/techniques',
       '/admin/patterns',
       '/admin/labels',

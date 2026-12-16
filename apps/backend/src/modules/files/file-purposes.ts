@@ -13,8 +13,10 @@ import type { DbStoredFile } from '../../infrastructure/database/schema/index.js
  * the file belongs to (e.g. `PUT /api/ranks/:id/image` needs `manage
  * BeltRank`), with that thing's own CASL rules, so it isn't repeated here.
  *
- *   belt-image  public; anyone signed in may also read it through the API
- *               (everyone else reads it at /files/…)
+ *   belt-image        public; anyone signed in may also read it through the
+ *                     API (everyone else reads it at /files/…)
+ *   quote-background  private; anyone signed in (decision 4 in
+ *                     docs/superpowers/plans/2026-12-16-dashboard-and-quotes.md)
  *
  * A new purpose: add it to `FILE_PURPOSES`, add its read rule here (a
  * private purpose names the CASL check on what the file belongs to), and
@@ -26,6 +28,7 @@ export interface FilePurposeRules extends FilePurposePolicy {
 
 export const FILE_PURPOSE_RULES: Record<FilePurpose, FilePurposeRules> = {
   'belt-image': { ...FILE_PURPOSES['belt-image'], canRead: () => true },
+  'quote-background': { ...FILE_PURPOSES['quote-background'], canRead: () => true },
 };
 
 /** The largest upload any purpose allows: the raw body parser's limit. */

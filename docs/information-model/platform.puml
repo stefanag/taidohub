@@ -38,6 +38,21 @@ entity "feature_flag" as t_feature_flag {
   updated_by_id : text <<FK>>
 }
 
+entity "quotes" as t_quotes {
+  * **id** : uuid <<PK>>
+  --
+  organisation_id : uuid <<FK>>
+  * lang : text
+  * text : text
+  original_text : text
+  source : text
+  background_file_id : uuid <<FK>>
+  * fallback_background : text
+  created_by_user_id : text <<FK>>
+  * created_at : timestamp with time zone
+  * updated_at : timestamp with time zone
+}
+
 entity "stat_current" as t_stat_current {
   * **scope_type** : text <<PK>>
   * **scope_id** : text <<PK>>
@@ -71,6 +86,7 @@ entity "stored_files" as t_stored_files {
   * created_at : timestamp with time zone
 }
 
+entity "organisations" as t_organisations <<external>>
 entity "user" as t_user <<external>>
 hide <<external>> members
 hide <<external>> stereotype
@@ -79,5 +95,8 @@ t_audit_log }o--o| t_user : acting_user_id
 t_audit_log }o--o| t_user : impersonated_by_id
 t_audit_log }o--o| t_user : user_id
 t_feature_flag }o--o| t_user : updated_by_id
+t_quotes }o--o| t_organisations : organisation_id
+t_quotes }o--o| t_stored_files : background_file_id
+t_quotes }o--o| t_user : created_by_user_id
 t_stored_files }o--o| t_user : created_by_user_id
 @enduml

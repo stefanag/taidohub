@@ -25,6 +25,7 @@ import {
   Users,
   Wrench,
   type LucideIcon,
+  Quote,
 } from 'lucide-react';
 
 export interface NavItem {
@@ -115,11 +116,15 @@ export function buildNavGroups(ctx: NavContext): NavGroup[] {
     {
       key: 'club',
       labelKey: 'nav.group.club',
-      items: when(
-        ctx.isClubAdmin,
-        item('/my-organisation', Building2, 'nav.myClub'),
-        ...organisationAdmin,
-      ),
+      items: [
+        ...when(
+          ctx.isClubAdmin,
+          item('/my-organisation', Building2, 'nav.myClub'),
+          ...organisationAdmin,
+        ),
+        // The club's dashboard quotes: its orgadmins and instructors.
+        ...when(ctx.isClubAdmin || ctx.isInstructor, item('/club/quotes', Quote, 'nav.clubQuotes')),
+      ],
     },
     {
       key: 'federation',
@@ -142,6 +147,7 @@ export function buildNavGroups(ctx: NavContext): NavGroup[] {
         item('/admin/users', Users, 'nav.adminUsers'),
         item('/admin/organisations', Building2, 'nav.adminOrganisations'),
         item('/admin/belt-catalog', Award, 'nav.adminBeltCatalog'),
+        item('/admin/quotes', Quote, 'nav.systemQuotes'),
         item('/admin/techniques', Wrench, 'nav.adminTechniques'),
         item('/admin/patterns', LibraryBig, 'nav.adminPatterns'),
         item('/admin/labels', Tag, 'nav.adminLabels'),

@@ -41,12 +41,14 @@ import { Route as AppAdminLabelsRouteImport } from './routes/_app.admin.labels'
 import { Route as AppAdminLegalDocumentsRouteImport } from './routes/_app.admin.legal-documents'
 import { Route as AppAdminOrganisationsRouteImport } from './routes/_app.admin.organisations'
 import { Route as AppAdminPatternsRouteImport } from './routes/_app.admin.patterns'
+import { Route as AppAdminQuotesRouteImport } from './routes/_app.admin.quotes'
 import { Route as AppAdminRankRequirementsRouteImport } from './routes/_app.admin.rank-requirements'
 import { Route as AppAdminRequirementSetsRouteImport } from './routes/_app.admin.requirement-sets'
 import { Route as AppAdminStatisticsRouteImport } from './routes/_app.admin.statistics'
 import { Route as AppAdminSystemDocsRouteImport } from './routes/_app.admin.system-docs'
 import { Route as AppAdminTechniquesRouteImport } from './routes/_app.admin.techniques'
 import { Route as AppAdminUsersRouteImport } from './routes/_app.admin.users'
+import { Route as AppClubQuotesRouteImport } from './routes/_app.club.quotes'
 import { Route as AppGradingsIndexRouteImport } from './routes/_app.gradings.index'
 import { Route as AppGradingsEventIdRouteImport } from './routes/_app.gradings.$eventId'
 import { Route as AppGradingsConditionsRouteImport } from './routes/_app.gradings.conditions'
@@ -242,6 +244,11 @@ const AppAdminPatternsRoute = AppAdminPatternsRouteImport.update({
   path: '/admin/patterns',
   getParentRoute: () => AppRoute,
 } as any)
+const AppAdminQuotesRoute = AppAdminQuotesRouteImport.update({
+  id: '/admin/quotes',
+  path: '/admin/quotes',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppAdminRankRequirementsRoute =
   AppAdminRankRequirementsRouteImport.update({
     id: '/admin/rank-requirements',
@@ -271,6 +278,11 @@ const AppAdminTechniquesRoute = AppAdminTechniquesRouteImport.update({
 const AppAdminUsersRoute = AppAdminUsersRouteImport.update({
   id: '/admin/users',
   path: '/admin/users',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppClubQuotesRoute = AppClubQuotesRouteImport.update({
+  id: '/club/quotes',
+  path: '/club/quotes',
   getParentRoute: () => AppRoute,
 } as any)
 const AppGradingsIndexRoute = AppGradingsIndexRouteImport.update({
@@ -496,12 +508,14 @@ export interface FileRoutesByFullPath {
   '/admin/legal-documents': typeof AppAdminLegalDocumentsRoute
   '/admin/organisations': typeof AppAdminOrganisationsRouteWithChildren
   '/admin/patterns': typeof AppAdminPatternsRouteWithChildren
+  '/admin/quotes': typeof AppAdminQuotesRoute
   '/admin/rank-requirements': typeof AppAdminRankRequirementsRouteWithChildren
   '/admin/requirement-sets': typeof AppAdminRequirementSetsRouteWithChildren
   '/admin/statistics': typeof AppAdminStatisticsRoute
   '/admin/system-docs': typeof AppAdminSystemDocsRoute
   '/admin/techniques': typeof AppAdminTechniquesRouteWithChildren
   '/admin/users': typeof AppAdminUsersRoute
+  '/club/quotes': typeof AppClubQuotesRoute
   '/gradings/$eventId': typeof AppGradingsEventIdRouteWithChildren
   '/gradings/conditions': typeof AppGradingsConditionsRoute
   '/gradings/new': typeof AppGradingsNewRoute
@@ -564,9 +578,11 @@ export interface FileRoutesByTo {
   '/admin/grading-results': typeof AppAdminGradingResultsRoute
   '/admin/labels': typeof AppAdminLabelsRoute
   '/admin/legal-documents': typeof AppAdminLegalDocumentsRoute
+  '/admin/quotes': typeof AppAdminQuotesRoute
   '/admin/statistics': typeof AppAdminStatisticsRoute
   '/admin/system-docs': typeof AppAdminSystemDocsRoute
   '/admin/users': typeof AppAdminUsersRoute
+  '/club/quotes': typeof AppClubQuotesRoute
   '/gradings/conditions': typeof AppGradingsConditionsRoute
   '/gradings/new': typeof AppGradingsNewRoute
   '/settings/labels': typeof AppSettingsLabelsRoute
@@ -633,12 +649,14 @@ export interface FileRoutesById {
   '/_app/admin/legal-documents': typeof AppAdminLegalDocumentsRoute
   '/_app/admin/organisations': typeof AppAdminOrganisationsRouteWithChildren
   '/_app/admin/patterns': typeof AppAdminPatternsRouteWithChildren
+  '/_app/admin/quotes': typeof AppAdminQuotesRoute
   '/_app/admin/rank-requirements': typeof AppAdminRankRequirementsRouteWithChildren
   '/_app/admin/requirement-sets': typeof AppAdminRequirementSetsRouteWithChildren
   '/_app/admin/statistics': typeof AppAdminStatisticsRoute
   '/_app/admin/system-docs': typeof AppAdminSystemDocsRoute
   '/_app/admin/techniques': typeof AppAdminTechniquesRouteWithChildren
   '/_app/admin/users': typeof AppAdminUsersRoute
+  '/_app/club/quotes': typeof AppClubQuotesRoute
   '/_app/gradings/$eventId': typeof AppGradingsEventIdRouteWithChildren
   '/_app/gradings/conditions': typeof AppGradingsConditionsRoute
   '/_app/gradings/new': typeof AppGradingsNewRoute
@@ -708,12 +726,14 @@ export interface FileRouteTypes {
     | '/admin/legal-documents'
     | '/admin/organisations'
     | '/admin/patterns'
+    | '/admin/quotes'
     | '/admin/rank-requirements'
     | '/admin/requirement-sets'
     | '/admin/statistics'
     | '/admin/system-docs'
     | '/admin/techniques'
     | '/admin/users'
+    | '/club/quotes'
     | '/gradings/$eventId'
     | '/gradings/conditions'
     | '/gradings/new'
@@ -776,9 +796,11 @@ export interface FileRouteTypes {
     | '/admin/grading-results'
     | '/admin/labels'
     | '/admin/legal-documents'
+    | '/admin/quotes'
     | '/admin/statistics'
     | '/admin/system-docs'
     | '/admin/users'
+    | '/club/quotes'
     | '/gradings/conditions'
     | '/gradings/new'
     | '/settings/labels'
@@ -844,12 +866,14 @@ export interface FileRouteTypes {
     | '/_app/admin/legal-documents'
     | '/_app/admin/organisations'
     | '/_app/admin/patterns'
+    | '/_app/admin/quotes'
     | '/_app/admin/rank-requirements'
     | '/_app/admin/requirement-sets'
     | '/_app/admin/statistics'
     | '/_app/admin/system-docs'
     | '/_app/admin/techniques'
     | '/_app/admin/users'
+    | '/_app/club/quotes'
     | '/_app/gradings/$eventId'
     | '/_app/gradings/conditions'
     | '/_app/gradings/new'
@@ -1118,6 +1142,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAdminPatternsRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/admin/quotes': {
+      id: '/_app/admin/quotes'
+      path: '/admin/quotes'
+      fullPath: '/admin/quotes'
+      preLoaderRoute: typeof AppAdminQuotesRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/admin/rank-requirements': {
       id: '/_app/admin/rank-requirements'
       path: '/admin/rank-requirements'
@@ -1158,6 +1189,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/users'
       fullPath: '/admin/users'
       preLoaderRoute: typeof AppAdminUsersRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/club/quotes': {
+      id: '/_app/club/quotes'
+      path: '/club/quotes'
+      fullPath: '/club/quotes'
+      preLoaderRoute: typeof AppClubQuotesRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/gradings/': {
@@ -1625,12 +1663,14 @@ interface AppRouteChildren {
   AppAdminLegalDocumentsRoute: typeof AppAdminLegalDocumentsRoute
   AppAdminOrganisationsRoute: typeof AppAdminOrganisationsRouteWithChildren
   AppAdminPatternsRoute: typeof AppAdminPatternsRouteWithChildren
+  AppAdminQuotesRoute: typeof AppAdminQuotesRoute
   AppAdminRankRequirementsRoute: typeof AppAdminRankRequirementsRouteWithChildren
   AppAdminRequirementSetsRoute: typeof AppAdminRequirementSetsRouteWithChildren
   AppAdminStatisticsRoute: typeof AppAdminStatisticsRoute
   AppAdminSystemDocsRoute: typeof AppAdminSystemDocsRoute
   AppAdminTechniquesRoute: typeof AppAdminTechniquesRouteWithChildren
   AppAdminUsersRoute: typeof AppAdminUsersRoute
+  AppClubQuotesRoute: typeof AppClubQuotesRoute
   AppOrganisationIdStatisticsRoute: typeof AppOrganisationIdStatisticsRoute
 }
 
@@ -1658,12 +1698,14 @@ const AppRouteChildren: AppRouteChildren = {
   AppAdminLegalDocumentsRoute: AppAdminLegalDocumentsRoute,
   AppAdminOrganisationsRoute: AppAdminOrganisationsRouteWithChildren,
   AppAdminPatternsRoute: AppAdminPatternsRouteWithChildren,
+  AppAdminQuotesRoute: AppAdminQuotesRoute,
   AppAdminRankRequirementsRoute: AppAdminRankRequirementsRouteWithChildren,
   AppAdminRequirementSetsRoute: AppAdminRequirementSetsRouteWithChildren,
   AppAdminStatisticsRoute: AppAdminStatisticsRoute,
   AppAdminSystemDocsRoute: AppAdminSystemDocsRoute,
   AppAdminTechniquesRoute: AppAdminTechniquesRouteWithChildren,
   AppAdminUsersRoute: AppAdminUsersRoute,
+  AppClubQuotesRoute: AppClubQuotesRoute,
   AppOrganisationIdStatisticsRoute: AppOrganisationIdStatisticsRoute,
 }
 

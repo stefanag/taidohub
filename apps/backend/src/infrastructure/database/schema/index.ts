@@ -10,6 +10,7 @@ export * from './memberships.js';
 export * from './user-profile.js';
 export * from './belt-systems.js';
 export * from './files.js';
+export * from './quotes.js';
 export * from './belt-ranks.js';
 export * from './shogo-titles.js';
 export * from './rank-history.js';

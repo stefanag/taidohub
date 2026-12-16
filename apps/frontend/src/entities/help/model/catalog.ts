@@ -75,6 +75,12 @@ export const HELP_ARTICLES: readonly HelpArticleMeta[] = [
   },
   { slug: 'pending-operations', group: 'club', paths: ['/pending-operations'], reviewed: DRAFT },
   {
+    slug: 'quotes',
+    group: 'club',
+    paths: ['/club/quotes', '/admin/quotes'],
+    reviewed: DRAFT,
+  },
+  {
     slug: 'grading-examiners',
     group: 'federation',
     paths: ['/admin/grading-examiners'],

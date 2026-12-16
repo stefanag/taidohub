@@ -47,6 +47,7 @@ export const MOBILE_PAGES: Record<Role | 'public', MobilePage[]> = {
     at('/admin/requirement-sets'),
     at('/admin/rank-requirements'),
     at('/gradings/conditions'),
+    at('/club/quotes'),
     { key: '/gradings/:eventId', path: () => `/gradings/${data().eventId}` },
     {
       key: '/gradings/:eventId/enrolments/:enrolmentId/protocol',
@@ -70,6 +71,7 @@ export const MOBILE_PAGES: Record<Role | 'public', MobilePage[]> = {
       path: () => `/admin/organisations/${world().club.id}`,
     },
     at('/admin/belt-catalog'),
+    at('/admin/quotes'),
     at('/admin/techniques'),
     at('/admin/techniques/new'),
     at('/admin/patterns'),

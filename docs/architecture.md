@@ -69,7 +69,7 @@ module (README §8). REST paths are under `/api`.
 | Requirements          | `grading-requirements`                                                             | `/requirement-sets`, `/requirements`                                                                                            |
 | Students and training | `progress`, `students`, `feedback`, `training-log`, `pending-operations`           | `/progress`, `/students`, `/feedback`, `/training-sessions`, `/training-goals`, `/pending-operations`                           |
 | Legal                 | `legal-documents`                                                                  | `/legal`, `/legal-documents`                                                                                                    |
-| Platform              | `audit-log`, `feature-flags`, `statistics`, `health`, `mcp`                        | `/admin/audit-log`, `/feature-flags`, `/statistics`, `/health`                                                                  |
+| Platform              | `audit-log`, `feature-flags`, `statistics`, `health`, `mcp`, `files`, `quotes`     | `/admin/audit-log`, `/feature-flags`, `/statistics`, `/health`, `/files`, `/quotes`                                             |
 
 Swagger at `/api/docs` (README §11) lists every endpoint; `packages/contracts/openapi/` holds the
 same spec as committed files.
@@ -87,7 +87,7 @@ same spec as committed files.
   purpose (`FILE_PURPOSES` in `@repo/contracts/files`) that sets its types, size and visibility; the
   backend adds who may read it (`file-purposes.ts`). Public files (today: belt pictures) are
   `public/<id>.<ext>`, served by Caddy at `/files/<id>.<ext>` (by the app itself where there is no
-  Caddy); private files are `private/<id>.<ext>`, read only through `GET /api/files/:id` with a
+  Caddy); private files (today: quote backgrounds) are `private/<id>.<ext>`, read only through `GET /api/files/:id` with a
   session and the purpose's rule. A file is uploaded through the endpoint of what it belongs to
   (`PUT /api/ranks/:id/image`, with that owner's CASL rule), as the file itself; `upload-http.ts`
   reads the allowed types as raw bytes. `FilesService` checks type, size and content (bytes must

@@ -78,6 +78,8 @@
     "signOut": "Logga ut"
   },
   "nav": {
+    "clubQuotes": "Klubbens citat",
+    "systemQuotes": "Standardcitat",
     "group": {
       "training": "Min träning",
       "teaching": "Instruktör och examinator",
@@ -2110,5 +2112,62 @@
     "hint": "{{types}}, högst {{size}}.",
     "wrongType": "Välj en fil av typen {{types}}.",
     "tooLarge": "Filen är större än {{size}}."
+  },
+  "quotes": {
+    "title": {
+      "club": "Klubbens citat",
+      "system": "Standardcitat"
+    },
+    "intro": {
+      "club": "Ett slumpat citat på medlemmens språk visas på översikten. Klubbens orgadmins och instruktörer kan lägga till, ändra och ta bort citat.",
+      "system": "Standardcitaten visas för användare utan klubb och för medlemmar vars klubb saknar citat på deras språk. Bara sysadmin hanterar dem."
+    },
+    "add": "Lägg till citat",
+    "club": "Klubb",
+    "noClubs": "Du är inte orgadmin eller instruktör i någon klubb.",
+    "languages": {
+      "sv": "Svenska",
+      "en": "English",
+      "fi": "Suomi"
+    },
+    "langNote": "Varje citat har ett språk. Översikten visar citat på det språk användaren valt.",
+    "listLabel": "Citat",
+    "empty": {
+      "club": "Inga citat på det här språket. Medlemmar som läser på det här språket ser då standardcitaten.",
+      "system": "Inga standardcitat på det här språket."
+    },
+    "background": {
+      "image": "Egen bild",
+      "gradient": "Gradient",
+      "standard": "Standardbild"
+    },
+    "editor": {
+      "new": "Nytt citat",
+      "edit": "Ändra citat"
+    },
+    "fields": {
+      "lang": "Språk",
+      "text": "Citat",
+      "originalText": "På originalspråket",
+      "optional": "(valfritt)",
+      "source": "Källa",
+      "background": "Bakgrundsbild",
+      "fallback": "Utan egen bild visas:"
+    },
+    "fallback": {
+      "gradient": "En gradient i blått",
+      "standard": "Standardbilden (en enso)"
+    },
+    "imageHint": "PNG, JPEG eller WebP, högst 2 MB. Visas bara för inloggade.",
+    "preview": "Förhandsvisning",
+    "save": "Spara",
+    "saved": "Citatet är sparat.",
+    "textRequired": "Skriv citatet.",
+    "edit": "Ändra citatet",
+    "delete": "Ta bort citatet",
+    "confirmDelete": {
+      "title": "Ta bort citatet?",
+      "body": "Citatet och dess bakgrundsbild tas bort. Det går inte att ångra."
+    }
   }
 }

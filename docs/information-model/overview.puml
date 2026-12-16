@@ -103,6 +103,7 @@ package "Legal documents" {
 package "Platform" {
   entity "audit_log" as t_audit_log
   entity "feature_flag" as t_feature_flag
+  entity "quotes" as t_quotes
   entity "stat_current" as t_stat_current
   entity "stat_snapshot_monthly" as t_stat_snapshot_monthly
   entity "stored_files" as t_stored_files
@@ -178,6 +179,9 @@ t_pattern }o--o| t_user
 t_pattern_classification }o--|| t_classification_category
 t_pattern_classification }o--|| t_pattern
 t_pending_operation }o--|| t_user
+t_quotes }o--o| t_organisations
+t_quotes }o--o| t_stored_files
+t_quotes }o--o| t_user
 t_rank_grading_requirement }o--|| t_belt_ranks
 t_rank_grading_requirement }o--o| t_rank_requirement_age_group
 t_rank_grading_requirement }o--o| t_requirement_set

@@ -392,6 +392,648 @@
         ]
       }
     },
+    "/api/quotes/random": {
+      "get": {
+        "description": "From the caller's club in the language, else a system standard quote; null when there is none.",
+        "operationId": "QuotesController_random",
+        "parameters": [
+          {
+            "name": "lang",
+            "required": true,
+            "in": "query",
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "QuoteLang": {
+                "type": "string",
+                "enum": [
+                  "sv",
+                  "en",
+                  "fi"
+                ],
+                "description": "The language a quote is written in."
+              }
+            },
+            "x-nestjs_zod-parent-id": "RandomQuoteQuery",
+            "x-nestjs_zod-parent-metadata": {
+              "example": {
+                "lang": "sv"
+              }
+            },
+            "schema": {
+              "$ref": "#/$defs/QuoteLang"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RandomQuoteDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "A random quote for the dashboard.",
+        "tags": [
+          "quotes"
+        ]
+      }
+    },
+    "/api/quotes/clubs": {
+      "get": {
+        "description": "Empty for a user who manages no club quotes, so the page can say so.",
+        "operationId": "QuotesController_clubs",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/QuoteClubDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "The clubs the caller may manage quotes for.",
+        "tags": [
+          "quotes"
+        ]
+      }
+    },
+    "/api/quotes": {
+      "get": {
+        "operationId": "QuotesController_list",
+        "parameters": [
+          {
+            "name": "organisationId",
+            "required": false,
+            "in": "query",
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-id": "QuoteScopeQuery",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "A club's quotes (organisationId) or the system standard quotes (scope=system).",
+              "example": {
+                "organisationId": "c5a1d6f0-9f3a-4b2c-8d4e-6f7a8b9c0d1e"
+              }
+            },
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "scope",
+            "required": false,
+            "in": "query",
+            "const": "system",
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-id": "QuoteScopeQuery",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "A club's quotes (organisationId) or the system standard quotes (scope=system).",
+              "example": {
+                "organisationId": "c5a1d6f0-9f3a-4b2c-8d4e-6f7a8b9c0d1e"
+              }
+            },
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/QuoteDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "A club's quotes, or the system standard quotes.",
+        "tags": [
+          "quotes"
+        ]
+      },
+      "post": {
+        "operationId": "QuotesController_create",
+        "parameters": [
+          {
+            "name": "organisationId",
+            "required": false,
+            "in": "query",
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-id": "QuoteScopeQuery",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "A club's quotes (organisationId) or the system standard quotes (scope=system).",
+              "example": {
+                "organisationId": "c5a1d6f0-9f3a-4b2c-8d4e-6f7a8b9c0d1e"
+              }
+            },
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "scope",
+            "required": false,
+            "in": "query",
+            "const": "system",
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-id": "QuoteScopeQuery",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "A club's quotes (organisationId) or the system standard quotes (scope=system).",
+              "example": {
+                "organisationId": "c5a1d6f0-9f3a-4b2c-8d4e-6f7a8b9c0d1e"
+              }
+            },
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveQuoteDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuoteDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Add a quote to a club's or to the system standard quotes.",
+        "tags": [
+          "quotes"
+        ]
+      }
+    },
+    "/api/quotes/{id}": {
+      "put": {
+        "operationId": "QuotesController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Quote UUID.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveQuoteDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuoteDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Change a quote.",
+        "tags": [
+          "quotes"
+        ]
+      },
+      "delete": {
+        "operationId": "QuotesController_delete",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Quote UUID.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Delete a quote and its background picture.",
+        "tags": [
+          "quotes"
+        ]
+      }
+    },
+    "/api/quotes/{id}/background": {
+      "put": {
+        "operationId": "QuotesController_setBackground",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Quote UUID.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "The picture itself, at most 2 MB: PNG, JPEG or WebP. Its name may be sent URL-encoded in `X-File-Name`. Stored as a private file: only signed-in users can read it.",
+          "content": {
+            "image/png": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "image/jpeg": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "image/webp": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuoteDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Set a quote's background picture.",
+        "tags": [
+          "quotes"
+        ]
+      },
+      "delete": {
+        "operationId": "QuotesController_removeBackground",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Quote UUID.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuoteDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Remove a quote's background picture.",
+        "tags": [
+          "quotes"
+        ]
+      }
+    },
     "/api/belt-systems": {
       "get": {
         "operationId": "BeltSystemsController_list",
@@ -9353,6 +9995,856 @@
         },
         "required": [
           "error"
+        ]
+      },
+      "RandomQuoteDto": {
+        "type": "object",
+        "properties": {
+          "quote": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Quote"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "Quote": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "organisationId": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "lang": {
+                    "$ref": "#/$defs/QuoteLang"
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "originalText": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "source": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "imageUrl": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "fallbackBackground": {
+                    "$ref": "#/$defs/QuoteFallbackBackground"
+                  },
+                  "createdAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                  },
+                  "updatedAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                  }
+                },
+                "required": [
+                  "id",
+                  "organisationId",
+                  "lang",
+                  "text",
+                  "originalText",
+                  "source",
+                  "imageUrl",
+                  "fallbackBackground",
+                  "createdAt",
+                  "updatedAt"
+                ],
+                "description": "A quote for the dashboard. organisationId=null means a system standard quote. Without imageUrl, fallbackBackground decides the background.",
+                "example": {
+                  "id": "7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5",
+                  "organisationId": "c5a1d6f0-9f3a-4b2c-8d4e-6f7a8b9c0d1e",
+                  "lang": "sv",
+                  "text": "Fall sju gånger, res dig åtta.",
+                  "originalText": "七転び八起き",
+                  "source": "Japanskt ordspråk",
+                  "imageUrl": null,
+                  "fallbackBackground": "standard",
+                  "createdAt": "2026-12-16T10:00:00.000Z",
+                  "updatedAt": "2026-12-16T10:00:00.000Z"
+                }
+              },
+              "QuoteLang": {
+                "type": "string",
+                "enum": [
+                  "sv",
+                  "en",
+                  "fi"
+                ],
+                "description": "The language a quote is written in."
+              },
+              "QuoteFallbackBackground": {
+                "type": "string",
+                "enum": [
+                  "gradient",
+                  "standard"
+                ],
+                "description": "What the card shows behind a quote without its own picture: a gradient, or the standard picture (an enso)."
+              }
+            },
+            "x-nestjs_zod-parent-id": "RandomQuote",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "A random quote in the language: from the user's club, else a system standard quote. null when there is none."
+            }
+          }
+        },
+        "required": [
+          "quote"
+        ]
+      },
+      "QuoteClubDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "x-nestjs_zod-parent-id": "QuoteClub",
+            "x-nestjs_zod-parent-metadata": {
+              "example": {
+                "id": "c5a1d6f0-9f3a-4b2c-8d4e-6f7a8b9c0d1e",
+                "nameEn": "Taido Club",
+                "nameSv": "Taidoklubben",
+                "nameFi": "Taidoseura"
+              }
+            }
+          },
+          "nameEn": {
+            "type": "string",
+            "x-nestjs_zod-parent-id": "QuoteClub",
+            "x-nestjs_zod-parent-metadata": {
+              "example": {
+                "id": "c5a1d6f0-9f3a-4b2c-8d4e-6f7a8b9c0d1e",
+                "nameEn": "Taido Club",
+                "nameSv": "Taidoklubben",
+                "nameFi": "Taidoseura"
+              }
+            }
+          },
+          "nameSv": {
+            "type": "string",
+            "x-nestjs_zod-parent-id": "QuoteClub",
+            "x-nestjs_zod-parent-metadata": {
+              "example": {
+                "id": "c5a1d6f0-9f3a-4b2c-8d4e-6f7a8b9c0d1e",
+                "nameEn": "Taido Club",
+                "nameSv": "Taidoklubben",
+                "nameFi": "Taidoseura"
+              }
+            }
+          },
+          "nameFi": {
+            "type": "string",
+            "x-nestjs_zod-parent-id": "QuoteClub",
+            "x-nestjs_zod-parent-metadata": {
+              "example": {
+                "id": "c5a1d6f0-9f3a-4b2c-8d4e-6f7a8b9c0d1e",
+                "nameEn": "Taido Club",
+                "nameSv": "Taidoklubben",
+                "nameFi": "Taidoseura"
+              }
+            }
+          }
+        },
+        "required": [
+          "id",
+          "nameEn",
+          "nameSv",
+          "nameFi"
+        ]
+      },
+      "QuoteDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-$defs": {
+              "QuoteLang": {
+                "type": "string",
+                "enum": [
+                  "sv",
+                  "en",
+                  "fi"
+                ],
+                "description": "The language a quote is written in."
+              },
+              "QuoteFallbackBackground": {
+                "type": "string",
+                "enum": [
+                  "gradient",
+                  "standard"
+                ],
+                "description": "What the card shows behind a quote without its own picture: a gradient, or the standard picture (an enso)."
+              }
+            },
+            "x-nestjs_zod-parent-id": "Quote",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "A quote for the dashboard. organisationId=null means a system standard quote. Without imageUrl, fallbackBackground decides the background.",
+              "example": {
+                "id": "7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5",
+                "organisationId": "c5a1d6f0-9f3a-4b2c-8d4e-6f7a8b9c0d1e",
+                "lang": "sv",
+                "text": "Fall sju gånger, res dig åtta.",
+                "originalText": "七転び八起き",
+                "source": "Japanskt ordspråk",
+                "imageUrl": null,
+                "fallbackBackground": "standard",
+                "createdAt": "2026-12-16T10:00:00.000Z",
+                "updatedAt": "2026-12-16T10:00:00.000Z"
+              }
+            }
+          },
+          "organisationId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "QuoteLang": {
+                "type": "string",
+                "enum": [
+                  "sv",
+                  "en",
+                  "fi"
+                ],
+                "description": "The language a quote is written in."
+              },
+              "QuoteFallbackBackground": {
+                "type": "string",
+                "enum": [
+                  "gradient",
+                  "standard"
+                ],
+                "description": "What the card shows behind a quote without its own picture: a gradient, or the standard picture (an enso)."
+              }
+            },
+            "x-nestjs_zod-parent-id": "Quote",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "A quote for the dashboard. organisationId=null means a system standard quote. Without imageUrl, fallbackBackground decides the background.",
+              "example": {
+                "id": "7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5",
+                "organisationId": "c5a1d6f0-9f3a-4b2c-8d4e-6f7a8b9c0d1e",
+                "lang": "sv",
+                "text": "Fall sju gånger, res dig åtta.",
+                "originalText": "七転び八起き",
+                "source": "Japanskt ordspråk",
+                "imageUrl": null,
+                "fallbackBackground": "standard",
+                "createdAt": "2026-12-16T10:00:00.000Z",
+                "updatedAt": "2026-12-16T10:00:00.000Z"
+              }
+            }
+          },
+          "lang": {
+            "$ref": "#/$defs/QuoteLang",
+            "type": "",
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "QuoteLang": {
+                "type": "string",
+                "enum": [
+                  "sv",
+                  "en",
+                  "fi"
+                ],
+                "description": "The language a quote is written in."
+              },
+              "QuoteFallbackBackground": {
+                "type": "string",
+                "enum": [
+                  "gradient",
+                  "standard"
+                ],
+                "description": "What the card shows behind a quote without its own picture: a gradient, or the standard picture (an enso)."
+              }
+            },
+            "x-nestjs_zod-parent-id": "Quote",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "A quote for the dashboard. organisationId=null means a system standard quote. Without imageUrl, fallbackBackground decides the background.",
+              "example": {
+                "id": "7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5",
+                "organisationId": "c5a1d6f0-9f3a-4b2c-8d4e-6f7a8b9c0d1e",
+                "lang": "sv",
+                "text": "Fall sju gånger, res dig åtta.",
+                "originalText": "七転び八起き",
+                "source": "Japanskt ordspråk",
+                "imageUrl": null,
+                "fallbackBackground": "standard",
+                "createdAt": "2026-12-16T10:00:00.000Z",
+                "updatedAt": "2026-12-16T10:00:00.000Z"
+              }
+            }
+          },
+          "text": {
+            "type": "string",
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-$defs": {
+              "QuoteLang": {
+                "type": "string",
+                "enum": [
+                  "sv",
+                  "en",
+                  "fi"
+                ],
+                "description": "The language a quote is written in."
+              },
+              "QuoteFallbackBackground": {
+                "type": "string",
+                "enum": [
+                  "gradient",
+                  "standard"
+                ],
+                "description": "What the card shows behind a quote without its own picture: a gradient, or the standard picture (an enso)."
+              }
+            },
+            "x-nestjs_zod-parent-id": "Quote",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "A quote for the dashboard. organisationId=null means a system standard quote. Without imageUrl, fallbackBackground decides the background.",
+              "example": {
+                "id": "7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5",
+                "organisationId": "c5a1d6f0-9f3a-4b2c-8d4e-6f7a8b9c0d1e",
+                "lang": "sv",
+                "text": "Fall sju gånger, res dig åtta.",
+                "originalText": "七転び八起き",
+                "source": "Japanskt ordspråk",
+                "imageUrl": null,
+                "fallbackBackground": "standard",
+                "createdAt": "2026-12-16T10:00:00.000Z",
+                "updatedAt": "2026-12-16T10:00:00.000Z"
+              }
+            }
+          },
+          "originalText": {
+            "type": "",
+            "x-nestjs_zod-type-array": [
+              "string",
+              "null"
+            ],
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "QuoteLang": {
+                "type": "string",
+                "enum": [
+                  "sv",
+                  "en",
+                  "fi"
+                ],
+                "description": "The language a quote is written in."
+              },
+              "QuoteFallbackBackground": {
+                "type": "string",
+                "enum": [
+                  "gradient",
+                  "standard"
+                ],
+                "description": "What the card shows behind a quote without its own picture: a gradient, or the standard picture (an enso)."
+              }
+            },
+            "x-nestjs_zod-parent-id": "Quote",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "A quote for the dashboard. organisationId=null means a system standard quote. Without imageUrl, fallbackBackground decides the background.",
+              "example": {
+                "id": "7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5",
+                "organisationId": "c5a1d6f0-9f3a-4b2c-8d4e-6f7a8b9c0d1e",
+                "lang": "sv",
+                "text": "Fall sju gånger, res dig åtta.",
+                "originalText": "七転び八起き",
+                "source": "Japanskt ordspråk",
+                "imageUrl": null,
+                "fallbackBackground": "standard",
+                "createdAt": "2026-12-16T10:00:00.000Z",
+                "updatedAt": "2026-12-16T10:00:00.000Z"
+              }
+            }
+          },
+          "source": {
+            "type": "",
+            "x-nestjs_zod-type-array": [
+              "string",
+              "null"
+            ],
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "QuoteLang": {
+                "type": "string",
+                "enum": [
+                  "sv",
+                  "en",
+                  "fi"
+                ],
+                "description": "The language a quote is written in."
+              },
+              "QuoteFallbackBackground": {
+                "type": "string",
+                "enum": [
+                  "gradient",
+                  "standard"
+                ],
+                "description": "What the card shows behind a quote without its own picture: a gradient, or the standard picture (an enso)."
+              }
+            },
+            "x-nestjs_zod-parent-id": "Quote",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "A quote for the dashboard. organisationId=null means a system standard quote. Without imageUrl, fallbackBackground decides the background.",
+              "example": {
+                "id": "7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5",
+                "organisationId": "c5a1d6f0-9f3a-4b2c-8d4e-6f7a8b9c0d1e",
+                "lang": "sv",
+                "text": "Fall sju gånger, res dig åtta.",
+                "originalText": "七転び八起き",
+                "source": "Japanskt ordspråk",
+                "imageUrl": null,
+                "fallbackBackground": "standard",
+                "createdAt": "2026-12-16T10:00:00.000Z",
+                "updatedAt": "2026-12-16T10:00:00.000Z"
+              }
+            }
+          },
+          "imageUrl": {
+            "type": "",
+            "x-nestjs_zod-type-array": [
+              "string",
+              "null"
+            ],
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "QuoteLang": {
+                "type": "string",
+                "enum": [
+                  "sv",
+                  "en",
+                  "fi"
+                ],
+                "description": "The language a quote is written in."
+              },
+              "QuoteFallbackBackground": {
+                "type": "string",
+                "enum": [
+                  "gradient",
+                  "standard"
+                ],
+                "description": "What the card shows behind a quote without its own picture: a gradient, or the standard picture (an enso)."
+              }
+            },
+            "x-nestjs_zod-parent-id": "Quote",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "A quote for the dashboard. organisationId=null means a system standard quote. Without imageUrl, fallbackBackground decides the background.",
+              "example": {
+                "id": "7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5",
+                "organisationId": "c5a1d6f0-9f3a-4b2c-8d4e-6f7a8b9c0d1e",
+                "lang": "sv",
+                "text": "Fall sju gånger, res dig åtta.",
+                "originalText": "七転び八起き",
+                "source": "Japanskt ordspråk",
+                "imageUrl": null,
+                "fallbackBackground": "standard",
+                "createdAt": "2026-12-16T10:00:00.000Z",
+                "updatedAt": "2026-12-16T10:00:00.000Z"
+              }
+            }
+          },
+          "fallbackBackground": {
+            "$ref": "#/$defs/QuoteFallbackBackground",
+            "type": "",
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "QuoteLang": {
+                "type": "string",
+                "enum": [
+                  "sv",
+                  "en",
+                  "fi"
+                ],
+                "description": "The language a quote is written in."
+              },
+              "QuoteFallbackBackground": {
+                "type": "string",
+                "enum": [
+                  "gradient",
+                  "standard"
+                ],
+                "description": "What the card shows behind a quote without its own picture: a gradient, or the standard picture (an enso)."
+              }
+            },
+            "x-nestjs_zod-parent-id": "Quote",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "A quote for the dashboard. organisationId=null means a system standard quote. Without imageUrl, fallbackBackground decides the background.",
+              "example": {
+                "id": "7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5",
+                "organisationId": "c5a1d6f0-9f3a-4b2c-8d4e-6f7a8b9c0d1e",
+                "lang": "sv",
+                "text": "Fall sju gånger, res dig åtta.",
+                "originalText": "七転び八起き",
+                "source": "Japanskt ordspråk",
+                "imageUrl": null,
+                "fallbackBackground": "standard",
+                "createdAt": "2026-12-16T10:00:00.000Z",
+                "updatedAt": "2026-12-16T10:00:00.000Z"
+              }
+            }
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-$defs": {
+              "QuoteLang": {
+                "type": "string",
+                "enum": [
+                  "sv",
+                  "en",
+                  "fi"
+                ],
+                "description": "The language a quote is written in."
+              },
+              "QuoteFallbackBackground": {
+                "type": "string",
+                "enum": [
+                  "gradient",
+                  "standard"
+                ],
+                "description": "What the card shows behind a quote without its own picture: a gradient, or the standard picture (an enso)."
+              }
+            },
+            "x-nestjs_zod-parent-id": "Quote",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "A quote for the dashboard. organisationId=null means a system standard quote. Without imageUrl, fallbackBackground decides the background.",
+              "example": {
+                "id": "7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5",
+                "organisationId": "c5a1d6f0-9f3a-4b2c-8d4e-6f7a8b9c0d1e",
+                "lang": "sv",
+                "text": "Fall sju gånger, res dig åtta.",
+                "originalText": "七転び八起き",
+                "source": "Japanskt ordspråk",
+                "imageUrl": null,
+                "fallbackBackground": "standard",
+                "createdAt": "2026-12-16T10:00:00.000Z",
+                "updatedAt": "2026-12-16T10:00:00.000Z"
+              }
+            }
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-$defs": {
+              "QuoteLang": {
+                "type": "string",
+                "enum": [
+                  "sv",
+                  "en",
+                  "fi"
+                ],
+                "description": "The language a quote is written in."
+              },
+              "QuoteFallbackBackground": {
+                "type": "string",
+                "enum": [
+                  "gradient",
+                  "standard"
+                ],
+                "description": "What the card shows behind a quote without its own picture: a gradient, or the standard picture (an enso)."
+              }
+            },
+            "x-nestjs_zod-parent-id": "Quote",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "A quote for the dashboard. organisationId=null means a system standard quote. Without imageUrl, fallbackBackground decides the background.",
+              "example": {
+                "id": "7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5",
+                "organisationId": "c5a1d6f0-9f3a-4b2c-8d4e-6f7a8b9c0d1e",
+                "lang": "sv",
+                "text": "Fall sju gånger, res dig åtta.",
+                "originalText": "七転び八起き",
+                "source": "Japanskt ordspråk",
+                "imageUrl": null,
+                "fallbackBackground": "standard",
+                "createdAt": "2026-12-16T10:00:00.000Z",
+                "updatedAt": "2026-12-16T10:00:00.000Z"
+              }
+            }
+          }
+        },
+        "required": [
+          "id",
+          "organisationId",
+          "lang",
+          "text",
+          "originalText",
+          "source",
+          "imageUrl",
+          "fallbackBackground",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "SaveQuoteDto": {
+        "type": "object",
+        "properties": {
+          "lang": {
+            "$ref": "#/$defs/QuoteLang",
+            "type": "",
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "QuoteLang": {
+                "type": "string",
+                "enum": [
+                  "sv",
+                  "en",
+                  "fi"
+                ],
+                "description": "The language a quote is written in."
+              },
+              "QuoteFallbackBackground": {
+                "type": "string",
+                "enum": [
+                  "gradient",
+                  "standard"
+                ],
+                "description": "What the card shows behind a quote without its own picture: a gradient, or the standard picture (an enso)."
+              }
+            },
+            "x-nestjs_zod-parent-id": "SaveQuoteInput",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "A quote to create or replace. Its background picture is set separately (PUT /api/quotes/:id/background).",
+              "example": {
+                "lang": "sv",
+                "text": "Fall sju gånger, res dig åtta.",
+                "originalText": "七転び八起き",
+                "source": "Japanskt ordspråk",
+                "fallbackBackground": "standard"
+              }
+            }
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-$defs": {
+              "QuoteLang": {
+                "type": "string",
+                "enum": [
+                  "sv",
+                  "en",
+                  "fi"
+                ],
+                "description": "The language a quote is written in."
+              },
+              "QuoteFallbackBackground": {
+                "type": "string",
+                "enum": [
+                  "gradient",
+                  "standard"
+                ],
+                "description": "What the card shows behind a quote without its own picture: a gradient, or the standard picture (an enso)."
+              }
+            },
+            "x-nestjs_zod-parent-id": "SaveQuoteInput",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "A quote to create or replace. Its background picture is set separately (PUT /api/quotes/:id/background).",
+              "example": {
+                "lang": "sv",
+                "text": "Fall sju gånger, res dig åtta.",
+                "originalText": "七転び八起き",
+                "source": "Japanskt ordspråk",
+                "fallbackBackground": "standard"
+              }
+            }
+          },
+          "originalText": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "QuoteLang": {
+                "type": "string",
+                "enum": [
+                  "sv",
+                  "en",
+                  "fi"
+                ],
+                "description": "The language a quote is written in."
+              },
+              "QuoteFallbackBackground": {
+                "type": "string",
+                "enum": [
+                  "gradient",
+                  "standard"
+                ],
+                "description": "What the card shows behind a quote without its own picture: a gradient, or the standard picture (an enso)."
+              }
+            },
+            "x-nestjs_zod-parent-id": "SaveQuoteInput",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "A quote to create or replace. Its background picture is set separately (PUT /api/quotes/:id/background).",
+              "example": {
+                "lang": "sv",
+                "text": "Fall sju gånger, res dig åtta.",
+                "originalText": "七転び八起き",
+                "source": "Japanskt ordspråk",
+                "fallbackBackground": "standard"
+              }
+            }
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "QuoteLang": {
+                "type": "string",
+                "enum": [
+                  "sv",
+                  "en",
+                  "fi"
+                ],
+                "description": "The language a quote is written in."
+              },
+              "QuoteFallbackBackground": {
+                "type": "string",
+                "enum": [
+                  "gradient",
+                  "standard"
+                ],
+                "description": "What the card shows behind a quote without its own picture: a gradient, or the standard picture (an enso)."
+              }
+            },
+            "x-nestjs_zod-parent-id": "SaveQuoteInput",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "A quote to create or replace. Its background picture is set separately (PUT /api/quotes/:id/background).",
+              "example": {
+                "lang": "sv",
+                "text": "Fall sju gånger, res dig åtta.",
+                "originalText": "七転び八起き",
+                "source": "Japanskt ordspråk",
+                "fallbackBackground": "standard"
+              }
+            }
+          },
+          "fallbackBackground": {
+            "$ref": "#/$defs/QuoteFallbackBackground",
+            "type": "",
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "QuoteLang": {
+                "type": "string",
+                "enum": [
+                  "sv",
+                  "en",
+                  "fi"
+                ],
+                "description": "The language a quote is written in."
+              },
+              "QuoteFallbackBackground": {
+                "type": "string",
+                "enum": [
+                  "gradient",
+                  "standard"
+                ],
+                "description": "What the card shows behind a quote without its own picture: a gradient, or the standard picture (an enso)."
+              }
+            },
+            "x-nestjs_zod-parent-id": "SaveQuoteInput",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "A quote to create or replace. Its background picture is set separately (PUT /api/quotes/:id/background).",
+              "example": {
+                "lang": "sv",
+                "text": "Fall sju gånger, res dig åtta.",
+                "originalText": "七転び八起き",
+                "source": "Japanskt ordspråk",
+                "fallbackBackground": "standard"
+              }
+            }
+          }
+        },
+        "required": [
+          "lang",
+          "text",
+          "fallbackBackground"
         ]
       },
       "CreateBeltSystemDto": {

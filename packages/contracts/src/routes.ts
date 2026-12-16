@@ -154,6 +154,18 @@ export const BeltRanksRoutes = {
   image: (id: string) => `/api/ranks/${id}/image` as const,
 } as const;
 
+export const QuotesRoutes = {
+  /** GET with organisationId or scope=system; POST with the same query. */
+  list: '/api/quotes',
+  byId: (id: string) => `/api/quotes/${id}` as const,
+  /** PUT the picture itself (body = the file); DELETE removes it. */
+  background: (id: string) => `/api/quotes/${id}/background` as const,
+  /** GET ?lang= — a random quote for the dashboard. */
+  random: '/api/quotes/random',
+  /** GET — the clubs the caller may manage quotes for. */
+  clubs: '/api/quotes/clubs',
+} as const;
+
 export const FilesRoutes = {
   /** GET a stored file's content, with a session; private files are only read here. */
   byId: (id: string) => `/api/files/${id}` as const,
