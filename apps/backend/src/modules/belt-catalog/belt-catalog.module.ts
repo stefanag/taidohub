@@ -21,8 +21,9 @@ import { ShogoTitlesService } from './shogo-titles.service.js';
  * reverse dependency exists — `GradingRequirementsModule` does not import
  * `BeltCatalogModule` — so this does not introduce a cycle.
  *
- * `FilesModule` is imported for `FilesService`: a rank's picture is a stored
- * file (purpose `belt-image`), uploaded through `PUT /api/ranks/:id/image`.
+ * `FilesModule` is imported for `FilesService`: a rank's or a shogo title's
+ * picture is a stored file (purpose `belt-image`), uploaded through
+ * `PUT /api/ranks/:id/image` or `PUT /api/shogo-titles/:code/image`.
  */
 @Module({
   imports: [GradingRequirementsModule, FilesModule],

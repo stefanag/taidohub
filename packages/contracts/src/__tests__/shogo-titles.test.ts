@@ -17,11 +17,18 @@ const VALID = {
   minRankId: UUID,
   sortOrder: 1,
   visuals: { gradient: 'black' as const, overlayTopHalf: 'magenta' as const },
+  imageUrl: null,
 };
 
 describe('ShogoTitleSchema', () => {
   it('accepts a valid row', () => {
     expect(ShogoTitleSchema.safeParse(VALID).success).toBe(true);
+  });
+
+  it('accepts a picture URL', () => {
+    expect(
+      ShogoTitleSchema.safeParse({ ...VALID, imageUrl: '/files/abc.png' }).success,
+    ).toBe(true);
   });
 
   it('rejects a missing nameJa', () => {

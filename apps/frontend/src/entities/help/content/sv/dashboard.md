@@ -2,7 +2,7 @@
 
 Översikten är den första sidan när du har loggat in. Den samlar det som är viktigast just nu.
 
-**Din status.** Det stora kortet visar din nuvarande grad med gradens bild från bälteskatalogen, när du graderades och om en klubb har verifierat graderingen. Under den ser du hur långt du har kommit mot nästa grad: hur många av dess krav du har markerat som klara. Följ länken till sidan för progression för att se vad som återstår. När träningsloggen och graderingar används visar kortets nederkant veckans träningspass och datum för nästa gradering.
+**Din status.** Det stora kortet visar din nuvarande grad med gradens bild från bälteskatalogen (eller, om du har en shogo-titel, titeln och dess bälte), när du graderades och om en klubb har verifierat graderingen. Under den ser du hur långt du har kommit mot nästa grad: hur många av dess krav du har markerat som klara. Följ länken till sidan för progression för att se vad som återstår. När träningsloggen och graderingar används visar kortets nederkant veckans träningspass och datum för nästa gradering.
 
 **Citat.** Bredvid din status visas ett slumpat citat på ditt språk från din klubb. Har klubben inga citat på ditt språk, eller är du inte med i en klubb, visas ett standardcitat i stället. Tryck på "Nytt citat" för att få ett annat. Klubbens administratörer och instruktörer hanterar klubbens citat.
 

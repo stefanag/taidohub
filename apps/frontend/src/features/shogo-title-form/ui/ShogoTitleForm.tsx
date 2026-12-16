@@ -12,10 +12,22 @@ import { useTranslation } from 'react-i18next';
 import type { z } from 'zod';
 
 import { listBeltRanksQueryOptions } from '@/entities/belt-rank';
-import { useCreateShogoTitle, useUpdateShogoTitle } from '@/entities/shogo-title';
+import {
+  useCreateShogoTitle,
+  useSetShogoTitleImage,
+  useUpdateShogoTitle,
+} from '@/entities/shogo-title';
 import { HttpError, errorMessage } from '@/shared/api';
 import { rankLabel } from '@/shared/lib/rank-label';
-import { Button, FormField, FormMessage, Input, Label } from '@/shared/ui';
+import {
+  Button,
+  FileUploadField,
+  FormField,
+  FormMessage,
+  Input,
+  Label,
+  type FileChange,
+} from '@/shared/ui';
 import { BeltGraphic } from '@/shared/ui/belt-graphic';
 import {
   Select,
@@ -64,16 +76,23 @@ export function ShogoTitleForm({
 
   const create = useCreateShogoTitle();
   const update = useUpdateShogoTitle();
+  const setImage = useSetShogoTitleImage();
+  const [image, setImageChange] = React.useState<FileChange>({ kind: 'keep' });
   const [submitError, setSubmitError] = React.useState<string | undefined>();
 
   const onSubmit = form.handleSubmit(async (values) => {
     setSubmitError(undefined);
     const parsed = CreateShogoTitleSchema.parse(values);
     try {
-      if (shogo) {
-        await update.mutateAsync({ code: shogo.code, input: parsed });
-      } else {
-        await create.mutateAsync(parsed);
+      const saved = shogo
+        ? await update.mutateAsync({ code: shogo.code, input: parsed })
+        : await create.mutateAsync(parsed);
+      // The picture goes up once the title exists.
+      if (image.kind !== 'keep') {
+        await setImage.mutateAsync({
+          code: saved.code,
+          file: image.kind === 'set' ? image.file : null,
+        });
       }
       onSaved?.();
     } catch (err) {
@@ -83,7 +102,7 @@ export function ShogoTitleForm({
     }
   });
 
-  const pending = create.isPending || update.isPending;
+  const pending = create.isPending || update.isPending || setImage.isPending;
   const ranks = ranksQuery.data ?? [];
   const editing = Boolean(shogo);
 
@@ -123,6 +142,18 @@ export function ShogoTitleForm({
         <Label htmlFor="sh-ja">{t('admin.beltCatalog.fields.nameJa')}</Label>
         <Input id="sh-ja" {...form.register('nameJa')} />
       </FormField>
+
+      <FileUploadField
+        id="sh-image"
+        label={t('admin.beltCatalog.fields.image')}
+        purpose="belt-image"
+        kind="image"
+        current={shogo?.imageUrl ? { url: shogo.imageUrl } : null}
+        value={image}
+        onChange={setImageChange}
+        hint={t('admin.beltCatalog.image.hintShogo')}
+        previewAlt={t('admin.beltCatalog.image.preview')}
+      />
 
       <FormField>
         <Label htmlFor="sh-rank">{t('admin.beltCatalog.fields.minRank')}</Label>

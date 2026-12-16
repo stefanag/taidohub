@@ -142,8 +142,16 @@ export function RankStatusCard(): React.ReactElement {
           </div>
 
           <div className="relative flex h-28 items-center justify-center rounded-lg bg-white/[0.07] p-4">
-            {currentShogo ? (
-              // A shogo title is worn as its own belt, drawn from the title's visuals.
+            {currentShogo?.imageUrl ? (
+              // A shogo title is worn as its own belt: its uploaded picture, else
+              // the belt drawn from the title's visuals.
+              <img
+                src={currentShogo.imageUrl}
+                alt={t('dashboard.status.beltAlt', { rank: shogoName })}
+                className="max-h-full max-w-full object-contain"
+                data-testid="current-shogo-image"
+              />
+            ) : currentShogo ? (
               <div
                 role="img"
                 aria-label={t('dashboard.status.beltAlt', { rank: shogoName })}

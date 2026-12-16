@@ -1,0 +1,2 @@
+ALTER TABLE "shogo_titles" ADD COLUMN "image_file_id" uuid;--> statement-breakpoint
+ALTER TABLE "shogo_titles" ADD CONSTRAINT "shogo_titles_image_file_id_stored_files_id_fk" FOREIGN KEY ("image_file_id") REFERENCES "public"."stored_files"("id") ON DELETE set null ON UPDATE no action;

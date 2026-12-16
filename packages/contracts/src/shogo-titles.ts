@@ -18,6 +18,12 @@ export const ShogoTitleSchema = z
     minRankId: z.string().uuid().nullable(),
     sortOrder: z.number().int().min(0),
     visuals: BeltVisualsSchema,
+    /**
+     * The title's uploaded belt picture, served by the web server
+     * (`/files/<id>.<ext>`); null when it has none, and the belt is drawn
+     * from `visuals`. Set it with `PUT /api/shogo-titles/:code/image`.
+     */
+    imageUrl: z.string().nullable(),
   })
   .meta({
     id: 'ShogoTitle',
@@ -31,6 +37,7 @@ export const ShogoTitleSchema = z
       minRankId: UUID_EXAMPLE,
       sortOrder: 1,
       visuals: { gradient: 'black', overlayTopHalf: 'magenta' },
+      imageUrl: null,
     },
   });
 

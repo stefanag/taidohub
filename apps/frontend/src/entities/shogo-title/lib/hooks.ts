@@ -9,6 +9,8 @@ import {
   createShogoTitle,
   deleteShogoTitle,
   getShogoTitles,
+  removeShogoTitleImage,
+  setShogoTitleImage,
   updateShogoTitle,
 } from '../api/shogo-title.api.js';
 
@@ -76,6 +78,25 @@ export function useDeleteShogoTitle(
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (code: string) => deleteShogoTitle(code),
+    ...options,
+    onSuccess: (...args) => {
+      void queryClient.invalidateQueries({ queryKey: shogoTitleKeys.all });
+      options?.onSuccess?.(...args);
+    },
+  });
+}
+
+/** Sets (a file) or removes (null) a shogo title's belt picture. */
+export function useSetShogoTitleImage(
+  options?: Omit<
+    UseMutationOptions<ShogoTitle, Error, { code: string; file: File | null }>,
+    'mutationFn'
+  >,
+) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ code, file }) =>
+      file ? setShogoTitleImage(code, file) : removeShogoTitleImage(code),
     ...options,
     onSuccess: (...args) => {
       void queryClient.invalidateQueries({ queryKey: shogoTitleKeys.all });

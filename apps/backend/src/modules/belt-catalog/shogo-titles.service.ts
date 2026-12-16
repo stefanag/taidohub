@@ -6,6 +6,7 @@ import {
   type DbShogoTitle,
   type DbNewShogoTitle,
 } from '../../infrastructure/database/schema/index.js';
+import { FilesService, type Upload } from '../files/files.service.js';
 
 import { LookupTableService } from './lookup-table.service.js';
 import { ShogoTitlePatch, ShogoTitlesRepository } from './shogo-titles.repository.js';
@@ -27,6 +28,9 @@ import type {
  * The delete guard is two-table: a shogo can be referenced from
  * `rank_history.shogo_title` AND `user_profile.shogo_title`. Both
  * counts are summed for the user-facing message.
+ *
+ * A title may have an uploaded belt picture (purpose `belt-image`), set and
+ * removed like a rank's; without one the belt is drawn from `visuals`.
  */
 @Injectable()
 export class ShogoTitlesService extends LookupTableService<
@@ -40,8 +44,60 @@ export class ShogoTitlesService extends LookupTableService<
 > {
   protected readonly entityLabel = 'Shogo title';
 
-  constructor(protected readonly repo: ShogoTitlesRepository) {
+  constructor(
+    protected readonly repo: ShogoTitlesRepository,
+    private readonly files: FilesService,
+  ) {
     super();
+  }
+
+  /**
+   * Picture URLs by file id, filled before rows are mapped. A file never
+   * changes (a new picture is a new file), so an entry stays true for good.
+   */
+  private readonly imageUrls = new Map<string, string>();
+
+  protected override async beforeToApi(rows: DbShogoTitle[]): Promise<void> {
+    const missing = rows
+      .map((r) => r.imageFileId)
+      .filter((id): id is string => id !== null && !this.imageUrls.has(id));
+    if (missing.length === 0) return;
+    for (const [id, url] of await this.files.urls(missing)) this.imageUrls.set(id, url);
+  }
+
+  /**
+   * Stores an uploaded picture (purpose `belt-image`) as the title's belt
+   * picture and removes the one it replaces. Sysadmin only, like every
+   * title change (`manage ShogoTitle`, checked by the controller).
+   */
+  async setImage(code: string, upload: Upload, actor: AuthenticatedUser): Promise<ShogoTitle> {
+    const existing = await this.repo.findByCode(code);
+    if (!existing) throw this.notFound(code);
+    const { linked } = await this.files.store('belt-image', upload, actor.id, async (file) => {
+      const row = await this.repo.update(code, { imageFileId: file.id });
+      if (!row) throw this.notFound(code);
+      return row;
+    });
+    await this.files.remove(existing.imageFileId);
+    await this.beforeToApi([linked]);
+    return this.toApi(linked);
+  }
+
+  /** Removes the title's picture; its belt is drawn from its colours again. */
+  async removeImage(code: string): Promise<ShogoTitle> {
+    const existing = await this.repo.findByCode(code);
+    if (!existing) throw this.notFound(code);
+    if (!existing.imageFileId) return this.findByKey(code);
+    const row = await this.repo.update(code, { imageFileId: null });
+    await this.files.remove(existing.imageFileId);
+    return this.toApi(row ?? { ...existing, imageFileId: null });
+  }
+
+  /** Deletes the title, then its picture. */
+  override async delete(code: string): Promise<void> {
+    const existing = await this.repo.findByCode(code);
+    await super.delete(code);
+    await this.files.remove(existing?.imageFileId ?? null);
   }
 
   findByCode(code: string): Promise<ShogoTitle> {
@@ -77,6 +133,7 @@ export class ShogoTitlesService extends LookupTableService<
       minRankId: row.minRankId,
       sortOrder: row.sortOrder,
       visuals: row.visuals as ShogoTitle['visuals'],
+      imageUrl: row.imageFileId ? (this.imageUrls.get(row.imageFileId) ?? null) : null,
     };
   }
 

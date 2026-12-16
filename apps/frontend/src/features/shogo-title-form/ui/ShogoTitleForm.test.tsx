@@ -25,6 +25,9 @@ vi.mock('@/entities/shogo-title/api/shogo-title.api.js', async (orig) => {
       minRankId: '7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5', // matches the rank fixture id
       sortOrder: 1,
     }),
+    updateShogoTitle: vi.fn().mockImplementation(async (code: string) => ({ code })),
+    setShogoTitleImage: vi.fn().mockImplementation(async (code: string) => ({ code })),
+    removeShogoTitleImage: vi.fn().mockImplementation(async (code: string) => ({ code })),
   };
 });
 vi.mock('@/entities/belt-rank/api/belt-rank.api.js', async (orig) => {
@@ -61,18 +64,39 @@ vi.mock('@/entities/belt-rank/api/belt-rank.api.js', async (orig) => {
 
 import { ShogoTitleForm } from './ShogoTitleForm.js';
 
-import { createShogoTitle } from '@/entities/shogo-title/api/shogo-title.api.js';
+import {
+  createShogoTitle,
+  removeShogoTitleImage,
+  setShogoTitleImage,
+  updateShogoTitle,
+  type ShogoTitle,
+} from '@/entities/shogo-title';
 import i18n from '@/i18n';
 
 const mockedCreate = vi.mocked(createShogoTitle);
+const mockedUpdate = vi.mocked(updateShogoTitle);
+const mockedSetImage = vi.mocked(setShogoTitleImage);
+const mockedRemoveImage = vi.mocked(removeShogoTitleImage);
 
-function renderForm() {
+const RENSHI: ShogoTitle = {
+  code: 'renshi',
+  nameEn: 'Renshi',
+  nameSv: 'Renshi',
+  nameFi: 'Renshi',
+  nameJa: '錬士',
+  minRankId: '7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5',
+  sortOrder: 1,
+  visuals: { gradient: 'black', overlayTopHalf: 'magenta' },
+  imageUrl: 'http://localhost:3001/files/renshi.png',
+};
+
+function renderForm(shogo?: ShogoTitle) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const onSaved = vi.fn();
   render(
     <QueryClientProvider client={client}>
       <I18nextProvider i18n={i18n}>
-        <ShogoTitleForm onSaved={onSaved} />
+        <ShogoTitleForm onSaved={onSaved} {...(shogo ? { shogo } : {})} />
       </I18nextProvider>
     </QueryClientProvider>,
   );
@@ -83,6 +107,9 @@ describe('<ShogoTitleForm>', () => {
   beforeEach(async () => {
     await i18n.changeLanguage('en');
     mockedCreate.mockClear();
+    mockedUpdate.mockClear();
+    mockedSetImage.mockClear();
+    mockedRemoveImage.mockClear();
   });
 
   it('submits valid input', async () => {
@@ -99,5 +126,32 @@ describe('<ShogoTitleForm>', () => {
       expect(mockedCreate).toHaveBeenCalled();
     });
     expect(onSaved).toHaveBeenCalled();
+  });
+
+  it('uploads a chosen belt picture once the title is saved', async () => {
+    const { user, onSaved } = renderForm({ ...RENSHI, imageUrl: null });
+    const file = new File(['png'], 'renshi.png', { type: 'image/png' });
+    await user.upload(screen.getByLabelText('Belt picture'), file);
+    expect(screen.getByTestId('sh-image-preview')).toBeInTheDocument();
+    expect(mockedSetImage).not.toHaveBeenCalled();
+
+    await user.click(screen.getByRole('button', { name: /save/i }));
+    await waitFor(() => expect(mockedSetImage).toHaveBeenCalledWith('renshi', file));
+    expect(mockedUpdate.mock.invocationCallOrder[0]).toBeLessThan(
+      mockedSetImage.mock.invocationCallOrder[0]!,
+    );
+    expect(onSaved).toHaveBeenCalled();
+  });
+
+  it('shows the current picture and removes it on request', async () => {
+    const { user } = renderForm(RENSHI);
+    expect(screen.getByRole('img', { name: 'The belt picture' })).toHaveAttribute(
+      'src',
+      RENSHI.imageUrl,
+    );
+    await user.click(screen.getByRole('button', { name: 'Remove picture' }));
+    await user.click(screen.getByRole('button', { name: /save/i }));
+    await waitFor(() => expect(mockedRemoveImage).toHaveBeenCalledWith('renshi'));
+    expect(mockedSetImage).not.toHaveBeenCalled();
   });
 });

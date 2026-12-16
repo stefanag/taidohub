@@ -49,6 +49,7 @@ const SHOGO: ShogoTitle = {
   minRankId: 'rank-yondan',
   sortOrder: 1,
   visuals: { gradient: 'black' },
+  imageUrl: null,
 };
 
 const rankMap = new Map<string, BeltRank>([[RANK.id, RANK]]);

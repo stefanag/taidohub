@@ -1221,6 +1221,109 @@ paths:
       security: *a11
       summary: Delete a shogo title (sysadmin only).
       tags: *a12
+  /api/shogo-titles/{code}/image:
+    put:
+      description: Stored as a public file; the response carries its URL in `imageUrl`.
+      operationId: ShogoTitlesController_setImage
+      parameters:
+        - name: code
+          required: true
+          in: path
+          description: Shogo code.
+          schema:
+            type: string
+      requestBody:
+        required: true
+        description: "The picture itself, at most 1 MB: PNG, JPEG, WebP or SVG. Its name
+          may be sent URL-encoded in `X-File-Name`."
+        content:
+          image/png:
+            schema:
+              type: string
+              format: binary
+          image/jpeg:
+            schema:
+              type: string
+              format: binary
+          image/webp:
+            schema:
+              type: string
+              format: binary
+          image/svg+xml:
+            schema:
+              type: string
+              format: binary
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShogoTitleDto"
+        "400":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelopeDto"
+        "401":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelopeDto"
+        "403":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelopeDto"
+        "404":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelopeDto"
+      security: *a11
+      summary: Set a shogo title's belt picture (sysadmin only).
+      tags: *a12
+    delete:
+      operationId: ShogoTitlesController_removeImage
+      parameters:
+        - name: code
+          required: true
+          in: path
+          description: Shogo code.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShogoTitleDto"
+        "401":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelopeDto"
+        "403":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelopeDto"
+        "404":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelopeDto"
+      security: *a11
+      summary: Remove a shogo title's belt picture (sysadmin only).
+      tags: *a12
   /api/public/ranks/{slug}:
     get:
       operationId: PublicBeltRanksController_findBySlug
@@ -7290,6 +7393,7 @@ components:
               visuals:
                 gradient: black
                 overlayTopHalf: magenta
+              imageUrl: null
         nameEn:
           type: string
           minLength: 1
@@ -7370,6 +7474,19 @@ components:
           x-nestjs_zod-parent-metadata:
             description: Honorary title (Renshi / Kyoshi / Hanshi).
             example: *a91
+        imageUrl:
+          type: ""
+          x-nestjs_zod-type-array:
+            - string
+            - "null"
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-has-refs: true
+          x-nestjs_zod-empty-type: true
+          x-nestjs_zod-$defs: *a90
+          x-nestjs_zod-parent-id: ShogoTitle
+          x-nestjs_zod-parent-metadata:
+            description: Honorary title (Renshi / Kyoshi / Hanshi).
+            example: *a91
       required:
         - code
         - nameEn
@@ -7379,6 +7496,7 @@ components:
         - minRankId
         - sortOrder
         - visuals
+        - imageUrl
     UpdateShogoTitleDto:
       type: object
       properties:
