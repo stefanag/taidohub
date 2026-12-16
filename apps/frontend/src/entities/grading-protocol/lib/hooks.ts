@@ -13,6 +13,7 @@ import {
   patchProtocol,
   protocolChangeKeys,
   protocolScope,
+  newChangeId,
   type ProtocolChange,
 } from './changes.js';
 import { removeRejected, type RejectedChange } from './rejected.js';
@@ -70,7 +71,14 @@ export function useMarkCheckpoint(eventId: string, enrolmentId: string, protocol
     ...mutation,
     mutate: React.useCallback(
       (mark: { checkpointKey: string; points: number; copiedFrom?: string }) =>
-        mutate({ kind: 'mark', eventId, enrolmentId, protocolId, ...mark }),
+        mutate({
+          kind: 'mark',
+          changeId: newChangeId(),
+          eventId,
+          enrolmentId,
+          protocolId,
+          ...mark,
+        }),
       [mutate, eventId, enrolmentId, protocolId],
     ),
   };
@@ -94,7 +102,14 @@ export function useUpdateGradingProtocol(eventId: string, enrolmentId: string, p
     ...mutation,
     mutate: React.useCallback(
       (input: UpdateGradingProtocolInput) =>
-        mutate({ kind: 'update', eventId, enrolmentId, protocolId, input }),
+        mutate({
+          kind: 'update',
+          changeId: newChangeId(),
+          eventId,
+          enrolmentId,
+          protocolId,
+          input,
+        }),
       [mutate, eventId, enrolmentId, protocolId],
     ),
   };

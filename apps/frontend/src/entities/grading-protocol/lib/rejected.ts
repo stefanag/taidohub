@@ -46,7 +46,13 @@ function save(list: RejectedChange[]): void {
   listeners.forEach((l) => l());
 }
 
+/**
+ * Keeps a refused change. A change already kept (the same `changeId`) is kept
+ * once: the app may have closed before the device knew it was refused, so it
+ * was sent, and refused, again at the next start.
+ */
 export function recordRejected(change: ProtocolChange, error: HttpError | null): void {
+  if (change.changeId && load().some((r) => r.change.changeId === change.changeId)) return;
   save([
     ...load(),
     {
