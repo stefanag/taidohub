@@ -57,6 +57,6 @@ import { GradingResultsController } from './grading-results.controller.js';
     GradingEventsAbilityRules,
   ],
   // The account export includes the user's own results and appointments.
-  exports: [GradingEventsService, GradingExaminersService],
+  exports: [GradingEventsService, GradingExaminersService, GradingProtocolsService],
 })
 export class GradingEventsModule {}

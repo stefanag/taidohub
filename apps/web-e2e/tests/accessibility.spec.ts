@@ -31,7 +31,7 @@ const PAGES: Partial<Record<Role | 'anonymous', Check[]>> = {
     },
   ],
   student: [
-    { path: '/dashboard', ready: heading('Dashboard') },
+    { path: '/dashboard', ready: heading('welcome back') },
     { path: '/training', ready: heading('Training log') },
     { path: '/techniques', ready: heading('Techniques') },
     { path: '/patterns', ready: heading('Patterns') },

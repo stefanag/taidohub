@@ -166,6 +166,11 @@ export const QuotesRoutes = {
   clubs: '/api/quotes/clubs',
 } as const;
 
+export const DashboardRoutes = {
+  /** GET — what needs the caller's attention (counts and links). */
+  attention: '/api/dashboard/attention',
+} as const;
+
 export const FilesRoutes = {
   /** GET a stored file's content, with a session; private files are only read here. */
   byId: (id: string) => `/api/files/${id}` as const,

@@ -169,7 +169,7 @@ pnpm format                              # prettier --write
 
 ## Repository Map
 
-- `apps/backend/src/modules/*`: one directory per domain module (32 today; `docs/architecture.md` §2
+- `apps/backend/src/modules/*`: one directory per domain module (33 today; `docs/architecture.md` §2
   groups them by area)
 - `apps/backend/src/infrastructure/`: `ability/` (CASL factory + guard + decorators), `auth/`
   (better-auth wiring, session cache, current-user decorator), `database/` (Drizzle client, schema,

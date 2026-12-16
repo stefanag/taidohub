@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { type ChecklistForm } from '@repo/contracts/grading-checklists';
-import { and, asc, count, eq, inArray, isNotNull, sql } from 'drizzle-orm';
+import { and, asc, count, eq, inArray, isNotNull, isNull, sql } from 'drizzle-orm';
 
 import {
   DRIZZLE,
@@ -149,6 +149,31 @@ export class GradingProtocolsRepository {
       .update(gradingProtocols)
       .set({ approvedAt: now })
       .where(eq(gradingProtocols.id, protocolId));
+  }
+
+  /**
+   * The enrolments whose head examiner is `examinerUserId`, whose own
+   * protocol is locked, and where no protocol is approved yet: the head
+   * examiner's approvals to do (dashboard). Withdrawn enrolments and those
+   * with a result already are left out.
+   */
+  async awaitingApprovalByHead(
+    examinerUserId: string,
+  ): Promise<{ enrolmentId: string; eventId: string }[]> {
+    return this.db
+      .select({ enrolmentId: gradingProtocols.enrolmentId, eventId: gradingEnrolments.eventId })
+      .from(gradingProtocols)
+      .innerJoin(gradingEnrolments, eq(gradingEnrolments.id, gradingProtocols.enrolmentId))
+      .where(
+        and(
+          eq(gradingProtocols.examinerUserId, examinerUserId),
+          eq(gradingProtocols.isHead, true),
+          isNotNull(gradingProtocols.lockedAt),
+          isNull(gradingEnrolments.withdrawnAt),
+          isNull(gradingEnrolments.result),
+          sql`not exists (select 1 from ${gradingProtocols} as approved where approved.enrolment_id = ${gradingProtocols.enrolmentId} and approved.approved_at is not null)`,
+        ),
+      );
   }
 
   /** The approved protocols of the enrolments, with their marks. */

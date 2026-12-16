@@ -60,6 +60,9 @@ test('a new practitioner registers, confirms the address and joins a club', asyn
     await instructor.addInitScript(() => localStorage.setItem('i18nextLng', 'en'));
     const review = await instructor.newPage();
     await review.goto('/dashboard');
+    // The request is counted under "Needs attention" and decided right there.
+    await expect(review.getByRole('heading', { name: 'Needs attention' })).toBeVisible();
+    await expect(review.getByTestId('attention-joinRequests')).toContainText('Membership requests');
     const request = review.getByRole('listitem').filter({ hasText: name });
     await expect(request).toContainText('I train on Tuesdays.');
     await request.getByRole('button', { name: 'Approve' }).click();
@@ -69,7 +72,7 @@ test('a new practitioner registers, confirms the address and joins a club', asyn
 
   await test.step('the practitioner is now in the club', async () => {
     await page.reload();
-    await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /welcome back/, level: 1 })).toBeVisible();
     await expect(page.getByRole('note').filter({ hasText: 'You are not in a club' })).toHaveCount(
       0,
     );

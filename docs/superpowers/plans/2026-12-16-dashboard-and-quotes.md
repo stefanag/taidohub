@@ -187,7 +187,7 @@ Each stage is one PR from `main`; stage 2 starts once stage 1 is merged.
       abilities, the `quote-background` purpose, the standard-quote seed, copy-policy, info-model
       and OpenAPI regeneration; `entities/quote`, `features/quote-editor`, the club and system
       pages with nav and routes; i18n, help; unit, e2e and Playwright tests.
-- [ ] **Stage 2 – new dashboard.** The `dashboard` module (attention counts) with the count
+- [x] **Stage 2 – new dashboard.** The `dashboard` module (attention counts) with the count
       methods in the owning services; the status card, quote card, attention list, "Min
       träning" row and phone layout replacing the current page; i18n, help; tests including
       mobile and axe.

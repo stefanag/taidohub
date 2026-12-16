@@ -9,6 +9,8 @@ export interface UseNextRankResult {
   currentRank: BeltRank | null;
   /** Date of the pass that gave `currentRank`, or null. */
   currentRankDate: string | null;
+  /** Whether the pass that gave `currentRank` is verified (by a club or an examiner). */
+  currentRankVerified: boolean;
   /** The rank after `currentRank` in the belt system, or null when there is none (highest rank) or data is still loading. */
   nextRank: BeltRank | null;
   isPending: boolean;
@@ -65,6 +67,7 @@ export function useNextRank(userId: string): UseNextRankResult {
   return {
     currentRank,
     currentRankDate: currentRank ? latestPass!.date.slice(0, 10) : null,
+    currentRankVerified: currentRank ? latestPass!.verified : false,
     nextRank,
     isPending: historyQuery.isPending || ranksQuery.isPending,
     isError: historyQuery.isError || ranksQuery.isError,

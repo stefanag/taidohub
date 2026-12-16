@@ -121,6 +121,65 @@
     "progression": "Progression"
   },
   "dashboard": {
+    "greeting": "Hi {{name}}, welcome back",
+    "logSession": "Log a training session",
+    "status": {
+      "label": "Your status",
+      "eyebrow": "Current rank",
+      "gradedOn": "Graded {{date}}",
+      "selfReported": "self-reported",
+      "verified": "Verified by the club",
+      "beltAlt": "The belt for {{rank}}",
+      "progressTo": "Progress towards {{rank}}",
+      "requirementsMet": "{{ready}} of {{total}} requirements met",
+      "seeRemaining": "see what is left",
+      "nextGrading": "Next grading: {{date}}",
+      "addGrading": "Add your gradings"
+    },
+    "quote": {
+      "label": "Quote",
+      "club": "From your club",
+      "system": "Quote of the day",
+      "next": "New quote"
+    },
+    "attention": {
+      "title": "Needs attention",
+      "count_one": "{{count}} task",
+      "count_other": "{{count}} tasks",
+      "joinRequests": {
+        "title": "Membership requests",
+        "detail_one": "{{count}} person wants to join the club.",
+        "detail_other": "{{count}} people want to join the club.",
+        "action": "Review the requests"
+      },
+      "pendingOperations": {
+        "title": "Pending changes",
+        "detail_one": "{{count}} change proposed by an AI assistant awaits your approval.",
+        "detail_other": "{{count}} changes proposed by an AI assistant await your approval.",
+        "action": "Show the changes"
+      },
+      "protocolsToApprove": {
+        "title": "Protocols to approve",
+        "detail_one": "{{count}} protocol awaits your approval as head examiner.",
+        "detail_other": "{{count}} protocols await your approval as head examiner.",
+        "action": "Review the protocols"
+      },
+      "conditionsToFollowUp": {
+        "title": "Conditions to follow up",
+        "detail_one": "{{count}} condition you are responsible for is still open.",
+        "detail_other": "{{count}} conditions you are responsible for are still open.",
+        "action": "Open the conditions"
+      },
+      "upcomingGrading": {
+        "title": "Grading {{date}}",
+        "detail_one": "{{count}} taidoka enrolled.",
+        "detail_other": "{{count}} taidokas enrolled.",
+        "action": "Show the grading"
+      }
+    },
+    "training": {
+      "title": "My training"
+    },
     "withoutClub": "You are not in a club. The gradings you add yourself are shown as self-reported until a club verifies them, and your grading requirements come from the national federation you chose.",
     "title": "Dashboard"
   },

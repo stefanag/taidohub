@@ -169,6 +169,16 @@
         "default": "./dist/quotes.cjs"
       }
     },
+    "./dashboard": {
+      "import": {
+        "types": "./dist/dashboard.d.ts",
+        "default": "./dist/dashboard.js"
+      },
+      "require": {
+        "types": "./dist/dashboard.d.cts",
+        "default": "./dist/dashboard.cjs"
+      }
+    },
     "./shogo-titles": {
       "import": {
         "types": "./dist/shogo-titles.d.ts",
