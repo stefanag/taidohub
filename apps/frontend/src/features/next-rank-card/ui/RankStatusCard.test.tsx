@@ -131,6 +131,7 @@ beforeEach(async () => {
     currentRank: CURRENT,
     currentRankDate: '2026-05-10',
     currentRankVerified: true,
+    currentShogo: null,
     nextRank: NEXT,
     isPending: false,
     isError: false,
@@ -156,6 +157,26 @@ describe('<RankStatusCard>', () => {
     renderCard();
     expect(screen.queryByTestId('current-rank-image')).not.toBeInTheDocument();
     expect(screen.getByRole('img', { name: /10th Kyu/ })).toBeInTheDocument();
+  });
+
+  it('shows a shogo title and its belt in place of the rank picture', () => {
+    s.nextRank = {
+      ...s.nextRank,
+      currentShogo: {
+        code: 'renshi',
+        nameEn: 'Renshi',
+        nameSv: 'Renshi',
+        nameFi: 'Renshi',
+        nameJa: '錬士',
+        minRankId: null,
+        sortOrder: 1,
+        visuals: { gradient: 'black', overlayTopHalf: 'magenta' },
+      },
+    };
+    renderCard();
+    expect(screen.getByTestId('current-shogo')).toHaveTextContent('Renshi');
+    expect(screen.getByRole('img', { name: 'The belt for Renshi' })).toBeInTheDocument();
+    expect(screen.queryByTestId('current-rank-image')).not.toBeInTheDocument();
   });
 
   it('marks a verified rank and leaves a self-reported one unmarked', () => {

@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next';
 
 import { useNextRank } from '../lib/useNextRank.js';
 
+import type { ShogoTitle } from '@/entities/shogo-title';
+
 import { useNextGradingEventQuery } from '@/entities/grading-event';
 import { useSession } from '@/entities/me';
 import { useProgressListQuery } from '@/entities/progress';
@@ -20,6 +22,13 @@ import { formatIsoDate, todayIso } from '@/shared/lib/grading-readiness';
 import { rankLabel } from '@/shared/lib/rank-label';
 import { calculateRankProgress } from '@/shared/lib/rankProgress';
 import { BeltGraphic } from '@/shared/ui/belt-graphic';
+
+/** The shogo title's name in the interface language, else English. */
+function shogoTitleName(title: ShogoTitle, language: string): string {
+  const lang = language.slice(0, 2);
+  const local = lang === 'sv' ? title.nameSv : lang === 'fi' ? title.nameFi : title.nameEn;
+  return local || title.nameEn;
+}
 
 const eyebrow = 'm-0 font-label text-[11px] tracking-[0.2em] uppercase text-[#d6e3ff]';
 const footnote =
@@ -39,8 +48,16 @@ export function RankStatusCard(): React.ReactElement {
   const trainingOn = useFeatureFlag('training-log');
   const gradingsOn = useFeatureFlag('grading-events');
 
-  const { currentRank, currentRankDate, currentRankVerified, nextRank, isPending, isError } =
-    useNextRank(userId);
+  const {
+    currentRank,
+    currentRankDate,
+    currentRankVerified,
+    currentShogo,
+    nextRank,
+    isPending,
+    isError,
+  } = useNextRank(userId);
+  const shogoName = currentShogo ? shogoTitleName(currentShogo, language) : null;
   const requirements = useRequirementsQuery(nextRank?.id ?? null);
   const techniques = useProgressListQuery('technique');
   const patterns = useProgressListQuery('pattern');
@@ -94,6 +111,17 @@ export function RankStatusCard(): React.ReactElement {
               >
                 {rankLabel(currentRank, language)}
               </h2>
+              {currentShogo ? (
+                <p
+                  className="m-0 flex items-baseline gap-2 text-base font-semibold text-secondary"
+                  data-testid="current-shogo"
+                >
+                  {shogoName}
+                  <span lang="ja" className="text-sm font-normal text-[#d6e3ff]">
+                    {currentShogo.nameJa}
+                  </span>
+                </p>
+              ) : null}
               <p className="m-0 text-sm text-[#d6e3ff]">
                 {currentRankDate
                   ? t('dashboard.status.gradedOn', {
@@ -114,7 +142,17 @@ export function RankStatusCard(): React.ReactElement {
           </div>
 
           <div className="relative flex h-28 items-center justify-center rounded-lg bg-white/[0.07] p-4">
-            {currentRank.imageUrl ? (
+            {currentShogo ? (
+              // A shogo title is worn as its own belt, drawn from the title's visuals.
+              <div
+                role="img"
+                aria-label={t('dashboard.status.beltAlt', { rank: shogoName })}
+                className="w-full max-w-sm"
+                data-testid="current-shogo-belt"
+              >
+                <BeltGraphic {...currentShogo.visuals} />
+              </div>
+            ) : currentRank.imageUrl ? (
               <img
                 src={currentRank.imageUrl}
                 alt={t('dashboard.status.beltAlt', { rank: rankLabel(currentRank, language) })}
