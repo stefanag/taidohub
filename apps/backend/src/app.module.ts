@@ -31,6 +31,7 @@ import { MembershipsModule } from './modules/memberships/memberships.module.js';
 import { OrganisationsModule } from './modules/organisations/organisations.module.js';
 import { PatternModule } from './modules/pattern/pattern.module.js';
 import { PendingOperationsModule } from './modules/pending-operations/pending-operations.module.js';
+import { QuotesModule } from './modules/quotes/quotes.module.js';
 import { ProfileModule } from './modules/profile/profile.module.js';
 import { ProgressModule } from './modules/progress/progress.module.js';
 import { RankHistoryModule } from './modules/rank-history/rank-history.module.js';
@@ -52,6 +53,7 @@ import { UsersModule } from './modules/users/users.module.js';
     ScheduleModule.forRoot(),
     AuthDocsModule,
     FilesModule,
+    QuotesModule,
     BeltCatalogModule,
     RankHistoryModule,
     GradingHistoryProjectionModule,

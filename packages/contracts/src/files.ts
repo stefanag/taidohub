@@ -32,6 +32,12 @@ export interface FilePurposePolicy {
 export const FILE_PURPOSES = {
   /** A belt rank's picture, shown in the belt catalog and on the public rank page. */
   'belt-image': { types: IMAGE_TYPES, maxBytes: 1024 * 1024, visibility: 'public' },
+  /** A quote's background picture; seen only by signed-in users. No SVG: it is a photo. */
+  'quote-background': {
+    types: ['image/png', 'image/jpeg', 'image/webp'],
+    maxBytes: 2 * 1024 * 1024,
+    visibility: 'private',
+  },
 } as const satisfies Record<string, FilePurposePolicy>;
 
 export type FilePurpose = keyof typeof FILE_PURPOSES;

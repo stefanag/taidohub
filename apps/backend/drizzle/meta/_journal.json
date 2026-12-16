@@ -407,6 +407,20 @@
       "when": 1797349682853,
       "tag": "0057_whole_anthem",
       "breakpoints": true
+    },
+    {
+      "idx": 58,
+      "version": "7",
+      "when": 1797406630640,
+      "tag": "0058_overconfident_shriek",
+      "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1797406647903,
+      "tag": "0059_standard_quotes",
+      "breakpoints": true
     }
   ]
 }

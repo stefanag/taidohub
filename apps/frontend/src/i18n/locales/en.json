@@ -78,6 +78,8 @@
     "signOut": "Sign out"
   },
   "nav": {
+    "clubQuotes": "Club quotes",
+    "systemQuotes": "Standard quotes",
     "group": {
       "training": "My training",
       "teaching": "Instructor and examiner",
@@ -2127,5 +2129,62 @@
     "hint": "{{types}}, at most {{size}}.",
     "wrongType": "Choose a file of type {{types}}.",
     "tooLarge": "The file is over {{size}}."
+  },
+  "quotes": {
+    "title": {
+      "club": "Club quotes",
+      "system": "Standard quotes"
+    },
+    "intro": {
+      "club": "A random quote in each member's language is shown on the overview. The club's orgadmins and instructors can add, change and delete quotes.",
+      "system": "Standard quotes are shown to users without a club, and to members whose club has no quote in their language. Only sysadmins manage them."
+    },
+    "add": "Add quote",
+    "club": "Club",
+    "noClubs": "You do not administer or teach at any club.",
+    "languages": {
+      "sv": "Svenska",
+      "en": "English",
+      "fi": "Suomi"
+    },
+    "langNote": "Each quote is in one language. The overview shows quotes in the user's language.",
+    "listLabel": "Quotes",
+    "empty": {
+      "club": "No quotes in this language. Members who read in this language see the standard quotes.",
+      "system": "No standard quotes in this language."
+    },
+    "background": {
+      "image": "Own picture",
+      "gradient": "Gradient",
+      "standard": "Standard picture"
+    },
+    "editor": {
+      "new": "New quote",
+      "edit": "Change quote"
+    },
+    "fields": {
+      "lang": "Language",
+      "text": "Quote",
+      "originalText": "In the original language",
+      "optional": "(optional)",
+      "source": "Source",
+      "background": "Background picture",
+      "fallback": "Without a picture, show:"
+    },
+    "fallback": {
+      "gradient": "A gradient in navy",
+      "standard": "The standard picture (an enso)"
+    },
+    "imageHint": "PNG, JPEG or WebP, at most 2 MB. Only signed-in users see it.",
+    "preview": "Preview",
+    "save": "Save",
+    "saved": "The quote is saved.",
+    "textRequired": "Write the quote.",
+    "edit": "Change the quote",
+    "delete": "Delete the quote",
+    "confirmDelete": {
+      "title": "Delete the quote?",
+      "body": "The quote and its background picture are deleted. This cannot be undone."
+    }
   }
 }

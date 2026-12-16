@@ -159,6 +159,16 @@
         "default": "./dist/files.cjs"
       }
     },
+    "./quotes": {
+      "import": {
+        "types": "./dist/quotes.d.ts",
+        "default": "./dist/quotes.js"
+      },
+      "require": {
+        "types": "./dist/quotes.d.cts",
+        "default": "./dist/quotes.cjs"
+      }
+    },
     "./shogo-titles": {
       "import": {
         "types": "./dist/shogo-titles.d.ts",

@@ -48,6 +48,7 @@ export const SubjectSchema = z
     'GradingCondition',
     'GradingResult',
     'GradingProtocol',
+    'Quote',
     'all',
   ])
   .meta({
@@ -303,6 +304,12 @@ export type GradingProtocolSubjectShape = {
   examinerUserId?: string | null;
 };
 
+export type QuoteSubjectShape = {
+  readonly __caslSubjectType__: 'Quote';
+  /** The club the quote belongs to; null for a system standard quote. */
+  organisationId?: string | null;
+};
+
 export type AppSubject =
   | AppSubjectName
   | UserSubjectShape
@@ -336,7 +343,8 @@ export type AppSubject =
   | GradingExaminerSubjectShape
   | GradingConditionSubjectShape
   | GradingResultSubjectShape
-  | GradingProtocolSubjectShape;
+  | GradingProtocolSubjectShape
+  | QuoteSubjectShape;
 
 /**
  * Tuple type compatible with `MongoAbility<[AppAction, AppSubject]>` from
