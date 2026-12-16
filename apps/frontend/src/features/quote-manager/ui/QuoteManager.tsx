@@ -216,9 +216,10 @@ function SystemQuotesSetting({ organisationId }: { organisationId: string }): Re
   const toMessage = useErrorMessage();
   const settings = useQuery(quoteSettingsQueryOptions(organisationId));
   const save = useSaveQuoteSettings();
-  const checked = save.isPending
-    ? save.variables.includeSystemQuotes
-    : (settings.data?.includeSystemQuotes ?? true);
+  // The choice just made, shown at once until the saved settings are in the
+  // cache; the mutation's own state arrives a moment later.
+  const [choice, setChoice] = React.useState<boolean | null>(null);
+  const checked = choice ?? settings.data?.includeSystemQuotes ?? true;
   return (
     <div className="flex max-w-xl flex-col gap-1">
       <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm font-semibold">
@@ -226,8 +227,14 @@ function SystemQuotesSetting({ organisationId }: { organisationId: string }): Re
           type="checkbox"
           className="size-4"
           checked={checked}
-          disabled={!settings.data || save.isPending}
-          onChange={(e) => save.mutate({ organisationId, includeSystemQuotes: e.target.checked })}
+          disabled={!settings.data || save.isPending || choice !== null}
+          onChange={(e) => {
+            setChoice(e.target.checked);
+            save.mutate(
+              { organisationId, includeSystemQuotes: e.target.checked },
+              { onSettled: () => setChoice(null) },
+            );
+          }}
         />
         {t('quotes.settings.includeSystem')}
       </label>

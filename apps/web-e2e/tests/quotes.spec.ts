@@ -56,8 +56,10 @@ test.describe('club quotes', () => {
       const toggle = page.getByRole('checkbox', {
         name: "Show the standard quotes to the club's members",
       });
-      await expect(toggle).toBeChecked();
       await expect(toggle).toBeEnabled();
+      // On by default; a retry may find it off from the attempt before.
+      await toggle.check();
+      await expect(toggle).toBeChecked();
       await toggle.uncheck();
       await expect(toggle).not.toBeChecked();
       await page.reload();

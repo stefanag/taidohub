@@ -91,8 +91,13 @@ export function useDeleteQuote() {
   return useMutation({ mutationFn: (id: string) => deleteQuote(id), onSettled: invalidate });
 }
 
-/** Turns the system standard quotes on or off for a club's members. */
+/**
+ * Turns the system standard quotes on or off for a club's members. The saved
+ * settings go straight into the cache, so a switch bound to them does not
+ * show the old value while they are fetched again.
+ */
 export function useSaveQuoteSettings() {
+  const queryClient = useQueryClient();
   const invalidate = useInvalidateQuotes();
   return useMutation({
     mutationFn: ({
@@ -102,6 +107,8 @@ export function useSaveQuoteSettings() {
       organisationId: string;
       includeSystemQuotes: boolean;
     }) => saveQuoteSettings(organisationId, includeSystemQuotes),
+    onSuccess: (settings) =>
+      queryClient.setQueryData(quoteKeys.settings(settings.organisationId), settings),
     onSettled: invalidate,
   });
 }

@@ -126,6 +126,31 @@ describe('<QuoteManager>', () => {
   });
 
   it("turns the standard quotes off for the club's members", async () => {
+    // Like the server: what is saved is what is read back.
+    vi.mocked(api.saveQuoteSettings).mockImplementation(async (organisationId, include) => {
+      const saved = { organisationId, includeSystemQuotes: include };
+      vi.mocked(api.getQuoteSettings).mockResolvedValue(saved);
+      return saved;
+    });
+    renderManager();
+    const toggle = await screen.findByRole('checkbox', {
+      name: "Show the standard quotes to the club's members",
+    });
+    await waitFor(() => expect(toggle).toBeEnabled());
+    expect(toggle).toBeChecked();
+    await userEvent.click(toggle);
+    // Shown at once, not a moment later when the save has started.
+    expect(toggle).not.toBeChecked();
+    await waitFor(() =>
+      expect(api.saveQuoteSettings).toHaveBeenCalledWith(SCOPE.organisationId, false),
+    );
+  });
+
+  it('keeps showing the saved choice while the settings are fetched again', async () => {
+    vi.mocked(api.getQuoteSettings)
+      .mockResolvedValueOnce({ organisationId: SCOPE.organisationId, includeSystemQuotes: true })
+      // The refetch after saving never answers: the switch must not fall back to the old value.
+      .mockReturnValue(new Promise(() => {}));
     vi.mocked(api.saveQuoteSettings).mockResolvedValue({
       organisationId: SCOPE.organisationId,
       includeSystemQuotes: false,
@@ -135,11 +160,10 @@ describe('<QuoteManager>', () => {
       name: "Show the standard quotes to the club's members",
     });
     await waitFor(() => expect(toggle).toBeEnabled());
-    expect(toggle).toBeChecked();
     await userEvent.click(toggle);
-    await waitFor(() =>
-      expect(api.saveQuoteSettings).toHaveBeenCalledWith(SCOPE.organisationId, false),
-    );
+    await waitFor(() => expect(api.saveQuoteSettings).toHaveBeenCalled());
+    await waitFor(() => expect(toggle).toBeEnabled());
+    expect(toggle).not.toBeChecked();
   });
 
   it('offers no such setting for the system quotes', async () => {
