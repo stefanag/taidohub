@@ -2191,13 +2191,17 @@
     "tooLarge": "The file is over {{size}}."
   },
   "quotes": {
+    "settings": {
+      "includeSystem": "Show the standard quotes to the club's members",
+      "hint": "When on, the overview draws from the club's quotes and the standard quotes together. When off, only the club's own are shown, as long as it has any."
+    },
     "title": {
       "club": "Club quotes",
       "system": "Standard quotes"
     },
     "intro": {
-      "club": "A random quote in each member's language is shown on the overview. The club's orgadmins and instructors can add, change and delete quotes.",
-      "system": "Standard quotes are shown to users without a club, and to members whose club has no quote in their language. Only sysadmins manage them."
+      "club": "A random quote is shown on the overview, in each member's language, drawn from the club's quotes together with the standard quotes. The club's orgadmins and instructors can add, change and delete quotes.",
+      "system": "Standard quotes are shown to everyone: to club members together with the club's own quotes (unless the club has turned them off), and to everyone else on their own. Only sysadmins manage them."
     },
     "add": "Add quote",
     "club": "Club",
@@ -2207,11 +2211,10 @@
       "en": "English",
       "fi": "Suomi"
     },
-    "langNote": "Each quote is in one language. The overview shows quotes in the user's language.",
     "listLabel": "Quotes",
     "empty": {
-      "club": "No quotes in this language. Members who read in this language see the standard quotes.",
-      "system": "No standard quotes in this language."
+      "club": "The club has no quotes of its own yet. Its members see the standard quotes.",
+      "system": "No standard quotes yet."
     },
     "background": {
       "image": "Own picture",
@@ -2223,7 +2226,16 @@
       "edit": "Change quote"
     },
     "fields": {
-      "lang": "Language",
+      "textIn": {
+        "sv": "Quote in Swedish",
+        "en": "Quote in English",
+        "fi": "Quote in Finnish"
+      },
+      "sourceIn": {
+        "sv": "Source in Swedish",
+        "en": "Source in English",
+        "fi": "Source in Finnish"
+      },
       "text": "Quote",
       "originalText": "In the original language",
       "optional": "(optional)",
@@ -2239,7 +2251,7 @@
     "preview": "Preview",
     "save": "Save",
     "saved": "The quote is saved.",
-    "textRequired": "Write the quote.",
+    "textRequired": "Write the quote in Swedish, English and Finnish.",
     "edit": "Change the quote",
     "delete": "Delete the quote",
     "confirmDelete": {

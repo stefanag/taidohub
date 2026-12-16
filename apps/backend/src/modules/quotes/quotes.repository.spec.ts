@@ -20,6 +20,7 @@ function fakeDb(result: unknown[]) {
     'update',
     'set',
     'delete',
+    'onConflictDoUpdate',
   ]) {
     chain[name] = vi.fn(() => chain);
   }
@@ -34,17 +35,20 @@ describe('QuotesRepository', () => {
   const row = { id: 'q-1' };
 
   it('findRandom returns one row or null', async () => {
-    await expect(new QuotesRepository(fakeDb([row]).db).findRandom(null, 'sv')).resolves.toBe(row);
-    await expect(new QuotesRepository(fakeDb([]).db).findRandom('club', 'sv')).resolves.toBeNull();
+    await expect(new QuotesRepository(fakeDb([row]).db).findRandom(null, true)).resolves.toBe(row);
+    await expect(new QuotesRepository(fakeDb([]).db).findRandom('club', false)).resolves.toBeNull();
   });
 
   it('insert stores the scope and author with the fields', async () => {
     const { db, chain } = fakeDb([row]);
     const fields = {
-      lang: 'sv' as const,
-      text: 't',
+      textSv: 'sv',
+      textEn: 'en',
+      textFi: 'fi',
       originalText: null,
-      source: null,
+      sourceSv: null,
+      sourceEn: 'Source',
+      sourceFi: null,
       fallbackBackground: 'gradient' as const,
     };
     await expect(new QuotesRepository(db).insert('club', fields, 'u-1')).resolves.toBe(row);
@@ -62,6 +66,28 @@ describe('QuotesRepository', () => {
       backgroundFileId: 'f-1',
       updatedAt: expect.any(Date),
     });
+  });
+
+  it('findSettings returns the saved row or null', async () => {
+    const settings = { organisationId: 'club', includeSystemQuotes: false };
+    await expect(new QuotesRepository(fakeDb([settings]).db).findSettings('club')).resolves.toBe(
+      settings,
+    );
+    await expect(new QuotesRepository(fakeDb([]).db).findSettings('club')).resolves.toBeNull();
+  });
+
+  it('saveSettings inserts or updates the club row', async () => {
+    const { db, chain } = fakeDb([{ organisationId: 'club', includeSystemQuotes: false }]);
+    await new QuotesRepository(db).saveSettings('club', false);
+    expect(chain.values).toHaveBeenCalledWith({
+      organisationId: 'club',
+      includeSystemQuotes: false,
+    });
+    expect(chain.onConflictDoUpdate).toHaveBeenCalledWith(
+      expect.objectContaining({
+        set: { includeSystemQuotes: false, updatedAt: expect.any(Date) },
+      }),
+    );
   });
 
   it('delete returns the deleted row or null', async () => {

@@ -10,10 +10,13 @@ import type { Quote } from '@/entities/quote';
 const quote = (over: Partial<Quote>): Quote => ({
   id: 'q-1',
   organisationId: 'c5a1d6f0-9f3a-4b2c-8d4e-6f7a8b9c0d1e',
-  lang: 'sv',
-  text: 'Att hålla i är styrka.',
+  text: {
+    sv: 'Att hålla i är styrka.',
+    en: 'Perseverance is strength.',
+    fi: 'Sinnikkyys on voimaa.',
+  },
   originalText: '継続は力なり',
-  source: 'Japanskt ordspråk',
+  source: { sv: 'Japanskt ordspråk', en: 'Japanese proverb', fi: null },
   imageUrl: null,
   fallbackBackground: 'gradient',
   createdAt: '2026-12-16T10:00:00.000Z',
@@ -30,6 +33,8 @@ const api = vi.hoisted(() => ({
   removeQuoteBackground: vi.fn(),
   getRandomQuote: vi.fn(),
   getQuoteClubs: vi.fn(),
+  getQuoteSettings: vi.fn(),
+  saveQuoteSettings: vi.fn(),
 }));
 vi.mock('@/entities/quote/api/quote.api.js', () => api);
 
@@ -39,12 +44,12 @@ import { QuoteManager } from './QuoteManager.js';
 
 const SCOPE = { organisationId: 'c5a1d6f0-9f3a-4b2c-8d4e-6f7a8b9c0d1e' };
 
-function renderManager() {
+function renderManager(scope: React.ComponentProps<typeof QuoteManager>['scope'] = SCOPE) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
     <QueryClientProvider client={client}>
       <I18nextProvider i18n={i18n}>
-        <QuoteManager scope={SCOPE} initialLang="sv" />
+        <QuoteManager scope={scope} lang="en" />
       </I18nextProvider>
     </QueryClientProvider>,
   );
@@ -52,48 +57,56 @@ function renderManager() {
 
 describe('<QuoteManager>', () => {
   beforeEach(async () => {
+    vi.clearAllMocks();
     await i18n.changeLanguage('en');
     vi.mocked(api.getQuotes).mockResolvedValue([
-      quote({ id: 'q-sv', imageUrl: 'http://api/files/f-1' }),
+      quote({ id: 'q-1', imageUrl: 'http://api/files/f-1' }),
       quote({
-        id: 'q-fi',
-        lang: 'fi',
-        text: 'Sinnikkyys on voimaa.',
+        id: 'q-2',
+        text: { sv: 'Fall sju gånger.', en: 'Fall seven times.', fi: 'Kaadu.' },
+        source: { sv: null, en: null, fi: null },
         fallbackBackground: 'standard',
       }),
     ]);
+    vi.mocked(api.getQuoteSettings).mockResolvedValue({
+      organisationId: SCOPE.organisationId,
+      includeSystemQuotes: true,
+    });
   });
 
-  it('shows the quotes of one language at a time, with a count per language', async () => {
+  it("lists every quote in the user's language", async () => {
     renderManager();
-    expect(await screen.findByText('”Att hålla i är styrka.”')).toBeInTheDocument();
+    expect(await screen.findByText('”Perseverance is strength.”')).toBeInTheDocument();
+    expect(screen.getByText('— Japanese proverb')).toBeInTheDocument();
+    expect(screen.getByText('”Fall seven times.”')).toBeInTheDocument();
     expect(screen.getByText('Own picture')).toBeInTheDocument();
-    expect(screen.queryByText('”Sinnikkyys on voimaa.”')).toBeNull();
-
-    await userEvent.click(screen.getByRole('button', { name: /Suomi/ }));
-    expect(screen.getByText('”Sinnikkyys on voimaa.”')).toBeInTheDocument();
     expect(screen.getByText('Standard picture')).toBeInTheDocument();
-
-    await userEvent.click(screen.getByRole('button', { name: /English/ }));
-    expect(screen.getByRole('button', { name: /English/ })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByText(/No quotes in this language/)).toBeInTheDocument();
   });
 
-  it('adds a quote in the open language, with its background picture', async () => {
-    vi.mocked(api.createQuote).mockResolvedValue(quote({ id: 'q-new', lang: 'fi' }));
-    vi.mocked(api.setQuoteBackground).mockResolvedValue(quote({ id: 'q-new', lang: 'fi' }));
+  it('adds a quote in all three languages, with its background picture', async () => {
+    vi.mocked(api.createQuote).mockResolvedValue(quote({ id: 'q-new' }));
+    vi.mocked(api.setQuoteBackground).mockResolvedValue(quote({ id: 'q-new' }));
     renderManager();
-    await screen.findByText('”Att hålla i är styrka.”');
-    await userEvent.click(screen.getByRole('button', { name: /Suomi/ }));
+    await screen.findByText('”Perseverance is strength.”');
     await userEvent.click(screen.getByRole('button', { name: 'Add quote' }));
 
     const editor = screen.getByRole('region', { name: 'New quote' });
-    expect(within(editor).getByLabelText('Language')).toHaveValue('fi');
-    // Empty quote: refused before anything is sent.
+    // A language missing: refused before anything is sent, the empty fields marked.
+    await userEvent.type(within(editor).getByLabelText('Quote in English'), 'Fall seven times.');
     await userEvent.click(within(editor).getByRole('button', { name: 'Save' }));
-    expect(within(editor).getByText('Write the quote.')).toBeInTheDocument();
+    expect(
+      within(editor).getByText('Write the quote in Swedish, English and Finnish.'),
+    ).toBeInTheDocument();
+    expect(within(editor).getByLabelText('Quote in Swedish')).toHaveAttribute(
+      'aria-invalid',
+      'true',
+    );
+    expect(within(editor).getByLabelText('Quote in English')).not.toHaveAttribute('aria-invalid');
+    expect(api.createQuote).not.toHaveBeenCalled();
 
-    await userEvent.type(within(editor).getByLabelText('Quote'), 'Kaadu seitsemän kertaa.');
+    await userEvent.type(within(editor).getByLabelText('Quote in Swedish'), 'Fall sju gånger.');
+    await userEvent.type(within(editor).getByLabelText('Quote in Finnish'), 'Kaadu.');
+    await userEvent.type(within(editor).getByLabelText(/Source in English/), 'Japanese proverb');
     const file = new File(['jpg'], 'dojo.jpg', { type: 'image/jpeg' });
     await userEvent.upload(within(editor).getByLabelText('Background picture'), file);
     // With a picture, the fallback choice is not offered.
@@ -102,10 +115,9 @@ describe('<QuoteManager>', () => {
 
     await waitFor(() =>
       expect(api.createQuote).toHaveBeenCalledWith(SCOPE, {
-        lang: 'fi',
-        text: 'Kaadu seitsemän kertaa.',
+        text: { sv: 'Fall sju gånger.', en: 'Fall seven times.', fi: 'Kaadu.' },
         originalText: '',
-        source: '',
+        source: { sv: '', en: 'Japanese proverb', fi: '' },
         fallbackBackground: 'standard',
       }),
     );
@@ -113,36 +125,61 @@ describe('<QuoteManager>', () => {
     expect(await screen.findByRole('status')).toHaveTextContent('The quote is saved.');
   });
 
+  it("turns the standard quotes off for the club's members", async () => {
+    vi.mocked(api.saveQuoteSettings).mockResolvedValue({
+      organisationId: SCOPE.organisationId,
+      includeSystemQuotes: false,
+    });
+    renderManager();
+    const toggle = await screen.findByRole('checkbox', {
+      name: "Show the standard quotes to the club's members",
+    });
+    await waitFor(() => expect(toggle).toBeEnabled());
+    expect(toggle).toBeChecked();
+    await userEvent.click(toggle);
+    await waitFor(() =>
+      expect(api.saveQuoteSettings).toHaveBeenCalledWith(SCOPE.organisationId, false),
+    );
+  });
+
+  it('offers no such setting for the system quotes', async () => {
+    renderManager({ scope: 'system' });
+    await screen.findByText('”Perseverance is strength.”');
+    expect(screen.queryByRole('checkbox')).toBeNull();
+    expect(api.getQuoteSettings).not.toHaveBeenCalled();
+  });
+
   it('changes a quote and removes its picture', async () => {
     vi.mocked(api.updateQuote).mockResolvedValue(
-      quote({ id: 'q-sv', imageUrl: 'http://api/files/f-1' }),
+      quote({ id: 'q-1', imageUrl: 'http://api/files/f-1' }),
     );
-    vi.mocked(api.removeQuoteBackground).mockResolvedValue(quote({ id: 'q-sv' }));
+    vi.mocked(api.removeQuoteBackground).mockResolvedValue(quote({ id: 'q-1' }));
     renderManager();
-    await screen.findByText('”Att hålla i är styrka.”');
-    await userEvent.click(screen.getByRole('button', { name: 'Change the quote' }));
+    await screen.findByText('”Perseverance is strength.”');
+    await userEvent.click(screen.getAllByRole('button', { name: 'Change the quote' })[0]!);
     const editor = screen.getByRole('region', { name: 'Change quote' });
-    expect(within(editor).getByLabelText('Quote')).toHaveValue('Att hålla i är styrka.');
+    expect(within(editor).getByLabelText('Quote in Swedish')).toHaveValue('Att hålla i är styrka.');
+    expect(within(editor).getByLabelText(/Source in Finnish/)).toHaveValue('');
     await userEvent.click(within(editor).getByRole('button', { name: 'Remove picture' }));
     // Without a picture, the fallback is chosen.
     await userEvent.click(within(editor).getByLabelText('The standard picture (an enso)'));
     await userEvent.click(within(editor).getByRole('button', { name: 'Save' }));
     await waitFor(() =>
       expect(api.updateQuote).toHaveBeenCalledWith(
-        'q-sv',
+        'q-1',
         expect.objectContaining({ fallbackBackground: 'standard' }),
       ),
     );
-    expect(api.removeQuoteBackground).toHaveBeenCalledWith('q-sv');
+    expect(api.removeQuoteBackground).toHaveBeenCalledWith('q-1');
   });
 
   it('deletes a quote after confirmation', async () => {
     renderManager();
-    await screen.findByText('”Att hålla i är styrka.”');
-    await userEvent.click(screen.getByRole('button', { name: 'Delete the quote' }));
+    await screen.findByText('”Perseverance is strength.”');
+    await userEvent.click(screen.getAllByRole('button', { name: 'Delete the quote' })[0]!);
     const dialog = await screen.findByRole('dialog');
     expect(within(dialog).getByText('Delete the quote?')).toBeInTheDocument();
     await userEvent.click(within(dialog).getByRole('button', { name: 'Delete the quote' }));
-    await waitFor(() => expect(api.deleteQuote).toHaveBeenCalledWith('q-sv'));
+    await waitFor(() => expect(api.deleteQuote).toHaveBeenCalledWith('q-1'));
   });
 });

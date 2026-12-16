@@ -67,7 +67,7 @@ export function ClubQuotesPage(): React.ReactElement {
           <QuoteManager
             key={club.id}
             scope={{ organisationId: club.id }}
-            initialLang={quoteLangOf(language)}
+            lang={quoteLangOf(language)}
           />
         </>
       )}

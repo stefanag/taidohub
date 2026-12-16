@@ -4,13 +4,16 @@ Yleiskatsaus näyttää satunnaisen sitaatin lukijan kielellä. Seuran orgadmini
 
 ## Sitaattien lisääminen ja muuttaminen
 
-- **Kieli**: jokainen sitaatti on yhdellä kielellä, ruotsiksi, englanniksi tai suomeksi. Välilehdet näyttävät kunkin kielen sitaatit.
-- **Sitaatti** ja halutessasi sitaatti **alkuperäisellä kielellä** (esimerkiksi japaniksi) sekä sen **lähde**.
-- **Taustakuva**: oma valokuva, PNG, JPEG tai WebP, enintään 2 Mt. Vain kirjautuneet näkevät sen.
+- **Sitaatti**: jokainen sitaatti kirjoitetaan ruotsiksi, englanniksi ja suomeksi. Kaikki kolme vaaditaan, ja kukin jäsen näkee sen omalla kielellään.
+- **Lähde**: vapaaehtoinen, ja se annetaan kielittäin. Jos lähde puuttuu lukijan kielellä, näytetään englanninkielinen tai muuten jokin muu.
+- **Alkuperäisellä kielellä**: halutessasi sitaatti alkuperäisellä kielellään (esimerkiksi japaniksi). Se on sama kaikilla kielillä.
+- **Taustakuva**: oma valokuva, PNG, JPEG tai WebP, enintään 2 Mt, joka on käytössä kaikilla kolmella kielellä. Vain kirjautuneet näkevät sen.
 - Ilman kuvaa valitse **liukuväri** tai **vakiokuva**, enso-ympyrä.
 
-Esikatselu näyttää kortin sellaisena kuin jäsenet sen näkevät. Kun poistat sitaatin, myös sen kuva poistetaan.
+Esikatselu näyttää kortin sellaisena kuin jäsenet sen näkevät sinun kielelläsi. Kun poistat sitaatin, myös sen kuva poistetaan.
 
 ## Minkä sitaatin jäsen näkee
 
-Jäsen näkee seuransa sitaatin omalla kielellään. Jos seuralla ei ole sitaattia sillä kielellä tai jäsenellä ei ole seuraa, näytetään jokin **vakiositaateista**, joita järjestelmänvalvojat hallinnoivat kohdassa Järjestelmä › **Vakiositaatit**.
+Seuran jäsen näkee sitaatin, joka arvotaan seuran omista sitaateista yhdessä **vakiositaattien** kanssa, jokaisella sitaatilla sama mahdollisuus. Seura voi poistaa käytöstä asetuksen **Näytä vakiositaatit seuran jäsenille**. Silloin näytetään vain seuran omat sitaatit, kunhan niitä on.
+
+Liiton jäsenet ja käyttäjät, joilla ei ole seuraa, näkevät vakiositaatit. Järjestelmänvalvojat hallinnoivat niitä kohdassa Järjestelmä › **Vakiositaatit**.

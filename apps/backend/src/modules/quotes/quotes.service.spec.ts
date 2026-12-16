@@ -39,10 +39,13 @@ function row(overrides: Partial<DbQuote> = {}): DbQuote {
   return {
     id: 'q-1',
     organisationId: CLUB,
-    lang: 'sv',
-    text: 'Att hålla i är styrka.',
+    textSv: 'Att hålla i är styrka.',
+    textEn: 'Perseverance is strength.',
+    textFi: 'Sinnikkyys on voimaa.',
     originalText: '継続は力なり',
-    source: 'Japanskt ordspråk',
+    sourceSv: 'Japanskt ordspråk',
+    sourceEn: 'Japanese proverb',
+    sourceFi: null,
     backgroundFileId: null,
     fallbackBackground: 'gradient',
     createdByUserId: 'u-1',
@@ -92,6 +95,11 @@ describe('QuotesService', () => {
         .fn()
         .mockImplementation(async (_id, fileId) => row({ backgroundFileId: fileId })),
       delete: vi.fn().mockResolvedValue(row({ backgroundFileId: 'f-old' })),
+      findSettings: vi.fn().mockResolvedValue(null),
+      saveSettings: vi.fn().mockImplementation(async (organisationId, includeSystemQuotes) => ({
+        organisationId,
+        includeSystemQuotes,
+      })),
     };
     files = {
       store: vi.fn(),
@@ -128,18 +136,23 @@ describe('QuotesService', () => {
   const student = user({ memberships: [{ organisationId: CLUB, role: 'student' }] });
   const sysadmin = user({ id: 'admin', role: 'sysadmin' });
   const input = {
-    lang: 'fi' as const,
-    text: 'Sinnikkyys on voimaa.',
+    text: { sv: 'Att hålla i är styrka.', en: 'Perseverance is strength.', fi: 'Sinnikkyys.' },
     originalText: '',
-    source: null,
+    source: { sv: '', en: 'Japanese proverb', fi: null },
     fallbackBackground: 'standard' as const,
   };
 
-  it("lists a club's quotes for its instructor, with picture URLs", async () => {
+  it("lists a club's quotes for its instructor, in three languages with picture URLs", async () => {
     repo.listByScope!.mockResolvedValue([row({ backgroundFileId: 'f-1' })]);
     const [quote] = await service.list(instructor, { organisationId: CLUB });
     expect(repo.listByScope).toHaveBeenCalledWith(CLUB);
     expect(quote!.imageUrl).toBe('/api/files/f-1');
+    expect(quote!.text).toEqual({
+      sv: 'Att hålla i är styrka.',
+      en: 'Perseverance is strength.',
+      fi: 'Sinnikkyys on voimaa.',
+    });
+    expect(quote!.source).toEqual({ sv: 'Japanskt ordspråk', en: 'Japanese proverb', fi: null });
   });
 
   it("refuses another club's quotes, the system quotes, and a student", async () => {
@@ -164,10 +177,13 @@ describe('QuotesService', () => {
     expect(repo.insert).toHaveBeenCalledWith(
       CLUB,
       {
-        lang: 'fi',
-        text: 'Sinnikkyys on voimaa.',
+        textSv: 'Att hålla i är styrka.',
+        textEn: 'Perseverance is strength.',
+        textFi: 'Sinnikkyys.',
         originalText: null,
-        source: null,
+        sourceSv: null,
+        sourceEn: 'Japanese proverb',
+        sourceFi: null,
         fallbackBackground: 'standard',
       },
       'u-1',
@@ -223,14 +239,17 @@ describe('QuotesService', () => {
   });
 
   describe('random', () => {
-    it('picks from the club of the latest student membership', async () => {
+    const inClub = [{ organisationId: CLUB, role: 'student', updatedAt: now }];
+
+    it('draws from the club of the latest student membership, with the system quotes', async () => {
       memberships.listForUser.mockResolvedValue([
         { organisationId: OTHER_CLUB, role: 'student', updatedAt: new Date('2026-01-01') },
         { organisationId: CLUB, role: 'student', updatedAt: new Date('2026-06-01') },
       ]);
       repo.findRandom!.mockResolvedValueOnce(row());
-      expect((await service.random(student, 'sv'))?.id).toBe('q-1');
-      expect(repo.findRandom).toHaveBeenCalledWith(CLUB, 'sv');
+      expect((await service.random(student))?.id).toBe('q-1');
+      expect(repo.findSettings).toHaveBeenCalledWith(CLUB);
+      expect(repo.findRandom).toHaveBeenCalledWith(CLUB, true);
     });
 
     it('uses the first club one teaches at when one is not a student, skipping federations', async () => {
@@ -238,25 +257,64 @@ describe('QuotesService', () => {
         { organisationId: FEDERATION, role: 'orgadmin', updatedAt: now },
         { organisationId: OTHER_CLUB, role: 'instructor', updatedAt: now },
       ]);
-      await service.random(instructor, 'en');
-      expect(repo.findRandom).toHaveBeenNthCalledWith(1, OTHER_CLUB, 'en');
+      await service.random(instructor);
+      expect(repo.findRandom).toHaveBeenNthCalledWith(1, OTHER_CLUB, true);
     });
 
-    it('falls back to a system standard quote when the club has none in the language', async () => {
-      memberships.listForUser.mockResolvedValue([
-        { organisationId: CLUB, role: 'student', updatedAt: now },
-      ]);
+    it("draws only from the club's own quotes when the club turned the system quotes off", async () => {
+      memberships.listForUser.mockResolvedValue(inClub);
+      repo.findSettings!.mockResolvedValue({ organisationId: CLUB, includeSystemQuotes: false });
+      repo.findRandom!.mockResolvedValueOnce(row());
+      expect((await service.random(student))?.organisationId).toBe(CLUB);
+      expect(repo.findRandom).toHaveBeenCalledTimes(1);
+      expect(repo.findRandom).toHaveBeenCalledWith(CLUB, false);
+    });
+
+    it('still shows a system quote when such a club has none of its own', async () => {
+      memberships.listForUser.mockResolvedValue(inClub);
+      repo.findSettings!.mockResolvedValue({ organisationId: CLUB, includeSystemQuotes: false });
       repo
         .findRandom!.mockResolvedValueOnce(null)
         .mockResolvedValueOnce(row({ organisationId: null }));
-      expect((await service.random(student, 'fi'))?.organisationId).toBeNull();
-      expect(repo.findRandom).toHaveBeenNthCalledWith(2, null, 'fi');
+      expect((await service.random(student))?.organisationId).toBeNull();
+      expect(repo.findRandom).toHaveBeenNthCalledWith(2, null, true);
     });
 
-    it('gives a user without a club a system standard quote, or null', async () => {
-      expect(await service.random(user(), 'sv')).toBeNull();
+    it('gives a federation member or a user without a club a system quote, or null', async () => {
+      memberships.listForUser.mockResolvedValue([
+        { organisationId: FEDERATION, role: 'orgadmin', updatedAt: now },
+      ]);
+      expect(await service.random(user())).toBeNull();
       expect(repo.findRandom).toHaveBeenCalledTimes(1);
-      expect(repo.findRandom).toHaveBeenCalledWith(null, 'sv');
+      expect(repo.findRandom).toHaveBeenCalledWith(null, true);
+      expect(repo.findSettings).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('settings', () => {
+    it("gives a club's defaults when nothing is saved", async () => {
+      await expect(service.settings(instructor, CLUB)).resolves.toEqual({
+        organisationId: CLUB,
+        includeSystemQuotes: true,
+      });
+    });
+
+    it("saves a club's choice for its instructor", async () => {
+      await expect(service.saveSettings(instructor, CLUB, false)).resolves.toEqual({
+        organisationId: CLUB,
+        includeSystemQuotes: false,
+      });
+      expect(repo.saveSettings).toHaveBeenCalledWith(CLUB, false);
+    });
+
+    it('refuses a student, another club and a federation', async () => {
+      await expect(service.settings(student, CLUB)).rejects.toThrow();
+      await expect(service.saveSettings(instructor, OTHER_CLUB, false)).rejects.toThrow();
+      const fedAdmin = user({ memberships: [{ organisationId: FEDERATION, role: 'orgadmin' }] });
+      await expect(service.saveSettings(fedAdmin, FEDERATION, false)).rejects.toBeInstanceOf(
+        BadRequestException,
+      );
+      expect(repo.saveSettings).not.toHaveBeenCalled();
     });
   });
 

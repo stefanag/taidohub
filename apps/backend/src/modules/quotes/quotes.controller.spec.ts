@@ -12,12 +12,14 @@ describe('QuotesController', () => {
   const service = {
     random: vi.fn().mockResolvedValue(null),
     setBackground: vi.fn().mockResolvedValue({ id: 'q-1' }),
+    settings: vi.fn().mockResolvedValue({ organisationId: 'c', includeSystemQuotes: true }),
+    saveSettings: vi.fn().mockResolvedValue({ organisationId: 'c', includeSystemQuotes: false }),
   };
   const controller = new QuotesController(service as unknown as QuotesService);
 
   it('wraps the random quote, so "none" is an object and not an empty body', async () => {
-    await expect(controller.random({ lang: 'fi' }, user)).resolves.toEqual({ quote: null });
-    expect(service.random).toHaveBeenCalledWith(user, 'fi');
+    await expect(controller.random(user)).resolves.toEqual({ quote: null });
+    expect(service.random).toHaveBeenCalledWith(user);
   });
 
   it('passes the raw upload with its type and name to the service', async () => {
@@ -31,5 +33,12 @@ describe('QuotesController', () => {
       body: req.body,
       originalName: 'dojo kväll.png',
     });
+  });
+
+  it('passes the club and the choice to the settings service', async () => {
+    await controller.settings({ organisationId: 'c' }, user);
+    expect(service.settings).toHaveBeenCalledWith(user, 'c');
+    await controller.saveSettings({ organisationId: 'c' }, { includeSystemQuotes: false }, user);
+    expect(service.saveSettings).toHaveBeenCalledWith(user, 'c', false);
   });
 });

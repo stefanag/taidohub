@@ -16,16 +16,20 @@ import { buildTestApp, hasDatabase } from '../helpers/app-factory.js';
 
 /**
  * Dashboard quotes against the real app and database
- * (docs/superpowers/plans/2026-12-16-dashboard-and-quotes.md): a club's
- * instructor manages its quotes and no other club's, only sysadmin manages
- * the system standard quotes, the random quote comes from the user's club or
- * else the system, and a background is a private file signed-in users read.
+ * (docs/superpowers/plans/2026-12-16-dashboard-and-quotes.md and
+ * 2026-12-16-multilingual-quotes.md): a club's instructor manages its quotes,
+ * each in three languages, and no other club's; only sysadmin manages the
+ * system standard quotes; a club member's random quote comes from the club's
+ * own quotes together with the system's, unless the club turned the system's
+ * off; a background is a private file signed-in users read.
  */
 const PASSWORD = 'quotes-e2e-password-123';
 const ORIGIN = (process.env.WEB_ORIGIN ?? 'http://localhost:5173').split(',')[0]!.trim();
 const JPEG = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.from('rest of a jpeg')]);
 
-type Name = 'admin' | 'instructor' | 'student' | 'outsider' | 'otherAdmin';
+type Name = 'admin' | 'instructor' | 'student' | 'outsider' | 'otherAdmin' | 'fedAdmin';
+
+const TEXT = { sv: 'Att hålla i är styrka.', en: 'Perseverance is strength.', fi: 'Sinnikkyys.' };
 
 describe.skipIf(!hasDatabase())('Quotes (integration)', () => {
   let app: NestExpressApplication;
@@ -58,11 +62,11 @@ describe.skipIf(!hasDatabase())('Quotes (integration)', () => {
       .send({ email, password: PASSWORD });
   };
 
-  const club = async (code: string) => {
+  const club = async (code: string, type: 'club' | 'national_federation' = 'club') => {
     const [row] = await db
       .insert(organisations)
       .values({
-        type: 'club',
+        type,
         shortCode: `${code}${stamp}`,
         nameEn: code,
         nameSv: code,
@@ -79,15 +83,24 @@ describe.skipIf(!hasDatabase())('Quotes (integration)', () => {
   beforeAll(async () => {
     ({ app, close } = await buildTestApp());
     db = app.get<DrizzleDb>(DRIZZLE);
-    for (const name of ['admin', 'instructor', 'student', 'outsider', 'otherAdmin'] as const) {
+    for (const name of [
+      'admin',
+      'instructor',
+      'student',
+      'outsider',
+      'otherAdmin',
+      'fedAdmin',
+    ] as const) {
       await signIn(name);
     }
     clubId = await club('QA');
     otherClubId = await club('QB');
+    const federationId = await club('QF', 'national_federation');
     await db.insert(organisationMembership).values([
       { userId: ids.instructor, organisationId: clubId, role: 'instructor' },
       { userId: ids.student, organisationId: clubId, role: 'student' },
       { userId: ids.otherAdmin, organisationId: otherClubId, role: 'orgadmin' },
+      { userId: ids.fedAdmin, organisationId: federationId, role: 'orgadmin' },
     ]);
   });
 
@@ -105,18 +118,17 @@ describe.skipIf(!hasDatabase())('Quotes (integration)', () => {
     expect((await agents.otherAdmin.get(`/api/quotes?organisationId=${clubId}`)).status).toBe(403);
 
     const created = await save(agents.instructor, `organisationId=${clubId}`, {
-      lang: 'sv',
-      text: '  Att hålla i är styrka.  ',
+      text: { ...TEXT, sv: '  Att hålla i är styrka.  ' },
       originalText: '継続は力なり',
-      source: '',
+      source: { sv: '', en: 'Japanese proverb' },
       fallbackBackground: 'standard',
     });
     expect(created.status).toBe(201);
     const quote = QuoteSchema.parse(created.body);
     expect(quote).toMatchObject({
       organisationId: clubId,
-      text: 'Att hålla i är styrka.',
-      source: null,
+      text: TEXT,
+      source: { sv: null, en: 'Japanese proverb', fi: null },
       imageUrl: null,
     });
     quoteId = quote.id;
@@ -124,7 +136,10 @@ describe.skipIf(!hasDatabase())('Quotes (integration)', () => {
     const list = await agents.instructor.get(`/api/quotes?organisationId=${clubId}`).expect(200);
     expect(list.body.map((q: { id: string }) => q.id)).toEqual([quoteId]);
 
-    const body = { lang: 'sv', text: 'Ändrad.', fallbackBackground: 'gradient' };
+    const body = {
+      text: { ...TEXT, sv: 'Ändrad.' },
+      fallbackBackground: 'gradient',
+    };
     expect(
       (await agents.otherAdmin.put(`/api/quotes/${quoteId}`).set('Origin', ORIGIN).send(body))
         .status,
@@ -134,26 +149,32 @@ describe.skipIf(!hasDatabase())('Quotes (integration)', () => {
       .set('Origin', ORIGIN)
       .send(body)
       .expect(200);
-    expect(updated.body).toMatchObject({ text: 'Ändrad.', fallbackBackground: 'gradient' });
+    expect(updated.body).toMatchObject({
+      text: { ...TEXT, sv: 'Ändrad.' },
+      fallbackBackground: 'gradient',
+    });
   });
 
-  it('refuses an empty quote or a scope that is not given exactly once', async () => {
-    expect(
-      (
-        await save(agents.instructor, `organisationId=${clubId}`, {
-          lang: 'sv',
-          text: ' ',
-          fallbackBackground: 'gradient',
-        })
-      ).status,
-    ).toBe(400);
+  it('refuses a quote missing a language, or a scope that is not given exactly once', async () => {
+    for (const text of [
+      { ...TEXT, fi: ' ' },
+      { sv: TEXT.sv, en: TEXT.en },
+    ]) {
+      expect(
+        (
+          await save(agents.instructor, `organisationId=${clubId}`, {
+            text,
+            fallbackBackground: 'gradient',
+          })
+        ).status,
+      ).toBe(400);
+    }
     expect((await agents.instructor.get('/api/quotes')).status).toBe(400);
   });
 
   it('lets only sysadmin manage the system standard quotes', async () => {
     const body = {
-      lang: 'fi',
-      text: `Sinnikkyys on voimaa ${stamp}.`,
+      text: { ...TEXT, fi: `Sinnikkyys on voimaa ${stamp}.` },
       fallbackBackground: 'gradient',
     };
     expect((await save(agents.instructor, 'scope=system', body)).status).toBe(403);
@@ -165,21 +186,69 @@ describe.skipIf(!hasDatabase())('Quotes (integration)', () => {
     expect(list.body.map((q: { id: string }) => q.id)).toContain(created.body.id);
   });
 
-  it("gives a random quote from the user's club, else a system standard quote", async () => {
-    const own = await agents.student.get('/api/quotes/random?lang=sv').expect(200);
-    expect(own.body.quote).toMatchObject({ id: quoteId, organisationId: clubId });
+  /** Where `count` random quotes for the agent come from: the club's, or the system's. */
+  const draws = async (agent: request.Agent, count: number) => {
+    const from = new Set<string | null>();
+    for (let i = 0; i < count; i++) {
+      const res = await agent.get('/api/quotes/random').expect(200);
+      from.add(res.body.quote.organisationId as string | null);
+    }
+    return from;
+  };
 
-    // The club has no Finnish quote: the system's.
-    const fi = await agents.student.get('/api/quotes/random?lang=fi').expect(200);
-    expect(fi.body.quote.organisationId).toBeNull();
-    expect(fi.body.quote.lang).toBe('fi');
+  it("mixes a club member's quotes from the club and the system", async () => {
+    // One club quote and at least the one system quote created above (other
+    // suites may have emptied the seeded ones): 40 draws miss neither except
+    // with a chance of about 1 in 500 000 000 000.
+    expect(await draws(agents.student, 40)).toEqual(new Set([clubId, null]));
+    // Federation members and users without an organisation: the system's only.
+    expect(await draws(agents.fedAdmin, 10)).toEqual(new Set([null]));
+    expect(await draws(agents.outsider, 10)).toEqual(new Set([null]));
+    expect((await request(app.getHttpServer()).get('/api/quotes/random')).status).toBe(401);
+  });
 
-    // Without a club: only system quotes.
-    const outsider = await agents.outsider.get('/api/quotes/random?lang=fi').expect(200);
-    expect(outsider.body.quote.organisationId).toBeNull();
+  it('lets the club turn the system quotes off, and falls back to them when it has none', async () => {
+    const url = `/api/quotes/settings?organisationId=${clubId}`;
+    expect((await agents.instructor.get(url).expect(200)).body).toEqual({
+      organisationId: clubId,
+      includeSystemQuotes: true,
+    });
+    for (const agent of [agents.student, agents.otherAdmin]) {
+      expect(
+        (await agent.put(url).set('Origin', ORIGIN).send({ includeSystemQuotes: false })).status,
+      ).toBe(403);
+    }
+    expect(
+      (
+        await agents.fedAdmin
+          .get('/api/quotes/settings?organisationId=' + orgIds[2])
+          .set('Origin', ORIGIN)
+      ).status,
+    ).toBe(400);
 
-    expect((await agents.student.get('/api/quotes/random?lang=de')).status).toBe(400);
-    expect((await request(app.getHttpServer()).get('/api/quotes/random?lang=sv')).status).toBe(401);
+    await agents.instructor
+      .put(url)
+      .set('Origin', ORIGIN)
+      .send({ includeSystemQuotes: false })
+      .expect(200);
+    expect(await draws(agents.student, 10)).toEqual(new Set([clubId]));
+
+    // Another club with the system quotes off but no quotes of its own.
+    await agents.otherAdmin
+      .put(`/api/quotes/settings?organisationId=${otherClubId}`)
+      .set('Origin', ORIGIN)
+      .send({ includeSystemQuotes: false })
+      .expect(200);
+    await db
+      .insert(organisationMembership)
+      .values({ userId: ids.outsider, organisationId: otherClubId, role: 'student' });
+    expect(await draws(agents.outsider, 5)).toEqual(new Set([null]));
+
+    await agents.instructor
+      .put(url)
+      .set('Origin', ORIGIN)
+      .send({ includeSystemQuotes: true })
+      .expect(200);
   });
 
   it('lists the clubs one may manage quotes for', async () => {

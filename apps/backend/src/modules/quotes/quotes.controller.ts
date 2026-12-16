@@ -34,13 +34,15 @@ import {
   QuoteClubDto,
   QuoteDto,
   QuoteScopeQueryDto,
+  QuoteSettingsDto,
+  QuoteSettingsQueryDto,
   RandomQuoteDto,
-  RandomQuoteQueryDto,
   SaveQuoteDto,
+  SaveQuoteSettingsDto,
 } from './dto/quote.dto.js';
 import { QuotesService } from './quotes.service.js';
 
-import type { Quote, QuoteClub, RandomQuote } from '@repo/contracts/quotes';
+import type { Quote, QuoteClub, QuoteSettings, RandomQuote } from '@repo/contracts/quotes';
 import type { Request } from 'express';
 
 /**
@@ -61,17 +63,14 @@ export class QuotesController {
   @ApiEndpoint({
     summary: 'A random quote for the dashboard.',
     description:
-      "From the caller's club in the language, else a system standard quote; null when there is none.",
+      "In all three languages. For a club member, from the club's own quotes together with the system quotes (only the club's own when it has turned the system quotes off and has some); for anyone else, a system quote. null when there is none.",
     operationId: 'QuotesController_random',
     ok: RandomQuoteDto,
     errorType: ErrorEnvelopeDto,
-    errors: ['400', '401'],
+    errors: ['401'],
   })
-  async random(
-    @Query() query: RandomQuoteQueryDto,
-    @CurrentUser() user: AuthenticatedUser,
-  ): Promise<RandomQuote> {
-    return { quote: await this.quotes.random(user, query.lang) };
+  async random(@CurrentUser() user: AuthenticatedUser): Promise<RandomQuote> {
+    return { quote: await this.quotes.random(user) };
   }
 
   @Get('clubs')
@@ -86,6 +85,45 @@ export class QuotesController {
   })
   clubs(@CurrentUser() user: AuthenticatedUser): Promise<QuoteClub[]> {
     return this.quotes.clubs(user);
+  }
+
+  // Before `:id`, so PUT /quotes/settings is not read as a quote id.
+  @Get('settings')
+  @CheckAbility('manage', 'Quote')
+  @ApiOkResponse({ type: QuoteSettingsDto })
+  @ApiEndpoint({
+    summary: "A club's quote settings.",
+    description: 'The defaults (system quotes included) when the club has saved none.',
+    operationId: 'QuotesController_settings',
+    ok: QuoteSettingsDto,
+    errorType: ErrorEnvelopeDto,
+    errors: ['400', '401', '403', '404'],
+  })
+  settings(
+    @Query() query: QuoteSettingsQueryDto,
+    @CurrentUser() user: AuthenticatedUser,
+  ): Promise<QuoteSettings> {
+    return this.quotes.settings(user, query.organisationId);
+  }
+
+  @Put('settings')
+  @CheckAbility('manage', 'Quote')
+  @ApiBody({ type: SaveQuoteSettingsDto })
+  @ApiEndpoint({
+    summary: "Change a club's quote settings.",
+    description:
+      "includeSystemQuotes=false draws only from the club's own quotes, as long as it has any.",
+    operationId: 'QuotesController_saveSettings',
+    ok: QuoteSettingsDto,
+    errorType: ErrorEnvelopeDto,
+    errors: ['400', '401', '403', '404'],
+  })
+  saveSettings(
+    @Query() query: QuoteSettingsQueryDto,
+    @Body() body: SaveQuoteSettingsDto,
+    @CurrentUser() user: AuthenticatedUser,
+  ): Promise<QuoteSettings> {
+    return this.quotes.saveSettings(user, query.organisationId, body.includeSystemQuotes);
   }
 
   @Get()

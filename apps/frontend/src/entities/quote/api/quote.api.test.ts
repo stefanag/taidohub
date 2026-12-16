@@ -5,17 +5,27 @@ vi.mock('@/shared/api', async (orig) => {
   return { ...actual, httpClient: vi.fn(), uploadFile: vi.fn() };
 });
 
-import { createQuote, getQuotes, getRandomQuote, setQuoteBackground } from './quote.api.js';
+import {
+  createQuote,
+  getQuoteSettings,
+  getQuotes,
+  getRandomQuote,
+  saveQuoteSettings,
+  setQuoteBackground,
+} from './quote.api.js';
 
 import { httpClient, uploadFile } from '@/shared/api';
 
 const ROW = {
   id: '7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5',
   organisationId: null,
-  lang: 'sv',
-  text: 'Fall sju gånger, res dig åtta.',
+  text: {
+    sv: 'Fall sju gånger, res dig åtta.',
+    en: 'Fall seven times, stand up eight.',
+    fi: 'Kaadu seitsemän kertaa, nouse kahdeksan.',
+  },
   originalText: '七転び八起き',
-  source: 'Japanskt ordspråk',
+  source: { sv: 'Japanskt ordspråk', en: 'Japanese proverb', fi: null },
   imageUrl: '/api/files/0b6f8a52-3f41-4d47-9a39-3a0f6f7b2c11',
   fallbackBackground: 'standard',
   createdAt: '2026-12-16T10:00:00.000Z',
@@ -37,7 +47,10 @@ describe('quote API', () => {
 
   it('creates in the scope', async () => {
     http.mockResolvedValue({ ...ROW, imageUrl: null });
-    const input = { lang: 'sv' as const, text: 't', fallbackBackground: 'gradient' as const };
+    const input = {
+      text: { sv: 't', en: 't', fi: 't' },
+      fallbackBackground: 'gradient' as const,
+    };
     await createQuote({ organisationId: 'org' }, input);
     expect(http).toHaveBeenCalledWith('/api/quotes', {
       method: 'POST',
@@ -46,10 +59,29 @@ describe('quote API', () => {
     });
   });
 
-  it('gives null when there is no quote in the language', async () => {
+  it('gives the random quote in all languages, or null when there is none', async () => {
+    http.mockResolvedValue({ quote: ROW });
+    expect((await getRandomQuote())?.text.fi).toBe(ROW.text.fi);
+    expect(http).toHaveBeenCalledWith('/api/quotes/random');
     http.mockResolvedValue({ quote: null });
-    await expect(getRandomQuote('fi')).resolves.toBeNull();
-    expect(http).toHaveBeenCalledWith('/api/quotes/random', { query: { lang: 'fi' } });
+    await expect(getRandomQuote()).resolves.toBeNull();
+  });
+
+  it("reads and saves a club's settings", async () => {
+    const org = 'c5a1d6f0-9f3a-4b2c-8d4e-6f7a8b9c0d1e';
+    http.mockResolvedValue({ organisationId: org, includeSystemQuotes: true });
+    await expect(getQuoteSettings(org)).resolves.toEqual({
+      organisationId: org,
+      includeSystemQuotes: true,
+    });
+    expect(http).toHaveBeenCalledWith('/api/quotes/settings', { query: { organisationId: org } });
+    http.mockResolvedValue({ organisationId: org, includeSystemQuotes: false });
+    await saveQuoteSettings(org, false);
+    expect(http).toHaveBeenLastCalledWith('/api/quotes/settings', {
+      method: 'PUT',
+      query: { organisationId: org },
+      body: { includeSystemQuotes: false },
+    });
   });
 
   it('uploads a background picture to the quote', async () => {

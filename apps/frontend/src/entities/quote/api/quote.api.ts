@@ -1,11 +1,12 @@
 import {
   QuoteClubSchema,
   QuoteSchema,
+  QuoteSettingsSchema,
   RandomQuoteSchema,
   type Quote,
   type QuoteClub,
-  type QuoteLang,
   type QuoteScopeQuery,
+  type QuoteSettings,
   type SaveQuoteInput,
 } from '@repo/contracts/quotes';
 import { QuotesRoutes } from '@repo/contracts/routes';
@@ -57,9 +58,9 @@ export async function removeQuoteBackground(id: string): Promise<Quote> {
   return withPictureUrl(QuoteSchema.parse(raw));
 }
 
-/** A random quote for the dashboard, or null when there is none in the language. */
-export async function getRandomQuote(lang: QuoteLang): Promise<Quote | null> {
-  const raw = await httpClient(QuotesRoutes.random, { query: { lang } });
+/** A random quote for the dashboard, in all three languages; null when there is none. */
+export async function getRandomQuote(): Promise<Quote | null> {
+  const raw = await httpClient(QuotesRoutes.random);
   const { quote } = RandomQuoteSchema.parse(raw);
   return quote ? withPictureUrl(quote) : null;
 }
@@ -68,4 +69,23 @@ export async function getRandomQuote(lang: QuoteLang): Promise<Quote | null> {
 export async function getQuoteClubs(): Promise<QuoteClub[]> {
   const raw = await httpClient(QuotesRoutes.clubs);
   return QuoteClubSchema.array().parse(raw);
+}
+
+/** A club's quote settings. */
+export async function getQuoteSettings(organisationId: string): Promise<QuoteSettings> {
+  const raw = await httpClient(QuotesRoutes.settings, { query: { organisationId } });
+  return QuoteSettingsSchema.parse(raw);
+}
+
+/** Turns the system standard quotes on or off for a club's members. */
+export async function saveQuoteSettings(
+  organisationId: string,
+  includeSystemQuotes: boolean,
+): Promise<QuoteSettings> {
+  const raw = await httpClient(QuotesRoutes.settings, {
+    method: 'PUT',
+    query: { organisationId },
+    body: { includeSystemQuotes },
+  });
+  return QuoteSettingsSchema.parse(raw);
 }

@@ -4,7 +4,7 @@ Kojelauta on ensimmäinen sivu kirjautumisen jälkeen. Siihen on koottu tärkein
 
 **Tilanteesi.** Suuri kortti näyttää nykyisen vyöarvosi ja sen kuvan vyökatalogista (tai, jos sinulla on shogo-arvonimi, arvonimen ja sen vyön), vyökokeesi päivämäärän ja sen, onko seura vahvistanut sen. Sen alla näet, kuinka pitkälle olet edennyt kohti seuraavaa vyöarvoa: kuinka monta sen vaatimuksista olet merkinnyt valmiiksi. Linkki vie edistymissivulle, jossa näet, mitä on jäljellä. Kun harjoituspäiväkirja ja vyökokeet ovat käytössä, kortin alaosa näyttää tämän viikon harjoituskerrat ja seuraavan vyökokeen päivämäärän.
 
-**Sitaatti.** Tilanteesi vieressä näkyy satunnainen sitaatti kielelläsi seuraltasi. Jos seurallasi ei ole sitaatteja kielelläsi tai et kuulu seuraan, näytetään sen sijaan vakiositaatti. Paina "Uusi sitaatti" saadaksesi toisen. Seuran ylläpitäjät ja ohjaajat hallinnoivat seuran sitaatteja.
+**Sitaatti.** Tilanteesi vieressä näkyy satunnainen sitaatti kielelläsi, seurasi sitaateista yhdessä vakiositaattien kanssa (tai vain seuran omista, jos seura on valinnut niin). Jos et kuulu seuraan, näytetään vakiositaatti. Paina "Uusi sitaatti" saadaksesi toisen. Seuran ylläpitäjät ja ohjaajat hallinnoivat seuran sitaatteja.
 
 **Hoidettavaa.** Ohjaajana tai seuran ylläpitäjänä näet tässä, mikä odottaa sinua: päätettävät jäsenhakemukset, päätarkastajana hyväksyttävät pöytäkirjat, vastuullasi olevat seurattavat ehdot, tekoälyavustajan ehdottamat muutokset sekä seuraava vyökoe ilmoittautuneiden määrineen. Jokainen kortti vie paikkaan, jossa tehtävä hoidetaan. Jäsenhakemuksista voit päättää suoraan kojelaudalla. Osio piilotetaan, kun hoidettavaa ei ole.
 

@@ -9,8 +9,8 @@ import { ErrorCodes } from '@repo/contracts/errors';
 import {
   type Quote,
   type QuoteClub,
-  type QuoteLang,
   type QuoteScopeQuery,
+  type QuoteSettings,
   type SaveQuoteInput,
 } from '@repo/contracts/quotes';
 
@@ -26,8 +26,10 @@ import type { DbQuote } from '../../infrastructure/database/schema/index.js';
 
 /**
  * Quotes for the dashboard: a club's (managed by its orgadmins and
- * instructors) and the system standard quotes (managed by sysadmin). See
- * docs/superpowers/plans/2026-12-16-dashboard-and-quotes.md.
+ * instructors) and the system standard quotes (managed by sysadmin), each in
+ * Swedish, English and Finnish. See
+ * docs/superpowers/plans/2026-12-16-dashboard-and-quotes.md and
+ * docs/superpowers/plans/2026-12-16-multilingual-quotes.md.
  *
  * Every change checks `manage Quote` on the quote's own organisation (null
  * for a system quote) with the caller's ability; the controller gate cannot,
@@ -118,17 +120,42 @@ export class QuotesService {
   }
 
   /**
-   * A random quote in the language for the caller's dashboard: from the
-   * caller's club (decision 8: the most recently changed student membership,
-   * else the first club where they teach or administer), else a system
-   * standard quote (decisions 2 and 7). null when there is none.
+   * A random quote for the caller's dashboard, every candidate with the same
+   * chance. For a member of a club (decision 8 of the dashboard plan: the most
+   * recently changed student membership, else the first club where they
+   * teach or administer): the club's own quotes together with the system
+   * quotes, or only the club's own when the club has turned the system quotes
+   * off and has any. For anyone else (a federation member, a user without an
+   * organisation): a system quote. null when there is none.
    */
-  async random(actor: AuthenticatedUser, lang: QuoteLang): Promise<Quote | null> {
+  async random(actor: AuthenticatedUser): Promise<Quote | null> {
     const club = await this.clubOf(actor);
-    const row =
-      (club ? await this.repo.findRandom(club, lang) : null) ??
-      (await this.repo.findRandom(null, lang));
+    let row: DbQuote | null;
+    if (club === null) {
+      row = await this.repo.findRandom(null, true);
+    } else if ((await this.repo.findSettings(club))?.includeSystemQuotes ?? true) {
+      row = await this.repo.findRandom(club, true);
+    } else {
+      row = (await this.repo.findRandom(club, false)) ?? (await this.repo.findRandom(null, true));
+    }
     return row ? (await this.toApiList([row]))[0]! : null;
+  }
+
+  /** A club's quote settings, the defaults when it has none saved. */
+  async settings(actor: AuthenticatedUser, organisationId: string): Promise<QuoteSettings> {
+    await this.manageableScope(actor, { organisationId });
+    const row = await this.repo.findSettings(organisationId);
+    return { organisationId, includeSystemQuotes: row?.includeSystemQuotes ?? true };
+  }
+
+  async saveSettings(
+    actor: AuthenticatedUser,
+    organisationId: string,
+    includeSystemQuotes: boolean,
+  ): Promise<QuoteSettings> {
+    await this.manageableScope(actor, { organisationId });
+    const row = await this.repo.saveSettings(organisationId, includeSystemQuotes);
+    return { organisationId, includeSystemQuotes: row.includeSystemQuotes };
   }
 
   private async clubOf(actor: AuthenticatedUser): Promise<string | null> {
@@ -205,10 +232,9 @@ export class QuotesService {
     return rows.map((r) => ({
       id: r.id,
       organisationId: r.organisationId,
-      lang: r.lang,
-      text: r.text,
+      text: { sv: r.textSv, en: r.textEn, fi: r.textFi },
       originalText: r.originalText,
-      source: r.source,
+      source: { sv: r.sourceSv, en: r.sourceEn, fi: r.sourceFi },
       imageUrl: r.backgroundFileId ? (urls.get(r.backgroundFileId) ?? null) : null,
       fallbackBackground: r.fallbackBackground,
       createdAt: r.createdAt.toISOString(),
@@ -219,10 +245,13 @@ export class QuotesService {
 
 function fields(input: SaveQuoteInput): QuoteFields {
   return {
-    lang: input.lang,
-    text: input.text,
+    textSv: input.text.sv,
+    textEn: input.text.en,
+    textFi: input.text.fi,
     originalText: input.originalText || null,
-    source: input.source || null,
+    sourceSv: input.source?.sv || null,
+    sourceEn: input.source?.en || null,
+    sourceFi: input.source?.fi || null,
     fallbackBackground: input.fallbackBackground,
   };
 }

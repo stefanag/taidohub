@@ -2174,13 +2174,17 @@
     "tooLarge": "Tiedosto on yli {{size}}."
   },
   "quotes": {
+    "settings": {
+      "includeSystem": "Näytä vakiositaatit seuran jäsenille",
+      "hint": "Kun asetus on päällä, sitaatti arvotaan seuran sitaateista ja vakiositaateista yhdessä. Kun se on pois päältä, näytetään vain seuran omat, kunhan niitä on."
+    },
     "title": {
       "club": "Seuran sitaatit",
       "system": "Vakiositaatit"
     },
     "intro": {
-      "club": "Yleiskatsauksessa näytetään satunnainen sitaatti jäsenen kielellä. Seuran orgadminit ja ohjaajat voivat lisätä, muuttaa ja poistaa sitaatteja.",
-      "system": "Vakiositaatit näytetään käyttäjille, joilla ei ole seuraa, ja jäsenille, joiden seuralla ei ole sitaattia heidän kielellään. Vain sysadmin hallinnoi niitä."
+      "club": "Kojelaudalla näytetään satunnainen sitaatti kunkin jäsenen kielellä, seuran sitaateista yhdessä vakiositaattien kanssa. Seuran ylläpitäjät ja ohjaajat voivat lisätä, muuttaa ja poistaa sitaatteja.",
+      "system": "Vakiositaatit näytetään kaikille: seuran jäsenille yhdessä seuran omien sitaattien kanssa (ellei seura ole poistanut niitä käytöstä) ja kaikille muille sellaisinaan. Vain järjestelmänvalvojat hallinnoivat niitä."
     },
     "add": "Lisää sitaatti",
     "club": "Seura",
@@ -2190,11 +2194,10 @@
       "en": "English",
       "fi": "Suomi"
     },
-    "langNote": "Jokainen sitaatti on yhdellä kielellä. Yleiskatsaus näyttää sitaatit käyttäjän valitsemalla kielellä.",
     "listLabel": "Sitaatit",
     "empty": {
-      "club": "Tällä kielellä ei ole sitaatteja. Tätä kieltä käyttävät jäsenet näkevät silloin vakiositaatit.",
-      "system": "Tällä kielellä ei ole vakiositaatteja."
+      "club": "Seuralla ei ole vielä omia sitaatteja. Jäsenet näkevät vakiositaatit.",
+      "system": "Ei vielä vakiositaatteja."
     },
     "background": {
       "image": "Oma kuva",
@@ -2206,7 +2209,16 @@
       "edit": "Muuta sitaattia"
     },
     "fields": {
-      "lang": "Kieli",
+      "textIn": {
+        "sv": "Sitaatti ruotsiksi",
+        "en": "Sitaatti englanniksi",
+        "fi": "Sitaatti suomeksi"
+      },
+      "sourceIn": {
+        "sv": "Lähde ruotsiksi",
+        "en": "Lähde englanniksi",
+        "fi": "Lähde suomeksi"
+      },
       "text": "Sitaatti",
       "originalText": "Alkuperäisellä kielellä",
       "optional": "(valinnainen)",
@@ -2222,7 +2234,7 @@
     "preview": "Esikatselu",
     "save": "Tallenna",
     "saved": "Sitaatti on tallennettu.",
-    "textRequired": "Kirjoita sitaatti.",
+    "textRequired": "Kirjoita sitaatti ruotsiksi, englanniksi ja suomeksi.",
     "edit": "Muuta sitaattia",
     "delete": "Poista sitaatti",
     "confirmDelete": {

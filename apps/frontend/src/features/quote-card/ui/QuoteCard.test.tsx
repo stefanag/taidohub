@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { I18nextProvider } from 'react-i18next';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -20,10 +20,13 @@ function quote(overrides: Partial<Quote>): Quote {
   return {
     id: 'q1',
     organisationId: null,
-    lang: 'en',
-    text: 'Fall seven times, stand up eight.',
+    text: {
+      sv: 'Fall sju gånger, res dig åtta.',
+      en: 'Fall seven times, stand up eight.',
+      fi: 'Kaadu seitsemän kertaa, nouse kahdeksan.',
+    },
     originalText: null,
-    source: 'Japanese proverb',
+    source: { sv: null, en: 'Japanese proverb', fi: 'Japanilainen sananlasku' },
     imageUrl: null,
     fallbackBackground: 'gradient',
     createdAt: '2026-01-01T00:00:00.000Z',
@@ -70,11 +73,29 @@ describe('<QuoteCard>', () => {
   });
 
   it('draws a new quote on request', async () => {
-    api.getRandomQuote
-      .mockResolvedValueOnce(quote({}))
-      .mockResolvedValueOnce(quote({ id: 'q2', text: 'The nail that sticks out gets hammered.' }));
+    api.getRandomQuote.mockResolvedValueOnce(quote({})).mockResolvedValueOnce(
+      quote({
+        id: 'q2',
+        text: { sv: 'Spiken', en: 'The nail that sticks out gets hammered.', fi: 'Naula' },
+      }),
+    );
     renderCard();
     await userEvent.click(await screen.findByRole('button', { name: 'New quote' }));
     expect(await screen.findByText(/The nail that sticks out/)).toBeInTheDocument();
+  });
+
+  it('shows the same quote in the new language when the language changes', async () => {
+    api.getRandomQuote.mockResolvedValue(quote({}));
+    renderCard();
+    expect(await screen.findByText(/Fall seven times/)).toBeInTheDocument();
+    expect(screen.getByText(/Japanese proverb/)).toBeInTheDocument();
+    await act(() => i18n.changeLanguage('sv'));
+    expect(await screen.findByText(/Fall sju gånger/)).toBeInTheDocument();
+    // No Swedish source: the English one.
+    expect(screen.getByText(/Japanese proverb/)).toBeInTheDocument();
+    await act(() => i18n.changeLanguage('fi'));
+    expect(await screen.findByText(/Kaadu seitsemän kertaa/)).toBeInTheDocument();
+    expect(screen.getByText(/Japanilainen sananlasku/)).toBeInTheDocument();
+    expect(api.getRandomQuote).toHaveBeenCalledTimes(1);
   });
 });
