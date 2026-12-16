@@ -96,6 +96,7 @@ describe('QuotesService', () => {
         .mockImplementation(async (_id, fileId) => row({ backgroundFileId: fileId })),
       delete: vi.fn().mockResolvedValue(row({ backgroundFileId: 'f-old' })),
       findSettings: vi.fn().mockResolvedValue(null),
+      insertMany: vi.fn().mockImplementation(async (_org, items: unknown[]) => items.length),
       saveSettings: vi.fn().mockImplementation(async (organisationId, includeSystemQuotes) => ({
         organisationId,
         includeSystemQuotes,
@@ -288,6 +289,72 @@ describe('QuotesService', () => {
       expect(repo.findRandom).toHaveBeenCalledTimes(1);
       expect(repo.findRandom).toHaveBeenCalledWith(null, true);
       expect(repo.findSettings).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('export and import', () => {
+    it("exports the scope's quotes as a file, without pictures or ids", async () => {
+      repo.listByScope!.mockResolvedValue([row({ backgroundFileId: 'f-1' })]);
+      const file = await service.exportFile(instructor, { organisationId: CLUB });
+      expect(repo.listByScope).toHaveBeenCalledWith(CLUB);
+      expect(file).toMatchObject({ format: 'taidohub-quotes', version: 1 });
+      expect(file.quotes).toEqual([
+        {
+          text: {
+            sv: 'Att hålla i är styrka.',
+            en: 'Perseverance is strength.',
+            fi: 'Sinnikkyys on voimaa.',
+          },
+          originalText: '継続は力なり',
+          source: { sv: 'Japanskt ordspråk', en: 'Japanese proverb', fi: null },
+          fallbackBackground: row().fallbackBackground,
+        },
+      ]);
+    });
+
+    it('imports new quotes and skips the same texts already there or earlier in the batch', async () => {
+      repo.listByScope!.mockResolvedValue([row()]);
+      const existing = {
+        text: {
+          sv: 'Att hålla i är styrka.',
+          en: ' Perseverance is strength. ',
+          fi: 'Sinnikkyys on voimaa.',
+        },
+        fallbackBackground: 'gradient' as const,
+      };
+      const fresh = {
+        text: { sv: 'Ny', en: 'New', fi: 'Uusi' },
+        source: { en: 'Someone' },
+        fallbackBackground: 'standard' as const,
+      };
+      await expect(
+        service.importQuotes(instructor, { organisationId: CLUB }, [existing, fresh, fresh]),
+      ).resolves.toEqual({ imported: 1, skipped: 2 });
+      expect(repo.insertMany).toHaveBeenCalledWith(
+        CLUB,
+        [
+          {
+            textSv: 'Ny',
+            textEn: 'New',
+            textFi: 'Uusi',
+            originalText: null,
+            sourceSv: null,
+            sourceEn: 'Someone',
+            sourceFi: null,
+            fallbackBackground: 'standard',
+          },
+        ],
+        instructor.id,
+      );
+    });
+
+    it('refuses export and import outside the scopes one manages', async () => {
+      await expect(service.exportFile(student, { organisationId: CLUB })).rejects.toThrow();
+      await expect(service.exportFile(instructor, { scope: 'system' })).rejects.toThrow();
+      await expect(
+        service.importQuotes(instructor, { organisationId: OTHER_CLUB }, []),
+      ).rejects.toThrow();
+      expect(repo.insertMany).not.toHaveBeenCalled();
     });
   });
 

@@ -1,3 +1,7 @@
+import { readFile } from 'node:fs/promises';
+
+import { QuoteFileSchema } from '@repo/contracts/quotes';
+
 import { storageState } from '../fixtures/env.js';
 import { expect, test } from '../fixtures/test.js';
 import { unique } from '../fixtures/world.js';
@@ -77,5 +81,30 @@ test.describe('club quotes', () => {
       await page.goto('/club/quotes');
       await expect(page.getByText('You do not administer or teach at any club.')).toBeVisible();
     });
+  });
+});
+
+test.describe('standard quotes', () => {
+  test.use({ storageState: storageState.sysadmin });
+
+  test('a sysadmin exports them to a JSON file and imports it again, adding nothing', async ({
+    page,
+  }) => {
+    await page.goto('/admin/quotes');
+    const [download] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('button', { name: 'Export' }).click(),
+    ]);
+    expect(download.suggestedFilename()).toMatch(
+      /^taidohub-quotes-system-\d{4}-\d{2}-\d{2}\.json$/,
+    );
+    const path = await download.path();
+    const file = QuoteFileSchema.parse(JSON.parse(await readFile(path, 'utf8')));
+    // Texts only: no pictures and no ids.
+    expect(JSON.stringify(file)).not.toMatch(/imageUrl|"id"/);
+
+    await page.getByLabel('Choose a quote file to import').setInputFiles(path);
+    const n = file.quotes.length;
+    await expect(page.getByRole('status')).toHaveText(`0 quotes imported, ${n} already here.`);
   });
 });

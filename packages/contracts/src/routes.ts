@@ -166,6 +166,10 @@ export const QuotesRoutes = {
   clubs: '/api/quotes/clubs',
   /** GET / PUT — a club's quote settings (`?organisationId=`). */
   settings: '/api/quotes/settings',
+  /** GET — the scope's quotes as a file (`?scope=system` or `?organisationId=`). */
+  export: '/api/quotes/export',
+  /** POST — a batch of a file's quotes, added to the scope. */
+  import: '/api/quotes/import',
 } as const;
 
 export const DashboardRoutes = {

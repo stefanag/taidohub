@@ -35,8 +35,14 @@ const api = vi.hoisted(() => ({
   getQuoteClubs: vi.fn(),
   getQuoteSettings: vi.fn(),
   saveQuoteSettings: vi.fn(),
+  exportQuotes: vi.fn(),
+  importQuotes: vi.fn(),
 }));
-vi.mock('@/entities/quote/api/quote.api.js', () => api);
+// The network calls are mocked; the file helpers (read, download) stay real.
+vi.mock('@/entities/quote/api/quote.api.js', async (orig) => ({
+  ...(await orig<object>()),
+  ...api,
+}));
 
 import i18n from '@/i18n';
 
@@ -205,5 +211,62 @@ describe('<QuoteManager>', () => {
     expect(within(dialog).getByText('Delete the quote?')).toBeInTheDocument();
     await userEvent.click(within(dialog).getByRole('button', { name: 'Delete the quote' }));
     await waitFor(() => expect(api.deleteQuote).toHaveBeenCalledWith('q-1'));
+  });
+
+  const quoteFile = {
+    format: 'taidohub-quotes' as const,
+    version: 1 as const,
+    exportedAt: '2026-12-16T20:00:00.000Z',
+    quotes: [
+      {
+        text: { sv: 'a', en: 'b', fi: 'c' },
+        originalText: null,
+        source: { sv: null, en: null, fi: null },
+        fallbackBackground: 'gradient' as const,
+      },
+    ],
+  };
+
+  it("exports the club's quotes as a JSON file", async () => {
+    vi.mocked(api.exportQuotes).mockResolvedValue(quoteFile);
+    const createObjectURL = vi.fn(() => 'blob:quotes');
+    const revokeObjectURL = vi.fn();
+    Object.assign(URL, { createObjectURL, revokeObjectURL });
+    const clicked = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    renderManager();
+    await userEvent.click(await screen.findByRole('button', { name: 'Export' }));
+    await waitFor(() => expect(clicked).toHaveBeenCalled());
+    expect(api.exportQuotes).toHaveBeenCalledWith(SCOPE);
+    const blob = (createObjectURL.mock.calls[0] as unknown as [Blob])[0];
+    expect(JSON.parse(await blob.text())).toEqual(quoteFile);
+    clicked.mockRestore();
+  });
+
+  it('imports a chosen file and says how many were added and already here', async () => {
+    vi.mocked(api.importQuotes).mockResolvedValue({ imported: 3, skipped: 1 });
+    renderManager();
+    await screen.findByText('”Perseverance is strength.”');
+    const file = new File([JSON.stringify(quoteFile)], 'quotes.json', {
+      type: 'application/json',
+    });
+    await userEvent.upload(screen.getByLabelText('Choose a quote file to import'), file);
+    expect(await screen.findByRole('status')).toHaveTextContent(
+      '3 quotes imported, 1 already here.',
+    );
+    expect(api.importQuotes).toHaveBeenCalledWith(SCOPE, quoteFile);
+  });
+
+  it('refuses a file that is not a quote file, sending nothing', async () => {
+    renderManager();
+    await screen.findByText('”Perseverance is strength.”');
+    const input = screen.getByLabelText('Choose a quote file to import');
+    await userEvent.upload(input, new File(['nope'], 'x.json', { type: 'application/json' }));
+    expect(await screen.findByText('The file is not a JSON file.')).toBeInTheDocument();
+    await userEvent.upload(
+      input,
+      new File([JSON.stringify({ format: 'other' })], 'y.json', { type: 'application/json' }),
+    );
+    expect(await screen.findByText(/is not a TaidoHub quote file/)).toBeInTheDocument();
+    expect(api.importQuotes).not.toHaveBeenCalled();
   });
 });

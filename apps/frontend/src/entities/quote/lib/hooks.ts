@@ -5,7 +5,9 @@ import {
   deleteQuote,
   getQuoteClubs,
   getQuotes,
+  exportQuotes,
   getQuoteSettings,
+  importQuotes,
   getRandomQuote,
   removeQuoteBackground,
   saveQuoteSettings,
@@ -13,7 +15,7 @@ import {
   updateQuote,
 } from '../api/quote.api.js';
 
-import type { QuoteScopeQuery, SaveQuoteInput } from '@repo/contracts/quotes';
+import type { QuoteFile, QuoteScopeQuery, SaveQuoteInput } from '@repo/contracts/quotes';
 
 export const quoteKeys = {
   all: ['quotes'] as const,
@@ -109,6 +111,21 @@ export function useSaveQuoteSettings() {
     }) => saveQuoteSettings(organisationId, includeSystemQuotes),
     onSuccess: (settings) =>
       queryClient.setQueryData(quoteKeys.settings(settings.organisationId), settings),
+    onSettled: invalidate,
+  });
+}
+
+/** Fetches the scope's quotes as a file (for download). */
+export function useExportQuotes() {
+  return useMutation({ mutationFn: (scope: QuoteScopeQuery) => exportQuotes(scope) });
+}
+
+/** Adds a quote file's quotes to the scope, skipping those already there. */
+export function useImportQuotes() {
+  const invalidate = useInvalidateQuotes();
+  return useMutation({
+    mutationFn: ({ scope, file }: { scope: QuoteScopeQuery; file: QuoteFile }) =>
+      importQuotes(scope, file),
     onSettled: invalidate,
   });
 }

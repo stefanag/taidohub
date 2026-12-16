@@ -1,6 +1,8 @@
 export type {
+  ImportQuotesResult,
   Quote,
   QuoteClub,
+  QuoteFile,
   QuoteFallbackBackground,
   QuoteLang,
   QuoteScopeQuery,
@@ -19,9 +21,12 @@ export {
   quotesQueryOptions,
   randomQuoteQueryOptions,
   useDeleteQuote,
+  useExportQuotes,
+  useImportQuotes,
   useSaveQuote,
   useSaveQuoteSettings,
 } from './lib/hooks.js';
+export { downloadQuoteFile, QuoteFileError, readQuoteFile } from './api/quote.api.js';
 
 export { QuoteBackground, type QuoteBackgroundProps } from './ui/QuoteBackground.js';
 export { QuoteFace, type QuoteFaceProps } from './ui/QuoteFace.js';

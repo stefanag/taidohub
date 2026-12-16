@@ -195,3 +195,64 @@ export const SaveQuoteSettingsSchema = z
   .object({ includeSystemQuotes: z.boolean() })
   .meta({ id: 'SaveQuoteSettingsInput', example: { includeSystemQuotes: false } });
 export type SaveQuoteSettingsInput = z.infer<typeof SaveQuoteSettingsSchema>;
+
+/**
+ * Quotes as a file, for moving them between clubs or environments: texts and
+ * fallback background only, no pictures, no ids. Exported by
+ * `GET /api/quotes/export`; its quotes are imported in batches by
+ * `POST /api/quotes/import`.
+ */
+export const QUOTE_FILE_FORMAT = 'taidohub-quotes';
+/** At most this many quotes in one file. */
+export const QUOTE_FILE_MAX = 500;
+/** At most this many quotes in one import request (the web app sends a file in batches). */
+export const QUOTE_IMPORT_BATCH = 50;
+
+export const QuoteFileSchema = z
+  .object({
+    format: z.literal(QUOTE_FILE_FORMAT),
+    version: z.literal(1),
+    exportedAt: z.iso.datetime(),
+    quotes: z.array(SaveQuoteSchema).max(QUOTE_FILE_MAX),
+  })
+  .meta({
+    id: 'QuoteFile',
+    description:
+      'Quotes as a JSON file: each in Swedish, English and Finnish, with source, original text and fallback background. No pictures and no ids.',
+    example: {
+      format: QUOTE_FILE_FORMAT,
+      version: 1,
+      exportedAt: '2026-12-16T20:00:00.000Z',
+      quotes: [
+        {
+          text: {
+            sv: 'Fall sju gånger, res dig åtta.',
+            en: 'Fall seven times, stand up eight.',
+            fi: 'Kaadu seitsemän kertaa, nouse kahdeksan.',
+          },
+          originalText: '七転び八起き',
+          source: { sv: 'Japanskt ordspråk', en: 'Japanese proverb', fi: null },
+          fallbackBackground: 'standard',
+        },
+      ],
+    },
+  });
+export type QuoteFile = z.infer<typeof QuoteFileSchema>;
+
+export const ImportQuotesSchema = z
+  .object({ quotes: z.array(SaveQuoteSchema).min(1).max(QUOTE_IMPORT_BATCH) })
+  .meta({
+    id: 'ImportQuotesInput',
+    description:
+      "A batch of a quote file's quotes to add to the scope. A quote whose three texts are the same as an existing one's (or an earlier one's in the batch) is skipped.",
+  });
+export type ImportQuotesInput = z.infer<typeof ImportQuotesSchema>;
+
+export const ImportQuotesResultSchema = z
+  .object({
+    imported: z.number().int().min(0),
+    /** Quotes left out because the same texts were already there. */
+    skipped: z.number().int().min(0),
+  })
+  .meta({ id: 'ImportQuotesResult', example: { imported: 4, skipped: 1 } });
+export type ImportQuotesResult = z.infer<typeof ImportQuotesResultSchema>;

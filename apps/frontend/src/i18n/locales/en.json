@@ -2191,6 +2191,17 @@
     "tooLarge": "The file is over {{size}}."
   },
   "quotes": {
+    "exportFile": {
+      "action": "Export"
+    },
+    "importFile": {
+      "action": "Import",
+      "choose": "Choose a quote file to import",
+      "done_one": "{{count}} quote imported, {{skipped}} already here.",
+      "done_other": "{{count}} quotes imported, {{skipped}} already here.",
+      "notJson": "The file is not a JSON file.",
+      "invalid": "The file is not a TaidoHub quote file, or a quote in it is missing a text in Swedish, English or Finnish."
+    },
     "settings": {
       "includeSystem": "Show the standard quotes to the club's members",
       "hint": "When on, the overview draws from the club's quotes and the standard quotes together. When off, only the club's own are shown, as long as it has any."

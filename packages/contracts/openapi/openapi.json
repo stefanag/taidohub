@@ -649,6 +649,224 @@
         ]
       }
     },
+    "/api/quotes/export": {
+      "get": {
+        "description": "Texts, original text, sources and fallback background in all three languages; no pictures and no ids. For a club (organisationId) or the system standard quotes (scope=system, sysadmin).",
+        "operationId": "QuotesController_export",
+        "parameters": [
+          {
+            "name": "organisationId",
+            "required": false,
+            "in": "query",
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-id": "QuoteScopeQuery",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "A club's quotes (organisationId) or the system standard quotes (scope=system).",
+              "example": {
+                "organisationId": "c5a1d6f0-9f3a-4b2c-8d4e-6f7a8b9c0d1e"
+              }
+            },
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "scope",
+            "required": false,
+            "in": "query",
+            "const": "system",
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-id": "QuoteScopeQuery",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "A club's quotes (organisationId) or the system standard quotes (scope=system).",
+              "example": {
+                "organisationId": "c5a1d6f0-9f3a-4b2c-8d4e-6f7a8b9c0d1e"
+              }
+            },
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuoteFileDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "The scope's quotes as a file.",
+        "tags": [
+          "quotes"
+        ]
+      }
+    },
+    "/api/quotes/import": {
+      "post": {
+        "description": "At most 50 quotes per request, added all or none. A quote with the same three texts as an existing one (or an earlier one in the batch) is skipped.",
+        "operationId": "QuotesController_import",
+        "parameters": [
+          {
+            "name": "organisationId",
+            "required": false,
+            "in": "query",
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-id": "QuoteScopeQuery",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "A club's quotes (organisationId) or the system standard quotes (scope=system).",
+              "example": {
+                "organisationId": "c5a1d6f0-9f3a-4b2c-8d4e-6f7a8b9c0d1e"
+              }
+            },
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "scope",
+            "required": false,
+            "in": "query",
+            "const": "system",
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-id": "QuoteScopeQuery",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "A club's quotes (organisationId) or the system standard quotes (scope=system).",
+              "example": {
+                "organisationId": "c5a1d6f0-9f3a-4b2c-8d4e-6f7a8b9c0d1e"
+              }
+            },
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportQuotesDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportQuotesResultDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Add a batch of a quote file's quotes to the scope.",
+        "tags": [
+          "quotes"
+        ]
+      }
+    },
     "/api/quotes": {
       "get": {
         "operationId": "QuotesController_list",
@@ -10625,6 +10843,754 @@
         },
         "required": [
           "includeSystemQuotes"
+        ]
+      },
+      "QuoteFileDto": {
+        "type": "object",
+        "properties": {
+          "format": {
+            "type": "string",
+            "const": "taidohub-quotes",
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-$defs": {
+              "SaveQuoteInput": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "object",
+                    "properties": {
+                      "sv": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                      },
+                      "en": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                      },
+                      "fi": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                      }
+                    },
+                    "required": [
+                      "sv",
+                      "en",
+                      "fi"
+                    ]
+                  },
+                  "originalText": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 120
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "source": {
+                    "type": "object",
+                    "properties": {
+                      "sv": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "maxLength": 120
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "en": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "maxLength": 120
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "fi": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "maxLength": 120
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "fallbackBackground": {
+                    "$ref": "#/$defs/QuoteFallbackBackground"
+                  }
+                },
+                "required": [
+                  "text",
+                  "fallbackBackground"
+                ],
+                "description": "A quote to create or replace, in all three languages. Its background picture is set separately (PUT /api/quotes/:id/background).",
+                "example": {
+                  "text": {
+                    "sv": "Fall sju gånger, res dig åtta.",
+                    "en": "Fall seven times, stand up eight.",
+                    "fi": "Kaadu seitsemän kertaa, nouse kahdeksan."
+                  },
+                  "originalText": "七転び八起き",
+                  "source": {
+                    "sv": "Japanskt ordspråk",
+                    "en": "Japanese proverb",
+                    "fi": "Japanilainen sananlasku"
+                  },
+                  "fallbackBackground": "standard"
+                }
+              },
+              "QuoteFallbackBackground": {
+                "type": "string",
+                "enum": [
+                  "gradient",
+                  "standard"
+                ],
+                "description": "What the card shows behind a quote without its own picture: a gradient, or the standard picture (an enso)."
+              }
+            },
+            "x-nestjs_zod-parent-id": "QuoteFile",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "Quotes as a JSON file: each in Swedish, English and Finnish, with source, original text and fallback background. No pictures and no ids.",
+              "example": {
+                "format": "taidohub-quotes",
+                "version": 1,
+                "exportedAt": "2026-12-16T20:00:00.000Z",
+                "quotes": [
+                  {
+                    "text": {
+                      "sv": "Fall sju gånger, res dig åtta.",
+                      "en": "Fall seven times, stand up eight.",
+                      "fi": "Kaadu seitsemän kertaa, nouse kahdeksan."
+                    },
+                    "originalText": "七転び八起き",
+                    "source": {
+                      "sv": "Japanskt ordspråk",
+                      "en": "Japanese proverb",
+                      "fi": null
+                    },
+                    "fallbackBackground": "standard"
+                  }
+                ]
+              }
+            }
+          },
+          "version": {
+            "type": "number",
+            "const": 1,
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-$defs": {
+              "SaveQuoteInput": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "object",
+                    "properties": {
+                      "sv": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                      },
+                      "en": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                      },
+                      "fi": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                      }
+                    },
+                    "required": [
+                      "sv",
+                      "en",
+                      "fi"
+                    ]
+                  },
+                  "originalText": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 120
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "source": {
+                    "type": "object",
+                    "properties": {
+                      "sv": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "maxLength": 120
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "en": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "maxLength": 120
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "fi": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "maxLength": 120
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "fallbackBackground": {
+                    "$ref": "#/$defs/QuoteFallbackBackground"
+                  }
+                },
+                "required": [
+                  "text",
+                  "fallbackBackground"
+                ],
+                "description": "A quote to create or replace, in all three languages. Its background picture is set separately (PUT /api/quotes/:id/background).",
+                "example": {
+                  "text": {
+                    "sv": "Fall sju gånger, res dig åtta.",
+                    "en": "Fall seven times, stand up eight.",
+                    "fi": "Kaadu seitsemän kertaa, nouse kahdeksan."
+                  },
+                  "originalText": "七転び八起き",
+                  "source": {
+                    "sv": "Japanskt ordspråk",
+                    "en": "Japanese proverb",
+                    "fi": "Japanilainen sananlasku"
+                  },
+                  "fallbackBackground": "standard"
+                }
+              },
+              "QuoteFallbackBackground": {
+                "type": "string",
+                "enum": [
+                  "gradient",
+                  "standard"
+                ],
+                "description": "What the card shows behind a quote without its own picture: a gradient, or the standard picture (an enso)."
+              }
+            },
+            "x-nestjs_zod-parent-id": "QuoteFile",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "Quotes as a JSON file: each in Swedish, English and Finnish, with source, original text and fallback background. No pictures and no ids.",
+              "example": {
+                "format": "taidohub-quotes",
+                "version": 1,
+                "exportedAt": "2026-12-16T20:00:00.000Z",
+                "quotes": [
+                  {
+                    "text": {
+                      "sv": "Fall sju gånger, res dig åtta.",
+                      "en": "Fall seven times, stand up eight.",
+                      "fi": "Kaadu seitsemän kertaa, nouse kahdeksan."
+                    },
+                    "originalText": "七転び八起き",
+                    "source": {
+                      "sv": "Japanskt ordspråk",
+                      "en": "Japanese proverb",
+                      "fi": null
+                    },
+                    "fallbackBackground": "standard"
+                  }
+                ]
+              }
+            }
+          },
+          "exportedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-$defs": {
+              "SaveQuoteInput": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "object",
+                    "properties": {
+                      "sv": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                      },
+                      "en": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                      },
+                      "fi": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                      }
+                    },
+                    "required": [
+                      "sv",
+                      "en",
+                      "fi"
+                    ]
+                  },
+                  "originalText": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 120
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "source": {
+                    "type": "object",
+                    "properties": {
+                      "sv": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "maxLength": 120
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "en": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "maxLength": 120
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "fi": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "maxLength": 120
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "fallbackBackground": {
+                    "$ref": "#/$defs/QuoteFallbackBackground"
+                  }
+                },
+                "required": [
+                  "text",
+                  "fallbackBackground"
+                ],
+                "description": "A quote to create or replace, in all three languages. Its background picture is set separately (PUT /api/quotes/:id/background).",
+                "example": {
+                  "text": {
+                    "sv": "Fall sju gånger, res dig åtta.",
+                    "en": "Fall seven times, stand up eight.",
+                    "fi": "Kaadu seitsemän kertaa, nouse kahdeksan."
+                  },
+                  "originalText": "七転び八起き",
+                  "source": {
+                    "sv": "Japanskt ordspråk",
+                    "en": "Japanese proverb",
+                    "fi": "Japanilainen sananlasku"
+                  },
+                  "fallbackBackground": "standard"
+                }
+              },
+              "QuoteFallbackBackground": {
+                "type": "string",
+                "enum": [
+                  "gradient",
+                  "standard"
+                ],
+                "description": "What the card shows behind a quote without its own picture: a gradient, or the standard picture (an enso)."
+              }
+            },
+            "x-nestjs_zod-parent-id": "QuoteFile",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "Quotes as a JSON file: each in Swedish, English and Finnish, with source, original text and fallback background. No pictures and no ids.",
+              "example": {
+                "format": "taidohub-quotes",
+                "version": 1,
+                "exportedAt": "2026-12-16T20:00:00.000Z",
+                "quotes": [
+                  {
+                    "text": {
+                      "sv": "Fall sju gånger, res dig åtta.",
+                      "en": "Fall seven times, stand up eight.",
+                      "fi": "Kaadu seitsemän kertaa, nouse kahdeksan."
+                    },
+                    "originalText": "七転び八起き",
+                    "source": {
+                      "sv": "Japanskt ordspråk",
+                      "en": "Japanese proverb",
+                      "fi": null
+                    },
+                    "fallbackBackground": "standard"
+                  }
+                ]
+              }
+            }
+          },
+          "quotes": {
+            "maxItems": 500,
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/SaveQuoteInput"
+            },
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-$defs": {
+              "SaveQuoteInput": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "object",
+                    "properties": {
+                      "sv": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                      },
+                      "en": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                      },
+                      "fi": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                      }
+                    },
+                    "required": [
+                      "sv",
+                      "en",
+                      "fi"
+                    ]
+                  },
+                  "originalText": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 120
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "source": {
+                    "type": "object",
+                    "properties": {
+                      "sv": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "maxLength": 120
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "en": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "maxLength": 120
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "fi": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "maxLength": 120
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "fallbackBackground": {
+                    "$ref": "#/$defs/QuoteFallbackBackground"
+                  }
+                },
+                "required": [
+                  "text",
+                  "fallbackBackground"
+                ],
+                "description": "A quote to create or replace, in all three languages. Its background picture is set separately (PUT /api/quotes/:id/background).",
+                "example": {
+                  "text": {
+                    "sv": "Fall sju gånger, res dig åtta.",
+                    "en": "Fall seven times, stand up eight.",
+                    "fi": "Kaadu seitsemän kertaa, nouse kahdeksan."
+                  },
+                  "originalText": "七転び八起き",
+                  "source": {
+                    "sv": "Japanskt ordspråk",
+                    "en": "Japanese proverb",
+                    "fi": "Japanilainen sananlasku"
+                  },
+                  "fallbackBackground": "standard"
+                }
+              },
+              "QuoteFallbackBackground": {
+                "type": "string",
+                "enum": [
+                  "gradient",
+                  "standard"
+                ],
+                "description": "What the card shows behind a quote without its own picture: a gradient, or the standard picture (an enso)."
+              }
+            },
+            "x-nestjs_zod-parent-id": "QuoteFile",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "Quotes as a JSON file: each in Swedish, English and Finnish, with source, original text and fallback background. No pictures and no ids.",
+              "example": {
+                "format": "taidohub-quotes",
+                "version": 1,
+                "exportedAt": "2026-12-16T20:00:00.000Z",
+                "quotes": [
+                  {
+                    "text": {
+                      "sv": "Fall sju gånger, res dig åtta.",
+                      "en": "Fall seven times, stand up eight.",
+                      "fi": "Kaadu seitsemän kertaa, nouse kahdeksan."
+                    },
+                    "originalText": "七転び八起き",
+                    "source": {
+                      "sv": "Japanskt ordspråk",
+                      "en": "Japanese proverb",
+                      "fi": null
+                    },
+                    "fallbackBackground": "standard"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "format",
+          "version",
+          "exportedAt",
+          "quotes"
+        ]
+      },
+      "ImportQuotesDto": {
+        "type": "object",
+        "properties": {
+          "quotes": {
+            "minItems": 1,
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/SaveQuoteInput"
+            },
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-$defs": {
+              "SaveQuoteInput": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "object",
+                    "properties": {
+                      "sv": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                      },
+                      "en": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                      },
+                      "fi": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 300
+                      }
+                    },
+                    "required": [
+                      "sv",
+                      "en",
+                      "fi"
+                    ]
+                  },
+                  "originalText": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 120
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "source": {
+                    "type": "object",
+                    "properties": {
+                      "sv": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "maxLength": 120
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "en": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "maxLength": 120
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "fi": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "maxLength": 120
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "fallbackBackground": {
+                    "$ref": "#/$defs/QuoteFallbackBackground"
+                  }
+                },
+                "required": [
+                  "text",
+                  "fallbackBackground"
+                ],
+                "description": "A quote to create or replace, in all three languages. Its background picture is set separately (PUT /api/quotes/:id/background).",
+                "example": {
+                  "text": {
+                    "sv": "Fall sju gånger, res dig åtta.",
+                    "en": "Fall seven times, stand up eight.",
+                    "fi": "Kaadu seitsemän kertaa, nouse kahdeksan."
+                  },
+                  "originalText": "七転び八起き",
+                  "source": {
+                    "sv": "Japanskt ordspråk",
+                    "en": "Japanese proverb",
+                    "fi": "Japanilainen sananlasku"
+                  },
+                  "fallbackBackground": "standard"
+                }
+              },
+              "QuoteFallbackBackground": {
+                "type": "string",
+                "enum": [
+                  "gradient",
+                  "standard"
+                ],
+                "description": "What the card shows behind a quote without its own picture: a gradient, or the standard picture (an enso)."
+              }
+            },
+            "x-nestjs_zod-parent-id": "ImportQuotesInput",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "A batch of a quote file's quotes to add to the scope. A quote whose three texts are the same as an existing one's (or an earlier one's in the batch) is skipped."
+            }
+          }
+        },
+        "required": [
+          "quotes"
+        ]
+      },
+      "ImportQuotesResultDto": {
+        "type": "object",
+        "properties": {
+          "imported": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "x-nestjs_zod-parent-id": "ImportQuotesResult",
+            "x-nestjs_zod-parent-metadata": {
+              "example": {
+                "imported": 4,
+                "skipped": 1
+              }
+            }
+          },
+          "skipped": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "x-nestjs_zod-parent-id": "ImportQuotesResult",
+            "x-nestjs_zod-parent-metadata": {
+              "example": {
+                "imported": 4,
+                "skipped": 1
+              }
+            }
+          }
+        },
+        "required": [
+          "imported",
+          "skipped"
         ]
       },
       "QuoteDto": {

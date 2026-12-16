@@ -1,17 +1,22 @@
 import { useQuery } from '@tanstack/react-query';
-import { Pencil, Plus, Trash2 } from 'lucide-react';
+import { Download, Pencil, Plus, Trash2, Upload } from 'lucide-react';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { QuoteEditor } from './QuoteEditor.js';
 
 import {
+  downloadQuoteFile,
   QuoteBackground,
+  QuoteFileError,
+  readQuoteFile,
   quoteSettingsQueryOptions,
   quoteSource,
   quoteText,
   quotesQueryOptions,
   useDeleteQuote,
+  useExportQuotes,
+  useImportQuotes,
   useSaveQuoteSettings,
   type Quote,
   type QuoteLang,
@@ -69,15 +74,18 @@ export function QuoteManager({ scope, lang }: QuoteManagerProps): React.ReactEle
         ) : (
           <span />
         )}
-        <Button
-          onClick={() => {
-            setSaved(false);
-            setEditing('new');
-          }}
-        >
-          <Plus aria-hidden />
-          {t('quotes.add')}
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <QuoteFileActions scope={scope} />
+          <Button
+            onClick={() => {
+              setSaved(false);
+              setEditing('new');
+            }}
+          >
+            <Plus aria-hidden />
+            {t('quotes.add')}
+          </Button>
+        </div>
       </div>
 
       <div className="flex flex-wrap items-start gap-6">
@@ -240,6 +248,90 @@ function SystemQuotesSetting({ organisationId }: { organisationId: string }): Re
       </label>
       <p className="m-0 text-xs text-on-surface-variant">{t('quotes.settings.hint')}</p>
       <FormMessage message={save.isError ? toMessage(save.error) : undefined} />
+    </div>
+  );
+}
+
+/**
+ * Export the scope's quotes to a JSON file (texts and fallback backgrounds,
+ * no pictures), and import such a file: its quotes are added, and those
+ * already here (the same three texts) are skipped.
+ */
+function QuoteFileActions({ scope }: { scope: QuoteScopeQuery }): React.ReactElement {
+  const { t } = useTranslation();
+  const toMessage = useErrorMessage();
+  const exportQuotes = useExportQuotes();
+  const importQuotes = useImportQuotes();
+  const input = React.useRef<HTMLInputElement>(null);
+  const [message, setMessage] = React.useState<{ text: string; error: boolean } | null>(null);
+
+  const onExport = () => {
+    setMessage(null);
+    exportQuotes.mutate(scope, {
+      onSuccess: (file) => downloadQuoteFile(file, scope),
+      onError: (err) => setMessage({ text: toMessage(err), error: true }),
+    });
+  };
+
+  const onImport = async (chosen: File) => {
+    setMessage(null);
+    try {
+      const file = await readQuoteFile(chosen);
+      const result = await importQuotes.mutateAsync({ scope, file });
+      setMessage({
+        text: t('quotes.importFile.done', {
+          count: result.imported,
+          skipped: result.skipped,
+        }),
+        error: false,
+      });
+    } catch (err) {
+      setMessage({
+        text: err instanceof QuoteFileError ? t(`quotes.importFile.${err.reason}`) : toMessage(err),
+        error: true,
+      });
+    }
+  };
+
+  return (
+    <div className="flex flex-col items-end gap-1">
+      <div className="flex flex-wrap gap-2">
+        <Button variant="outline" onClick={onExport} disabled={exportQuotes.isPending}>
+          <Download aria-hidden />
+          {t('quotes.exportFile.action')}
+        </Button>
+        <Button
+          variant="outline"
+          onClick={() => input.current?.click()}
+          disabled={importQuotes.isPending}
+        >
+          <Upload aria-hidden />
+          {t('quotes.importFile.action')}
+        </Button>
+        <input
+          ref={input}
+          type="file"
+          accept=".json,application/json"
+          className="sr-only"
+          tabIndex={-1}
+          aria-label={t('quotes.importFile.choose')}
+          data-testid="quote-import-input"
+          onChange={(e) => {
+            const chosen = e.target.files?.[0];
+            e.target.value = '';
+            if (chosen) void onImport(chosen);
+          }}
+        />
+      </div>
+      {message ? (
+        message.error ? (
+          <FormMessage message={message.text} />
+        ) : (
+          <p role="status" className="m-0 text-sm text-on-surface-variant">
+            {message.text}
+          </p>
+        )
+      ) : null}
     </div>
   );
 }

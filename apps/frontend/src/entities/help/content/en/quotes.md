@@ -12,6 +12,10 @@ The overview shows a quote chosen at random, in the reader's language. A club's 
 
 The preview shows the card as members will see it in your language. Deleting a quote also deletes its picture.
 
+## Exporting and importing
+
+**Export** saves the quotes as a JSON file: every text, source and original text, and the choice of gradient or standard picture. Background pictures are not included. **Import** adds the quotes in such a file, for example from another club or from the standard quotes. A quote with the same texts in all three languages as one already here is skipped, and nothing already here is changed. Sysadmins export and import the standard quotes the same way.
+
 ## Which quote a member sees
 
 A club member sees a quote drawn at random from the club's own quotes together with the **standard quotes**, every quote with the same chance. The club can turn off **Show the standard quotes to the club's members**. Then only the club's own quotes are shown, as long as it has any.

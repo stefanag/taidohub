@@ -12,6 +12,10 @@ Yleiskatsaus näyttää satunnaisen sitaatin lukijan kielellä. Seuran orgadmini
 
 Esikatselu näyttää kortin sellaisena kuin jäsenet sen näkevät sinun kielelläsi. Kun poistat sitaatin, myös sen kuva poistetaan.
 
+## Vienti ja tuonti
+
+**Vie** tallentaa sitaatit JSON-tiedostoksi: kaikki tekstit, lähteet ja alkuperäiset tekstit sekä valinnan liukuvärin ja vakiokuvan välillä. Taustakuvat eivät tule mukaan. **Tuo** lisää tällaisen tiedoston sitaatit, esimerkiksi toisesta seurasta tai vakiositaateista. Sitaatti, jonka tekstit kaikilla kolmella kielellä ovat samat kuin jo olemassa olevan, ohitetaan, eikä mitään olemassa olevaa muuteta. Järjestelmänvalvojat vievät ja tuovat vakiositaatit samalla tavalla.
+
 ## Minkä sitaatin jäsen näkee
 
 Seuran jäsen näkee sitaatin, joka arvotaan seuran omista sitaateista yhdessä **vakiositaattien** kanssa, jokaisella sitaatilla sama mahdollisuus. Seura voi poistaa käytöstä asetuksen **Näytä vakiositaatit seuran jäsenille**. Silloin näytetään vain seuran omat sitaatit, kunhan niitä on.

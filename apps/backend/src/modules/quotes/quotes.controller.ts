@@ -33,6 +33,9 @@ import { uploadFromRequest } from '../files/upload-request.js';
 import {
   QuoteClubDto,
   QuoteDto,
+  ImportQuotesDto,
+  ImportQuotesResultDto,
+  QuoteFileDto,
   QuoteScopeQueryDto,
   QuoteSettingsDto,
   QuoteSettingsQueryDto,
@@ -42,7 +45,14 @@ import {
 } from './dto/quote.dto.js';
 import { QuotesService } from './quotes.service.js';
 
-import type { Quote, QuoteClub, QuoteSettings, RandomQuote } from '@repo/contracts/quotes';
+import type {
+  ImportQuotesResult,
+  Quote,
+  QuoteClub,
+  QuoteFile,
+  QuoteSettings,
+  RandomQuote,
+} from '@repo/contracts/quotes';
 import type { Request } from 'express';
 
 /**
@@ -124,6 +134,46 @@ export class QuotesController {
     @CurrentUser() user: AuthenticatedUser,
   ): Promise<QuoteSettings> {
     return this.quotes.saveSettings(user, query.organisationId, body.includeSystemQuotes);
+  }
+
+  @Get('export')
+  @CheckAbility('manage', 'Quote')
+  @ApiOkResponse({ type: QuoteFileDto })
+  @ApiEndpoint({
+    summary: "The scope's quotes as a file.",
+    description:
+      'Texts, original text, sources and fallback background in all three languages; no pictures and no ids. For a club (organisationId) or the system standard quotes (scope=system, sysadmin).',
+    operationId: 'QuotesController_export',
+    ok: QuoteFileDto,
+    errorType: ErrorEnvelopeDto,
+    errors: ['400', '401', '403', '404'],
+  })
+  exportFile(
+    @Query() query: QuoteScopeQueryDto,
+    @CurrentUser() user: AuthenticatedUser,
+  ): Promise<QuoteFile> {
+    return this.quotes.exportFile(user, query);
+  }
+
+  @Post('import')
+  @HttpCode(200)
+  @CheckAbility('manage', 'Quote')
+  @ApiBody({ type: ImportQuotesDto })
+  @ApiEndpoint({
+    summary: "Add a batch of a quote file's quotes to the scope.",
+    description:
+      'At most 50 quotes per request, added all or none. A quote with the same three texts as an existing one (or an earlier one in the batch) is skipped.',
+    operationId: 'QuotesController_import',
+    ok: ImportQuotesResultDto,
+    errorType: ErrorEnvelopeDto,
+    errors: ['400', '401', '403', '404'],
+  })
+  importQuotes(
+    @Query() query: QuoteScopeQueryDto,
+    @Body() body: ImportQuotesDto,
+    @CurrentUser() user: AuthenticatedUser,
+  ): Promise<ImportQuotesResult> {
+    return this.quotes.importQuotes(user, query, body.quotes);
   }
 
   @Get()

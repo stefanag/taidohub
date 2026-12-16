@@ -12,6 +12,10 @@
 
 Förhandsvisningen visar kortet som medlemmarna ser det på ditt språk. Tar du bort ett citat tas också dess bild bort.
 
+## Exportera och importera
+
+**Exportera** sparar citaten som en JSON-fil: alla texter, källor och originaltexter samt valet av gradient eller standardbild. Bakgrundsbilder följer inte med. **Importera** lägger till citaten i en sådan fil, till exempel från en annan klubb eller från standardcitaten. Ett citat med samma texter på alla tre språken som ett som redan finns hoppas över, och inget som redan finns ändras. Systemadministratörer exporterar och importerar standardcitaten på samma sätt.
+
 ## Vilket citat en medlem ser
 
 En klubbmedlem ser ett citat som slumpas ur klubbens egna citat tillsammans med **standardcitaten**, med samma chans för varje citat. Klubben kan stänga av **Visa standardcitaten för klubbens medlemmar**. Då visas bara klubbens egna citat, så länge den har några.
