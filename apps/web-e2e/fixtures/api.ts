@@ -130,9 +130,13 @@ export class Api {
     await ok(this.ctx.delete(BeltSystemsRoutes.byId(systemId)));
   }
 
-  /** A throwaway shogo title, from the first global rank up. */
+  /**
+   * A throwaway shogo title, from the seeded 1st Kyu up. Never "the first
+   * global rank": tests run in parallel, and that may be another test's
+   * throwaway rank, which the title would then keep from being deleted.
+   */
   async createShogoTitle(code: string, name: string): Promise<ShogoTitle> {
-    const minRank = (await this.ranks()).find((r) => r.organisationId === null)!;
+    const minRank = await this.globalRank('1st Kyu');
     return ShogoTitleSchema.parse(
       await ok(
         this.ctx.post(ShogoTitlesRoutes.base, {
