@@ -121,6 +121,65 @@
     "progression": "Eteneminen"
   },
   "dashboard": {
+    "greeting": "Hei {{name}}, tervetuloa takaisin",
+    "logSession": "Kirjaa harjoituskerta",
+    "status": {
+      "label": "Tilanteesi",
+      "eyebrow": "Nykyinen vyöarvo",
+      "gradedOn": "Vyökoe {{date}}",
+      "selfReported": "itse ilmoitettu",
+      "verified": "Seuran vahvistama",
+      "beltAlt": "Vyö: {{rank}}",
+      "progressTo": "Edistyminen kohti: {{rank}}",
+      "requirementsMet": "{{ready}}/{{total}} vaatimusta täytetty",
+      "seeRemaining": "katso mitä on jäljellä",
+      "nextGrading": "Seuraava vyökoe: {{date}}",
+      "addGrading": "Lisää vyökokeesi"
+    },
+    "quote": {
+      "label": "Sitaatti",
+      "club": "Seuraltasi",
+      "system": "Päivän sitaatti",
+      "next": "Uusi sitaatti"
+    },
+    "attention": {
+      "title": "Hoidettavaa",
+      "count_one": "{{count}} tehtävä",
+      "count_other": "{{count}} tehtävää",
+      "joinRequests": {
+        "title": "Jäsenhakemukset",
+        "detail_one": "{{count}} henkilö haluaa liittyä seuraan.",
+        "detail_other": "{{count}} henkilöä haluaa liittyä seuraan.",
+        "action": "Käsittele hakemukset"
+      },
+      "pendingOperations": {
+        "title": "Odottavat muutokset",
+        "detail_one": "{{count}} tekoälyavustajan ehdottama muutos odottaa hyväksyntääsi.",
+        "detail_other": "{{count}} tekoälyavustajan ehdottamaa muutosta odottaa hyväksyntääsi.",
+        "action": "Näytä muutokset"
+      },
+      "protocolsToApprove": {
+        "title": "Hyväksyttävät pöytäkirjat",
+        "detail_one": "{{count}} pöytäkirja odottaa hyväksyntääsi päätarkastajana.",
+        "detail_other": "{{count}} pöytäkirjaa odottaa hyväksyntääsi päätarkastajana.",
+        "action": "Käy pöytäkirjat läpi"
+      },
+      "conditionsToFollowUp": {
+        "title": "Seurattavat ehdot",
+        "detail_one": "{{count}} vastuullasi oleva ehto on vielä avoinna.",
+        "detail_other": "{{count}} vastuullasi olevaa ehtoa on vielä avoinna.",
+        "action": "Avaa ehdot"
+      },
+      "upcomingGrading": {
+        "title": "Vyökoe {{date}}",
+        "detail_one": "{{count}} taidoka ilmoittautunut.",
+        "detail_other": "{{count}} taidokaa ilmoittautunut.",
+        "action": "Näytä vyökoe"
+      }
+    },
+    "training": {
+      "title": "Oma harjoittelu"
+    },
     "withoutClub": "Et kuulu mihinkään seuraan. Itse lisäämäsi vyökokeet näytetään itse ilmoitettuina, kunnes seura vahvistaa ne, ja vyökoevaatimuksesi tulevat valitsemaltasi kansalliselta liitolta.",
     "title": "Kojelauta"
   },

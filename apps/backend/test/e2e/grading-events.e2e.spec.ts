@@ -1135,9 +1135,25 @@ describe.skipIf(!hasDatabase())('Grading events (integration)', () => {
     );
     expect(before.protocols).toEqual([]);
 
+    // Once the head examiner has locked their own protocol, the dashboard asks them to approve it
+    // (on top of any left by earlier tests).
+    const toApprove = async (who: Person = 'examiner') =>
+      (
+        (await agents[who].get('/api/dashboard/attention').expect(200)).body.items as {
+          kind: string;
+          count: number;
+        }[]
+      ).find((i) => i.kind === 'protocolsToApprove')?.count ?? 0;
+    const before0 = await toApprove();
+    const second0 = await toApprove('lowExaminer');
+    await agents.examiner.post(`/api/grading-protocols/${head.id}/lock`).expect(200);
+    expect(await toApprove()).toBe(before0 + 1);
+    expect(await toApprove('lowExaminer')).toBe(second0);
+
     const approved = GradingProtocolsResponseSchema.parse(
       (await agents.examiner.post(`/api/grading-protocols/${head.id}/approve`).expect(200)).body,
     );
+    expect(await toApprove()).toBe(before0);
     expect(approved).toMatchObject({ approvedProtocolId: head.id, canApprove: false });
     expect(approved.protocols.every((p) => p.lockedAt !== null && !p.canEdit)).toBe(true);
     expect((await mark('lowExaminer', second.id, 'kiso.rei.zai').expect(409)).body.error.code).toBe(

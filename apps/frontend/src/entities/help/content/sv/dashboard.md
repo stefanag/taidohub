@@ -1,5 +1,13 @@
 # Översikt
 
-Översikten är den första sidan när du har loggat in. Den samlar det som är viktigast just nu: din nuvarande grad, nästa grad och, när graderingar används, nästa gradering du kan delta i.
+Översikten är den första sidan när du har loggat in. Den samlar det som är viktigast just nu.
+
+**Din status.** Det stora kortet visar din nuvarande grad med gradens bild från bälteskatalogen, när du graderades och om en klubb har verifierat graderingen. Under den ser du hur långt du har kommit mot nästa grad: hur många av dess krav du har markerat som klara. Följ länken till sidan för progression för att se vad som återstår. När träningsloggen och graderingar används visar kortets nederkant veckans träningspass och datum för nästa gradering.
+
+**Citat.** Bredvid din status visas ett slumpat citat på ditt språk från din klubb. Har klubben inga citat på ditt språk, eller är du inte med i en klubb, visas ett standardcitat i stället. Tryck på "Nytt citat" för att få ett annat. Klubbens administratörer och instruktörer hanterar klubbens citat.
+
+**Att hantera.** Som instruktör eller klubbadministratör ser du här vad som väntar på dig: förfrågningar om medlemskap att besluta om, protokoll att godkänna som huvudexaminator, förbehåll som du ansvarar för att följa upp, ändringar som en AI-assistent föreslagit, och nästa gradering med antalet anmälda. Varje kort länkar dit uppgiften hanteras. Förfrågningar om medlemskap kan du besluta om direkt på översikten. Avsnittet döljs när det inte finns något att hantera.
+
+**Min träning.** Längst ned finns din nästa gradering, ditt träningsmål och påminnelser om vad du kan öva på.
 
 Är du inte med i en klubb står det här. Graderingar som du lägger till själv visas då som självrapporterade tills en klubb verifierar dem, och dina graderingskrav kommer från det nationella förbund du valt i din profil.

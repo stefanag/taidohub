@@ -121,6 +121,65 @@
     "progression": "Utveckling"
   },
   "dashboard": {
+    "greeting": "Hej {{name}}, välkommen tillbaka",
+    "logSession": "Logga träningspass",
+    "status": {
+      "label": "Din status",
+      "eyebrow": "Aktuell grad",
+      "gradedOn": "Graderad {{date}}",
+      "selfReported": "självrapporterad",
+      "verified": "Verifierad av klubben",
+      "beltAlt": "Bältet för {{rank}}",
+      "progressTo": "Framsteg mot {{rank}}",
+      "requirementsMet": "{{ready}} av {{total}} krav uppfyllda",
+      "seeRemaining": "se vad som återstår",
+      "nextGrading": "Nästa gradering: {{date}}",
+      "addGrading": "Lägg in dina graderingar"
+    },
+    "quote": {
+      "label": "Citat",
+      "club": "Från din klubb",
+      "system": "Dagens citat",
+      "next": "Nytt citat"
+    },
+    "attention": {
+      "title": "Att hantera",
+      "count_one": "{{count}} uppgift",
+      "count_other": "{{count}} uppgifter",
+      "joinRequests": {
+        "title": "Förfrågningar om medlemskap",
+        "detail_one": "{{count}} person vill gå med i klubben.",
+        "detail_other": "{{count}} personer vill gå med i klubben.",
+        "action": "Granska förfrågningarna"
+      },
+      "pendingOperations": {
+        "title": "Väntande ändringar",
+        "detail_one": "{{count}} ändring som en AI-assistent föreslagit väntar på ditt godkännande.",
+        "detail_other": "{{count}} ändringar som en AI-assistent föreslagit väntar på ditt godkännande.",
+        "action": "Visa ändringarna"
+      },
+      "protocolsToApprove": {
+        "title": "Protokoll att godkänna",
+        "detail_one": "{{count}} protokoll väntar på ditt godkännande som huvudexaminator.",
+        "detail_other": "{{count}} protokoll väntar på ditt godkännande som huvudexaminator.",
+        "action": "Granska protokollen"
+      },
+      "conditionsToFollowUp": {
+        "title": "Förbehåll att följa upp",
+        "detail_one": "{{count}} förbehåll som du ansvarar för är inte avklarat.",
+        "detail_other": "{{count}} förbehåll som du ansvarar för är inte avklarade.",
+        "action": "Öppna förbehållen"
+      },
+      "upcomingGrading": {
+        "title": "Gradering {{date}}",
+        "detail_one": "{{count}} taidoka anmäld.",
+        "detail_other": "{{count}} taidokas anmälda.",
+        "action": "Visa graderingen"
+      }
+    },
+    "training": {
+      "title": "Min träning"
+    },
     "withoutClub": "Du är inte med i någon klubb. Graderingar du lägger in själv visas som självrapporterade tills en klubb verifierar dem, och dina graderingskrav kommer från det nationella förbund du valt.",
     "title": "Översikt"
   },

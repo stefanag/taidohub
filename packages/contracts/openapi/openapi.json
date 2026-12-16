@@ -1034,6 +1034,44 @@
         ]
       }
     },
+    "/api/dashboard/attention": {
+      "get": {
+        "description": "Counts and links for the dashboard: join requests to decide, AI-proposed changes to approve, protocols to approve as head examiner, conditions to follow up and enrolments in the next grading. Only those with a count.",
+        "operationId": "DashboardController_attention",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttentionSummaryDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "What needs the caller's attention.",
+        "tags": [
+          "dashboard"
+        ]
+      }
+    },
     "/api/belt-systems": {
       "get": {
         "operationId": "BeltSystemsController_list",
@@ -10845,6 +10883,94 @@
           "lang",
           "text",
           "fallbackBackground"
+        ]
+      },
+      "AttentionSummaryDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/AttentionItem"
+            },
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-$defs": {
+              "AttentionItem": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "$ref": "#/$defs/AttentionKind"
+                  },
+                  "count": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "href": {
+                    "type": "string"
+                  },
+                  "date": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "count",
+                  "href",
+                  "date"
+                ],
+                "example": {
+                  "kind": "protocolsToApprove",
+                  "count": 3,
+                  "href": "/gradings/c5a1d6f0-9f3a-4b2c-8d4e-6f7a8b9c0d1e",
+                  "date": null
+                }
+              },
+              "AttentionKind": {
+                "type": "string",
+                "enum": [
+                  "joinRequests",
+                  "pendingOperations",
+                  "protocolsToApprove",
+                  "conditionsToFollowUp",
+                  "upcomingGrading"
+                ],
+                "description": "joinRequests: club join requests to decide. pendingOperations: changes proposed by an AI client, awaiting approval. protocolsToApprove: protocols to approve as head examiner. conditionsToFollowUp: conditions of conditional passes the caller follows up. upcomingGrading: enrolments in the next grading the caller may enrol others to."
+              }
+            },
+            "x-nestjs_zod-parent-id": "AttentionSummary",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "The things that need the caller’s attention, in a fixed order; only those with a count.",
+              "example": {
+                "items": [
+                  {
+                    "kind": "joinRequests",
+                    "count": 2,
+                    "href": "/dashboard#join-requests",
+                    "date": null
+                  },
+                  {
+                    "kind": "upcomingGrading",
+                    "count": 12,
+                    "href": "/gradings/c5a1d6f0-9f3a-4b2c-8d4e-6f7a8b9c0d1e",
+                    "date": "2027-02-13"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "items"
         ]
       },
       "CreateBeltSystemDto": {

@@ -1,44 +1,86 @@
+import { Link } from '@tanstack/react-router';
+import { Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { useMyMembershipsQuery } from '@/entities/me';
+import { useMyMembershipsQuery, useSession } from '@/entities/me';
 import { JoinClubCard } from '@/features/join-club';
-import { NextRankCard, PracticeReminders } from '@/features/next-rank-card';
-import { JoinRequestsReview } from '@/features/review-join-requests';
+import { PracticeReminders, RankStatusCard } from '@/features/next-rank-card';
+import { QuoteCard } from '@/features/quote-card';
 import { TrainingGoalCard } from '@/features/training-goal';
+import { useFeatureFlag } from '@/shared/lib/feature-flags';
+import { formatIsoDate, todayIso } from '@/shared/lib/grading-readiness';
+import { buttonVariants } from '@/shared/ui';
+import { AttentionList } from '@/widgets/attention-list';
 import { NextGradingCard } from '@/widgets/next-grading-card';
 
 /**
- * Dashboard landing page. Skeleton — real content lands later.
+ * The signed-in user's overview (docs/superpowers/plans/2026-12-16-dashboard-and-quotes.md):
+ * their current rank and progress beside a quote from their club, then what
+ * needs their attention as instructor or admin, then their own training.
  *
  * Users without any club membership (typically self-registered) get a short
  * note that their gradings are self-reported until a club verifies them.
  */
 export function DashboardPage(): React.ReactElement {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const session = useSession();
   const memberships = useMyMembershipsQuery();
+  const trainingLog = useFeatureFlag('training-log');
   const withoutClub = memberships.isSuccess && memberships.data.length === 0;
+  const name = session.data?.user?.name?.split(' ')[0];
 
   return (
     <main className="container py-8">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-2xl font-semibold tracking-tight" data-tour="page-dashboard">
-          {t('dashboard.title')}
-        </h1>
-      </div>
+      <div className="mx-auto flex max-w-6xl flex-col gap-8">
+        <header className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="m-0 mb-1 font-label text-xs tracking-[0.14em] text-tertiary uppercase">
+              {formatIsoDate(todayIso(), i18n.language)}
+            </p>
+            <h1
+              className="m-0 text-2xl font-extrabold tracking-tight text-primary md:text-3xl"
+              data-tour="page-dashboard"
+            >
+              {name ? t('dashboard.greeting', { name }) : t('dashboard.title')}
+            </h1>
+          </div>
+          {trainingLog ? (
+            <Link to="/training" className={buttonVariants({ variant: 'secondary' })}>
+              <Plus aria-hidden />
+              {t('dashboard.logSession')}
+            </Link>
+          ) : null}
+        </header>
 
-      {withoutClub ? (
-        <p role="note" className="mb-6 rounded-md bg-tertiary-container p-3 text-sm text-on-tertiary-container">
-          {t('dashboard.withoutClub')}
-        </p>
-      ) : null}
-
-      <div className="mb-6 grid gap-4 md:grid-cols-2">
-        <JoinRequestsReview />
+        {withoutClub ? (
+          <p
+            role="note"
+            className="m-0 rounded-md bg-tertiary-container p-3 text-sm text-on-tertiary-container"
+          >
+            {t('dashboard.withoutClub')}
+          </p>
+        ) : null}
         <JoinClubCard />
-        <NextGradingCard />
-        <NextRankCard />
-        <TrainingGoalCard />
-        <PracticeReminders />
+
+        <section aria-label={t('dashboard.status.label')} className="flex flex-wrap gap-6">
+          <div className="min-w-0 flex-[2_1_520px]">
+            <RankStatusCard />
+          </div>
+          <QuoteCard className="min-w-0 flex-[1_1_300px]" />
+        </section>
+
+        <AttentionList />
+
+        <section aria-labelledby="training-heading" className="flex flex-col gap-4">
+          <h2 id="training-heading" className="m-0 text-xl font-extrabold text-primary">
+            {t('dashboard.training.title')}
+          </h2>
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            <NextGradingCard />
+            <TrainingGoalCard />
+            <PracticeReminders />
+          </div>
+        </section>
       </div>
     </main>
   );

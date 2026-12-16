@@ -59,6 +59,16 @@ export class GradingProtocolsService {
     private readonly audit: AuditLogService,
   ) {}
 
+  /**
+   * The caller's approvals to do as head examiner, for the dashboard: the
+   * enrolments whose own protocol is locked and that have no approved
+   * protocol yet. Only the caller's own protocols are read, so no further
+   * check is needed.
+   */
+  async awaitingMyApproval(actor: AuthenticatedUser): Promise<{ enrolmentId: string; eventId: string }[]> {
+    return this.repo.awaitingApprovalByHead(actor.id);
+  }
+
   async list(actor: AuthenticatedUser, enrolmentId: string): Promise<GradingProtocolsResponse> {
     return this.response(actor, await this.events.protocolAccess(actor, enrolmentId));
   }

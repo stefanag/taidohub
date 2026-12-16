@@ -16,6 +16,7 @@ import { AuthDocsModule } from './modules/auth/auth.module.js';
 import { BeltCatalogModule } from './modules/belt-catalog/belt-catalog.module.js';
 import { ClassificationCategoryModule } from './modules/classification-category/classification-category.module.js';
 import { ClubJoinRequestsModule } from './modules/club-join-requests/club-join-requests.module.js';
+import { DashboardModule } from './modules/dashboard/dashboard.module.js';
 import { FeatureFlagsModule } from './modules/feature-flags/feature-flags.module.js';
 import { FeedbackModule } from './modules/feedback/feedback.module.js';
 import { FilesModule } from './modules/files/files.module.js';
@@ -54,6 +55,7 @@ import { UsersModule } from './modules/users/users.module.js';
     AuthDocsModule,
     FilesModule,
     QuotesModule,
+    DashboardModule,
     BeltCatalogModule,
     RankHistoryModule,
     GradingHistoryProjectionModule,
