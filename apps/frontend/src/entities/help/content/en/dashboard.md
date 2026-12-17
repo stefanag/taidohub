@@ -10,4 +10,4 @@ The dashboard is the first page after you sign in. It gathers what matters most 
 
 **My training.** At the bottom are your next grading, your training goal and reminders of what to practise.
 
-If you are not in a club, the dashboard says so. Gradings you add yourself are then shown as self-reported until a club verifies them, and your grading requirements come from the national federation you chose in your profile.
+If you are not in a club, the dashboard says so, with a button beside it to ask a club to let you join. You choose the club and can add a message; once sent, the button shows your request, which you can withdraw while the club decides. Gradings you add yourself are then shown as self-reported until a club verifies them, and your grading requirements come from the national federation you chose in your profile.

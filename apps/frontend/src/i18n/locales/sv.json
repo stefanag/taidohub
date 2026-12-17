@@ -1245,6 +1245,8 @@
     "openLog": "Öppna träningsdagboken"
   },
   "joinClub": {
+    "open": "Sök anslutning till en klubb",
+    "showRequest": "Visa din förfrågan",
     "title": "Gå med i en klubb",
     "intro": "Tränar du i en klubb? Be klubben lägga till dig. När klubben godkänner blir du elev där och klubben kan verifiera din graderingshistorik.",
     "club": "Klubb",
