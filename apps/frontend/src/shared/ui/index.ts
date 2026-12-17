@@ -122,7 +122,12 @@ export {
   ClassificationMultiSelect,
   type ClassificationMultiSelectProps,
 } from './classification-multi-select.js';
-export { ProgressPill, type ProgressPillProps } from './progress-pill.js';
+export {
+  ProgressPill,
+  progressStatusLabelKey,
+  type ProgressPillProps,
+} from './progress-pill.js';
+export { ViewToggle, type ListView, type ViewToggleProps } from './view-toggle.js';
 export { Progress, type ProgressProps } from './progress.js';
 export {
   ResourceAdminListPage,

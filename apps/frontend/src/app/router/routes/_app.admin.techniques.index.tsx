@@ -2,39 +2,32 @@ import { createRoute } from '@tanstack/react-router';
 
 import { adminTechniquesRoute } from './_app.admin.techniques.js';
 
+import {
+  parseTechniqueFilterSearch,
+  type TechniqueFilterSearch,
+} from '@/features/technique-filters';
 import { AdminTechniquesListPage } from '@/pages/admin/techniques/list';
+import { parseListView, type ListView } from '@/shared/lib/view-preference';
 
 /**
- * Index of the `/admin/techniques` layout — the list page. Filter state
- * lives on the URL via `validateSearch`. Codes (not UUIDs) are the
- * user-stable handle, so the URL stays human-readable.
+ * Index of the `/admin/techniques` layout — the list page. Search text,
+ * filters and the list/cards view live on the URL. Codes (not UUIDs) are
+ * the user-stable handle, so the URL stays human-readable.
  *
  *   /admin/techniques                              no filters
  *   /admin/techniques?type=taidotechnique          one type
- *   /admin/techniques?type=taidotechnique,kamae    multiple
- *   /admin/techniques?type=…&sotai=sentai&attack=kick
+ *   /admin/techniques?type=taidotechnique,kamae    any of several
+ *   /admin/techniques?type=…&sotai=sentai&attack=kick&q=sen&view=list
  */
-interface TechniquesListSearch {
-  type?: string;
-  sotai?: string;
-  attack?: string;
-}
-
-function parseStringOrUndefined(v: unknown): string | undefined {
-  return typeof v === 'string' && v.length > 0 ? v : undefined;
-}
+type TechniquesListSearch = TechniqueFilterSearch & { view?: ListView };
 
 export const adminTechniquesIndexRoute = createRoute({
   getParentRoute: () => adminTechniquesRoute,
   path: '/',
   validateSearch: (search: Record<string, unknown>): TechniquesListSearch => {
-    const out: TechniquesListSearch = {};
-    const type = parseStringOrUndefined(search.type);
-    if (type !== undefined) out.type = type;
-    const sotai = parseStringOrUndefined(search.sotai);
-    if (sotai !== undefined) out.sotai = sotai;
-    const attack = parseStringOrUndefined(search.attack);
-    if (attack !== undefined) out.attack = attack;
+    const out: TechniquesListSearch = parseTechniqueFilterSearch(search);
+    const view = parseListView(search.view);
+    if (view !== undefined) out.view = view;
     return out;
   },
   component: AdminTechniquesListPage,

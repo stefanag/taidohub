@@ -53,6 +53,11 @@
     }
   },
   "common": {
+    "view": {
+      "label": "Visa som",
+      "list": "Lista",
+      "grid": "Kort"
+    },
     "yes": "Ja",
     "no": "Nej",
     "close": "Stäng",
@@ -397,10 +402,30 @@
     }
   },
   "techniques": {
+    "search": {
+      "label": "Sök teknik",
+      "placeholder": "Namn på romaji, japanska, svenska, engelska eller finska"
+    },
+    "progressMenu": {
+      "title": "Mitt framsteg",
+      "trigger": "Framsteg för {{name}}: {{status}}. Ändra"
+    },
+    "notes": "Anteckningar om {{name}}",
     "title": "Tekniker",
     "description": "Bläddra i teknikkatalogen. Filtrera på typ, sotai eller attacktyp.",
     "empty": "Inga tekniker matchar de valda filtren.",
     "filters": {
+      "title": "Filter",
+      "help": "Flera val i samma grupp visar tekniker som matchar något av dem. Val i olika grupper måste alla stämma.",
+      "status": "Mitt framsteg",
+      "or": "eller",
+      "and": "och",
+      "countUnit_one": "teknik",
+      "countUnit_other": "tekniker",
+      "result_one": "{{count}} av {{total}} teknik",
+      "result_other": "{{count}} av {{total}} tekniker",
+      "open": "Filter",
+      "remove": "Ta bort filtret {{name}}",
       "all": "Alla",
       "techniqueType": "Tekniktyp",
       "sotaiCategory": "Sotai",
@@ -490,6 +515,9 @@
       "deleteConfirm": "Ta bort detta mönster? Detta kan inte ångras."
     },
     "techniques": {
+      "view": "Visa {{name}}",
+      "edit": "Redigera {{name}}",
+      "delete": "Radera {{name}}",
       "notFound": "Tekniken hittades inte.",
       "backToList": "Tillbaka till listan",
       "organisationGlobal": "Global",

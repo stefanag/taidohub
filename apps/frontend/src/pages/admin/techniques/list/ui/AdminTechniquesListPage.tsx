@@ -1,84 +1,117 @@
 import { useNavigate, useSearch } from '@tanstack/react-router';
+import { Eye, Pencil, Trash2 } from 'lucide-react';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { Technique } from '@repo/contracts/techniques';
 
-import { useClassificationCodeFilter } from '@/entities/classification-category';
 import {
   useDeleteTechniqueMutation,
   useTechniquesQuery,
 } from '@/entities/technique';
-import { TechniqueListItem } from '@/features/technique-list-item';
-import { ClassificationMultiSelect, ResourceAdminListPage } from '@/shared/ui';
+import {
+  filterFromSearch,
+  searchFromFilter,
+  type TechniqueFilter,
+  type TechniqueFilterSearch,
+} from '@/features/technique-filters';
+import {
+  readViewPreference,
+  saveViewPreference,
+  type ListView,
+} from '@/shared/lib/view-preference';
+import { Button, ResourceAdminListPage } from '@/shared/ui';
+import { TechniqueBrowser } from '@/widgets/technique-browser';
+
+type Search = TechniqueFilterSearch & { view?: ListView };
+
+const VIEW_KEY = 'admin-techniques';
 
 /**
- * Admin technique catalogue list page. Filter state lives in the URL
- * as comma-separated classification **codes** under
- * `?type=…&sotai=…&attack=…`; resolution to UUIDs happens at render
- * time via the classification queries. Row click navigates to view;
- * Delete is inline.
- *
- * The header, filter section, and list wrapper all come from
- * `<ResourceAdminListPage>` (Chunk 2.3). The code↔id bridge for URL
- * state comes from `useClassificationCodeFilter()`. Both abstractions
- * are also used by `AdminPatternsListPage` — see them for the
- * minimal-rewrite migration that Chunk 2.4 follows.
+ * Admin technique catalogue. The whole catalogue is loaded once and
+ * filtered here (any of the choices within a group, all groups together),
+ * so each choice can show how many techniques it would give. Search text,
+ * filters and the list/cards view live in the URL; the view last chosen is
+ * also remembered on the device. Each technique has buttons to show, edit
+ * and delete it.
  */
-type Search = { type?: string; sotai?: string; attack?: string };
-
 export function AdminTechniquesListPage(): React.ReactElement {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const search = useSearch({ from: '/_app/admin/techniques/' }) as Search;
+  const filter = React.useMemo(() => filterFromSearch(search), [search]);
+  const view = search.view ?? readViewPreference(VIEW_KEY);
 
-  const type = useClassificationCodeFilter('technique_type');
-  const sotai = useClassificationCodeFilter('sotai_category');
-  const attack = useClassificationCodeFilter('attack_type');
-
-  const typeIds = React.useMemo(
-    () => type.codesToIds(search.type),
-    [type, search.type],
-  );
-  const sotaiIds = React.useMemo(
-    () => sotai.codesToIds(search.sotai),
-    [sotai, search.sotai],
-  );
-  const attackIds = React.useMemo(
-    () => attack.codesToIds(search.attack),
-    [attack, search.attack],
-  );
-
-  const filterIds = React.useMemo(
-    () => [...typeIds, ...sotaiIds, ...attackIds],
-    [typeIds, sotaiIds, attackIds],
-  );
-  const { data: techniques = [] } = useTechniquesQuery(filterIds);
+  const { data: techniques = [], isPending } = useTechniquesQuery();
   const deleteMut = useDeleteTechniqueMutation();
 
-  const updateKey = (key: keyof Search, value: string | undefined): void => {
+  const setFilter = (next: TechniqueFilter): void => {
     void navigate({
       to: '/admin/techniques',
-      // `exactOptionalPropertyTypes` rejects `{ key: undefined }`, so omit
-      // empty keys via destructuring rather than reassigning to undefined.
       search: (prev) => {
-        const { [key]: _drop, ...rest } = prev as Search;
-        return value !== undefined ? { ...rest, [key]: value } : rest;
+        const { view: keep } = prev as Search;
+        return { ...searchFromFilter(next), ...(keep ? { view: keep } : {}) };
       },
+      replace: true,
+    });
+  };
+  const setView = (next: ListView): void => {
+    saveViewPreference(VIEW_KEY, next);
+    void navigate({
+      to: '/admin/techniques',
+      search: (prev) => ({ ...(prev as Search), view: next }),
+      replace: true,
     });
   };
 
-  const onRowClick = (row: Technique): void => {
-    void navigate({
-      to: '/admin/techniques/$techniqueId',
-      params: { techniqueId: row.id },
-    });
-  };
   const onDelete = (row: Technique): void => {
     if (window.confirm(t('admin.techniques.deleteConfirm'))) {
       deleteMut.mutate(row.id);
     }
   };
+
+  const actions = (row: Technique): React.ReactNode => (
+    <div className="ml-auto flex items-center gap-1">
+      <Button
+        variant="ghost"
+        size="icon"
+        className="size-11"
+        aria-label={t('admin.techniques.view', { name: row.nameRomaji })}
+        onClick={() =>
+          void navigate({
+            to: '/admin/techniques/$techniqueId',
+            params: { techniqueId: row.id },
+          })
+        }
+      >
+        <Eye className="size-5" aria-hidden />
+      </Button>
+      <Button
+        variant="ghost"
+        size="icon"
+        className="size-11"
+        aria-label={t('admin.techniques.edit', { name: row.nameRomaji })}
+        onClick={() =>
+          void navigate({
+            to: '/admin/techniques/$techniqueId/edit',
+            params: { techniqueId: row.id },
+          })
+        }
+      >
+        <Pencil className="size-5" aria-hidden />
+      </Button>
+      <Button
+        variant="ghost"
+        size="icon"
+        className="size-11 text-error hover:text-error"
+        aria-label={t('admin.techniques.delete', { name: row.nameRomaji })}
+        disabled={deleteMut.isPending}
+        onClick={() => onDelete(row)}
+      >
+        <Trash2 className="size-5" aria-hidden />
+      </Button>
+    </div>
+  );
 
   return (
     <ResourceAdminListPage
@@ -88,43 +121,16 @@ export function AdminTechniquesListPage(): React.ReactElement {
         label: t('admin.techniques.newTechnique'),
         onClick: () => void navigate({ to: '/admin/techniques/new' }),
       }}
-      filters={
-        <>
-          <ClassificationMultiSelect
-            options={type.options}
-            isPending={type.isPending}
-            selectedIds={typeIds}
-            onChange={(ids) => updateKey('type', type.idsToCsv(ids))}
-            label={t('techniques.filters.techniqueType')}
-          />
-          <ClassificationMultiSelect
-            options={sotai.options}
-            isPending={sotai.isPending}
-            selectedIds={sotaiIds}
-            onChange={(ids) => updateKey('sotai', sotai.idsToCsv(ids))}
-            label={t('techniques.filters.sotaiCategory')}
-          />
-          <ClassificationMultiSelect
-            options={attack.options}
-            isPending={attack.isPending}
-            selectedIds={attackIds}
-            onChange={(ids) => updateKey('attack', attack.idsToCsv(ids))}
-            label={t('techniques.filters.attackType')}
-          />
-        </>
-      }
     >
-      <ul className="space-y-2">
-        {techniques.map((row) => (
-          <TechniqueListItem
-            key={row.id}
-            technique={row}
-            onClick={onRowClick}
-            onDelete={onDelete}
-            isDeleting={deleteMut.isPending}
-          />
-        ))}
-      </ul>
+      <TechniqueBrowser
+        techniques={techniques}
+        isPending={isPending}
+        filter={filter}
+        onFilterChange={setFilter}
+        view={view}
+        onViewChange={setView}
+        renderActions={actions}
+      />
     </ResourceAdminListPage>
   );
 }

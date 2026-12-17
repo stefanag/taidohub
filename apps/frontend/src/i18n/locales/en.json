@@ -53,6 +53,11 @@
     }
   },
   "common": {
+    "view": {
+      "label": "Show as",
+      "list": "List",
+      "grid": "Cards"
+    },
     "yes": "Yes",
     "no": "No",
     "close": "Close",
@@ -397,10 +402,30 @@
     }
   },
   "techniques": {
+    "search": {
+      "label": "Search technique",
+      "placeholder": "Name in romaji, Japanese, Swedish, English or Finnish"
+    },
+    "progressMenu": {
+      "title": "My progress",
+      "trigger": "Progress on {{name}}: {{status}}. Change"
+    },
+    "notes": "Notes on {{name}}",
     "title": "Techniques",
     "description": "Browse the technique catalogue. Filter by type, sotai, or attack type.",
     "empty": "No techniques match the selected filters.",
     "filters": {
+      "title": "Filter",
+      "help": "Several choices in the same group show techniques that match any of them. Choices in different groups must all match.",
+      "status": "My progress",
+      "or": "or",
+      "and": "and",
+      "countUnit_one": "technique",
+      "countUnit_other": "techniques",
+      "result_one": "{{count}} of {{total}} technique",
+      "result_other": "{{count}} of {{total}} techniques",
+      "open": "Filter",
+      "remove": "Remove filter {{name}}",
       "all": "All",
       "techniqueType": "Technique type",
       "sotaiCategory": "Sotai",
@@ -490,6 +515,9 @@
       "deleteConfirm": "Delete this pattern? This cannot be undone."
     },
     "techniques": {
+      "view": "Show {{name}}",
+      "edit": "Edit {{name}}",
+      "delete": "Delete {{name}}",
       "notFound": "Technique not found.",
       "backToList": "Back to list",
       "organisationGlobal": "Global",
