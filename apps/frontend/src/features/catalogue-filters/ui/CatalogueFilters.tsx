@@ -6,39 +6,46 @@ import { useTranslation } from 'react-i18next';
 import {
   describeFilter,
   EMPTY_FILTER,
-  FILTER_ROOTS,
-  filterTechniques,
+  filterItems,
   hasFilter,
   optionCount,
+  STATUS_GROUP,
   toggleChoice,
-  type FilterGroup,
-  type FilterRoot,
+  type CatalogueFilter,
+  type CatalogueItem,
   type StatusOf,
-  type TechniqueFilter,
 } from '../lib/filter.js';
 
-import type { ClassificationCategory } from '@repo/contracts/classification-category';
-import type { Technique } from '@repo/contracts/techniques';
+import type { RootCode } from '@repo/contracts/classification-category';
 
-import { useClassificationCategoriesByRootQuery } from '@/entities/classification-category';
-import { classificationName, nameLangOf } from '@/entities/technique';
+import { useClassificationCategoriesByRootsQuery } from '@/entities/classification-category';
+import { classificationName, nameLangOf } from '@/shared/lib/catalogue';
 import { cn } from '@/shared/lib/utils';
 import { Input, Label, progressStatusLabelKey } from '@/shared/ui';
 
-const GROUP_LABEL: Record<FilterGroup, string> = {
-  status: 'techniques.filters.status',
-  technique_type: 'techniques.filters.techniqueType',
-  sotai_category: 'techniques.filters.sotaiCategory',
-  attack_type: 'techniques.filters.attackType',
-};
+/** A filter group: a classification root (or `status`) and its heading. */
+export interface FilterGroupDef {
+  id: RootCode | typeof STATUS_GROUP;
+  label: string;
+}
 
-export interface TechniqueFiltersProps {
+/** Words that depend on what the catalogue holds (techniques, patterns). */
+export interface CatalogueCountTexts {
+  /** "13 of 111 techniques". */
+  result: (count: number, total: number) => string;
+  /** "technique" / "techniques", read after a choice's count. */
+  unit: (count: number) => string;
+}
+
+export interface CatalogueFiltersProps<T extends CatalogueItem> {
   /** The whole catalogue: the counts and the result are worked out from it. */
-  techniques: readonly Technique[];
-  value: TechniqueFilter;
-  onChange: (next: TechniqueFilter) => void;
-  /** Given: a "My progress" group is shown first, filtering by it. */
-  statusOf?: StatusOf;
+  items: readonly T[];
+  value: CatalogueFilter;
+  onChange: (next: CatalogueFilter) => void;
+  /** The groups, in the order shown; `status` needs `statusOf`. */
+  groups: readonly FilterGroupDef[];
+  statusOf?: StatusOf<T>;
+  texts: CatalogueCountTexts;
 }
 
 interface Choice {
@@ -47,81 +54,79 @@ interface Choice {
 }
 
 /** The choices of each filter group, named in the user's language. */
-function useFilterChoices(withStatus: boolean) {
+function useFilterChoices(groups: readonly FilterGroupDef[]) {
   const { t, i18n } = useTranslation();
   const lang = nameLangOf(i18n.resolvedLanguage ?? i18n.language);
-  const type = useClassificationCategoriesByRootQuery('technique_type');
-  const sotai = useClassificationCategoriesByRootQuery('sotai_category');
-  const attack = useClassificationCategoriesByRootQuery('attack_type');
-  const options: Record<FilterRoot, ClassificationCategory[]> = {
-    technique_type: type.data ?? [],
-    sotai_category: sotai.data ?? [],
-    attack_type: attack.data ?? [],
-  };
-  const choices = (group: FilterGroup): Choice[] =>
-    group === 'status'
+  const roots = groups.map((g) => g.id).filter((id): id is RootCode => id !== STATUS_GROUP);
+  const options = useClassificationCategoriesByRootsQuery(roots);
+  const choices = (group: string): Choice[] =>
+    group === STATUS_GROUP
       ? PROGRESS_STATUSES.map((s) => ({ code: s, name: t(progressStatusLabelKey(s)) }))
-      : options[group].map((c) => ({ code: c.code, name: classificationName(c, lang) }));
-  const nameOf = (group: FilterGroup, code: string): string =>
+      : (options[group as RootCode] ?? []).map((c) => ({
+          code: c.code,
+          name: classificationName(c, lang),
+        }));
+  const nameOf = (group: string, code: string): string =>
     choices(group).find((c) => c.code === code)?.name ?? code;
-  const groups: FilterGroup[] = withStatus ? ['status', ...FILTER_ROOTS] : [...FILTER_ROOTS];
-  return { choices, nameOf, groups };
+  return { choices, nameOf, ids: groups.map((g) => g.id) };
 }
 
 /**
- * The filter panel for techniques: one row of choices per group, each with
- * how many techniques it would show, a line on how choices combine, and the
- * result in words with "clear all".
+ * The filter panel for a catalogue: one row of choices per group, each with
+ * how many entries it would show, a line on how choices combine, and the
+ * result in words with "clear filters".
  */
-export function TechniqueFilters({
-  techniques,
+export function CatalogueFilters<T extends CatalogueItem>({
+  items,
   value,
   onChange,
+  groups,
   statusOf,
-}: TechniqueFiltersProps): React.ReactElement {
+  texts,
+}: CatalogueFiltersProps<T>): React.ReactElement {
   const { t } = useTranslation();
-  const { choices, nameOf, groups } = useFilterChoices(statusOf !== undefined);
-  const count = filterTechniques(techniques, value, statusOf).length;
-
-  const summary = describeFilter(value, nameOf, {
-    or: t('techniques.filters.or'),
-    and: t('techniques.filters.and'),
+  const { choices, nameOf, ids } = useFilterChoices(groups);
+  const count = filterItems(items, value, ids, statusOf).length;
+  const summary = describeFilter(value, ids, nameOf, {
+    or: t('catalogue.filters.or'),
+    and: t('catalogue.filters.and'),
   });
+  const titleId = React.useId();
 
   return (
     <section
-      aria-labelledby="technique-filters-title"
+      aria-labelledby={titleId}
       className="flex flex-col gap-3.5 rounded-xl bg-surface-container-low p-4 md:px-6 md:py-5"
     >
       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-        <h2 id="technique-filters-title" className="m-0 text-base font-bold">
-          {t('techniques.filters.title')}
+        <h2 id={titleId} className="m-0 text-base font-bold">
+          {t('catalogue.filters.title')}
         </h2>
-        <p className="m-0 text-sm text-on-surface-variant">{t('techniques.filters.help')}</p>
+        <p className="m-0 text-sm text-on-surface-variant">{t('catalogue.filters.help')}</p>
       </div>
       {groups.map((group) => (
         <div
-          key={group}
+          key={group.id}
           role="group"
-          aria-label={t(GROUP_LABEL[group])}
+          aria-label={group.label}
           className="flex flex-col gap-2 md:grid md:grid-cols-[140px_minmax(0,1fr)] md:items-center md:gap-3"
         >
           <span
             aria-hidden
             className="font-label text-xs font-semibold tracking-[0.08em] text-on-surface-variant uppercase"
           >
-            {t(GROUP_LABEL[group])}
+            {group.label}
           </span>
           <div className="flex flex-wrap gap-2">
-            {choices(group).map((choice) => {
-              const on = (value[group] as string[]).includes(choice.code);
-              const n = optionCount(techniques, value, group, choice.code, statusOf);
+            {choices(group.id).map((choice) => {
+              const on = (value.chosen[group.id] ?? []).includes(choice.code);
+              const n = optionCount(items, value, ids, group.id, choice.code, statusOf);
               return (
                 <button
                   key={choice.code}
                   type="button"
                   aria-pressed={on}
-                  onClick={() => onChange(toggleChoice(value, group, choice.code))}
+                  onClick={() => onChange(toggleChoice(value, group.id, choice.code))}
                   className={cn(
                     'flex min-h-9 items-center gap-2 rounded-full border px-3 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 focus-visible:outline-none',
                     on
@@ -136,10 +141,7 @@ export function TechniqueFilters({
                       on ? 'text-surface-container-high' : 'text-on-surface-variant',
                     )}
                   >
-                    {n}{' '}
-                    <span className="sr-only">
-                      {t('techniques.filters.countUnit', { count: n })}
-                    </span>
+                    {n} <span className="sr-only">{texts.unit(n)}</span>
                   </span>
                 </button>
               );
@@ -152,7 +154,7 @@ export function TechniqueFilters({
         className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-surface-dim pt-3 text-sm"
       >
         <span>
-          {t('techniques.filters.result', { count, total: techniques.length })}
+          {texts.result(count, items.length)}
           {hasFilter(value) ? `: ${summary}` : null}
         </span>
         {hasFilter(value) ? (
@@ -162,7 +164,7 @@ export function TechniqueFilters({
             className="flex min-h-9 items-center gap-1.5 rounded-md px-2.5 font-bold text-primary hover:bg-surface-container focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
           >
             <X className="size-4" aria-hidden />
-            {t('techniques.filters.clear')}
+            {t('catalogue.filters.clear')}
           </button>
         ) : null}
       </div>
@@ -170,23 +172,26 @@ export function TechniqueFilters({
   );
 }
 
-export interface TechniqueSearchFieldProps {
+export interface CatalogueSearchFieldProps {
   value: string;
   onChange: (q: string) => void;
+  label: string;
+  placeholder: string;
   className?: string;
 }
 
-/** Searches techniques by any of their names. */
-export function TechniqueSearchField({
+/** Searches a catalogue by any of its entries' names. */
+export function CatalogueSearchField({
   value,
   onChange,
+  label,
+  placeholder,
   className,
-}: TechniqueSearchFieldProps): React.ReactElement {
-  const { t } = useTranslation();
+}: CatalogueSearchFieldProps): React.ReactElement {
   const id = React.useId();
   return (
     <div className={cn('flex flex-col gap-1.5', className)}>
-      <Label htmlFor={id}>{t('techniques.search.label')}</Label>
+      <Label htmlFor={id}>{label}</Label>
       <div className="relative">
         <Search
           className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-outline"
@@ -197,7 +202,7 @@ export function TechniqueSearchField({
           type="search"
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          placeholder={t('techniques.search.placeholder')}
+          placeholder={placeholder}
           className="h-11 pl-10"
         />
       </div>
@@ -205,28 +210,23 @@ export function TechniqueSearchField({
   );
 }
 
-export interface ActiveTechniqueFiltersProps {
-  techniques: readonly Technique[];
-  value: TechniqueFilter;
-  onChange: (next: TechniqueFilter) => void;
-  statusOf?: StatusOf;
-}
-
 /**
  * The chosen filters as removable chips with the result count, for small
  * screens where the panel itself sits in a sheet.
  */
-export function ActiveTechniqueFilters({
-  techniques,
+export function ActiveCatalogueFilters<T extends CatalogueItem>({
+  items,
   value,
   onChange,
+  groups,
   statusOf,
-}: ActiveTechniqueFiltersProps): React.ReactElement {
+  texts,
+}: CatalogueFiltersProps<T>): React.ReactElement {
   const { t } = useTranslation();
-  const { nameOf, groups } = useFilterChoices(statusOf !== undefined);
-  const count = filterTechniques(techniques, value, statusOf).length;
-  const chosen = groups.flatMap((group) =>
-    (value[group] as string[]).map((code) => ({ group, code, name: nameOf(group, code) })),
+  const { nameOf, ids } = useFilterChoices(groups);
+  const count = filterItems(items, value, ids, statusOf).length;
+  const chosen = ids.flatMap((group) =>
+    (value.chosen[group] ?? []).map((code) => ({ group, code, name: nameOf(group, code) })),
   );
   return (
     <div className="flex flex-col gap-2">
@@ -237,7 +237,7 @@ export function ActiveTechniqueFilters({
               <button
                 type="button"
                 onClick={() => onChange(toggleChoice(value, c.group, c.code))}
-                aria-label={t('techniques.filters.remove', { name: c.name })}
+                aria-label={t('catalogue.filters.remove', { name: c.name })}
                 className="flex min-h-9 items-center gap-1.5 rounded-full bg-primary py-1 pr-2 pl-3 text-sm font-semibold text-on-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 focus-visible:outline-none"
               >
                 {c.name}
@@ -248,7 +248,7 @@ export function ActiveTechniqueFilters({
         </ul>
       ) : null}
       <p role="status" className="m-0 text-sm text-on-surface-variant">
-        {t('techniques.filters.result', { count, total: techniques.length })}
+        {texts.result(count, items.length)}
       </p>
     </div>
   );

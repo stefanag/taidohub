@@ -324,10 +324,18 @@
     }
   },
   "patterns": {
+    "search": {
+      "label": "Hae kuviota",
+      "placeholder": "Nimi romajina, japaniksi, ruotsiksi, englanniksi tai suomeksi"
+    },
     "title": "Kuviot",
     "description": "Selaa kuvioluetteloa. Suodata kuviotyypin ja (hokein osalta) alatyypin mukaan.",
     "empty": "Mikään kuvio ei vastaa valittuja suodattimia.",
     "filters": {
+      "countUnit_one": "kuvio",
+      "countUnit_other": "kuviota",
+      "result_one": "{{count}}/{{total}} kuvio",
+      "result_other": "{{count}}/{{total}} kuviota",
       "all": "Kaikki",
       "patternType": "Kuviotyyppi",
       "hokeiSubtype": "Hokei-alatyyppi",
@@ -360,26 +368,14 @@
       "label": "Hae tekniikkaa",
       "placeholder": "Nimi romajina, japaniksi, ruotsiksi, englanniksi tai suomeksi"
     },
-    "progressMenu": {
-      "title": "Oma edistyminen",
-      "trigger": "Edistyminen: {{name}}: {{status}}. Muuta"
-    },
-    "notes": "Muistiinpanot: {{name}}",
     "title": "Tekniikat",
     "description": "Selaa tekniikkaluetteloa. Suodata tyypin, sotain tai hyökkäystyypin mukaan.",
     "empty": "Mikään tekniikka ei vastaa valittuja suodattimia.",
     "filters": {
-      "title": "Suodatin",
-      "help": "Useampi valinta samassa ryhmässä näyttää tekniikat, jotka vastaavat mitä tahansa niistä. Eri ryhmien valintojen on kaikkien täsmättävä.",
-      "status": "Oma edistyminen",
-      "or": "tai",
-      "and": "ja",
       "countUnit_one": "tekniikka",
       "countUnit_other": "tekniikkaa",
       "result_one": "{{count}}/{{total}} tekniikka",
       "result_other": "{{count}}/{{total}} tekniikkaa",
-      "open": "Suodatin",
-      "remove": "Poista suodatin {{name}}",
       "all": "Kaikki",
       "techniqueType": "Tekniikkatyyppi",
       "sotaiCategory": "Sotai",
@@ -409,6 +405,11 @@
     }
   },
   "progress": {
+    "menu": {
+      "title": "Oma edistyminen",
+      "trigger": "Edistyminen: {{name}}: {{status}}. Muuta"
+    },
+    "notesFor": "Muistiinpanot: {{name}}",
     "title": "Edistyminen",
     "status": {
       "label": "Tila",
@@ -505,6 +506,9 @@
       "rebuiltIn": "Rakennettiin {{durationMs}} ms:ssa"
     },
     "patterns": {
+      "view": "Näytä {{name}}",
+      "edit": "Muokkaa {{name}}",
+      "delete": "Poista {{name}}",
       "notFound": "Kuviota ei löytynyt.",
       "backToList": "Takaisin luetteloon",
       "organisationGlobal": "Yleinen",
@@ -2279,6 +2283,18 @@
     "confirmDelete": {
       "title": "Poistetaanko sitaatti?",
       "body": "Sitaatti ja sen taustakuva poistetaan. Tätä ei voi perua."
+    }
+  },
+  "catalogue": {
+    "filters": {
+      "title": "Suodatin",
+      "help": "Useampi valinta samassa ryhmässä näyttää kohteet, jotka vastaavat mitä tahansa niistä. Eri ryhmien valintojen on kaikkien täsmättävä.",
+      "status": "Oma edistyminen",
+      "or": "tai",
+      "and": "ja",
+      "open": "Suodatin",
+      "remove": "Poista suodatin {{name}}",
+      "clear": "Tyhjennä suodattimet"
     }
   }
 }

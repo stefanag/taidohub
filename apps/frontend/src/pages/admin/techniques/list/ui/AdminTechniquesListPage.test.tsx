@@ -15,7 +15,7 @@ vi.mock('@tanstack/react-router', async (orig) => ({
 }));
 vi.mock('@/entities/classification-category', async (orig) => ({
   ...(await orig<object>()),
-  useClassificationCategoriesByRootQuery: () => ({ data: [], isPending: false }),
+  useClassificationCategoriesByRootsQuery: () => ({}),
 }));
 vi.mock('@/entities/technique', async (orig) => ({
   ...(await orig<object>()),

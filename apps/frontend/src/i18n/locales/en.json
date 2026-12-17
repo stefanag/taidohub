@@ -324,6 +324,11 @@
     }
   },
   "progress": {
+    "menu": {
+      "title": "My progress",
+      "trigger": "Progress on {{name}}: {{status}}. Change"
+    },
+    "notesFor": "Notes on {{name}}",
     "title": "Progress",
     "status": {
       "label": "Status",
@@ -370,10 +375,18 @@
     }
   },
   "patterns": {
+    "search": {
+      "label": "Search pattern",
+      "placeholder": "Name in romaji, Japanese, Swedish, English or Finnish"
+    },
     "title": "Patterns",
     "description": "Browse the pattern catalogue. Filter by pattern type and (for hokei) by subtype.",
     "empty": "No patterns match the selected filters.",
     "filters": {
+      "countUnit_one": "pattern",
+      "countUnit_other": "patterns",
+      "result_one": "{{count}} of {{total}} pattern",
+      "result_other": "{{count}} of {{total}} patterns",
       "all": "All",
       "patternType": "Pattern type",
       "hokeiSubtype": "Hokei subtype",
@@ -406,26 +419,14 @@
       "label": "Search technique",
       "placeholder": "Name in romaji, Japanese, Swedish, English or Finnish"
     },
-    "progressMenu": {
-      "title": "My progress",
-      "trigger": "Progress on {{name}}: {{status}}. Change"
-    },
-    "notes": "Notes on {{name}}",
     "title": "Techniques",
     "description": "Browse the technique catalogue. Filter by type, sotai, or attack type.",
     "empty": "No techniques match the selected filters.",
     "filters": {
-      "title": "Filter",
-      "help": "Several choices in the same group show techniques that match any of them. Choices in different groups must all match.",
-      "status": "My progress",
-      "or": "or",
-      "and": "and",
       "countUnit_one": "technique",
       "countUnit_other": "techniques",
       "result_one": "{{count}} of {{total}} technique",
       "result_other": "{{count}} of {{total}} techniques",
-      "open": "Filter",
-      "remove": "Remove filter {{name}}",
       "all": "All",
       "techniqueType": "Technique type",
       "sotaiCategory": "Sotai",
@@ -505,6 +506,9 @@
       "rebuiltIn": "Rebuilt in {{durationMs}}ms"
     },
     "patterns": {
+      "view": "Show {{name}}",
+      "edit": "Edit {{name}}",
+      "delete": "Delete {{name}}",
       "notFound": "Pattern not found.",
       "backToList": "Back to list",
       "organisationGlobal": "Global",
@@ -2296,6 +2300,18 @@
     "confirmDelete": {
       "title": "Delete the quote?",
       "body": "The quote and its background picture are deleted. This cannot be undone."
+    }
+  },
+  "catalogue": {
+    "filters": {
+      "title": "Filter",
+      "help": "Several choices in the same group show entries that match any of them. Choices in different groups must all match.",
+      "status": "My progress",
+      "or": "or",
+      "and": "and",
+      "open": "Filter",
+      "remove": "Remove filter {{name}}",
+      "clear": "Clear filters"
     }
   }
 }

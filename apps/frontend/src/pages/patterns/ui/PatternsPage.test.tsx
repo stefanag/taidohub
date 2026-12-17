@@ -1,112 +1,78 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import * as React from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-// Stub the classification hook so chips render synchronously without network.
-// The pattern_type root returns a `hokei` option so the conditional subtype
-// picker's logic is wired up (it only shows after the user selects hokei).
-vi.mock('@/entities/classification-category', () => ({
-  useClassificationCategoriesByRootQuery: (rootCode: string) => ({
+const h = vi.hoisted(() => ({
+  search: {} as Record<string, string>,
+  navigate: vi.fn(),
+  upsert: vi.fn(),
+  dialog: vi.fn(),
+}));
+
+vi.mock('@tanstack/react-router', async (orig) => ({
+  ...(await orig<object>()),
+  useSearch: () => h.search,
+  useNavigate: () => h.navigate,
+}));
+vi.mock('@/entities/classification-category', async (orig) => ({
+  ...(await orig<object>()),
+  useClassificationCategoriesByRootsQuery: () => ({}),
+}));
+vi.mock('@/entities/progress', async (orig) => ({
+  ...(await orig<object>()),
+  useProgressListQuery: () => ({
     data: [
       {
-        id:
-          rootCode === 'pattern_type'
-            ? '550e8400-e29b-41d4-a716-446655440011'
-            : '550e8400-e29b-41d4-a716-446655440022',
-        parentId: '550e8400-e29b-41d4-a716-446655440000',
-        rootCode,
-        code: rootCode === 'pattern_type' ? 'hokei' : 'sei',
-        nameEn:
-          rootCode === 'pattern_type' ? 'Hokei type' : 'Sei subtype',
-        nameSv: '',
-        nameFi: '',
-        nameJa: '',
-        sortOrder: 0,
-        isActive: true,
+        id: 'p1',
+        techniqueId: null,
+        patternId: 't2',
+        status: 'learning',
+        studentNotes: 'Keep the hip low',
+        lastPracticedAt: '2026-12-01',
       },
     ],
+  }),
+  useUpsertPatternProgressMutation: () => ({
+    mutate: h.upsert,
     isPending: false,
+    isError: false,
   }),
 }));
-
-// Stub the progress list query — no rows means the pill renders as
-// "not_started" without any network traffic.
-vi.mock('@/entities/progress', () => ({
-  useProgressListQuery: () => ({ data: [], isLoading: false }),
-}));
-
-// Stub the progress editor dialog — the page test only confirms wiring, not
-// the dialog's internals (covered in its own test file). The real dialog
-// would otherwise pull in the Select/DatePicker primitives that need
-// pointer-capture stubs in jsdom.
 vi.mock('@/features/progress-editor-dialog', () => ({
-  ProgressEditorDialog: () => null,
+  ProgressEditorDialog: (props: { contentLabel: string }) => {
+    h.dialog(props.contentLabel);
+    return null;
+  },
 }));
 
-// Stub the pattern list query — one row with two classifications attached.
-vi.mock('@/entities/pattern', () => ({
+const pattern = (id: string, nameRomaji: string): Pattern =>
+  ({
+    id,
+    nameRomaji,
+    nameJa: '',
+    nameEn: '',
+    nameSv: '',
+    nameFi: '',
+    classificationsByRoot: { pattern_type: [], hokei_subtype: [] },
+    classifications: [],
+  }) as unknown as Pattern;
+
+vi.mock('@/entities/pattern', async (orig) => ({
+  ...(await orig<object>()),
   usePatternsQuery: () => ({
-    data: [
-      {
-        id: '660e8400-e29b-41d4-a716-446655440020',
-        createdByOrganisationId: null,
-        officialBodyOrgId: null,
-        isActive: true,
-        sortOrder: 0,
-        minRankId: null,
-        nameJa: '',
-        nameRomaji: 'sei no hokei',
-        nameSv: '',
-        nameEn: 'Sei no hokei',
-        nameFi: '',
-        descriptionSv: '',
-        descriptionEn: '',
-        descriptionFi: '',
-        classificationsByRoot: {
-          pattern_type: [],
-          hokei_subtype: [],
-        },
-        classifications: [
-          {
-            id: '770e8400-e29b-41d4-a716-446655440201',
-            parentId: null,
-            rootCode: 'pattern_type',
-            code: 'hokei',
-            nameEn: 'Hokei',
-            nameSv: '',
-            nameFi: '',
-            nameJa: '',
-            sortOrder: 0,
-            isActive: true,
-          },
-          {
-            id: '770e8400-e29b-41d4-a716-446655440202',
-            parentId: null,
-            rootCode: 'hokei_subtype',
-            code: 'sei',
-            nameEn: 'Sei',
-            nameSv: '',
-            nameFi: '',
-            nameJa: '',
-            sortOrder: 0,
-            isActive: true,
-          },
-        ],
-        createdAt: '2026-06-10T00:00:00.000Z',
-        updatedAt: '2026-06-10T00:00:00.000Z',
-      },
-    ],
+    data: [pattern('t1', 'sei no hokei'), pattern('t2', 'yo no hokei')],
     isPending: false,
   }),
 }));
 
 import { PatternsPage } from './PatternsPage.js';
 
+import type { Pattern } from '@repo/contracts/patterns';
+
 function renderPage(): void {
-  const client = new QueryClient({
-    defaultOptions: { queries: { retry: false } },
-  });
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
     <QueryClientProvider client={client}>
       <PatternsPage />
@@ -114,26 +80,80 @@ function renderPage(): void {
   );
 }
 
+beforeEach(() => {
+  h.search = {};
+  h.navigate.mockReset();
+  h.upsert.mockReset();
+  h.dialog.mockReset();
+  localStorage.clear();
+});
+
 describe('<PatternsPage>', () => {
-  it('renders the pattern_type filter picker and hides the hokei_subtype picker until hokei is selected', () => {
+  it('shows techniques as cards by default and as rows when the URL says list', () => {
     renderPage();
-    // pattern_type chip is always visible.
-    expect(
-      screen.getByRole('button', { name: 'Hokei type' }),
-    ).toBeInTheDocument();
-    // hokei_subtype chip is conditional — initial state has no selection,
-    // so the subtype picker is not yet mounted.
-    expect(
-      screen.queryByRole('button', { name: 'Sei subtype' }),
-    ).not.toBeInTheDocument();
+    expect(screen.getAllByTestId('pattern-card')).toHaveLength(2);
+    expect(screen.getByRole('button', { name: 'Cards' })).toHaveAttribute('aria-pressed', 'true');
   });
 
-  it('renders one row per pattern with its classification badges', () => {
+  it('shows rows for view=list', () => {
+    h.search = { view: 'list' };
     renderPage();
-    // The English name is rendered for the row.
-    expect(screen.getByText('Sei no hokei')).toBeInTheDocument();
-    // Both classification badges show as text — the mock has two entries.
-    expect(screen.getByText('Hokei')).toBeInTheDocument();
-    expect(screen.getByText('Sei')).toBeInTheDocument();
+    expect(screen.getAllByTestId('pattern-row')).toHaveLength(2);
+  });
+
+  it('filters by the user’s progress from the URL', () => {
+    h.search = { status: 'learning' };
+    renderPage();
+    const cards = screen.getAllByTestId('pattern-card');
+    expect(cards).toHaveLength(1);
+    expect(within(cards[0]!).getByText('yo no hokei')).toBeInTheDocument();
+  });
+
+  it('saves a new progress level from the menu, keeping the notes and date', async () => {
+    const user = userEvent.setup();
+    renderPage();
+    await user.click(
+      screen.getByRole('button', { name: 'Progress on yo no hokei: Learning. Change' }),
+    );
+    await user.click(await screen.findByRole('menuitemradio', { name: 'Competent' }));
+    expect(h.upsert).toHaveBeenCalledWith({
+      id: 't2',
+      input: {
+        status: 'competent',
+        studentNotes: 'Keep the hip low',
+        lastPracticedAt: '2026-12-01',
+      },
+    });
+  });
+
+  it('starts a technique with no progress from empty notes', async () => {
+    const user = userEvent.setup();
+    renderPage();
+    await user.click(
+      screen.getByRole('button', { name: 'Progress on sei no hokei: Not started. Change' }),
+    );
+    await user.click(await screen.findByRole('menuitemradio', { name: 'Learning' }));
+    expect(h.upsert).toHaveBeenCalledWith({
+      id: 't1',
+      input: { status: 'learning', studentNotes: '', lastPracticedAt: null },
+    });
+  });
+
+  it('opens the progress dialog from the notes button', async () => {
+    renderPage();
+    fireEvent.click(screen.getByRole('button', { name: 'Notes on yo no hokei' }));
+    await waitFor(() => expect(h.dialog).toHaveBeenCalledWith('yo no hokei'));
+  });
+
+  it('puts a search into the URL and remembers the chosen view', () => {
+    renderPage();
+    fireEvent.change(screen.getByLabelText('Search pattern'), { target: { value: 'yo' } });
+    const call = h.navigate.mock.calls.at(-1)![0] as {
+      search: (prev: object) => object;
+    };
+    expect(call.search({ view: 'list' })).toEqual({ q: 'yo', view: 'list' });
+
+    fireEvent.click(screen.getByRole('button', { name: 'List' }));
+    expect(localStorage.getItem('taidohub.view.patterns')).toBe('list');
   });
 });

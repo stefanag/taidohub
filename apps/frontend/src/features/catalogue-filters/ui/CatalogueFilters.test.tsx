@@ -2,10 +2,15 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import * as React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
-import { EMPTY_FILTER, type TechniqueFilter } from '../lib/filter.js';
+import { EMPTY_FILTER, STATUS_GROUP, type CatalogueFilter } from '../lib/filter.js';
 import { category, technique } from '../lib/fixtures.test-utils.js';
 
-import { ActiveTechniqueFilters, TechniqueFilters } from './TechniqueFilters.js';
+import {
+  ActiveCatalogueFilters,
+  CatalogueFilters,
+  type CatalogueFiltersProps,
+  type FilterGroupDef,
+} from './CatalogueFilters.js';
 
 const options = {
   technique_type: [category('technique_type', 'taido'), category('technique_type', 'kamae')],
@@ -14,10 +19,7 @@ const options = {
 };
 vi.mock('@/entities/classification-category', async (orig) => ({
   ...(await orig<object>()),
-  useClassificationCategoriesByRootQuery: (root: keyof typeof options) => ({
-    data: options[root],
-    isPending: false,
-  }),
+  useClassificationCategoriesByRootsQuery: () => options,
 }));
 
 const techniques = [
@@ -30,24 +32,36 @@ function Harness({
   initial = EMPTY_FILTER,
   withStatus = false,
 }: {
-  initial?: TechniqueFilter;
+  initial?: CatalogueFilter;
   withStatus?: boolean;
 }) {
   const [value, setValue] = React.useState(initial);
+  const groups: FilterGroupDef[] = [
+    ...(withStatus ? [{ id: STATUS_GROUP, label: 'My progress' } as const] : []),
+    { id: 'technique_type', label: 'Technique type' },
+    { id: 'sotai_category', label: 'Sotai' },
+    { id: 'attack_type', label: 'Attack type' },
+  ];
+  const props: CatalogueFiltersProps<(typeof techniques)[number]> = {
+    items: techniques,
+    value,
+    onChange: setValue,
+    groups,
+    texts: {
+      result: (count, total) => `${count} of ${total} techniques`,
+      unit: (count) => (count === 1 ? 'technique' : 'techniques'),
+    },
+    ...(withStatus ? { statusOf: () => 'not_started' as const } : {}),
+  };
   return (
     <>
-      <TechniqueFilters
-        techniques={techniques}
-        value={value}
-        onChange={setValue}
-        {...(withStatus ? { statusOf: () => 'not_started' as const } : {})}
-      />
-      <ActiveTechniqueFilters techniques={techniques} value={value} onChange={setValue} />
+      <CatalogueFilters {...props} />
+      <ActiveCatalogueFilters {...props} />
     </>
   );
 }
 
-describe('<TechniqueFilters>', () => {
+describe('<CatalogueFilters>', () => {
   it('explains how choices combine and names each choice with its count', () => {
     render(<Harness />);
     expect(screen.getByText(/Choices in different groups must all match/)).toBeInTheDocument();
@@ -85,9 +99,9 @@ describe('<TechniqueFilters>', () => {
   });
 });
 
-describe('<ActiveTechniqueFilters>', () => {
+describe('<ActiveCatalogueFilters>', () => {
   it('lists chosen filters as chips that remove themselves', () => {
-    render(<Harness initial={{ ...EMPTY_FILTER, attack_type: ['kick'] }} />);
+    render(<Harness initial={{ ...EMPTY_FILTER, chosen: { attack_type: ['kick'] } }} />);
     fireEvent.click(screen.getByRole('button', { name: 'Remove filter Kick' }));
     expect(screen.queryByRole('button', { name: 'Remove filter Kick' })).not.toBeInTheDocument();
   });
