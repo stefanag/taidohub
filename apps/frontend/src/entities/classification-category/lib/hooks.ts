@@ -1,8 +1,9 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import * as api from '../api/classification-category.api.js';
 
 import type {
+  ClassificationCategory,
   RootCode,
   UpdateClassificationCategoryInput,
 } from '@repo/contracts/classification-category';
@@ -45,4 +46,25 @@ export function useUpdateClassificationCategoryMutation() {
       void qc.invalidateQueries({ queryKey: ['classification-category'] });
     },
   });
+}
+
+/**
+ * The active categories under each of several roots, one query per root
+ * (sharing the cache with `useClassificationCategoriesByRootQuery`).
+ * Roots still loading give an empty list.
+ */
+export function useClassificationCategoriesByRootsQuery(
+  roots: readonly RootCode[],
+): Partial<Record<RootCode, ClassificationCategory[]>> {
+  const results = useQueries({
+    queries: roots.map((root) => ({
+      queryKey: classificationCategoryKeys.byRoot(root, false),
+      queryFn: () => api.getClassificationCategories(root, { includeInactive: false }),
+    })),
+  });
+  const out: Partial<Record<RootCode, ClassificationCategory[]>> = {};
+  roots.forEach((root, i) => {
+    out[root] = results[i]?.data ?? [];
+  });
+  return out;
 }

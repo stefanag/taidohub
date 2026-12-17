@@ -4,107 +4,72 @@ import { useTranslation } from 'react-i18next';
 
 import type { Pattern } from '@repo/contracts/patterns';
 
-import { useClassificationCodeFilter } from '@/entities/classification-category';
 import {
+  PATTERN_FILTER_PARAMS,
+  PatternCard,
+  PatternRow,
   useDeletePatternMutation,
   usePatternsQuery,
 } from '@/entities/pattern';
-import { PatternListItem } from '@/features/pattern-list-item';
-import { ClassificationMultiSelect, ResourceAdminListPage } from '@/shared/ui';
+import {
+  useCatalogueUrlState,
+  type CatalogueSearch,
+  type FilterGroupDef,
+} from '@/features/catalogue-filters';
+import { CatalogueAdminActions, ResourceAdminListPage } from '@/shared/ui';
+import { CatalogueBrowser } from '@/widgets/catalogue-browser';
 
 /**
- * Admin pattern catalogue list page (sysadmin-only — the layout
- * route carries the guard once). Filter state lives in the URL as
- * comma-separated **classification codes** under `?type=…&subtype=…`;
- * resolution to UUIDs happens at render time via the classification
- * queries. Codes are the user-stable handle, so the URL stays
- * human-readable and survives classification ID changes.
- *
- * Row click → view page. Delete is inline (`window.confirm` +
- * mutation). "New pattern" navigates to the create page.
- *
- * The header, filter section, and list wrapper come from
- * `<ResourceAdminListPage>` (Chunk 2.3); the code↔id bridge comes
- * from `useClassificationCodeFilter()`. The only pattern-specific
- * piece is the conditional `hokei_subtype` filter — it only renders
- * when `pattern_type` includes `hokei` so subtypes can't be selected
- * for non-hokei patterns.
+ * Admin pattern catalogue (hokei and sequences). The whole catalogue is
+ * loaded once and filtered here (any of the choices within a group, all
+ * groups together), so each choice can show how many patterns it would
+ * give. Search text, filters and the list/cards view live in the URL; the
+ * view last chosen is also remembered on the device. Each pattern has
+ * buttons to show, edit and delete it.
  */
-type Search = { type?: string; subtype?: string };
-
 export function AdminPatternsListPage(): React.ReactElement {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const search = useSearch({ from: '/_app/admin/patterns/' }) as Search;
+  const search = useSearch({ from: '/_app/admin/patterns/' }) as CatalogueSearch;
+  const { filter, setFilter, view, setView } = useCatalogueUrlState({
+    search,
+    setSearch: (update) =>
+      void navigate({
+        to: '/admin/patterns',
+        search: (prev) => update(prev as CatalogueSearch),
+        replace: true,
+      }),
+    params: PATTERN_FILTER_PARAMS,
+    viewKey: 'admin-patterns',
+  });
 
-  const type = useClassificationCodeFilter('pattern_type');
-  const subtype = useClassificationCodeFilter('hokei_subtype');
-
-  const typeIds = React.useMemo(
-    () => type.codesToIds(search.type),
-    [type, search.type],
-  );
-  const subtypeIds = React.useMemo(
-    () => subtype.codesToIds(search.subtype),
-    [subtype, search.subtype],
-  );
-
-  const hokeiTypeId = React.useMemo(
-    () => type.options.find((o) => o.code === 'hokei')?.id,
-    [type.options],
-  );
-  const showSubtype = Boolean(hokeiTypeId) && typeIds.includes(hokeiTypeId!);
-
-  const filterIds = React.useMemo(
-    () => [...typeIds, ...(showSubtype ? subtypeIds : [])],
-    [typeIds, subtypeIds, showSubtype],
-  );
-  const { data: patterns = [] } = usePatternsQuery(filterIds);
+  const { data: patterns = [], isPending } = usePatternsQuery();
   const deleteMut = useDeletePatternMutation();
 
-  const setTypeFilter = (ids: string[]): void => {
-    const next = type.idsToCsv(ids);
-    void navigate({
-      to: '/admin/patterns',
-      // `exactOptionalPropertyTypes` rejects `{ key: undefined }`, so omit
-      // empty keys by destructuring rather than reassigning to undefined.
-      // Clearing the type filter also clears any subtype (subtypes only
-      // make sense when their parent type is selected).
-      search: (prev) => {
-        const { type: _t, subtype: _s, ...rest } = prev;
-        return {
-          ...rest,
-          ...(next ? { type: next } : {}),
-          ...(next && _s ? { subtype: _s } : {}),
-        };
-      },
-    });
-  };
-  const setSubtypeFilter = (ids: string[]): void => {
-    const next = subtype.idsToCsv(ids);
-    void navigate({
-      to: '/admin/patterns',
-      search: (prev) => {
-        const { subtype: _s, ...rest } = prev;
-        return {
-          ...rest,
-          ...(next ? { subtype: next } : {}),
-        };
-      },
-    });
-  };
+  const groups: FilterGroupDef[] = [
+    { id: 'pattern_type', label: t('patterns.filters.patternType') },
+    { id: 'hokei_subtype', label: t('patterns.filters.hokeiSubtype') },
+  ];
 
-  const onRowClick = (row: Pattern): void => {
-    void navigate({
-      to: '/admin/patterns/$patternId',
-      params: { patternId: row.id },
-    });
-  };
-  const onDelete = (row: Pattern): void => {
-    if (window.confirm(t('admin.patterns.deleteConfirm'))) {
-      deleteMut.mutate(row.id);
-    }
-  };
+  const actions = (row: Pattern): React.ReactNode => (
+    <CatalogueAdminActions
+      labels={{
+        show: t('admin.patterns.view', { name: row.nameRomaji }),
+        edit: t('admin.patterns.edit', { name: row.nameRomaji }),
+        delete: t('admin.patterns.delete', { name: row.nameRomaji }),
+      }}
+      onShow={() =>
+        void navigate({ to: '/admin/patterns/$patternId', params: { patternId: row.id } })
+      }
+      onEdit={() =>
+        void navigate({ to: '/admin/patterns/$patternId/edit', params: { patternId: row.id } })
+      }
+      onDelete={() => {
+        if (window.confirm(t('admin.patterns.deleteConfirm'))) deleteMut.mutate(row.id);
+      }}
+      deleting={deleteMut.isPending}
+    />
+  );
 
   return (
     <ResourceAdminListPage
@@ -114,38 +79,25 @@ export function AdminPatternsListPage(): React.ReactElement {
         label: t('admin.patterns.newPattern'),
         onClick: () => void navigate({ to: '/admin/patterns/new' }),
       }}
-      filters={
-        <>
-          <ClassificationMultiSelect
-            options={type.options}
-            isPending={type.isPending}
-            selectedIds={typeIds}
-            onChange={setTypeFilter}
-            label={t('patterns.filters.patternType')}
-          />
-          {showSubtype ? (
-            <ClassificationMultiSelect
-              options={subtype.options}
-              isPending={subtype.isPending}
-              selectedIds={subtypeIds}
-              onChange={setSubtypeFilter}
-              label={t('patterns.filters.hokeiSubtype')}
-            />
-          ) : null}
-        </>
-      }
     >
-      <ul className="space-y-2">
-        {patterns.map((row) => (
-          <PatternListItem
-            key={row.id}
-            pattern={row}
-            onClick={onRowClick}
-            onDelete={onDelete}
-            isDeleting={deleteMut.isPending}
-          />
-        ))}
-      </ul>
+      <CatalogueBrowser
+        items={patterns}
+        isPending={isPending}
+        filter={filter}
+        onFilterChange={setFilter}
+        view={view}
+        onViewChange={setView}
+        groups={groups}
+        texts={{
+          searchLabel: t('patterns.search.label'),
+          searchPlaceholder: t('patterns.search.placeholder'),
+          empty: t('patterns.empty'),
+          result: (count, total) => t('patterns.filters.result', { count, total }),
+          unit: (count) => t('patterns.filters.countUnit', { count }),
+        }}
+        renderCard={(row) => <PatternCard pattern={row} actions={actions(row)} />}
+        renderRow={(row) => <PatternRow pattern={row} actions={actions(row)} />}
+      />
     </ResourceAdminListPage>
   );
 }

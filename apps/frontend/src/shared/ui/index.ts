@@ -135,3 +135,11 @@ export {
 } from './resource-admin/index.js';
 export { DataList, type DataListColumn, type DataListProps } from './data-list.js';
 export { FormActions } from './form-actions.js';
+export {
+  CatalogueAdminActions,
+  CatalogueBadge,
+  CatalogueCard,
+  CatalogueRow,
+  type CatalogueAdminActionsProps,
+  type CatalogueEntryProps,
+} from './catalogue-entry.js';

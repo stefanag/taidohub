@@ -1,31 +1,23 @@
 import { useNavigate, useSearch } from '@tanstack/react-router';
-import { Eye, Pencil, Trash2 } from 'lucide-react';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { Technique } from '@repo/contracts/techniques';
 
 import {
+  TECHNIQUE_FILTER_PARAMS,
+  TechniqueCard,
+  TechniqueRow,
   useDeleteTechniqueMutation,
   useTechniquesQuery,
 } from '@/entities/technique';
 import {
-  filterFromSearch,
-  searchFromFilter,
-  type TechniqueFilter,
-  type TechniqueFilterSearch,
-} from '@/features/technique-filters';
-import {
-  readViewPreference,
-  saveViewPreference,
-  type ListView,
-} from '@/shared/lib/view-preference';
-import { Button, ResourceAdminListPage } from '@/shared/ui';
-import { TechniqueBrowser } from '@/widgets/technique-browser';
-
-type Search = TechniqueFilterSearch & { view?: ListView };
-
-const VIEW_KEY = 'admin-techniques';
+  useCatalogueUrlState,
+  type CatalogueSearch,
+  type FilterGroupDef,
+} from '@/features/catalogue-filters';
+import { CatalogueAdminActions, ResourceAdminListPage } from '@/shared/ui';
+import { CatalogueBrowser } from '@/widgets/catalogue-browser';
 
 /**
  * Admin technique catalogue. The whole catalogue is loaded once and
@@ -38,79 +30,49 @@ const VIEW_KEY = 'admin-techniques';
 export function AdminTechniquesListPage(): React.ReactElement {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const search = useSearch({ from: '/_app/admin/techniques/' }) as Search;
-  const filter = React.useMemo(() => filterFromSearch(search), [search]);
-  const view = search.view ?? readViewPreference(VIEW_KEY);
+  const search = useSearch({ from: '/_app/admin/techniques/' }) as CatalogueSearch;
+  const { filter, setFilter, view, setView } = useCatalogueUrlState({
+    search,
+    setSearch: (update) =>
+      void navigate({
+        to: '/admin/techniques',
+        search: (prev) => update(prev as CatalogueSearch),
+        replace: true,
+      }),
+    params: TECHNIQUE_FILTER_PARAMS,
+    viewKey: 'admin-techniques',
+  });
 
   const { data: techniques = [], isPending } = useTechniquesQuery();
   const deleteMut = useDeleteTechniqueMutation();
 
-  const setFilter = (next: TechniqueFilter): void => {
-    void navigate({
-      to: '/admin/techniques',
-      search: (prev) => {
-        const { view: keep } = prev as Search;
-        return { ...searchFromFilter(next), ...(keep ? { view: keep } : {}) };
-      },
-      replace: true,
-    });
-  };
-  const setView = (next: ListView): void => {
-    saveViewPreference(VIEW_KEY, next);
-    void navigate({
-      to: '/admin/techniques',
-      search: (prev) => ({ ...(prev as Search), view: next }),
-      replace: true,
-    });
-  };
-
-  const onDelete = (row: Technique): void => {
-    if (window.confirm(t('admin.techniques.deleteConfirm'))) {
-      deleteMut.mutate(row.id);
-    }
-  };
+  const groups: FilterGroupDef[] = [
+    { id: 'technique_type', label: t('techniques.filters.techniqueType') },
+    { id: 'sotai_category', label: t('techniques.filters.sotaiCategory') },
+    { id: 'attack_type', label: t('techniques.filters.attackType') },
+  ];
 
   const actions = (row: Technique): React.ReactNode => (
-    <div className="ml-auto flex items-center gap-1">
-      <Button
-        variant="ghost"
-        size="icon"
-        className="size-11"
-        aria-label={t('admin.techniques.view', { name: row.nameRomaji })}
-        onClick={() =>
-          void navigate({
-            to: '/admin/techniques/$techniqueId',
-            params: { techniqueId: row.id },
-          })
-        }
-      >
-        <Eye className="size-5" aria-hidden />
-      </Button>
-      <Button
-        variant="ghost"
-        size="icon"
-        className="size-11"
-        aria-label={t('admin.techniques.edit', { name: row.nameRomaji })}
-        onClick={() =>
-          void navigate({
-            to: '/admin/techniques/$techniqueId/edit',
-            params: { techniqueId: row.id },
-          })
-        }
-      >
-        <Pencil className="size-5" aria-hidden />
-      </Button>
-      <Button
-        variant="ghost"
-        size="icon"
-        className="size-11 text-error hover:text-error"
-        aria-label={t('admin.techniques.delete', { name: row.nameRomaji })}
-        disabled={deleteMut.isPending}
-        onClick={() => onDelete(row)}
-      >
-        <Trash2 className="size-5" aria-hidden />
-      </Button>
-    </div>
+    <CatalogueAdminActions
+      labels={{
+        show: t('admin.techniques.view', { name: row.nameRomaji }),
+        edit: t('admin.techniques.edit', { name: row.nameRomaji }),
+        delete: t('admin.techniques.delete', { name: row.nameRomaji }),
+      }}
+      onShow={() =>
+        void navigate({ to: '/admin/techniques/$techniqueId', params: { techniqueId: row.id } })
+      }
+      onEdit={() =>
+        void navigate({
+          to: '/admin/techniques/$techniqueId/edit',
+          params: { techniqueId: row.id },
+        })
+      }
+      onDelete={() => {
+        if (window.confirm(t('admin.techniques.deleteConfirm'))) deleteMut.mutate(row.id);
+      }}
+      deleting={deleteMut.isPending}
+    />
   );
 
   return (
@@ -122,14 +84,23 @@ export function AdminTechniquesListPage(): React.ReactElement {
         onClick: () => void navigate({ to: '/admin/techniques/new' }),
       }}
     >
-      <TechniqueBrowser
-        techniques={techniques}
+      <CatalogueBrowser
+        items={techniques}
         isPending={isPending}
         filter={filter}
         onFilterChange={setFilter}
         view={view}
         onViewChange={setView}
-        renderActions={actions}
+        groups={groups}
+        texts={{
+          searchLabel: t('techniques.search.label'),
+          searchPlaceholder: t('techniques.search.placeholder'),
+          empty: t('techniques.empty'),
+          result: (count, total) => t('techniques.filters.result', { count, total }),
+          unit: (count) => t('techniques.filters.countUnit', { count }),
+        }}
+        renderCard={(row) => <TechniqueCard technique={row} actions={actions(row)} />}
+        renderRow={(row) => <TechniqueRow technique={row} actions={actions(row)} />}
       />
     </ResourceAdminListPage>
   );

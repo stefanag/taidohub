@@ -8,3 +8,4 @@ export {
   type NameLang,
 } from './lib/name.js';
 export { TechniqueCard, TechniqueRow, type TechniqueViewProps } from './ui/TechniqueCard.js';
+export { TECHNIQUE_FILTER_PARAMS } from './lib/filter-params.js';

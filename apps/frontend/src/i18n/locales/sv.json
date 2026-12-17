@@ -324,6 +324,11 @@
     }
   },
   "progress": {
+    "menu": {
+      "title": "Mitt framsteg",
+      "trigger": "Framsteg för {{name}}: {{status}}. Ändra"
+    },
+    "notesFor": "Anteckningar om {{name}}",
     "title": "Framsteg",
     "status": {
       "label": "Status",
@@ -370,10 +375,18 @@
     }
   },
   "patterns": {
+    "search": {
+      "label": "Sök mönster",
+      "placeholder": "Namn på romaji, japanska, svenska, engelska eller finska"
+    },
     "title": "Mönster",
     "description": "Bläddra i mönsterkatalogen. Filtrera på mönstertyp och (för hokei) på undertyp.",
     "empty": "Inga mönster matchar de valda filtren.",
     "filters": {
+      "countUnit_one": "mönster",
+      "countUnit_other": "mönster",
+      "result_one": "{{count}} av {{total}} mönster",
+      "result_other": "{{count}} av {{total}} mönster",
       "all": "Alla",
       "patternType": "Mönstertyp",
       "hokeiSubtype": "Hokei-undertyp",
@@ -406,26 +419,14 @@
       "label": "Sök teknik",
       "placeholder": "Namn på romaji, japanska, svenska, engelska eller finska"
     },
-    "progressMenu": {
-      "title": "Mitt framsteg",
-      "trigger": "Framsteg för {{name}}: {{status}}. Ändra"
-    },
-    "notes": "Anteckningar om {{name}}",
     "title": "Tekniker",
     "description": "Bläddra i teknikkatalogen. Filtrera på typ, sotai eller attacktyp.",
     "empty": "Inga tekniker matchar de valda filtren.",
     "filters": {
-      "title": "Filter",
-      "help": "Flera val i samma grupp visar tekniker som matchar något av dem. Val i olika grupper måste alla stämma.",
-      "status": "Mitt framsteg",
-      "or": "eller",
-      "and": "och",
       "countUnit_one": "teknik",
       "countUnit_other": "tekniker",
       "result_one": "{{count}} av {{total}} teknik",
       "result_other": "{{count}} av {{total}} tekniker",
-      "open": "Filter",
-      "remove": "Ta bort filtret {{name}}",
       "all": "Alla",
       "techniqueType": "Tekniktyp",
       "sotaiCategory": "Sotai",
@@ -505,6 +506,9 @@
       "rebuiltIn": "Ombyggd på {{durationMs}} ms"
     },
     "patterns": {
+      "view": "Visa {{name}}",
+      "edit": "Redigera {{name}}",
+      "delete": "Radera {{name}}",
       "notFound": "Mönstret hittades inte.",
       "backToList": "Tillbaka till listan",
       "organisationGlobal": "Global",
@@ -2279,6 +2283,18 @@
     "confirmDelete": {
       "title": "Ta bort citatet?",
       "body": "Citatet och dess bakgrundsbild tas bort. Det går inte att ångra."
+    }
+  },
+  "catalogue": {
+    "filters": {
+      "title": "Filter",
+      "help": "Flera val i samma grupp visar poster som matchar något av dem. Val i olika grupper måste alla stämma.",
+      "status": "Mitt framsteg",
+      "or": "eller",
+      "and": "och",
+      "open": "Filter",
+      "remove": "Ta bort filtret {{name}}",
+      "clear": "Rensa filter"
     }
   }
 }

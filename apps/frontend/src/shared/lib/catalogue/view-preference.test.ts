@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { parseListView, readViewPreference, saveViewPreference } from './index.js';
+import { parseListView, readViewPreference, saveViewPreference } from './view-preference.js';
 
 afterEach(() => {
   localStorage.clear();

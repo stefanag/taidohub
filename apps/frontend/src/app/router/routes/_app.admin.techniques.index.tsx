@@ -2,12 +2,9 @@ import { createRoute } from '@tanstack/react-router';
 
 import { adminTechniquesRoute } from './_app.admin.techniques.js';
 
-import {
-  parseTechniqueFilterSearch,
-  type TechniqueFilterSearch,
-} from '@/features/technique-filters';
+import { TECHNIQUE_FILTER_PARAMS } from '@/entities/technique';
+import { validateCatalogueSearch, type CatalogueSearch } from '@/features/catalogue-filters';
 import { AdminTechniquesListPage } from '@/pages/admin/techniques/list';
-import { parseListView, type ListView } from '@/shared/lib/view-preference';
 
 /**
  * Index of the `/admin/techniques` layout — the list page. Search text,
@@ -19,17 +16,11 @@ import { parseListView, type ListView } from '@/shared/lib/view-preference';
  *   /admin/techniques?type=taidotechnique,kamae    any of several
  *   /admin/techniques?type=…&sotai=sentai&attack=kick&q=sen&view=list
  */
-type TechniquesListSearch = TechniqueFilterSearch & { view?: ListView };
-
 export const adminTechniquesIndexRoute = createRoute({
   getParentRoute: () => adminTechniquesRoute,
   path: '/',
-  validateSearch: (search: Record<string, unknown>): TechniquesListSearch => {
-    const out: TechniquesListSearch = parseTechniqueFilterSearch(search);
-    const view = parseListView(search.view);
-    if (view !== undefined) out.view = view;
-    return out;
-  },
+  validateSearch: (search: Record<string, unknown>): CatalogueSearch =>
+    validateCatalogueSearch(search, TECHNIQUE_FILTER_PARAMS),
   component: AdminTechniquesListPage,
 });
 

@@ -2,7 +2,7 @@ import { LayoutGrid, List } from 'lucide-react';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import type { ListView } from '@/shared/lib/view-preference';
+import type { ListView } from '@/shared/lib/catalogue';
 
 import { cn } from '@/shared/lib/utils';
 
