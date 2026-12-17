@@ -3,7 +3,7 @@ import { Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { useMyMembershipsQuery, useSession } from '@/entities/me';
-import { JoinClubCard } from '@/features/join-club';
+import { JoinClubButton } from '@/features/join-club';
 import { PracticeReminders, RankStatusCard } from '@/features/next-rank-card';
 import { QuoteCard } from '@/features/quote-card';
 import { TrainingGoalCard } from '@/features/training-goal';
@@ -19,7 +19,8 @@ import { NextGradingCard } from '@/widgets/next-grading-card';
  * needs their attention as instructor or admin, then their own training.
  *
  * Users without any club membership (typically self-registered) get a short
- * note that their gradings are self-reported until a club verifies them.
+ * note that their gradings are self-reported until a club verifies them,
+ * with a button beside it to ask a club to let them join.
  */
 export function DashboardPage(): React.ReactElement {
   const { t, i18n } = useTranslation();
@@ -53,14 +54,13 @@ export function DashboardPage(): React.ReactElement {
         </header>
 
         {withoutClub ? (
-          <p
-            role="note"
-            className="m-0 rounded-md bg-tertiary-container p-3 text-sm text-on-tertiary-container"
-          >
-            {t('dashboard.withoutClub')}
-          </p>
+          <div className="flex flex-wrap items-center gap-3 rounded-md bg-tertiary-container p-3 text-sm text-on-tertiary-container">
+            <p role="note" className="m-0 min-w-0 flex-[1_1_320px]">
+              {t('dashboard.withoutClub')}
+            </p>
+            <JoinClubButton className="shrink-0" />
+          </div>
         ) : null}
-        <JoinClubCard />
 
         <section aria-label={t('dashboard.status.label')} className="flex flex-wrap gap-6">
           <div className="min-w-0 flex-[2_1_520px]">

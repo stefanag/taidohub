@@ -1245,6 +1245,8 @@
     "openLog": "Avaa harjoituspäiväkirja"
   },
   "joinClub": {
+    "open": "Hae jäseneksi seuraan",
+    "showRequest": "Näytä pyyntösi",
     "title": "Liity seuraan",
     "intro": "Harjoitteletko seurassa? Pyydä seuraa lisäämään sinut. Kun seura hyväksyy, sinusta tulee sen oppilas ja seura voi vahvistaa vyökoehistoriasi.",
     "club": "Seura",

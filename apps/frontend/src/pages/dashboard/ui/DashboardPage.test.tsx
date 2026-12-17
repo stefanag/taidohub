@@ -9,7 +9,7 @@ vi.mock('@/features/next-rank-card', () => ({
   PracticeReminders: () => <div data-testid="practice-reminders" />,
 }));
 vi.mock('@/features/quote-card', () => ({ QuoteCard: () => <div data-testid="quote-card" /> }));
-vi.mock('@/features/join-club', () => ({ JoinClubCard: () => null }));
+vi.mock('@/features/join-club', () => ({ JoinClubButton: () => null }));
 vi.mock('@/widgets/attention-list', () => ({
   AttentionList: () => <div data-testid="attention-list" />,
 }));

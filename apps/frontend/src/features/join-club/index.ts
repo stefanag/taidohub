@@ -1,1 +1,1 @@
-export { JoinClubCard } from './ui/JoinClubCard.js';
+export { JoinClubButton } from './ui/JoinClubButton.js';
