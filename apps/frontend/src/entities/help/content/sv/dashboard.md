@@ -10,4 +10,4 @@
 
 **Min träning.** Längst ned finns din nästa gradering, ditt träningsmål och påminnelser om vad du kan öva på.
 
-Är du inte med i en klubb står det här, med en knapp bredvid för att söka anslutning till en klubb. Du väljer klubb och kan skriva ett meddelande; när förfrågan är skickad visar knappen den, och du kan dra tillbaka den medan klubben bestämmer sig. Graderingar som du lägger till själv visas då som självrapporterade tills en klubb verifierar dem, och dina graderingskrav kommer från det nationella förbund du valt i din profil.
+Är du inte med i en klubb står det här, med en knapp bredvid för att söka anslutning till en klubb. Du väljer klubb och kan skriva ett meddelande; när förfrågan är skickad visar knappen den, och du kan dra tillbaka den medan klubben bestämmer sig. Graderingar som du lägger till själv visas då som självrapporterade tills en klubb verifierar dem, och dina graderingskriterier kommer från det nationella förbund du valt i din profil.

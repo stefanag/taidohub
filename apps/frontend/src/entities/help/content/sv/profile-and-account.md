@@ -5,7 +5,7 @@
 **Min profil** innehåller dina personliga uppgifter och taidouppgifter: namn, födelsedatum, när du började med taido, adress, medborgarskap och några ord om dig själv. Öppna den från ditt namn längst ner i menyn.
 
 - **Kön** används bara i graderingsrapporter till förbunden.
-- **Nationellt förbund** används för dina graderingskrav så länge du inte är med i en klubb.
+- **Nationellt förbund** används för dina graderingskriterier så länge du inte är med i en klubb.
 
 ## Dina uppgifter
 
