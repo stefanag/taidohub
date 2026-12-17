@@ -15,4 +15,4 @@ Statistiken visar antal elever och instruktörer, aktiva användare de senaste 3
 Ett förbund har här också sina graderingsinställningar:
 
 - **Poänggränser för graderingar**: poängen från vilken ett resultat föreslås som godkänt, godkänt med förbehåll eller två steg. Graderingsförrättaren bestämmer ändå.
-- **Ålder för graderingskrav** (nationella förbund): om åldern räknas på graderingsdagen eller som den ålder man fyller under graderingsåret.
+- **Ålder för graderingskriterier** (nationella förbund): om åldern räknas på graderingsdagen eller som den ålder man fyller under graderingsåret.

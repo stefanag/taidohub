@@ -112,7 +112,7 @@
     "adminPatterns": "Hokei & sekvenser",
     "adminTechniques": "Tekniker",
     "adminRequirementSets": "Kravuppsättningar",
-    "adminRankRequirements": "Graderingskrav",
+    "adminRankRequirements": "Graderingskriterier",
     "adminUsers": "Användare",
     "gradingHistory": "Graderingshistorik",
     "pendingOperations": "Väntande ändringar",
@@ -185,7 +185,7 @@
     "training": {
       "title": "Min träning"
     },
-    "withoutClub": "Du är inte med i någon klubb. Graderingar du lägger in själv visas som självrapporterade tills en klubb verifierar dem, och dina graderingskrav kommer från det nationella förbund du valt.",
+    "withoutClub": "Du är inte med i någon klubb. Graderingar du lägger in själv visas som självrapporterade tills en klubb verifierar dem, och dina graderingskriterier kommer från det nationella förbund du valt.",
     "title": "Översikt"
   },
   "myOrganisation": {
@@ -261,7 +261,7 @@
       "hint": "Används bara i graderingsrapporter till förbunden."
     },
     "federationNone": "Inget förbund valt",
-    "federationHelp": "Används för dina graderingskrav så länge du inte är med i en klubb.",
+    "federationHelp": "Används för dina graderingskriterier så länge du inte är med i en klubb.",
     "title": "Min profil",
     "description": "Dina personliga uppgifter och uppgifter om taidoträning.",
     "fields": {
@@ -574,8 +574,8 @@
           "invalid": "Varje grupp behöver minst en ålder mellan 0 och 120, och Från får inte vara högre än Till."
         }
       },
-      "title": "Gradkrav",
-      "description": "Redigera kihon, kobo, mönster, hokei-grupper och gradkrav per grad.",
+      "title": "Graderingskriterier",
+      "description": "Redigera kihon, kobo, mönster, hokei-grupper och graderingskriterier per grad.",
       "selectSet": "Välj ett kravset",
       "selectRank": "Välj en grad",
       "save": "Spara krav",
@@ -589,7 +589,7 @@
         "otherPatternsEmpty": "Inga övriga mönster valda ännu.",
         "hokei": "Hokei-grupper",
         "hokeiGroups": "Hokei-grupper",
-        "scalars": "Gradkrav"
+        "scalars": "Graderingskriterier"
       },
       "hokei": {
         "add": "Lägg till grupp",
@@ -1001,7 +1001,7 @@
     "noRankYet": "Ingen graderingshistorik än — börja följa framstegen mot din första grad.",
     "loading": "Laddar…",
     "empty": "Ingen framsteg registrerad än",
-    "noRequirements": "Inga graderingskrav är inlagda för den här graden än."
+    "noRequirements": "Inga graderingskriterier är inlagda för den här graden än."
   },
   "oauthConsent": {
     "title": "Anslut en AI-klient",
@@ -1111,7 +1111,7 @@
     "dateOfBirth": "Födelsedatum",
     "federation": "Nationellt förbund",
     "chooseFederation": "Välj ett förbund",
-    "federationHelp": "Förbundets graderingskrav gäller för dig. Du kan byta senare i din profil.",
+    "federationHelp": "Förbundets graderingskriterier gäller för dig. Du kan byta senare i din profil.",
     "fillEverything": "Fyll i alla fält.",
     "tooYoung": "Du måste vara minst {{age}} år för att registrera dig själv. Be din klubb att bjuda in dig i stället.",
     "rateLimited": "För många försök. Försök igen senare.",
@@ -1362,7 +1362,7 @@
     "ageUnknown": "Kraven skiljer sig mellan åldrar. Lägg in ditt födelsedatum i profilen för att se kraven för din ålder."
   },
   "gradingAge": {
-    "title": "Ålder för graderingskrav",
+    "title": "Ålder för graderingskriterier",
     "intro": "Hur åldern räknas när en grad har olika krav för olika åldrar, och för en grads lägsta ålder. Gäller alla klubbar i förbundet.",
     "label": "Hur åldern räknas",
     "bases": {
@@ -1871,7 +1871,7 @@
       },
       "requirements": {
         "title": "Kravuppsättningar",
-        "body": "Vad varje grad kräver. Skapa, klona och aktivera uppsättningar här, och redigera en grad under Graderingskrav."
+        "body": "Vad varje grad kräver. Skapa, klona och aktivera uppsättningar här, och redigera en grad under Graderingskriterier."
       },
       "done": {
         "title": "Det var allt",
@@ -1897,7 +1897,7 @@
       },
       "requirements": {
         "title": "Kravuppsättningar",
-        "body": "Klubbens graderingskrav. Utan en egen aktiv uppsättning använder klubben förbundets."
+        "body": "Klubbens graderingskriterier. Utan en egen aktiv uppsättning använder klubben förbundets."
       },
       "legal": {
         "title": "Villkor och integritet",
@@ -1935,7 +1935,7 @@
       },
       "requirements": {
         "title": "Kravuppsättningar",
-        "body": "De graderingskrav som gäller för klubbarna under förbundet om de inte har egna."
+        "body": "De graderingskriterier som gäller för klubbarna under förbundet om de inte har egna."
       },
       "legal": {
         "title": "Villkor och integritet",
@@ -1989,15 +1989,15 @@
     "offer": {
       "teaching": {
         "title": "En rundtur för instruktörer och examinatorer?",
-        "description": "Några steg visar sidorna för dina elever, dina förbehåll att följa upp och graderingskraven."
+        "description": "Några steg visar sidorna för dina elever, dina förbehåll att följa upp och graderingskriterierna."
       },
       "club": {
         "title": "En rundtur bland klubbens sidor?",
-        "description": "Några steg visar var du sköter din klubb: medlemmar, graderingsrapport, krav, villkor och väntande ändringar."
+        "description": "Några steg visar var du sköter din klubb: medlemmar, graderingsrapport, graderingskriterier, villkor och väntande ändringar."
       },
       "federation": {
         "title": "En rundtur bland förbundets sidor?",
-        "description": "Några steg visar var du sköter ditt förbund: medlemmar, graderingsförrättare, graderingsrapport, krav och villkor."
+        "description": "Några steg visar var du sköter ditt förbund: medlemmar, graderingsförrättare, graderingsrapport, graderingskriterier och villkor."
       },
       "system": {
         "title": "En rundtur bland systemsidorna?",
@@ -2011,7 +2011,7 @@
     "getting-started": {
       "welcome": {
         "title": "Välkommen till TaidoHub",
-        "body": "Den här korta rundturen visar var du hittar din grad, dina krav och dina graderingar. Använd Nästa och Tillbaka, eller piltangenterna; Esc avslutar rundturen."
+        "body": "Den här korta rundturen visar var du hittar din grad, dina graderingskriterier och dina graderingar. Använd Nästa och Tillbaka, eller piltangenterna; Esc avslutar rundturen."
       },
       "menu": {
         "title": "Menyn",
@@ -2118,7 +2118,7 @@
       },
       "requirements": {
         "title": "Kraven på plats från start",
-        "text": "Klubben följer förbundets graderingskrav utan att göra något. Vill ni ha egna krav kan ni lägga upp dem."
+        "text": "Klubben följer förbundets graderingskriterier utan att göra något. Vill ni ha egna kriterier kan ni lägga upp dem."
       },
       "report": {
         "title": "Rapporten till förbundet är klar",
