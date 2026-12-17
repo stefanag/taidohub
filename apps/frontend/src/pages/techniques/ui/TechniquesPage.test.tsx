@@ -1,110 +1,79 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import * as React from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-// Stub the classification hook so chips render synchronously without network.
-vi.mock('@/entities/classification-category', () => ({
-  useClassificationCategoriesByRootQuery: (rootCode: string) => ({
+const h = vi.hoisted(() => ({
+  search: {} as Record<string, string>,
+  navigate: vi.fn(),
+  upsert: vi.fn(),
+  dialog: vi.fn(),
+}));
+
+vi.mock('@tanstack/react-router', async (orig) => ({
+  ...(await orig<object>()),
+  useSearch: () => h.search,
+  useNavigate: () => h.navigate,
+}));
+vi.mock('@/entities/classification-category', async (orig) => ({
+  ...(await orig<object>()),
+  useClassificationCategoriesByRootQuery: () => ({ data: [], isPending: false }),
+}));
+vi.mock('@/entities/progress', async (orig) => ({
+  ...(await orig<object>()),
+  useProgressListQuery: () => ({
     data: [
       {
-        id:
-          rootCode === 'technique_type'
-            ? '550e8400-e29b-41d4-a716-446655440001'
-            : rootCode === 'sotai_category'
-              ? '550e8400-e29b-41d4-a716-446655440002'
-              : '550e8400-e29b-41d4-a716-446655440003',
-        parentId: '550e8400-e29b-41d4-a716-446655440000',
-        rootCode,
-        code: `${rootCode}-opt`,
-        nameEn: `Option ${rootCode}`,
-        nameSv: '',
-        nameFi: '',
-        nameJa: '',
-        sortOrder: 0,
-        isActive: true,
+        id: 'p1',
+        techniqueId: 't2',
+        patternId: null,
+        status: 'learning',
+        studentNotes: 'Keep the hip low',
+        lastPracticedAt: '2026-12-01',
       },
     ],
+  }),
+  useUpsertTechniqueProgressMutation: () => ({
+    mutate: h.upsert,
     isPending: false,
+    isError: false,
   }),
 }));
-
-// Stub the progress list query — no rows means the pill renders as
-// "not_started" without any network traffic.
-vi.mock('@/entities/progress', () => ({
-  useProgressListQuery: () => ({ data: [], isLoading: false }),
-}));
-
-// Stub the editor dialog — the page test only confirms wiring, not the
-// dialog's internals (covered in its own test file).
 vi.mock('@/features/progress-editor-dialog', () => ({
-  ProgressEditorDialog: () => null,
+  ProgressEditorDialog: (props: { contentLabel: string }) => {
+    h.dialog(props.contentLabel);
+    return null;
+  },
 }));
 
-// Stub the technique list query — one row with two classifications attached.
-vi.mock('@/entities/technique', () => ({
+const tech = (id: string, nameRomaji: string): Technique =>
+  ({
+    id,
+    nameRomaji,
+    nameJa: '',
+    nameEn: '',
+    nameSv: '',
+    nameFi: '',
+    isKihon: false,
+    classificationsByRoot: { technique_type: [], sotai_category: [], attack_type: [] },
+    classifications: [],
+  }) as unknown as Technique;
+
+vi.mock('@/entities/technique', async (orig) => ({
+  ...(await orig<object>()),
   useTechniquesQuery: () => ({
-    data: [
-      {
-        id: '660e8400-e29b-41d4-a716-446655440010',
-        createdByOrganisationId: null,
-        isKihon: false,
-        isActive: true,
-        sortOrder: 0,
-        minRankId: null,
-        nameJa: '',
-        nameRomaji: 'mae geri',
-        nameSv: '',
-        nameEn: 'Front kick',
-        nameFi: '',
-        descriptionSv: '',
-        descriptionEn: '',
-        descriptionFi: '',
-        classificationsByRoot: {
-          technique_type: [],
-          sotai_category: [],
-          attack_type: [],
-        },
-        classifications: [
-          {
-            id: '770e8400-e29b-41d4-a716-446655440101',
-            parentId: null,
-            rootCode: 'technique_type',
-            code: 'kihon',
-            nameEn: 'Kihon',
-            nameSv: '',
-            nameFi: '',
-            nameJa: '',
-            sortOrder: 0,
-            isActive: true,
-          },
-          {
-            id: '770e8400-e29b-41d4-a716-446655440102',
-            parentId: null,
-            rootCode: 'attack_type',
-            code: 'kick',
-            nameEn: 'Kick',
-            nameSv: '',
-            nameFi: '',
-            nameJa: '',
-            sortOrder: 0,
-            isActive: true,
-          },
-        ],
-        createdAt: '2026-06-10T00:00:00.000Z',
-        updatedAt: '2026-06-10T00:00:00.000Z',
-      },
-    ],
+    data: [tech('t1', 'sen geri'), tech('t2', 'un geri')],
     isPending: false,
   }),
 }));
 
 import { TechniquesPage } from './TechniquesPage.js';
 
+import type { Technique } from '@repo/contracts/techniques';
+
 function renderPage(): void {
-  const client = new QueryClient({
-    defaultOptions: { queries: { retry: false } },
-  });
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
     <QueryClientProvider client={client}>
       <TechniquesPage />
@@ -112,28 +81,78 @@ function renderPage(): void {
   );
 }
 
+beforeEach(() => {
+  h.search = {};
+  h.navigate.mockReset();
+  h.upsert.mockReset();
+  h.dialog.mockReset();
+  localStorage.clear();
+});
+
 describe('<TechniquesPage>', () => {
-  it('renders the three classification filter pickers with chip options', () => {
+  it('shows techniques as cards by default and as rows when the URL says list', () => {
     renderPage();
-    // Each rootCode emits one chip with nameEn `Option <root>`. Three pickers,
-    // three chips — confirms all three pickers mounted.
-    expect(
-      screen.getByRole('button', { name: 'Option technique_type' }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('button', { name: 'Option sotai_category' }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('button', { name: 'Option attack_type' }),
-    ).toBeInTheDocument();
+    expect(screen.getAllByTestId('technique-card')).toHaveLength(2);
+    expect(screen.getByRole('button', { name: 'Cards' })).toHaveAttribute('aria-pressed', 'true');
   });
 
-  it('renders one row per technique with its classification badges', () => {
+  it('shows rows for view=list', () => {
+    h.search = { view: 'list' };
     renderPage();
-    // The English name is rendered for the row.
-    expect(screen.getByText('Front kick')).toBeInTheDocument();
-    // Both classification badges show as text — the mock has two entries.
-    expect(screen.getByText('Kihon')).toBeInTheDocument();
-    expect(screen.getByText('Kick')).toBeInTheDocument();
+    expect(screen.getAllByTestId('technique-row')).toHaveLength(2);
+  });
+
+  it('filters by the user’s progress from the URL', () => {
+    h.search = { status: 'learning' };
+    renderPage();
+    const cards = screen.getAllByTestId('technique-card');
+    expect(cards).toHaveLength(1);
+    expect(within(cards[0]!).getByText('un geri')).toBeInTheDocument();
+  });
+
+  it('saves a new progress level from the menu, keeping the notes and date', async () => {
+    const user = userEvent.setup();
+    renderPage();
+    await user.click(screen.getByRole('button', { name: 'Progress on un geri: Learning. Change' }));
+    await user.click(await screen.findByRole('menuitemradio', { name: 'Competent' }));
+    expect(h.upsert).toHaveBeenCalledWith({
+      id: 't2',
+      input: {
+        status: 'competent',
+        studentNotes: 'Keep the hip low',
+        lastPracticedAt: '2026-12-01',
+      },
+    });
+  });
+
+  it('starts a technique with no progress from empty notes', async () => {
+    const user = userEvent.setup();
+    renderPage();
+    await user.click(
+      screen.getByRole('button', { name: 'Progress on sen geri: Not started. Change' }),
+    );
+    await user.click(await screen.findByRole('menuitemradio', { name: 'Learning' }));
+    expect(h.upsert).toHaveBeenCalledWith({
+      id: 't1',
+      input: { status: 'learning', studentNotes: '', lastPracticedAt: null },
+    });
+  });
+
+  it('opens the progress dialog from the notes button', async () => {
+    renderPage();
+    fireEvent.click(screen.getByRole('button', { name: 'Notes on un geri' }));
+    await waitFor(() => expect(h.dialog).toHaveBeenCalledWith('un geri'));
+  });
+
+  it('puts a search into the URL and remembers the chosen view', () => {
+    renderPage();
+    fireEvent.change(screen.getByLabelText('Search technique'), { target: { value: 'un' } });
+    const call = h.navigate.mock.calls.at(-1)![0] as {
+      search: (prev: object) => object;
+    };
+    expect(call.search({ view: 'list' })).toEqual({ q: 'un', view: 'list' });
+
+    fireEvent.click(screen.getByRole('button', { name: 'List' }));
+    expect(localStorage.getItem('taidohub.view.techniques')).toBe('list');
   });
 });

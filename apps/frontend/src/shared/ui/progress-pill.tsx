@@ -28,36 +28,45 @@ const STATUS_CLASS: Record<ProgressStatus, string> = {
     'bg-tertiary-container text-on-tertiary-container hover:bg-tertiary-container/80',
 };
 
-export interface ProgressPillProps {
+export interface ProgressPillProps
+  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   /** null is rendered as 'not_started' (no progress row exists yet). */
   status: ProgressStatus | null;
-  onClick: () => void;
   size?: 'xs' | 'sm';
-  className?: string;
+  /** Shown after the status, e.g. a chevron when the pill opens a menu. */
+  trailing?: React.ReactNode;
 }
 
-export function ProgressPill({
-  status,
-  onClick,
-  size = 'sm',
-  className,
-}: ProgressPillProps): React.ReactElement {
-  const { t } = useTranslation();
-  const effective: ProgressStatus = status ?? 'not_started';
-  const sizeClass = size === 'xs' ? 'h-6 px-2 text-xs' : 'h-7 px-3 text-sm';
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={cn(
-        'inline-flex items-center rounded-full font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1',
-        sizeClass,
-        STATUS_CLASS[effective],
-        className,
-      )}
-      aria-label={`${t('progress.title')}: ${t(STATUS_LABEL_KEY[effective])}`}
-    >
-      {t(STATUS_LABEL_KEY[effective])}
-    </button>
-  );
+/**
+ * The user's progress on an item, as a coloured pill button. It forwards its
+ * ref and other props so it can also be a menu's trigger.
+ */
+export const ProgressPill = React.forwardRef<HTMLButtonElement, ProgressPillProps>(
+  function ProgressPill({ status, size = 'sm', className, trailing, ...props }, ref) {
+    const { t } = useTranslation();
+    const effective: ProgressStatus = status ?? 'not_started';
+    const sizeClass = size === 'xs' ? 'h-6 px-2 text-xs' : 'h-7 px-3 text-sm';
+    return (
+      <button
+        ref={ref}
+        type="button"
+        aria-label={`${t('progress.title')}: ${t(STATUS_LABEL_KEY[effective])}`}
+        {...props}
+        className={cn(
+          'inline-flex items-center gap-1 whitespace-nowrap rounded-full font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1',
+          sizeClass,
+          STATUS_CLASS[effective],
+          className,
+        )}
+      >
+        {t(STATUS_LABEL_KEY[effective])}
+        {trailing}
+      </button>
+    );
+  },
+);
+
+/** The translation key of a status's label. */
+export function progressStatusLabelKey(status: ProgressStatus): string {
+  return STATUS_LABEL_KEY[status];
 }

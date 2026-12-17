@@ -53,6 +53,11 @@
     }
   },
   "common": {
+    "view": {
+      "label": "Näytä",
+      "list": "Lista",
+      "grid": "Kortit"
+    },
     "yes": "Kyllä",
     "no": "Ei",
     "close": "Sulje",
@@ -351,10 +356,30 @@
     }
   },
   "techniques": {
+    "search": {
+      "label": "Hae tekniikkaa",
+      "placeholder": "Nimi romajina, japaniksi, ruotsiksi, englanniksi tai suomeksi"
+    },
+    "progressMenu": {
+      "title": "Oma edistyminen",
+      "trigger": "Edistyminen: {{name}}: {{status}}. Muuta"
+    },
+    "notes": "Muistiinpanot: {{name}}",
     "title": "Tekniikat",
     "description": "Selaa tekniikkaluetteloa. Suodata tyypin, sotain tai hyökkäystyypin mukaan.",
     "empty": "Mikään tekniikka ei vastaa valittuja suodattimia.",
     "filters": {
+      "title": "Suodatin",
+      "help": "Useampi valinta samassa ryhmässä näyttää tekniikat, jotka vastaavat mitä tahansa niistä. Eri ryhmien valintojen on kaikkien täsmättävä.",
+      "status": "Oma edistyminen",
+      "or": "tai",
+      "and": "ja",
+      "countUnit_one": "tekniikka",
+      "countUnit_other": "tekniikkaa",
+      "result_one": "{{count}}/{{total}} tekniikka",
+      "result_other": "{{count}}/{{total}} tekniikkaa",
+      "open": "Suodatin",
+      "remove": "Poista suodatin {{name}}",
       "all": "Kaikki",
       "techniqueType": "Tekniikkatyyppi",
       "sotaiCategory": "Sotai",
@@ -490,6 +515,9 @@
       "deleteConfirm": "Poistetaanko tämä kuvio? Tätä ei voi peruuttaa."
     },
     "techniques": {
+      "view": "Näytä {{name}}",
+      "edit": "Muokkaa {{name}}",
+      "delete": "Poista {{name}}",
       "notFound": "Tekniikkaa ei löytynyt.",
       "backToList": "Takaisin luetteloon",
       "organisationGlobal": "Yleinen",

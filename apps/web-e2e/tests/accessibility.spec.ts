@@ -93,7 +93,7 @@ test.describe('dialogs', () => {
     }, testInfo) => {
       await page.goto('/techniques');
       await page
-        .getByRole('button', { name: /^Progress:/ })
+        .getByRole('button', { name: /^Notes on / })
         .first()
         .click();
       await expect(page.getByRole('dialog')).toBeVisible();
