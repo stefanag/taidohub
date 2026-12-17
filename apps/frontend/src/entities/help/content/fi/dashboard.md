@@ -10,4 +10,4 @@ Kojelauta on ensimmäinen sivu kirjautumisen jälkeen. Siihen on koottu tärkein
 
 **Oma harjoittelu.** Alimpana ovat seuraava vyökokeesi, harjoitustavoitteesi ja muistutukset siitä, mitä kannattaa harjoitella.
 
-Jos et kuulu seuraan, kojelauta kertoo sen. Itse lisäämäsi vyökokeet näkyvät silloin itse ilmoitettuina, kunnes seura vahvistaa ne, ja vyökoevaatimuksesi tulevat profiilissasi valitsemaltasi kansalliselta liitolta.
+Jos et kuulu seuraan, kojelauta kertoo sen, ja vieressä on painike, jolla voit hakea jäseneksi seuraan. Valitset seuran ja voit kirjoittaa viestin; kun pyyntö on lähetetty, painike näyttää sen, ja voit perua sen sillä aikaa kun seura päättää. Itse lisäämäsi vyökokeet näkyvät silloin itse ilmoitettuina, kunnes seura vahvistaa ne, ja vyökoevaatimuksesi tulevat profiilissasi valitsemaltasi kansalliselta liitolta.

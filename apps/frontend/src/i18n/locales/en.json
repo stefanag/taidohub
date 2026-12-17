@@ -1262,6 +1262,8 @@
     "openLog": "Open the training log"
   },
   "joinClub": {
+    "open": "Ask to join a club",
+    "showRequest": "View your request",
     "title": "Join a club",
     "intro": "Training with a club? Ask it to add you. When the club approves, you become a student there and the club can verify your grading history.",
     "club": "Club",

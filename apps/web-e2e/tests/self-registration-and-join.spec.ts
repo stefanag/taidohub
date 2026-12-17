@@ -48,11 +48,16 @@ test('a new practitioner registers, confirms the address and joins a club', asyn
 
   await test.step('ask to join the test club', async () => {
     const club = world().club;
-    await page.getByRole('combobox', { name: 'Club' }).click();
+    await page.getByRole('button', { name: 'Ask to join a club' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Join a club' });
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole('combobox', { name: 'Club' }).click();
     await page.getByRole('option', { name: `${club.nameEn} (${club.shortCode})` }).click();
-    await page.getByLabel('Message to the club (optional)').fill('I train on Tuesdays.');
-    await page.getByRole('button', { name: 'Send request' }).click();
-    await expect(page.getByText(club.nameEn).first()).toBeVisible();
+    await dialog.getByLabel('Message to the club (optional)').fill('I train on Tuesdays.');
+    await dialog.getByRole('button', { name: 'Send request' }).click();
+    await expect(dialog.getByTestId('join-club-pending')).toContainText(club.nameEn);
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('button', { name: 'View your request' })).toBeVisible();
   });
 
   await test.step("the club's instructor approves", async () => {
