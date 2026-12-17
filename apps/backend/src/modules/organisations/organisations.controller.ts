@@ -9,6 +9,7 @@ import {
   ParseUUIDPipe,
   Patch,
   Post,
+  Put,
   Query,
 } from '@nestjs/common';
 import {
@@ -24,17 +25,21 @@ import {
 
 import { ErrorEnvelopeDto } from '../../common/dto/error-envelope.dto.js';
 import { ApiEndpoint } from '../../common/swagger/api-endpoint.decorator.js';
+import { CheckAbility } from '../../infrastructure/ability/check-ability.decorator.js';
 import { type AuthenticatedUser } from '../../infrastructure/auth/auth.types.js';
 import { CurrentUser } from '../../infrastructure/auth/current-user.decorator.js';
 
 import { CreateOrganisationDto } from './dto/create-organisation.dto.js';
+import { FederationClubsResponseDto } from './dto/federation-clubs-response.dto.js';
 import { ListOrganisationsQueryDto } from './dto/list-organisations-query.dto.js';
 import { ListOrganisationsResponseDto } from './dto/list-organisations-response.dto.js';
 import { OrganisationDto } from './dto/organisation.dto.js';
+import { SetSbkIdDto } from './dto/set-sbk-id.dto.js';
 import { UpdateOrganisationDto } from './dto/update-organisation.dto.js';
 import { OrganisationsService } from './organisations.service.js';
 
 import type {
+  FederationClubsResponse,
   ListOrganisationsResponse,
   Organisation,
 } from '@repo/contracts/organisations';
@@ -109,6 +114,47 @@ export class OrganisationsController {
     @CurrentUser() user: AuthenticatedUser,
   ): Promise<Organisation> {
     return this.orgs.update(id, body, user);
+  }
+
+  @Put(':id/sbk-id')
+  @CheckAbility('update', 'Organisation')
+  @ApiParam({ name: 'id', description: 'Club UUID.' })
+  @ApiBody({ type: SetSbkIdDto })
+  @ApiOkResponse({ type: OrganisationDto })
+  @ApiEndpoint({
+    summary: "Set or remove a Swedish club's SB&K number.",
+    description:
+      "For the club's admins, the admins of any federation above it, and sysadmin. 409 SBK_ID_TAKEN when another club has the number; 400 SBK_ID_NOT_APPLICABLE for anything but a Swedish club.",
+    operationId: 'OrganisationsController_setSbkId',
+    ok: OrganisationDto,
+    errorType: ErrorEnvelopeDto,
+    errors: ['400', '401', '403', '404', '409'],
+  })
+  setSbkId(
+    @Param('id', new ParseUUIDPipe()) id: string,
+    @Body() body: SetSbkIdDto,
+    @CurrentUser() user: AuthenticatedUser,
+  ): Promise<Organisation> {
+    return this.orgs.setSbkId(id, body.sbkId, user);
+  }
+
+  @Get(':id/clubs')
+  @CheckAbility('update', 'Organisation')
+  @ApiParam({ name: 'id', description: 'Federation (or club) UUID.' })
+  @ApiOkResponse({ type: FederationClubsResponseDto })
+  @ApiEndpoint({
+    summary: 'The clubs anywhere below an organisation.',
+    description: "For the organisation's admins and sysadmin.",
+    operationId: 'OrganisationsController_listClubsBelow',
+    ok: FederationClubsResponseDto,
+    errorType: ErrorEnvelopeDto,
+    errors: ['401', '403', '404'],
+  })
+  listClubsBelow(
+    @Param('id', new ParseUUIDPipe()) id: string,
+    @CurrentUser() user: AuthenticatedUser,
+  ): Promise<FederationClubsResponse> {
+    return this.orgs.listClubsBelow(id, user);
   }
 
   @Delete(':id')

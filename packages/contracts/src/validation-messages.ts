@@ -11,6 +11,7 @@ export const VALIDATION_MESSAGES = {
   legalTextTooLong: 'The text exceeds 200 KB.',
   aboutMeTooLong: 'aboutMe exceeds 50 KB.',
   countryFormat: 'Country must be ISO 3166-1 alpha-3.',
+  sbkIdFormat: 'The SB&K number must be 1–6 digits.',
   countryUnknown: 'Unknown country code.',
   countryNotAllowed: 'International federations must not have a country.',
   countryRequired: 'Country is required for national federations and clubs.',

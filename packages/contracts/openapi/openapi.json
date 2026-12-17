@@ -4973,6 +4973,172 @@
         ]
       }
     },
+    "/api/admin/organisations/{id}/sbk-id": {
+      "put": {
+        "description": "For the club's admins, the admins of any federation above it, and sysadmin. 409 SBK_ID_TAKEN when another club has the number; 400 SBK_ID_NOT_APPLICABLE for anything but a Swedish club.",
+        "operationId": "OrganisationsController_setSbkId",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Club UUID.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetSbkIdDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganisationDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "Set or remove a Swedish club's SB&K number.",
+        "tags": [
+          "organisations"
+        ]
+      }
+    },
+    "/api/admin/organisations/{id}/clubs": {
+      "get": {
+        "description": "For the organisation's admins and sysadmin.",
+        "operationId": "OrganisationsController_listClubsBelow",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "description": "Federation (or club) UUID.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FederationClubsResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "summary": "The clubs anywhere below an organisation.",
+        "tags": [
+          "organisations"
+        ]
+      }
+    },
     "/api/memberships": {
       "get": {
         "operationId": "MembershipsController_list",
@@ -29497,6 +29663,13 @@
                     ],
                     "description": "Federations only: the score thresholds behind the suggested grading result in gradings under it. Null = the nearest federation above that has them, else Svenska Taidoförbundet's (81 pass, 91 two steps)."
                   },
+                  "sbkId": {
+                    "description": "Swedish clubs only: the club's number at Svenska Budo & Kampsportsförbundet (SB&K), 1–6 digits. Unique; null when not set. Set through PUT /organisations/{id}/sbk-id.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
                   "createdAt": {
                     "type": "string",
                     "format": "date-time",
@@ -29524,6 +29697,7 @@
                   "headInstructorId",
                   "gradingAgeBasis",
                   "gradingThresholds",
+                  "sbkId",
                   "createdAt",
                   "updatedAt"
                 ],
@@ -29544,6 +29718,7 @@
                   "headInstructorId": null,
                   "gradingAgeBasis": null,
                   "gradingThresholds": null,
+                  "sbkId": null,
                   "createdAt": "2025-04-02T08:00:00.000Z",
                   "updatedAt": "2025-04-02T08:00:00.000Z"
                 }
@@ -29758,6 +29933,13 @@
                     ],
                     "description": "Federations only: the score thresholds behind the suggested grading result in gradings under it. Null = the nearest federation above that has them, else Svenska Taidoförbundet's (81 pass, 91 two steps)."
                   },
+                  "sbkId": {
+                    "description": "Swedish clubs only: the club's number at Svenska Budo & Kampsportsförbundet (SB&K), 1–6 digits. Unique; null when not set. Set through PUT /organisations/{id}/sbk-id.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
                   "createdAt": {
                     "type": "string",
                     "format": "date-time",
@@ -29785,6 +29967,7 @@
                   "headInstructorId",
                   "gradingAgeBasis",
                   "gradingThresholds",
+                  "sbkId",
                   "createdAt",
                   "updatedAt"
                 ],
@@ -29805,6 +29988,7 @@
                   "headInstructorId": null,
                   "gradingAgeBasis": null,
                   "gradingThresholds": null,
+                  "sbkId": null,
                   "createdAt": "2025-04-02T08:00:00.000Z",
                   "updatedAt": "2025-04-02T08:00:00.000Z"
                 }
@@ -29973,6 +30157,7 @@
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
                 "gradingThresholds": null,
+                "sbkId": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -30076,6 +30261,7 @@
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
                 "gradingThresholds": null,
+                "sbkId": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -30170,6 +30356,7 @@
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
                 "gradingThresholds": null,
+                "sbkId": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -30265,6 +30452,7 @@
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
                 "gradingThresholds": null,
+                "sbkId": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -30368,6 +30556,7 @@
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
                 "gradingThresholds": null,
+                "sbkId": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -30470,6 +30659,7 @@
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
                 "gradingThresholds": null,
+                "sbkId": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -30564,6 +30754,7 @@
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
                 "gradingThresholds": null,
+                "sbkId": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -30658,6 +30849,7 @@
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
                 "gradingThresholds": null,
+                "sbkId": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -30752,6 +30944,7 @@
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
                 "gradingThresholds": null,
+                "sbkId": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -30853,6 +31046,7 @@
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
                 "gradingThresholds": null,
+                "sbkId": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -30954,6 +31148,7 @@
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
                 "gradingThresholds": null,
+                "sbkId": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -31051,6 +31246,7 @@
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
                 "gradingThresholds": null,
+                "sbkId": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -31153,6 +31349,7 @@
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
                 "gradingThresholds": null,
+                "sbkId": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -31250,6 +31447,7 @@
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
                 "gradingThresholds": null,
+                "sbkId": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -31351,6 +31549,7 @@
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
                 "gradingThresholds": null,
+                "sbkId": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -31452,6 +31651,106 @@
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
                 "gradingThresholds": null,
+                "sbkId": null,
+                "createdAt": "2025-04-02T08:00:00.000Z",
+                "updatedAt": "2025-04-02T08:00:00.000Z"
+              }
+            }
+          },
+          "sbkId": {
+            "description": "Swedish clubs only: the club's number at Svenska Budo & Kampsportsförbundet (SB&K), 1–6 digits. Unique; null when not set. Set through PUT /organisations/{id}/sbk-id.",
+            "type": "",
+            "x-nestjs_zod-type-array": [
+              "string",
+              "null"
+            ],
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "OrganisationType": {
+                "type": "string",
+                "enum": [
+                  "international_federation",
+                  "national_federation",
+                  "club"
+                ],
+                "description": "Organisation type (immutable after create)."
+              },
+              "GradingAgeBasis": {
+                "type": "string",
+                "enum": [
+                  "age_on_grading_date",
+                  "age_reached_in_grading_year"
+                ],
+                "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
+              }
+            },
+            "x-nestjs_zod-parent-id": "Organisation",
+            "x-nestjs_zod-parent-metadata": {
+              "example": {
+                "id": "7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5",
+                "parentId": null,
+                "type": "international_federation",
+                "shortCode": "WTF",
+                "slug": "world-taido-federation",
+                "country": null,
+                "nameEn": "World Taido Federation",
+                "nameSv": "Världstaidoförbundet",
+                "nameFi": "Maailman Taidoliitto",
+                "nameJa": "世界躰道連盟",
+                "logoUrl": null,
+                "address": null,
+                "contactEmail": null,
+                "headInstructorId": null,
+                "gradingAgeBasis": null,
+                "gradingThresholds": null,
+                "sbkId": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -31546,6 +31845,7 @@
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
                 "gradingThresholds": null,
+                "sbkId": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -31640,6 +31940,7 @@
                 "headInstructorId": null,
                 "gradingAgeBasis": null,
                 "gradingThresholds": null,
+                "sbkId": null,
                 "createdAt": "2025-04-02T08:00:00.000Z",
                 "updatedAt": "2025-04-02T08:00:00.000Z"
               }
@@ -31662,6 +31963,7 @@
           "headInstructorId",
           "gradingAgeBasis",
           "gradingThresholds",
+          "sbkId",
           "createdAt",
           "updatedAt"
         ]
@@ -33787,6 +34089,325 @@
             "x-nestjs_zod-parent-id": "UpdateOrganisationInput"
           }
         }
+      },
+      "SetSbkIdDto": {
+        "type": "object",
+        "properties": {
+          "sbkId": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/SbkId"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The number, or null to remove it.",
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-$defs": {
+              "SbkId": {
+                "type": "string",
+                "pattern": "^[0-9]{1,6}$",
+                "description": "A Swedish club's number at Svenska Budo & Kampsportsförbundet, 1–6 digits.",
+                "example": "1400"
+              }
+            },
+            "x-nestjs_zod-parent-id": "SetSbkIdInput",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "Sets or removes a Swedish club's SB&K number.",
+              "example": {
+                "sbkId": "1400"
+              }
+            }
+          }
+        },
+        "required": [
+          "sbkId"
+        ]
+      },
+      "FederationClubsResponseDto": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Organisation"
+            },
+            "x-nestjs_zod-parent-has-refs": true,
+            "x-nestjs_zod-$defs": {
+              "Organisation": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+                    "description": "Unique identifier."
+                  },
+                  "parentId": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Parent organisation id, null for international federations."
+                  },
+                  "type": {
+                    "$ref": "#/$defs/OrganisationType"
+                  },
+                  "shortCode": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 20,
+                    "description": "Short display code, e.g. \"WTF\"."
+                  },
+                  "slug": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "URL-safe full name. Unique when present."
+                  },
+                  "country": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[A-Z]{3}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "ISO 3166-1 alpha-3 country code. Null for international federations."
+                  },
+                  "nameEn": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "nameSv": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "nameFi": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "nameJa": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "logoUrl": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "uri"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "address": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "contactEmail": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "email",
+                        "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "headInstructorId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "gradingAgeBasis": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/GradingAgeBasis"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "National federations only: how age is counted for grading requirements in its clubs. Null = exact age on the grading date."
+                  },
+                  "gradingThresholds": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/GradingThresholds"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Federations only: the score thresholds behind the suggested grading result in gradings under it. Null = the nearest federation above that has them, else Svenska Taidoförbundet's (81 pass, 91 two steps)."
+                  },
+                  "sbkId": {
+                    "description": "Swedish clubs only: the club's number at Svenska Budo & Kampsportsförbundet (SB&K), 1–6 digits. Unique; null when not set. Set through PUT /organisations/{id}/sbk-id.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "createdAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                  },
+                  "updatedAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                  }
+                },
+                "required": [
+                  "id",
+                  "parentId",
+                  "type",
+                  "shortCode",
+                  "slug",
+                  "country",
+                  "nameEn",
+                  "nameSv",
+                  "nameFi",
+                  "nameJa",
+                  "logoUrl",
+                  "address",
+                  "headInstructorId",
+                  "gradingAgeBasis",
+                  "gradingThresholds",
+                  "sbkId",
+                  "createdAt",
+                  "updatedAt"
+                ],
+                "example": {
+                  "id": "7d3a2e0e-2e8c-4b7a-9a6e-1f9d1e54b8f5",
+                  "parentId": null,
+                  "type": "international_federation",
+                  "shortCode": "WTF",
+                  "slug": "world-taido-federation",
+                  "country": null,
+                  "nameEn": "World Taido Federation",
+                  "nameSv": "Världstaidoförbundet",
+                  "nameFi": "Maailman Taidoliitto",
+                  "nameJa": "世界躰道連盟",
+                  "logoUrl": null,
+                  "address": null,
+                  "contactEmail": null,
+                  "headInstructorId": null,
+                  "gradingAgeBasis": null,
+                  "gradingThresholds": null,
+                  "sbkId": null,
+                  "createdAt": "2025-04-02T08:00:00.000Z",
+                  "updatedAt": "2025-04-02T08:00:00.000Z"
+                }
+              },
+              "OrganisationType": {
+                "type": "string",
+                "enum": [
+                  "international_federation",
+                  "national_federation",
+                  "club"
+                ],
+                "description": "Organisation type (immutable after create)."
+              },
+              "GradingAgeBasis": {
+                "type": "string",
+                "enum": [
+                  "age_on_grading_date",
+                  "age_reached_in_grading_year"
+                ],
+                "description": "Exact age on the grading date, or the age reached during the grading year."
+              },
+              "GradingThresholds": {
+                "type": "object",
+                "properties": {
+                  "conditionalFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "passFrom": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "doubleFrom": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "conditionalFrom",
+                  "passFrom",
+                  "doubleFrom"
+                ],
+                "description": "Score thresholds for the suggested grading result: a conditional pass from conditionalFrom (null: none), a pass from passFrom, two steps from doubleFrom (null: never). Who may pass two steps is a fixed rule: mon grades and kyu grades up to 3 kyu, where the rank allows it.",
+                "example": {
+                  "conditionalFrom": null,
+                  "passFrom": 81,
+                  "doubleFrom": 91
+                }
+              }
+            },
+            "x-nestjs_zod-parent-id": "FederationClubsResponse",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "The clubs anywhere under a federation, by name."
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
       },
       "ListMembershipsResponseDto": {
         "type": "object",
@@ -41050,6 +41671,15 @@
       },
       "OrganisationType": {
         "$ref": "#/components/schemas/OrganisationType"
+      },
+      "SbkId": {
+        "$ref": "#/components/schemas/SbkId"
+      },
+      "SetSbkIdInput": {
+        "$ref": "#/components/schemas/SetSbkIdInput"
+      },
+      "FederationClubsResponse": {
+        "$ref": "#/components/schemas/FederationClubsResponse"
       },
       "CreateOrganisationInput": {
         "$ref": "#/components/schemas/CreateOrganisationInput"

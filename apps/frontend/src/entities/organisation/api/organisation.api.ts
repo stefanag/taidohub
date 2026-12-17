@@ -1,7 +1,9 @@
 import {
+  FederationClubsResponseSchema,
   ListOrganisationsResponseSchema,
   OrganisationSchema,
   type CreateOrganisationInput,
+  type FederationClubsResponse,
   type ListOrganisationsQuery,
   type ListOrganisationsResponse,
   type Organisation,
@@ -60,4 +62,22 @@ export async function updateOrganisation(
 
 export async function deleteOrganisation(id: string): Promise<void> {
   await httpClient(OrganisationsRoutes.byId(id), { method: 'DELETE' });
+}
+
+/** Sets or removes a Swedish club's SB&K number. */
+export async function setOrganisationSbkId(
+  id: string,
+  sbkId: string | null,
+): Promise<Organisation> {
+  const raw = await httpClient(OrganisationsRoutes.sbkId(id), {
+    method: 'PUT',
+    body: { sbkId },
+  });
+  return OrganisationSchema.parse(raw);
+}
+
+/** The clubs anywhere below an organisation (for its admins). */
+export async function listClubsBelow(id: string): Promise<FederationClubsResponse> {
+  const raw = await httpClient(OrganisationsRoutes.clubsBelow(id));
+  return FederationClubsResponseSchema.parse(raw);
 }

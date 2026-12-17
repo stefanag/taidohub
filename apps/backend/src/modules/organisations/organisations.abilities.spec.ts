@@ -135,3 +135,51 @@ describe('OrganisationsAbilityRules', () => {
     expect(ability.can('read', orgSubject('club-c'))).toBe(false);
   });
 });
+
+describe('OrganisationsAbilityRules — SB&K number', () => {
+  const nfAdmin: AuthenticatedUser = {
+    ...baseUser,
+    role: 'user',
+    memberships: [{ organisationId: 'nf-1', role: 'orgadmin' }],
+  };
+  const club = (ancestorIds: string[]) => ({
+    __caslSubjectType__: 'Organisation' as const,
+    id: 'club-1',
+    ancestorIds,
+  });
+
+  it("lets a federation's admin set the number on a club below it, and nothing else there", () => {
+    const ability = buildAbility(nfAdmin);
+    expect(ability.can('update', club(['club-1', 'nf-1', 'if-1']), 'sbkId')).toBe(true);
+    expect(ability.can('update', club(['club-1', 'nf-1', 'if-1']), 'nameEn')).toBe(false);
+    expect(ability.can('delete', club(['club-1', 'nf-1', 'if-1']))).toBe(false);
+  });
+
+  it("does not let a federation's admin set it on a club elsewhere", () => {
+    const ability = buildAbility(nfAdmin);
+    expect(ability.can('update', club(['club-1', 'nf-2', 'if-1']), 'sbkId')).toBe(false);
+  });
+
+  it('grants nothing on a club checked without its ancestors (every other check)', () => {
+    const ability = buildAbility(nfAdmin);
+    expect(ability.can('update', orgSubject('club-1'))).toBe(false);
+  });
+
+  it("lets a club's own admin and an instructor-free sysadmin set it, but not an instructor", () => {
+    const clubAdmin: AuthenticatedUser = {
+      ...baseUser,
+      role: 'user',
+      memberships: [{ organisationId: 'club-1', role: 'orgadmin' }],
+    };
+    const instructor: AuthenticatedUser = {
+      ...baseUser,
+      role: 'user',
+      memberships: [{ organisationId: 'club-1', role: 'instructor' }],
+    };
+    const sysadmin: AuthenticatedUser = { ...baseUser, role: 'sysadmin', memberships: [] };
+    const subject = club(['club-1', 'nf-1', 'if-1']);
+    expect(buildAbility(clubAdmin).can('update', subject, 'sbkId')).toBe(true);
+    expect(buildAbility(sysadmin).can('update', subject, 'sbkId')).toBe(true);
+    expect(buildAbility(instructor).can('update', subject, 'sbkId')).toBe(false);
+  });
+});

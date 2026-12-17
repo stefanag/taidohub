@@ -1392,6 +1392,8 @@
     "network": "Det gick inte att nå servern. Kontrollera anslutningen och försök igen.",
     "generic": "Något gick fel. Försök igen.",
     "api": {
+      "SBK_ID_TAKEN": "{{club}} har redan det här SB&K-id:t.",
+      "SBK_ID_NOT_APPLICABLE": "Bara en svensk klubb har ett SB&K-id.",
       "FILE_INVALID": "Filen gick inte att använda. Kontrollera att filtypen är tillåten här och att en SVG saknar skript och länkar utåt.",
       "PAYLOAD_TOO_LARGE": "Filen är för stor.",
       "PROTOCOL_ALREADY_APPROVED": "Ett protokoll för den här graderingen är redan godkänt.",
@@ -1520,6 +1522,7 @@
     }
   },
   "validation": {
+    "sbkIdFormat": "SB&K-id ska vara 1–6 siffror.",
     "twoStepsPassOnly": "Bara ett godkänt resultat kan vara två steg.",
     "thresholdConditionalOrder": "Godkänd med förbehåll måste börja under godkänd.",
     "thresholdDoubleOrder": "Två steg måste börja över godkänd.",
@@ -2298,5 +2301,14 @@
       "remove": "Ta bort filtret {{name}}",
       "clear": "Rensa filter"
     }
+  },
+  "sbkId": {
+    "title": "SB&K-id",
+    "intro": "Klubbens nummer hos Svenska Budo & Kampsportsförbundet (SB&K), 1–6 siffror. Lämna tomt för att ta bort det.",
+    "label": "SB&K-id",
+    "labelFor": "SB&K-id för {{club}}",
+    "saved": "Sparat.",
+    "federationTitle": "Klubbarnas SB&K-id",
+    "federationIntro": "Varje svensk klubbs nummer hos Svenska Budo & Kampsportsförbundet (SB&K). Du och klubbens egna administratörer kan ändra det."
   }
 }

@@ -10,7 +10,9 @@ import {
   createOrganisation,
   deleteOrganisation,
   getOrganisation,
+  listClubsBelow,
   listOrganisations,
+  setOrganisationSbkId,
   updateOrganisation,
 } from '../api/organisation.api.js';
 
@@ -34,6 +36,7 @@ export const organisationKeys = {
   list: (query: ListOrganisationsQuery) => [...organisationKeys.lists(), query] as const,
   details: () => [...organisationKeys.all, 'detail'] as const,
   detail: (id: string) => [...organisationKeys.details(), id] as const,
+  clubsBelow: (id: string) => [...organisationKeys.all, 'clubs-below', id] as const,
 };
 
 export function listOrganisationsQueryOptions(query: ListOrganisationsQuery = {}) {
@@ -120,6 +123,34 @@ export function useDeleteOrganisation(
     onSuccess: (...args) => {
       void queryClient.invalidateQueries({ queryKey: organisationKeys.all });
       options?.onSuccess?.(...args);
+    },
+  });
+}
+
+/** The clubs anywhere below an organisation, for its admins. */
+export function useClubsBelowQuery(id: string, options: { enabled?: boolean } = {}) {
+  return useQuery({
+    queryKey: organisationKeys.clubsBelow(id),
+    queryFn: () => listClubsBelow(id),
+    enabled: options.enabled ?? true,
+  });
+}
+
+export interface SetSbkIdVariables {
+  id: string;
+  sbkId: string | null;
+}
+
+/**
+ * Sets or removes a Swedish club's SB&K number, then refreshes every
+ * organisation query (the club, the lists, and the clubs-below lists).
+ */
+export function useSetSbkIdMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, sbkId }: SetSbkIdVariables) => setOrganisationSbkId(id, sbkId),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: organisationKeys.all });
     },
   });
 }

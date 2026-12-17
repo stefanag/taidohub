@@ -16,3 +16,9 @@ Ett förbund har här också sina graderingsinställningar:
 
 - **Poänggränser för graderingar**: poängen från vilken ett resultat föreslås som godkänt, godkänt med förbehåll eller två steg. Graderingsförrättaren bestämmer ändå.
 - **Ålder för graderingskriterier** (nationella förbund): om åldern räknas på graderingsdagen eller som den ålder man fyller under graderingsåret.
+
+## SB&K-id
+
+En svensk klubb har ett nummer hos Svenska Budo & Kampsportsförbundet (SB&K). Klubbens administratörer fyller i det under **SB&K-id** på **Min klubb**: 1–6 siffror, eller tomt för att ta bort det. Varje nummer hör till en enda klubb.
+
+På **Mitt förbund** visar **Klubbarnas SB&K-id** alla svenska klubbar under förbundet, och förbundets administratörer kan ändra varje klubbs nummer där. Något annat om klubben kan de inte ändra.

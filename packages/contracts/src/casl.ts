@@ -84,6 +84,12 @@ export type UserSubjectShape = {
 export type OrganisationSubjectShape = {
   readonly __caslSubjectType__: 'Organisation';
   id?: string;
+  /**
+   * `[self, parent, …, root]`, attached by the service only where a
+   * federation's admins may act on organisations below it (the SB&K
+   * number); not a column.
+   */
+  ancestorIds?: string[];
 };
 
 export type AuditLogSubjectShape = {

@@ -386,6 +386,7 @@ export const COPY_POLICY: Record<string, TablePolicy> = {
       updated_at: 'keep',
       grading_age_basis: 'keep',
       grading_thresholds: 'keep',
+      sbk_id: 'keep',
     },
   },
   pattern: {

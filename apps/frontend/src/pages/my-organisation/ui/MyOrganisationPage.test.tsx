@@ -122,6 +122,7 @@ function org(over: Partial<Organisation> = {}): Organisation {
     headInstructorId: null,
     gradingAgeBasis: null,
     gradingThresholds: null,
+    sbkId: null,
     createdAt: '2026-01-01T00:00:00.000Z',
     updatedAt: '2026-01-01T00:00:00.000Z',
     ...over,

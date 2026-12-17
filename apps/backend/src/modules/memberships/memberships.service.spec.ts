@@ -75,6 +75,9 @@ function orgsRepoStub() {
     countChildren: vi.fn(),
     findHeadInstructorOrgIds: vi.fn().mockResolvedValue([] as string[]),
     getAncestorIds: vi.fn(),
+    setSbkId: vi.fn(),
+    findBySbkId: vi.fn(),
+    listClubsBelow: vi.fn(),
   } satisfies Record<keyof OrganisationsRepository, ReturnType<typeof vi.fn>>;
 }
 

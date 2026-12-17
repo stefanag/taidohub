@@ -35,6 +35,11 @@ export const organisations = pgTable(
      * nearest federation above that has them, else STF's.
      */
     gradingThresholds: jsonb('grading_thresholds').$type<GradingThresholds>(),
+    /**
+     * Swedish clubs only: the club's number at Svenska Budo &
+     * Kampsportsförbundet (SB&K), 1–6 digits. Unique when present.
+     */
+    sbkId: text('sbk_id'),
     createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
   },
@@ -44,6 +49,7 @@ export const organisations = pgTable(
     countryIdx: index('organisations_country_idx').on(table.country),
     headInstructorIdx: index('organisations_head_instructor_id_idx').on(table.headInstructorId),
     slugUnique: uniqueIndex('organisations_slug_unique').on(table.slug),
+    sbkIdUnique: uniqueIndex('organisations_sbk_id_unique').on(table.sbkId),
     shortCodeUnique: uniqueIndex('organisations_short_code_country_type_unique').on(
       table.country,
       table.type,

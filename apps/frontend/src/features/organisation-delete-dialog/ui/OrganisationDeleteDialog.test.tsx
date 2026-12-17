@@ -27,6 +27,7 @@ const ORG = (over: Partial<Organisation> = {}): Organisation => ({
   headInstructorId: null,
   gradingAgeBasis: null,
   gradingThresholds: null,
+  sbkId: null,
   createdAt: '2025-01-01T00:00:00.000Z',
   updatedAt: '2025-01-01T00:00:00.000Z',
   ...over,

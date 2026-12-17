@@ -60,6 +60,9 @@ function repoStub() {
     countChildren: vi.fn(),
     findHeadInstructorOrgIds: vi.fn().mockResolvedValue([] as string[]),
     getAncestorIds: vi.fn(),
+    setSbkId: vi.fn(),
+    findBySbkId: vi.fn(),
+    listClubsBelow: vi.fn(),
   } satisfies Record<keyof OrganisationsRepository, ReturnType<typeof vi.fn>>;
 }
 
@@ -513,5 +516,93 @@ describe('OrganisationsService — labels integration', () => {
     const detachIdx = labels.detachAllForTarget.mock.invocationCallOrder[0]!;
     const deleteIdx = repo.delete.mock.invocationCallOrder[0]!;
     expect(detachIdx).toBeLessThan(deleteIdx);
+  });
+});
+
+describe('OrganisationsService — SB&K number', () => {
+  const nfAdmin: AuthenticatedUser = {
+    ...civilian,
+    id: 'u-nf',
+    memberships: [{ organisationId: 'nf-1', role: 'orgadmin' }],
+  };
+  const otherNfAdmin: AuthenticatedUser = {
+    ...civilian,
+    id: 'u-nf2',
+    memberships: [{ organisationId: 'nf-2', role: 'orgadmin' }],
+  };
+  let repo: ReturnType<typeof repoStub>;
+
+  beforeEach(() => {
+    repo = repoStub();
+    repo.findById.mockResolvedValue({ ...CLUB_ROW, sbkId: null });
+    repo.getAncestorIds.mockResolvedValue(['club-1', 'nf-1', 'if-1']);
+    repo.findBySbkId.mockResolvedValue(null);
+    repo.setSbkId.mockResolvedValue({ ...CLUB_ROW, sbkId: '1400' });
+  });
+
+  it("lets a federation's admin set a club's number below it, and records it", async () => {
+    const { service, audit } = await makeService(repo, auditStub(), labelsStub(), nfAdmin);
+    const out = await service.setSbkId('club-1', '1400', nfAdmin);
+    expect(out.sbkId).toBe('1400');
+    expect(repo.setSbkId).toHaveBeenCalledWith('club-1', '1400', FAKE_TX);
+    expect(audit.record).toHaveBeenCalledWith(
+      expect.objectContaining({
+        entityId: 'club-1',
+        action: 'update',
+        before: expect.objectContaining({ sbkId: null }),
+        after: expect.objectContaining({ sbkId: '1400' }),
+      }),
+    );
+  });
+
+  it('refuses the admin of a federation the club is not under', async () => {
+    const { service } = await makeService(repo, auditStub(), labelsStub(), otherNfAdmin);
+    await expect(service.setSbkId('club-1', '1400', otherNfAdmin)).rejects.toMatchObject({
+      response: { error: { code: 'FORBIDDEN' } },
+    });
+    expect(repo.setSbkId).not.toHaveBeenCalled();
+  });
+
+  it('refuses a number for anything but a Swedish club', async () => {
+    repo.findById.mockResolvedValue({ ...CLUB_ROW, country: 'FIN', sbkId: null });
+    const { service } = await makeService(repo);
+    await expect(service.setSbkId('club-1', '1400', admin)).rejects.toMatchObject({
+      response: { error: { code: 'SBK_ID_NOT_APPLICABLE' } },
+    });
+    repo.findById.mockResolvedValue({ ...NF_ROW, sbkId: null });
+    await expect(service.setSbkId('nf-1', '1400', admin)).rejects.toMatchObject({
+      response: { error: { code: 'SBK_ID_NOT_APPLICABLE' } },
+    });
+  });
+
+  it('refuses a number another club has, naming that club', async () => {
+    repo.findBySbkId.mockResolvedValue({ ...SUBCLUB_ROW, nameSv: 'Andra klubben', sbkId: '1400' });
+    const { service } = await makeService(repo);
+    await expect(service.setSbkId('club-1', '1400', admin)).rejects.toMatchObject({
+      response: { error: { code: 'SBK_ID_TAKEN', params: { club: 'Andra klubben' } } },
+    });
+    expect(repo.setSbkId).not.toHaveBeenCalled();
+  });
+
+  it('removes the number', async () => {
+    repo.findById.mockResolvedValue({ ...CLUB_ROW, sbkId: '1400' });
+    repo.setSbkId.mockResolvedValue({ ...CLUB_ROW, sbkId: null });
+    const { service } = await makeService(repo);
+    const out = await service.setSbkId('club-1', null, admin);
+    expect(out.sbkId).toBeNull();
+    expect(repo.findBySbkId).not.toHaveBeenCalled();
+  });
+
+  it('lists the clubs below a federation for its admin only', async () => {
+    repo.findById.mockResolvedValue({ ...NF_ROW, sbkId: null });
+    repo.listClubsBelow.mockResolvedValue([{ ...CLUB_ROW, sbkId: '27' }]);
+    const { service } = await makeService(repo, auditStub(), labelsStub(), nfAdmin);
+    const out = await service.listClubsBelow('nf-1', nfAdmin);
+    expect(out.data.map((c) => [c.id, c.sbkId])).toEqual([['club-1', '27']]);
+
+    const other = await makeService(repo, auditStub(), labelsStub(), otherNfAdmin);
+    await expect(other.service.listClubsBelow('nf-1', otherNfAdmin)).rejects.toMatchObject({
+      response: { error: { code: 'FORBIDDEN' } },
+    });
   });
 });

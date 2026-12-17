@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useMyMembershipsQuery } from '@/entities/me';
 import { displayName, listOrganisationsQueryOptions } from '@/entities/organisation';
 import { useOrganisationStatsQuery } from '@/entities/statistic';
+import { ClubSbkIdSetting, FederationClubsSbkIds } from '@/features/club-sbk-id';
 import { GradingAgeSetting } from '@/features/grading-age-setting';
 import { GradingThresholdsSetting } from '@/features/grading-thresholds-setting';
 import { OrgMembershipManager } from '@/features/org-membership-manager';
@@ -173,6 +174,8 @@ export function MyOrganisationPage(): React.ReactElement {
         <OrgStatisticsSection orgId={id} />
         {orgById.get(id) ? <GradingAgeSetting organisation={orgById.get(id)!} /> : null}
         {orgById.get(id) ? <GradingThresholdsSetting organisation={orgById.get(id)!} /> : null}
+        {orgById.get(id) ? <ClubSbkIdSetting organisation={orgById.get(id)!} /> : null}
+        {orgById.get(id) ? <FederationClubsSbkIds federation={orgById.get(id)!} /> : null}
       </main>
     );
   }
@@ -205,6 +208,8 @@ export function MyOrganisationPage(): React.ReactElement {
             <OrgStatisticsSection orgId={id} />
         {orgById.get(id) ? <GradingAgeSetting organisation={orgById.get(id)!} /> : null}
         {orgById.get(id) ? <GradingThresholdsSetting organisation={orgById.get(id)!} /> : null}
+        {orgById.get(id) ? <ClubSbkIdSetting organisation={orgById.get(id)!} /> : null}
+        {orgById.get(id) ? <FederationClubsSbkIds federation={orgById.get(id)!} /> : null}
           </TabsContent>
         ))}
       </Tabs>
