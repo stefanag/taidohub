@@ -1,9 +1,9 @@
 import { GRADING_AGE_BASES } from '@repo/contracts/grading-age';
+import { SbkIdSchema, type IsoAlpha3 } from '@repo/contracts/organisations';
 import { Building2, History } from 'lucide-react';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import type { IsoAlpha3 } from '@repo/contracts/organisations';
 import type { ZodTypeAny } from 'zod';
 
 
@@ -16,6 +16,7 @@ import {
   UpdateOrganisationSchema,
   type UpdateOrganisationInput,
 } from '@/entities/organisation';
+import { errorMessage } from '@/shared/api';
 import {
   Button,
   FormField,
@@ -38,7 +39,6 @@ import {
   TabsTrigger,
 } from '@/shared/ui/tabs.js';
 import { AuditLogTable } from '@/widgets/audit-log-table';
-import { errorMessage } from '@/shared/api';
 
 const ORG_TYPES = [
   'international_federation',
@@ -132,8 +132,21 @@ export interface OrganisationFormProps {
   parentCandidates: Organisation[];
   onSubmit: (
     values: CreateOrganisationInput | UpdateOrganisationInput,
+    extras: OrganisationFormExtras,
   ) => Promise<void>;
   submitting?: boolean;
+  /**
+   * Edit mode: the club's current SB&K number. Given, a Swedish club gets
+   * an "SB&K ID" field, and a changed number comes back in `extras.sbkId`
+   * (the page saves it through its own endpoint).
+   */
+  initialSbkId?: string | null;
+}
+
+/** What the form edits outside the organisation's own update input. */
+export interface OrganisationFormExtras {
+  /** The new SB&K number (null removes it); undefined when unchanged or not shown. */
+  sbkId?: string | null;
 }
 
 /**
@@ -148,6 +161,7 @@ export function OrganisationForm({
   parentCandidates,
   onSubmit,
   submitting,
+  initialSbkId,
 }: OrganisationFormProps): React.ReactElement {
   const { t, i18n } = useTranslation();
   const locale = i18n.resolvedLanguage ?? i18n.language ?? 'en';
@@ -178,6 +192,10 @@ export function OrganisationForm({
   // Field keys that failed the last validation pass. Drives the global
   // "fix these" summary at the bottom of the form.
   const [invalidFieldKeys, setInvalidFieldKeys] = React.useState<string[]>([]);
+  // The SB&K number is not part of the update input; it is kept apart and
+  // handed to `onSubmit` in `extras`.
+  const [sbkId, setSbkId] = React.useState(initialSbkId ?? '');
+  const [sbkIdError, setSbkIdError] = React.useState<string | undefined>();
 
   const handleSubmit = async (
     event: React.SyntheticEvent<HTMLFormElement>,
@@ -197,9 +215,21 @@ export function OrganisationForm({
       }
       return;
     }
+    const extras: OrganisationFormExtras = {};
+    if (showSbkId) {
+      const trimmed = sbkId.trim();
+      if (trimmed !== '' && !SbkIdSchema.safeParse(trimmed).success) {
+        setSbkIdError(t('validation.sbkIdFormat'));
+        setInvalidFieldKeys(['sbkId']);
+        return;
+      }
+      setSbkIdError(undefined);
+      const next = trimmed === '' ? null : trimmed;
+      if (next !== (initialSbkId ?? null)) extras.sbkId = next;
+    }
     setInvalidFieldKeys([]);
     try {
-      await onSubmit(result.data as CreateOrganisationInput | UpdateOrganisationInput);
+      await onSubmit(result.data as CreateOrganisationInput | UpdateOrganisationInput, extras);
     } catch (err) {
       setSubmitError(errorMessage(t, err));
     }
@@ -208,6 +238,7 @@ export function OrganisationForm({
   // Label resolver for the global "fix these fields" summary. Falls back to
   // the raw key if a translation is missing so we never render an empty list.
   const fieldLabel = (key: string): string => {
+    if (key === 'sbkId') return t('sbkId.label');
     if (key in FIELD_LABEL_KEYS) {
       const labelKey = FIELD_LABEL_KEYS[key as keyof typeof FIELD_LABEL_KEYS];
       return t(`admin.organisations.fields.${labelKey}`, { defaultValue: labelKey });
@@ -218,6 +249,9 @@ export function OrganisationForm({
   const typeValue = (form.values.type as string | undefined) ?? 'club';
   const countryValue = (form.values.country as string | null | undefined) ?? null;
   const parentValue = (form.values.parentId as string | null | undefined) ?? null;
+  // Only a Swedish club has an SB&K number, and only in edit mode.
+  const showSbkId =
+    mode === 'edit' && initialSbkId !== undefined && typeValue === 'club' && countryValue === 'SWE';
   const isInternationalFederation = typeValue === 'international_federation';
 
   // Keep `country` consistent with `type`: IFs require null; NF/club
@@ -441,6 +475,28 @@ export function OrganisationForm({
         />
         <FormMessage message={form.errors.address} />
       </FormField>
+
+      {/* SB&K number (Swedish clubs, edit mode) */}
+      {showSbkId ? (
+        <FormField>
+          <Label htmlFor="org-sbk-id">{t('sbkId.label')}</Label>
+          <Input
+            id="org-sbk-id"
+            inputMode="numeric"
+            autoComplete="off"
+            maxLength={6}
+            className="w-32"
+            value={sbkId}
+            onChange={(e) => {
+              setSbkId(e.target.value);
+              setSbkIdError(undefined);
+            }}
+            aria-invalid={sbkIdError ? true : undefined}
+          />
+          <p className="text-xs text-on-surface-variant">{t('sbkId.intro')}</p>
+          <FormMessage message={sbkIdError} />
+        </FormField>
+      ) : null}
 
       {/* How age is counted for grading requirements (national federations only) */}
       {form.values.type === 'national_federation' ? (

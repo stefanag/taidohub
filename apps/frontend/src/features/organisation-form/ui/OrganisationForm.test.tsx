@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { I18nextProvider } from 'react-i18next';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -110,6 +110,55 @@ describe('<OrganisationForm>', () => {
       nameSv: 'Taidoklubb',
       nameFi: 'Taido-kerho',
       parentId: PARENT_CANDIDATE.id,
+    });
+  });
+
+  describe('SB&K ID (Swedish clubs, edit mode)', () => {
+    const edit = (initialSbkId: string | null | undefined, initialValues = VALID_CREATE) =>
+      renderForm({
+        mode: 'edit',
+        initialValues,
+        ...(initialSbkId === undefined ? {} : { initialSbkId }),
+      });
+
+    it('hands a changed number to onSubmit apart from the update input', async () => {
+      const { onSubmit, user } = edit('27');
+      const field = screen.getByRole('textbox', { name: 'SB&K ID' });
+      expect(field).toHaveValue('27');
+      await user.clear(field);
+      await user.type(field, ' 1400 ');
+      await user.click(screen.getByRole('button', { name: /Save/i }));
+      expect(onSubmit).toHaveBeenCalledTimes(1);
+      expect(onSubmit.mock.calls[0]![0]).not.toHaveProperty('sbkId');
+      expect(onSubmit.mock.calls[0]![1]).toEqual({ sbkId: '1400' });
+    });
+
+    it('passes null to remove the number, and nothing when it is unchanged', async () => {
+      const { onSubmit, user } = edit('27');
+      await user.click(screen.getByRole('button', { name: /Save/i }));
+      expect(onSubmit.mock.calls[0]![1]).toEqual({});
+      await user.clear(screen.getByRole('textbox', { name: 'SB&K ID' }));
+      await user.click(screen.getByRole('button', { name: /Save/i }));
+      expect(onSubmit.mock.calls[1]![1]).toEqual({ sbkId: null });
+    });
+
+    it('refuses anything but 1–6 digits', async () => {
+      const { onSubmit, user } = edit(null);
+      await user.type(screen.getByRole('textbox', { name: 'SB&K ID' }), '12a');
+      await user.click(screen.getByRole('button', { name: /Save/i }));
+      expect(onSubmit).not.toHaveBeenCalled();
+      expect(screen.getByText('The SB&K ID must be 1–6 digits.')).toBeInTheDocument();
+    });
+
+    it('is not shown in create mode, outside Sweden, or without a current value', () => {
+      renderForm({ initialValues: VALID_CREATE, initialSbkId: null });
+      expect(screen.queryByRole('textbox', { name: 'SB&K ID' })).not.toBeInTheDocument();
+      cleanup();
+      edit(null, { ...VALID_CREATE, country: 'FIN' });
+      expect(screen.queryByRole('textbox', { name: 'SB&K ID' })).not.toBeInTheDocument();
+      cleanup();
+      edit(undefined);
+      expect(screen.queryByRole('textbox', { name: 'SB&K ID' })).not.toBeInTheDocument();
     });
   });
 });

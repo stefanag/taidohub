@@ -2303,6 +2303,7 @@
     }
   },
   "sbkId": {
+    "notSet": "Inte angivet",
     "title": "SB&K-id",
     "intro": "Klubbens nummer hos Svenska Budo & Kampsportsförbundet (SB&K), 1–6 siffror. Lämna tomt för att ta bort det.",
     "label": "SB&K-id",

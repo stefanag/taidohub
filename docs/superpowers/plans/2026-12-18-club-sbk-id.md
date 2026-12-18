@@ -24,8 +24,10 @@ above it, and sysadmin can set or remove it.
   attaches the club's `ancestorIds` before `throwUnlessCan('update', …, 'sbkId')`; other checks carry
   no `ancestorIds`, so the rule grants nothing else. Club admins pass through their existing
   `manage` on the club.
-- Web: `features/club-sbk-id` — `ClubSbkIdSetting` (My club, and the sysadmin's club page),
-  `FederationClubsSbkIds` (My federation: one editable row per Swedish club below).
+- Web: `features/club-sbk-id` — `ClubSbkIdSetting` (My club), `FederationClubsSbkIds` (My
+  federation: one editable row per Swedish club below). For sysadmin the number is a field of
+  `OrganisationForm` on the club's edit page (saved through the same endpoint after the update) and
+  a read-only row on the club's view page.
 
 ## Global Constraints
 
