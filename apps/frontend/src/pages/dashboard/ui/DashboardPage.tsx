@@ -11,6 +11,7 @@ import { useFeatureFlag } from '@/shared/lib/feature-flags';
 import { formatIsoDate, todayIso } from '@/shared/lib/grading-readiness';
 import { buttonVariants } from '@/shared/ui';
 import { AttentionList } from '@/widgets/attention-list';
+import { OwnGradingConditionsSection } from '@/widgets/grading-conditions-list';
 import { NextGradingCard } from '@/widgets/next-grading-card';
 
 /**
@@ -20,7 +21,9 @@ import { NextGradingCard } from '@/widgets/next-grading-card';
  *
  * Users without any club membership (typically self-registered) get a short
  * note that their gradings are self-reported until a club verifies them,
- * with a button beside it to ask a club to let them join.
+ * with a button beside it to ask a club to let them join. A user who
+ * passed a grading with conditions sees those conditions, with their
+ * deadlines, until they are resolved.
  */
 export function DashboardPage(): React.ReactElement {
   const { t, i18n } = useTranslation();
@@ -68,6 +71,8 @@ export function DashboardPage(): React.ReactElement {
           </div>
           <QuoteCard className="min-w-0 flex-[1_1_300px]" />
         </section>
+
+        <OwnGradingConditionsSection />
 
         <AttentionList />
 

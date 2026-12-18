@@ -189,9 +189,15 @@ test('a pass with conditions is followed up until the examiner resolves it', asy
       await expect(row.getByTestId('grading-condition')).toContainText(task);
     });
 
-    await test.step('the taidoka sees their open condition', async () => {
+    await test.step('the taidoka sees their open condition, also on the dashboard', async () => {
       await page.goto('/gradings');
       await expect(page.getByTestId('own-conditions')).toContainText(task);
+      await page.goto('/dashboard');
+      const onDashboard = page.getByTestId('dashboard-own-conditions');
+      await expect(
+        onDashboard.getByRole('heading', { name: 'Your open conditions' }),
+      ).toBeVisible();
+      await expect(onDashboard).toContainText(task);
     });
 
     await test.step('the examiner resolves it from "My conditions"', async () => {
@@ -207,10 +213,13 @@ test('a pass with conditions is followed up until the examiner resolves it', asy
       await examiner.context().close();
     });
 
-    await test.step('the taidoka sees it fulfilled', async () => {
+    await test.step('the taidoka sees it fulfilled, and no longer on the dashboard', async () => {
       await page.goto(`/gradings/${event.id}`);
       const mine = page.getByTestId('grading-enrolment').filter({ hasText: w.users.student.name });
       await expect(mine.getByTestId('grading-condition')).toContainText('Fulfilled');
+      await page.goto('/dashboard');
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      await expect(page.getByText(task)).toHaveCount(0);
     });
   } finally {
     await api.dispose();

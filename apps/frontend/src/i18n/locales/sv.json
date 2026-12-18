@@ -126,6 +126,10 @@
     "progression": "Utveckling"
   },
   "dashboard": {
+    "conditions": {
+      "intro_one": "Du är godkänd med förbehåll. Den nya graden registreras när graderingsförrättaren rapporterar förbehållet uppfyllt.",
+      "intro_other": "Du är godkänd med förbehåll. Varje ny grad registreras när graderingsförrättaren rapporterar förbehållet uppfyllt."
+    },
     "greeting": "Hej {{name}}, välkommen tillbaka",
     "logSession": "Logga träningspass",
     "status": {

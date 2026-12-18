@@ -126,6 +126,10 @@
     "progression": "Progression"
   },
   "dashboard": {
+    "conditions": {
+      "intro_one": "You passed with a condition. Your new rank is registered once the examiner reports the condition fulfilled.",
+      "intro_other": "You passed with conditions. Each new rank is registered once the examiner reports its condition fulfilled."
+    },
     "greeting": "Hi {{name}}, welcome back",
     "logSession": "Log a training session",
     "status": {

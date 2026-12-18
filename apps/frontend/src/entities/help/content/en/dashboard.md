@@ -6,6 +6,8 @@ The dashboard is the first page after you sign in. It gathers what matters most 
 
 **Quote.** Beside your status is a random quote in your language, drawn from your club's quotes together with the standard quotes (or only the club's own, if the club has chosen that). If you are not in a club, a standard quote is shown. Press "New quote" to draw another. Club administrators and instructors manage the club's quotes.
 
+**Your open conditions.** If you passed a grading with conditions, they are shown here: the rank, the grading, what must still be shown or redone, and the deadline. Your new rank is registered once the examiner reports the condition fulfilled; until then it stays here.
+
 **Needs attention.** As an instructor or club administrator you see here what is waiting for you: membership requests to decide, protocols to approve as head examiner, conditions you are responsible for following up, changes proposed by an AI assistant, and the next grading with how many have enrolled. Each card links to where the task is handled. Membership requests can be decided right on the dashboard. The section is hidden when there is nothing to handle.
 
 **My training.** At the bottom are your next grading, your training goal and reminders of what to practise.

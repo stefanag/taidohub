@@ -126,6 +126,10 @@
     "progression": "Eteneminen"
   },
   "dashboard": {
+    "conditions": {
+      "intro_one": "Olet hyväksytty ehdolla. Uusi arvosi kirjataan, kun tarkastaja kirjaa ehdon täytetyksi.",
+      "intro_other": "Olet hyväksytty ehdoin. Kukin uusi arvo kirjataan, kun tarkastaja kirjaa ehdon täytetyksi."
+    },
     "greeting": "Hei {{name}}, tervetuloa takaisin",
     "logSession": "Kirjaa harjoituskerta",
     "status": {

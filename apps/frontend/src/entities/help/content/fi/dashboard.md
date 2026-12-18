@@ -6,6 +6,8 @@ Kojelauta on ensimmäinen sivu kirjautumisen jälkeen. Siihen on koottu tärkein
 
 **Sitaatti.** Tilanteesi vieressä näkyy satunnainen sitaatti kielelläsi, seurasi sitaateista yhdessä vakiositaattien kanssa (tai vain seuran omista, jos seura on valinnut niin). Jos et kuulu seuraan, näytetään vakiositaatti. Paina "Uusi sitaatti" saadaksesi toisen. Seuran ylläpitäjät ja ohjaajat hallinnoivat seuran sitaatteja.
 
+**Avoimet ehtosi.** Jos olet hyväksytty vyökokeessa ehdoin, ehdot näkyvät tässä: arvo, vyökoe, mitä on vielä näytettävä tai tehtävä uudelleen, ja määräaika. Uusi arvosi kirjataan, kun tarkastaja kirjaa ehdon täytetyksi; siihen asti se näkyy tässä.
+
 **Hoidettavaa.** Ohjaajana tai seuran ylläpitäjänä näet tässä, mikä odottaa sinua: päätettävät jäsenhakemukset, päätarkastajana hyväksyttävät pöytäkirjat, vastuullasi olevat seurattavat ehdot, tekoälyavustajan ehdottamat muutokset sekä seuraava vyökoe ilmoittautuneiden määrineen. Jokainen kortti vie paikkaan, jossa tehtävä hoidetaan. Jäsenhakemuksista voit päättää suoraan kojelaudalla. Osio piilotetaan, kun hoidettavaa ei ole.
 
 **Oma harjoittelu.** Alimpana ovat seuraava vyökokeesi, harjoitustavoitteesi ja muistutukset siitä, mitä kannattaa harjoitella.
