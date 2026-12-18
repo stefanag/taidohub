@@ -8,6 +8,8 @@ The menu on the left has one group for each of your roles. Everyone has **My tra
 
 On a phone, open the menu with the button at the top left.
 
+At the bottom of the menu is the version of TaidoHub you are running, such as _Version 2026-12-18 · 3f9a1c2_. **About TaidoHub** in your user menu also shows the server's version and when it was deployed, with a button to copy them into a bug report. If the app is older than the server, it offers to reload.
+
 ## Your own things
 
 Your name at the bottom of the menu opens your own menu:

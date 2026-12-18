@@ -3482,26 +3482,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "status": {
-                      "type": "string",
-                      "example": "ok"
-                    },
-                    "uptime": {
-                      "type": "number",
-                      "example": 42.13
-                    },
-                    "version": {
-                      "type": "string",
-                      "example": "0.0.0"
-                    }
-                  },
-                  "required": [
-                    "status",
-                    "uptime",
-                    "version"
-                  ]
+                  "$ref": "#/components/schemas/HealthResponseDto"
                 }
               }
             }
@@ -3510,7 +3491,7 @@
         "security": [
           {}
         ],
-        "summary": "Liveness/readiness probe.",
+        "summary": "Liveness/readiness probe, with the build that runs.",
         "tags": [
           "health"
         ]
@@ -27257,6 +27238,176 @@
             }
           }
         }
+      },
+      "HealthResponseDto": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "description": "The commit date and short id, `2026-12-18.3f9a1c2`; `dev` for a local build.",
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-id": "HealthResponse",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "Liveness probe: the service is up, and which build it runs.",
+              "example": {
+                "status": "ok",
+                "uptime": 42.13,
+                "version": "2026-12-18.3f9a1c2",
+                "commit": "3f9a1c2e5b7d4a6c8e0f1a2b3c4d5e6f7a8b9c0d",
+                "commitDate": "2026-12-18",
+                "environment": "staging",
+                "deployedAt": "2026-12-18T09:42:10Z"
+              }
+            }
+          },
+          "commit": {
+            "description": "The full commit id; null for a local build.",
+            "type": "",
+            "x-nestjs_zod-type-array": [
+              "string",
+              "null"
+            ],
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-parent-id": "HealthResponse",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "Liveness probe: the service is up, and which build it runs.",
+              "example": {
+                "status": "ok",
+                "uptime": 42.13,
+                "version": "2026-12-18.3f9a1c2",
+                "commit": "3f9a1c2e5b7d4a6c8e0f1a2b3c4d5e6f7a8b9c0d",
+                "commitDate": "2026-12-18",
+                "environment": "staging",
+                "deployedAt": "2026-12-18T09:42:10Z"
+              }
+            }
+          },
+          "commitDate": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The commit date (UTC); null for a local build.",
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-parent-id": "HealthResponse",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "Liveness probe: the service is up, and which build it runs.",
+              "example": {
+                "status": "ok",
+                "uptime": 42.13,
+                "version": "2026-12-18.3f9a1c2",
+                "commit": "3f9a1c2e5b7d4a6c8e0f1a2b3c4d5e6f7a8b9c0d",
+                "commitDate": "2026-12-18",
+                "environment": "staging",
+                "deployedAt": "2026-12-18T09:42:10Z"
+              }
+            }
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "production",
+              "staging",
+              "dev"
+            ],
+            "description": "Where it runs; `dev` for a local build.",
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-id": "HealthResponse",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "Liveness probe: the service is up, and which build it runs.",
+              "example": {
+                "status": "ok",
+                "uptime": 42.13,
+                "version": "2026-12-18.3f9a1c2",
+                "commit": "3f9a1c2e5b7d4a6c8e0f1a2b3c4d5e6f7a8b9c0d",
+                "commitDate": "2026-12-18",
+                "environment": "staging",
+                "deployedAt": "2026-12-18T09:42:10Z"
+              }
+            }
+          },
+          "deployedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When this build was deployed on the server; null for a local build.",
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-empty-type": true,
+            "x-nestjs_zod-parent-id": "HealthResponse",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "Liveness probe: the service is up, and which build it runs.",
+              "example": {
+                "status": "ok",
+                "uptime": 42.13,
+                "version": "2026-12-18.3f9a1c2",
+                "commit": "3f9a1c2e5b7d4a6c8e0f1a2b3c4d5e6f7a8b9c0d",
+                "commitDate": "2026-12-18",
+                "environment": "staging",
+                "deployedAt": "2026-12-18T09:42:10Z"
+              }
+            }
+          },
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-id": "HealthResponse",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "Liveness probe: the service is up, and which build it runs.",
+              "example": {
+                "status": "ok",
+                "uptime": 42.13,
+                "version": "2026-12-18.3f9a1c2",
+                "commit": "3f9a1c2e5b7d4a6c8e0f1a2b3c4d5e6f7a8b9c0d",
+                "commitDate": "2026-12-18",
+                "environment": "staging",
+                "deployedAt": "2026-12-18T09:42:10Z"
+              }
+            }
+          },
+          "uptime": {
+            "type": "number",
+            "description": "Seconds since the server process started.",
+            "x-nestjs_zod-uses-3-point-1-syntax": true,
+            "x-nestjs_zod-parent-id": "HealthResponse",
+            "x-nestjs_zod-parent-metadata": {
+              "description": "Liveness probe: the service is up, and which build it runs.",
+              "example": {
+                "status": "ok",
+                "uptime": 42.13,
+                "version": "2026-12-18.3f9a1c2",
+                "commit": "3f9a1c2e5b7d4a6c8e0f1a2b3c4d5e6f7a8b9c0d",
+                "commitDate": "2026-12-18",
+                "environment": "staging",
+                "deployedAt": "2026-12-18T09:42:10Z"
+              }
+            }
+          }
+        },
+        "required": [
+          "version",
+          "commit",
+          "commitDate",
+          "environment",
+          "deployedAt",
+          "status",
+          "uptime"
+        ]
       },
       "UserDto": {
         "type": "object",

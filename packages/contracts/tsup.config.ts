@@ -19,6 +19,7 @@ export default defineConfig({
     files: 'src/files.ts',
     quotes: 'src/quotes.ts',
     dashboard: 'src/dashboard.ts',
+    health: 'src/health.ts',
     'shogo-titles': 'src/shogo-titles.ts',
     'rank-history': 'src/rank-history.ts',
     labels: 'src/labels.ts',

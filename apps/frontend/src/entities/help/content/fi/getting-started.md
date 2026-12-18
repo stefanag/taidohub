@@ -8,6 +8,8 @@ Vasemmalla olevassa valikossa on ryhmä jokaiselle roolillesi. Kaikilla on **Oma
 
 Puhelimessa valikko avautuu vasemman yläkulman painikkeesta.
 
+Valikon alareunassa näkyy käyttämäsi TaidoHubin versio, esimerkiksi _Versio 2026-12-18 · 3f9a1c2_. Käyttäjävalikon **Tietoja TaidoHubista** näyttää myös palvelimen version ja käyttöönottoajan sekä painikkeen, jolla tiedot kopioidaan virheraporttiin. Jos sovellus on vanhempi kuin palvelin, se tarjoutuu lataamaan sivun uudelleen.
+
 ## Omat asiasi
 
 Nimesi valikon alareunassa avaa oman valikkosi:
