@@ -48,6 +48,9 @@ services:
       WEB_ORIGIN: https://${SITE_DOMAIN}
       WEB_APP_URL: https://${SITE_DOMAIN}
       ENABLE_SWAGGER: ${ENABLE_SWAGGER:-false}
+      # When deploy.sh deployed this image (the commit and environment are
+      # baked into the image).
+      APP_DEPLOYED_AT: ${DEPLOYED_AT:-}
       # Outgoing email (Brevo SMTP, see README). Without SMTP_HOST, emails are
       # only written to the container log.
       SMTP_HOST: ${SMTP_HOST:-}

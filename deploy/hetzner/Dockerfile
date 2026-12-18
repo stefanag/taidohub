@@ -33,7 +33,18 @@ RUN pnpm --filter @repo/contracts build \
  && pnpm --filter backend build
 COPY --from=diagrams /data/*.svg docs/information-model/
 ARG VITE_API_URL
-RUN if [ -n "$VITE_API_URL" ]; then VITE_API_URL="$VITE_API_URL" pnpm --filter frontend build; fi
+# Which build this is (deploy.yml passes them; empty for a local `dev` build).
+# Declared after the backend build so a new commit only rebuilds what shows it.
+ARG APP_COMMIT=""
+ARG APP_COMMIT_DATE=""
+ARG APP_ENVIRONMENT=""
+RUN if [ -n "$VITE_API_URL" ]; then \
+      VITE_API_URL="$VITE_API_URL" \
+      VITE_APP_COMMIT="$APP_COMMIT" \
+      VITE_APP_COMMIT_DATE="$APP_COMMIT_DATE" \
+      VITE_APP_ENVIRONMENT="$APP_ENVIRONMENT" \
+      pnpm --filter frontend build; \
+    fi
 # Self-contained backend: dist, drizzle migrations, production node_modules.
 RUN pnpm --filter backend deploy --legacy --prod /out/backend
 # The seed fixtures are JSON next to the compiled seeders. nest-cli.json copies
@@ -52,6 +63,11 @@ USER node
 EXPOSE 3001
 HEALTHCHECK --interval=15s --timeout=5s --start-period=30s --retries=5 \
   CMD node -e "fetch('http://127.0.0.1:3001/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+# Which build this is, for /api/health (APP_DEPLOYED_AT comes from deploy.sh).
+ARG APP_COMMIT=""
+ARG APP_COMMIT_DATE=""
+ARG APP_ENVIRONMENT=""
+ENV APP_COMMIT=$APP_COMMIT APP_COMMIT_DATE=$APP_COMMIT_DATE APP_ENVIRONMENT=$APP_ENVIRONMENT
 CMD ["node", "dist/src/main.js"]
 
 FROM caddy:2 AS web

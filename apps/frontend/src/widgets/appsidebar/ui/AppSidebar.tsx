@@ -6,6 +6,7 @@ import { activeItem, buildNavGroups } from '../lib/nav-groups.js';
 import { useNavContext } from '../model/use-nav-context.js';
 
 import { NavUser } from './NavUser.js';
+import { VersionLine } from './VersionLine.js';
 
 import {
   Logo,
@@ -70,6 +71,7 @@ export function AppSidebar(): React.ReactElement {
 
       <SidebarFooter>
         <NavUser audience={context} />
+        <VersionLine className="group-data-[collapsible=icon]:hidden" />
       </SidebarFooter>
 
       <SidebarRail />

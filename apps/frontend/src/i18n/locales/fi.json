@@ -2315,5 +2315,24 @@
     "saved": "Tallennettu.",
     "federationTitle": "Seurojen SB&K-tunnukset",
     "federationIntro": "Jokaisen ruotsalaisen seuran numero Ruotsin budo- ja kamppailulajiliitossa (SB&K). Sinä ja seuran omat ylläpitäjät voitte muuttaa sitä."
+  },
+  "about": {
+    "title": "Tietoja TaidoHubista",
+    "intro": "Mitä TaidoHubin versiota käytät. Kopioi tiedot virheraporttiin.",
+    "app": "Sovellus",
+    "server": "Palvelin",
+    "environment": "Ympäristö",
+    "deployedAt": "Otettu käyttöön",
+    "unavailable": "Ei saatavilla (ei yhteyttä?)",
+    "version": "Versio {{version}}",
+    "differs": "Sovellus on vanhempi versio kuin palvelin. Lataa uudelleen saadaksesi uusimman.",
+    "reload": "Lataa uudelleen",
+    "copy": "Kopioi",
+    "copied": "Kopioitu.",
+    "environments": {
+      "production": "Tuotanto",
+      "staging": "Testi (staging)",
+      "dev": "Kehitys"
+    }
   }
 }

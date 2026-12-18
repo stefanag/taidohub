@@ -22,7 +22,9 @@ else
 fi
 
 [[ -f .image.env ]] && cp .image.env .image.env.prev
-echo "IMAGE_TAG=${tag}" > .image.env.next
+# DEPLOYED_AT: when this deploy (or rollback) happened, shown in the app's
+# "About TaidoHub" and in /api/health.
+printf 'IMAGE_TAG=%s\nDEPLOYED_AT=%s\n' "$tag" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > .image.env.next
 
 # 1. Backup the current database (skipped on the very first deploy).
 if docker compose --env-file .env --env-file .image.env.next ps --status running --services 2>/dev/null | grep -qx db; then

@@ -25,6 +25,7 @@ export * from './ranks.js';
 export * from './files.js';
 export * from './quotes.js';
 export * from './dashboard.js';
+export * from './health.js';
 export * from './shogo-titles.js';
 export * from './rank-history.js';
 export * from './labels.js';

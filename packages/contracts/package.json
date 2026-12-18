@@ -169,6 +169,16 @@
         "default": "./dist/quotes.cjs"
       }
     },
+    "./health": {
+      "import": {
+        "types": "./dist/health.d.ts",
+        "default": "./dist/health.js"
+      },
+      "require": {
+        "types": "./dist/health.d.cts",
+        "default": "./dist/health.cjs"
+      }
+    },
     "./dashboard": {
       "import": {
         "types": "./dist/dashboard.d.ts",

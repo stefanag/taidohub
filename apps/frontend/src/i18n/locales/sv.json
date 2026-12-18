@@ -2315,5 +2315,24 @@
     "saved": "Sparat.",
     "federationTitle": "Klubbarnas SB&K-id",
     "federationIntro": "Varje svensk klubbs nummer hos Svenska Budo & Kampsportsförbundet (SB&K). Du och klubbens egna administratörer kan ändra det."
+  },
+  "about": {
+    "title": "Om TaidoHub",
+    "intro": "Vilken version av TaidoHub du kör. Kopiera uppgifterna till en felrapport.",
+    "app": "Appen",
+    "server": "Servern",
+    "environment": "Miljö",
+    "deployedAt": "Driftsatt",
+    "unavailable": "Inte tillgänglig (offline?)",
+    "version": "Version {{version}}",
+    "differs": "Appen är en äldre version än servern. Ladda om för att få den senaste.",
+    "reload": "Ladda om",
+    "copy": "Kopiera",
+    "copied": "Kopierat.",
+    "environments": {
+      "production": "Produktion",
+      "staging": "Staging",
+      "dev": "Utveckling"
+    }
   }
 }

@@ -1,7 +1,17 @@
 import { Link, useNavigate } from '@tanstack/react-router';
-import { CircleHelp, EllipsisVertical, Languages, LogOut, Settings, UserRound } from 'lucide-react';
+import {
+  CircleHelp,
+  EllipsisVertical,
+  Info,
+  Languages,
+  LogOut,
+  Settings,
+  UserRound,
+} from 'lucide-react';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
+
+import { AboutAppDialog } from './AboutAppDialog.js';
 
 import { usePendingProtocolChanges, useRejectedChanges } from '@/entities/grading-protocol';
 import { useSession, useSignOut } from '@/features/auth-by-email';
@@ -64,6 +74,7 @@ export function NavUser({ audience }: { audience: TourAudience }): React.ReactEl
   // Protocol changes not on the server yet are lost at sign-out: ask first.
   const unsent = usePendingProtocolChanges() + useRejectedChanges().length;
   const [confirmSignOut, setConfirmSignOut] = React.useState(false);
+  const [aboutOpen, setAboutOpen] = React.useState(false);
 
   if (!user) return null;
 
@@ -180,6 +191,10 @@ export function NavUser({ audience }: { audience: TourAudience }): React.ReactEl
                   </Link>
                 </DropdownMenuItem>
               ) : null}
+              <DropdownMenuItem onSelect={() => setAboutOpen(true)} data-testid="about-app-item">
+                <Info />
+                {t('about.title')}
+              </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuItem
@@ -193,6 +208,7 @@ export function NavUser({ audience }: { audience: TourAudience }): React.ReactEl
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
+        <AboutAppDialog open={aboutOpen} onOpenChange={setAboutOpen} />
         <Dialog open={confirmSignOut} onOpenChange={setConfirmSignOut}>
           <DialogContent>
             <DialogHeader>
