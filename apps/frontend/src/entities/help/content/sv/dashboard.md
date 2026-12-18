@@ -6,6 +6,8 @@
 
 **Citat.** Bredvid din status visas ett slumpat citat på ditt språk, ur klubbens citat tillsammans med standardcitaten (eller bara klubbens egna, om klubben har valt det). Är du inte med i en klubb visas ett standardcitat. Tryck på "Nytt citat" för att få ett annat. Klubbens administratörer och instruktörer hanterar klubbens citat.
 
+**Dina öppna förbehåll.** Är du godkänd med förbehåll på en gradering visas förbehållen här: graden, graderingen, vad som ska visas eller göras om, och deadline. Den nya graden registreras när graderingsförrättaren rapporterar förbehållet uppfyllt; till dess står det kvar här.
+
 **Att hantera.** Som instruktör eller klubbadministratör ser du här vad som väntar på dig: förfrågningar om medlemskap att besluta om, protokoll att godkänna som huvudexaminator, förbehåll som du ansvarar för att följa upp, ändringar som en AI-assistent föreslagit, och nästa gradering med antalet anmälda. Varje kort länkar dit uppgiften hanteras. Förfrågningar om medlemskap kan du besluta om direkt på översikten. Avsnittet döljs när det inte finns något att hantera.
 
 **Min träning.** Längst ned finns din nästa gradering, ditt träningsmål och påminnelser om vad du kan öva på.
