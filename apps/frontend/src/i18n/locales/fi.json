@@ -2303,6 +2303,7 @@
     }
   },
   "sbkId": {
+    "notSet": "Ei asetettu",
     "title": "SB&K-tunnus",
     "intro": "Seuran numero Ruotsin budo- ja kamppailulajiliitossa (Svenska Budo & Kampsportsförbundet, SB&K), 1–6 numeroa. Jätä tyhjäksi poistaaksesi sen.",
     "label": "SB&K-tunnus",

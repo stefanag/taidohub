@@ -9,6 +9,7 @@ import {
   type Organisation,
   type OrganisationNode,
   organisationQueryOptions,
+  useSetSbkIdMutation,
   useUpdateOrganisation,
 } from '@/entities/organisation';
 import { OrganisationForm } from '@/features/organisation-form';
@@ -18,8 +19,10 @@ import { Button } from '@/shared/ui';
  * Sysadmin-only "edit organisation" page. Loads the row + the full org
  * list (for the parent picker), then renders `OrganisationForm` in edit
  * mode. The parent picker excludes this org and its descendants so the
- * user can't introduce a cycle. On save → navigate to view; on cancel →
- * navigate to view (least-surprising back behaviour).
+ * user can't introduce a cycle. A Swedish club's SB&K number is a field
+ * of the same form, saved through its own endpoint after the update. On
+ * save → navigate to view; on cancel → navigate to view
+ * (least-surprising back behaviour).
  */
 export function AdminOrganisationEditPage(): React.ReactElement {
   const { t } = useTranslation();
@@ -30,14 +33,8 @@ export function AdminOrganisationEditPage(): React.ReactElement {
 
   const orgQuery = useQuery(organisationQueryOptions(organisationId));
   const orgsListQuery = useQuery(listOrganisationsQueryOptions());
-  const updateMut = useUpdateOrganisation({
-    onSuccess: () => {
-      void navigate({
-        to: '/admin/organisations/$organisationId',
-        params: { organisationId },
-      });
-    },
-  });
+  const updateMut = useUpdateOrganisation();
+  const sbkIdMut = useSetSbkIdMutation();
 
   const toView = (): void => {
     void navigate({
@@ -91,12 +88,15 @@ export function AdminOrganisationEditPage(): React.ReactElement {
           mode="edit"
           initialValues={orgQuery.data}
           parentCandidates={parentCandidates}
-          submitting={updateMut.isPending}
-          onSubmit={async (values) => {
-            await updateMut.mutateAsync({
-              id: orgQuery.data!.id,
-              input: values,
-            });
+          initialSbkId={orgQuery.data.sbkId}
+          submitting={updateMut.isPending || sbkIdMut.isPending}
+          onSubmit={async (values, extras) => {
+            const id = orgQuery.data!.id;
+            await updateMut.mutateAsync({ id, input: values });
+            if (extras.sbkId !== undefined) {
+              await sbkIdMut.mutateAsync({ id, sbkId: extras.sbkId });
+            }
+            toView();
           }}
         />
       ) : (

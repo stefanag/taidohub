@@ -1,1 +1,5 @@
-export { OrganisationForm, type OrganisationFormProps } from './ui/OrganisationForm.js';
+export {
+  OrganisationForm,
+  type OrganisationFormExtras,
+  type OrganisationFormProps,
+} from './ui/OrganisationForm.js';
