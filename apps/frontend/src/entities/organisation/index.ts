@@ -1,5 +1,6 @@
 export type {
   CreateOrganisationInput,
+  FederationClubsResponse,
   ListOrganisationsQuery,
   ListOrganisationsResponse,
   Organisation,
@@ -19,7 +20,9 @@ export {
   createOrganisation,
   deleteOrganisation,
   getOrganisation,
+  listClubsBelow,
   listOrganisations,
+  setOrganisationSbkId,
   updateOrganisation,
 } from './api/organisation.api.js';
 
@@ -31,7 +34,10 @@ export {
   useDeleteOrganisation,
   useOrganisationChildrenQuery,
   useOrganisationQuery,
+  useClubsBelowQuery,
+  useSetSbkIdMutation,
   useUpdateOrganisation,
+  type SetSbkIdVariables,
   type UpdateOrganisationVariables,
 } from './lib/hooks.js';
 

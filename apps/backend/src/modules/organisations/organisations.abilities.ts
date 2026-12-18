@@ -15,6 +15,13 @@ import { type AuthenticatedUser } from '../../infrastructure/auth/auth.types.js'
  *   organisation's id. Flat — no inheritance to children.
  * - Each `instructor` membership grants `read` on the one club it
  *   binds to.
+ * - Each `orgadmin` membership also grants `update` of the one field
+ *   `sbkId` (a Swedish club's SB&K number) on any organisation whose
+ *   `ancestorIds` include that organisation: a federation's admins may set
+ *   the number on every club below it. `ancestorIds` is not a column; the
+ *   service attaches it (`OrganisationsService.setSbkId`) before checking.
+ *   A check without it (every other organisation check) never matches this
+ *   rule, so it grants nothing else.
  */
 @AbilityContributor()
 @Injectable()
@@ -30,6 +37,7 @@ export class OrganisationsAbilityRules implements AbilityRuleContributor {
     for (const m of user.memberships) {
       if (m.role === 'orgadmin') {
         builder.can('manage', 'Organisation', { id: m.organisationId });
+        builder.can('update', 'Organisation', ['sbkId'], { ancestorIds: m.organisationId });
       } else if (m.role === 'instructor') {
         builder.can('read', 'Organisation', { id: m.organisationId });
       }

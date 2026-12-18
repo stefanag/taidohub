@@ -96,6 +96,57 @@ export class OrganisationsRepository {
     return rows[0] ?? null;
   }
 
+  /** Sets a club's SB&K number (null removes it). */
+  async setSbkId(
+    id: string,
+    sbkId: string | null,
+    tx?: DrizzleExecutor,
+  ): Promise<DbOrganisation | null> {
+    const conn = tx ?? this.db;
+    const rows = await conn
+      .update(organisations)
+      .set({ sbkId, updatedAt: new Date() })
+      .where(eq(organisations.id, id))
+      .returning();
+    return rows[0] ?? null;
+  }
+
+  /** The organisation that has this SB&K number, or null. */
+  async findBySbkId(sbkId: string): Promise<DbOrganisation | null> {
+    const rows = await this.db
+      .select()
+      .from(organisations)
+      .where(eq(organisations.sbkId, sbkId))
+      .limit(1);
+    return rows[0] ?? null;
+  }
+
+  /**
+   * The clubs anywhere below `orgId` (not `orgId` itself), by English
+   * name. A recursive CTE down the `parent_id` links, with the same depth
+   * guard as `getAncestorIds`.
+   */
+  async listClubsBelow(orgId: string, maxDepth = 16): Promise<DbOrganisation[]> {
+    const rows = await this.db.execute<{ id: string }>(sql`
+      WITH RECURSIVE below(id, depth) AS (
+        SELECT id, 1 FROM organisations WHERE parent_id = ${orgId}
+        UNION ALL
+        SELECT o.id, b.depth + 1
+        FROM organisations o
+        JOIN below b ON o.parent_id = b.id
+        WHERE b.depth + 1 < ${maxDepth}
+      )
+      SELECT id FROM below
+    `);
+    const ids = Array.from(rows).map((r) => r.id);
+    if (ids.length === 0) return [];
+    return this.db
+      .select()
+      .from(organisations)
+      .where(and(inArray(organisations.id, ids), eq(organisations.type, 'club')))
+      .orderBy(organisations.nameEn);
+  }
+
   async delete(id: string, tx?: DrizzleExecutor): Promise<boolean> {
     const conn = tx ?? this.db;
     const rows = await conn.delete(organisations).where(eq(organisations.id, id)).returning({ id: organisations.id });

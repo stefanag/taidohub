@@ -14,6 +14,7 @@ import {
   useDeleteOrganisation,
   useUpdateOrganisation,
 } from '@/entities/organisation';
+import { ClubSbkIdSetting } from '@/features/club-sbk-id';
 import { OrgMembershipManager } from '@/features/org-membership-manager';
 import { OrganisationDeleteDialog } from '@/features/organisation-delete-dialog';
 import { OrganisationMoveDialog } from '@/features/organisation-move-dialog';
@@ -254,6 +255,8 @@ export function AdminOrganisationViewPage(): React.ReactElement {
           </>
         ) : null}
       </dl>
+
+      <ClubSbkIdSetting organisation={org} />
 
       <footer className="mt-8 border-t border-outline-variant pt-4 text-xs text-on-surface-variant">
         <dl className="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-1">

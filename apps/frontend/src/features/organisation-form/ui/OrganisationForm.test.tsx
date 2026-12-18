@@ -27,6 +27,7 @@ const PARENT_CANDIDATE: Organisation = {
   headInstructorId: null,
   gradingAgeBasis: null,
   gradingThresholds: null,
+  sbkId: null,
   createdAt: '2025-04-02T08:00:00.000Z',
   updatedAt: '2025-04-02T08:00:00.000Z',
 };

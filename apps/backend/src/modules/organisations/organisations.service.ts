@@ -22,6 +22,7 @@ import { OrganisationsRepository } from './organisations.repository.js';
 
 import type {
   CreateOrganisationInput,
+  FederationClubsResponse,
   IsoAlpha3,
   ListOrganisationsQuery,
   ListOrganisationsResponse,
@@ -188,6 +189,97 @@ export class OrganisationsService {
         after,
       });
       return after;
+    });
+  }
+
+  /**
+   * Sets or removes a Swedish club's SB&K number. Allowed for the club's
+   * own admins and for the admins of any federation above it (a CASL rule
+   * on the one field `sbkId`, matched against the club's ancestors), and
+   * for sysadmin. Recorded in the audit log.
+   */
+  async setSbkId(id: string, sbkId: string | null, user: AuthenticatedUser): Promise<Organisation> {
+    const existing = await this.requireById(id);
+    const ancestorIds = await this.repo.getAncestorIds(id);
+    const ability = this.abilities.forCurrentRequest();
+    try {
+      ForbiddenError.from(ability).throwUnlessCan(
+        'update',
+        { __caslSubjectType__: 'Organisation', id: existing.id, ancestorIds },
+        'sbkId',
+      );
+    } catch (err) {
+      if (err instanceof ForbiddenError) {
+        throw new ForbiddenException({
+          error: { code: ErrorCodes.FORBIDDEN, message: err.message },
+        });
+      }
+      throw err;
+    }
+
+    if (existing.type !== 'club' || existing.country !== 'SWE') {
+      throw new BadRequestException({
+        error: {
+          code: ErrorCodes.SBK_ID_NOT_APPLICABLE,
+          message: 'Only a Swedish club has an SB&K number.',
+          details: { field: 'sbkId' },
+        },
+      });
+    }
+    if (sbkId !== null) {
+      const holder = await this.repo.findBySbkId(sbkId);
+      if (holder && holder.id !== id) this.throwSbkIdTaken(holder);
+    }
+
+    return this.db.transaction(async (tx) => {
+      let row: DbOrganisation | null;
+      try {
+        row = await this.repo.setSbkId(id, sbkId, tx);
+      } catch (err) {
+        // Another request took the number between the check and the write.
+        if (isUniqueViolation(err) && sbkId !== null) {
+          const holder = await this.repo.findBySbkId(sbkId);
+          if (holder) this.throwSbkIdTaken(holder);
+        }
+        throw err;
+      }
+      if (!row) throw new NotFoundException(this.notFound(id));
+      const before = this.toApi(existing);
+      const after = this.toApi(row);
+      await this.audit.record({
+        tx,
+        entityType: 'organisation',
+        entityId: row.id,
+        action: 'update',
+        userId: user.id,
+        impersonatedById: user.impersonatedBy ?? null,
+        actingUserId: null,
+        before,
+        after,
+      });
+      return after;
+    });
+  }
+
+  /**
+   * The clubs anywhere below an organisation, for its admins (and
+   * sysadmin): where a federation's admins set its clubs' SB&K numbers.
+   */
+  async listClubsBelow(id: string, user: AuthenticatedUser): Promise<FederationClubsResponse> {
+    const existing = await this.requireById(id);
+    this.assertCan(user, 'update', existing.id);
+    const rows = await this.repo.listClubsBelow(id);
+    return { data: rows.map((r) => this.toApi(r)) };
+  }
+
+  private throwSbkIdTaken(holder: DbOrganisation): never {
+    throw new ConflictException({
+      error: {
+        code: ErrorCodes.SBK_ID_TAKEN,
+        message: `${holder.nameEn} already has this SB&K number.`,
+        params: { club: holder.nameSv },
+        details: { field: 'sbkId' },
+      },
     });
   }
 
@@ -429,8 +521,15 @@ export class OrganisationsService {
       headInstructorId: row.headInstructorId,
       gradingAgeBasis: row.gradingAgeBasis,
       gradingThresholds: row.gradingThresholds ?? null,
+      sbkId: row.sbkId,
       createdAt: row.createdAt.toISOString(),
       updatedAt: row.updatedAt.toISOString(),
     };
   }
+}
+
+/** A Postgres unique-constraint violation (SQLSTATE 23505), possibly wrapped by the driver. */
+function isUniqueViolation(err: unknown): boolean {
+  const e = err as { code?: string; cause?: { code?: string } } | null;
+  return e?.code === '23505' || e?.cause?.code === '23505';
 }

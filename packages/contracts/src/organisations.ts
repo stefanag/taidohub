@@ -48,6 +48,12 @@ const OrganisationObject = z.object({
   gradingThresholds: GradingThresholdsSchema.nullable().describe(
     "Federations only: the score thresholds behind the suggested grading result in gradings under it. Null = the nearest federation above that has them, else Svenska Taidoförbundet's (81 pass, 91 two steps).",
   ),
+  sbkId: z
+    .string()
+    .nullable()
+    .describe(
+      "Swedish clubs only: the club's number at Svenska Budo & Kampsportsförbundet (SB&K), 1–6 digits. Unique; null when not set. Set through PUT /organisations/{id}/sbk-id.",
+    ),
   createdAt: z.string().datetime(),
   updatedAt: z.string().datetime(),
 });
@@ -95,6 +101,7 @@ export const OrganisationSchema = OrganisationObject.superRefine(enforceCountryB
     headInstructorId: null,
     gradingAgeBasis: null,
     gradingThresholds: null,
+    sbkId: null,
     createdAt: ISO_DATETIME_EXAMPLE,
     updatedAt: ISO_DATETIME_EXAMPLE,
   },
@@ -104,6 +111,7 @@ export const CreateOrganisationSchema = OrganisationObject.omit({
   id: true,
   createdAt: true,
   updatedAt: true,
+  sbkId: true,
 })
   .extend({
     gradingAgeBasis: GradingAgeBasisSchema.nullable().optional(),
@@ -128,6 +136,9 @@ export const UpdateOrganisationSchema = OrganisationObject.omit({
   createdAt: true,
   updatedAt: true,
   type: true,
+  // Set only through PUT /organisations/{id}/sbk-id, which federation
+  // admins above the club may also use.
+  sbkId: true,
 })
   .partial()
   .meta({ id: 'UpdateOrganisationInput' });
@@ -149,7 +160,39 @@ export const ListOrganisationsResponseSchema = z
   })
   .meta({ id: 'ListOrganisationsResponse' });
 
+/** A club's SB&K number: 1–6 digits. */
+export const SbkIdSchema = z
+  .string()
+  .trim()
+  .regex(/^[0-9]{1,6}$/, VALIDATION_MESSAGES.sbkIdFormat)
+  .meta({
+    id: 'SbkId',
+    description: "A Swedish club's number at Svenska Budo & Kampsportsförbundet, 1–6 digits.",
+    example: '1400',
+  });
+
+export const SetSbkIdSchema = z
+  .object({
+    sbkId: SbkIdSchema.nullable().describe('The number, or null to remove it.'),
+  })
+  .meta({
+    id: 'SetSbkIdInput',
+    description: "Sets or removes a Swedish club's SB&K number.",
+    example: { sbkId: '1400' },
+  });
+
+export const FederationClubsResponseSchema = z
+  .object({
+    data: OrganisationSchema.array(),
+  })
+  .meta({
+    id: 'FederationClubsResponse',
+    description: 'The clubs anywhere under a federation, by name.',
+  });
+
 export type Organisation = z.infer<typeof OrganisationSchema>;
+export type SetSbkIdInput = z.infer<typeof SetSbkIdSchema>;
+export type FederationClubsResponse = z.infer<typeof FederationClubsResponseSchema>;
 export type CreateOrganisationInput = z.infer<typeof CreateOrganisationSchema>;
 export type UpdateOrganisationInput = z.infer<typeof UpdateOrganisationSchema>;
 export type ListOrganisationsQuery = z.infer<typeof ListOrganisationsQuerySchema>;
@@ -158,6 +201,9 @@ export type ListOrganisationsResponse = z.infer<typeof ListOrganisationsResponse
 export const OrganisationsOpenApiRegistry = {
   Organisation: OrganisationSchema,
   OrganisationType: OrganisationTypeSchema,
+  SbkId: SbkIdSchema,
+  SetSbkIdInput: SetSbkIdSchema,
+  FederationClubsResponse: FederationClubsResponseSchema,
   CreateOrganisationInput: CreateOrganisationSchema,
   UpdateOrganisationInput: UpdateOrganisationSchema,
   ListOrganisationsQuery: ListOrganisationsQuerySchema,

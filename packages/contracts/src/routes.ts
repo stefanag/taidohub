@@ -131,6 +131,10 @@ export const HealthRoute = '/api/health' as const;
 export const OrganisationsRoutes = {
   base: '/api/admin/organisations',
   byId: (id: string) => `/api/admin/organisations/${id}` as const,
+  /** PUT: set or remove a Swedish club's SB&K number. */
+  sbkId: (id: string) => `/api/admin/organisations/${id}/sbk-id` as const,
+  /** GET: the clubs anywhere below an organisation. */
+  clubsBelow: (id: string) => `/api/admin/organisations/${id}/clubs` as const,
 } as const;
 
 export const AuditLogRoutes = {

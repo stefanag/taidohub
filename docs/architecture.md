@@ -107,6 +107,12 @@ gate, and a check on the concrete row inside the service (ownership, organisatio
 Roles: `sysadmin` (platform-wide `manage all`) and per-organisation memberships as `orgadmin`,
 `instructor` or `student`.
 
+Rules are flat: a membership matches its own organisation only, because contributors are
+synchronous and cannot walk the organisation tree. Where a federation's admins act on organisations
+below it, the service attaches the row's `ancestorIds` (`OrganisationsRepository.getAncestorIds()`)
+to the subject before checking, and the rule matches on them. So far this covers one field: the
+`sbkId` of a Swedish club (a field-level `update` rule in `OrganisationsAbilityRules`).
+
 ### Background work
 
 - **Statistics**: database triggers keep structural counts current; a cron job at 03:00 UTC

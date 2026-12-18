@@ -55,6 +55,7 @@ entity "organisations" as t_organisations {
   head_instructor_id : text <<FK>>
   grading_age_basis : text
   grading_thresholds : jsonb
+  sbk_id : text <<UQ>>
   * created_at : timestamp with time zone
   * updated_at : timestamp with time zone
 }
