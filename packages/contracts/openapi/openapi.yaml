@@ -2044,14 +2044,20 @@ paths:
       parameters: []
       responses:
         "200":
-          description: The service is up.
+          description: The server and its database answer.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponseDto"
+        "503":
+          description: "The database does not answer (`status: error`)."
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthResponseDto"
       security:
         - {}
-      summary: Liveness/readiness probe, with the build that runs.
+      summary: "Health probe: the server and its database, and the build that runs."
       tags:
         - health
   /api/users/me:
@@ -9241,9 +9247,12 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-id: HealthResponse
           x-nestjs_zod-parent-metadata:
-            description: "Liveness probe: the service is up, and which build it runs."
+            description: "Health probe: the server is up, its database answers, and which
+              build it runs. HTTP 503 with `status: error` when the database
+              does not answer."
             example: &a102
               status: ok
+              database: ok
               uptime: 42.13
               version: 2026-12-18.3f9a1c2
               commit: 3f9a1c2e5b7d4a6c8e0f1a2b3c4d5e6f7a8b9c0d
@@ -9260,7 +9269,9 @@ components:
           x-nestjs_zod-empty-type: true
           x-nestjs_zod-parent-id: HealthResponse
           x-nestjs_zod-parent-metadata:
-            description: "Liveness probe: the service is up, and which build it runs."
+            description: "Health probe: the server is up, its database answers, and which
+              build it runs. HTTP 503 with `status: error` when the database
+              does not answer."
             example: *a102
         commitDate:
           anyOf:
@@ -9273,7 +9284,9 @@ components:
           x-nestjs_zod-empty-type: true
           x-nestjs_zod-parent-id: HealthResponse
           x-nestjs_zod-parent-metadata:
-            description: "Liveness probe: the service is up, and which build it runs."
+            description: "Health probe: the server is up, its database answers, and which
+              build it runs. HTTP 503 with `status: error` when the database
+              does not answer."
             example: *a102
         environment:
           type: string
@@ -9285,7 +9298,9 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-id: HealthResponse
           x-nestjs_zod-parent-metadata:
-            description: "Liveness probe: the service is up, and which build it runs."
+            description: "Health probe: the server is up, its database answers, and which
+              build it runs. HTTP 503 with `status: error` when the database
+              does not answer."
             example: *a102
         deployedAt:
           anyOf:
@@ -9298,15 +9313,36 @@ components:
           x-nestjs_zod-empty-type: true
           x-nestjs_zod-parent-id: HealthResponse
           x-nestjs_zod-parent-metadata:
-            description: "Liveness probe: the service is up, and which build it runs."
+            description: "Health probe: the server is up, its database answers, and which
+              build it runs. HTTP 503 with `status: error` when the database
+              does not answer."
             example: *a102
         status:
           type: string
-          const: ok
+          enum:
+            - ok
+            - error
+          description: "`ok` when the server and its database answer; `error` (with HTTP
+            503) otherwise."
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-id: HealthResponse
           x-nestjs_zod-parent-metadata:
-            description: "Liveness probe: the service is up, and which build it runs."
+            description: "Health probe: the server is up, its database answers, and which
+              build it runs. HTTP 503 with `status: error` when the database
+              does not answer."
+            example: *a102
+        database:
+          type: string
+          enum:
+            - ok
+            - unavailable
+          description: Whether the database answered a query within two seconds.
+          x-nestjs_zod-uses-3-point-1-syntax: true
+          x-nestjs_zod-parent-id: HealthResponse
+          x-nestjs_zod-parent-metadata:
+            description: "Health probe: the server is up, its database answers, and which
+              build it runs. HTTP 503 with `status: error` when the database
+              does not answer."
             example: *a102
         uptime:
           type: number
@@ -9314,7 +9350,9 @@ components:
           x-nestjs_zod-uses-3-point-1-syntax: true
           x-nestjs_zod-parent-id: HealthResponse
           x-nestjs_zod-parent-metadata:
-            description: "Liveness probe: the service is up, and which build it runs."
+            description: "Health probe: the server is up, its database answers, and which
+              build it runs. HTTP 503 with `status: error` when the database
+              does not answer."
             example: *a102
       required:
         - version
@@ -9323,6 +9361,7 @@ components:
         - environment
         - deployedAt
         - status
+        - database
         - uptime
     UserDto:
       type: object

@@ -148,7 +148,9 @@ echo "<token>" | docker login ghcr.io -u stefanag --password-stdin
 1. **Staging:** push to `main`, or Actions › Deploy › Run workflow › staging. The workflow builds and
    pushes the images, copies `compose.yaml` and the scripts to `/opt/taidohub/`, runs the migrations,
    starts the app and finally checks `/api/health`, including that its `commit` is the one just
-   deployed. The images carry the commit, its date and the environment (build arguments
+   deployed. `/api/health` answers 503 when the database does not answer, so a database that is
+   down or a full disk fails the check. Once the app is healthy, `deploy.sh` removes the `app` and
+   `web` images of older deploys and keeps the previous tag for `--rollback`. The images carry the commit, its date and the environment (build arguments
    `APP_COMMIT`, `APP_COMMIT_DATE`, `APP_ENVIRONMENT`); `deploy.sh` records `DEPLOYED_AT`. The app
    shows them at the bottom of the menu and under **About TaidoHub**.
 2. **Create the sysadmin and the reference data**, once per environment:
