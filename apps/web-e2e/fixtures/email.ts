@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 
 import { requireEnv } from './env.js';
 
-type EmailKind = 'invite' | 'email-verification' | 'password-reset';
+type EmailKind = 'invite' | 'email-verification' | 'password-reset' | 'guest-enrolment-confirm';
 
 /**
  * The link in the latest e-mail of this kind to this address. Without a mail

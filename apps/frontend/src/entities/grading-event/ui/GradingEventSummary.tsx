@@ -4,12 +4,18 @@ import { useTranslation } from 'react-i18next';
 
 import { localName } from '../lib/names.js';
 
-import type { GradingEvent } from '@repo/contracts/grading-events';
+import type { GradingEvent, LocalisedNames } from '@repo/contracts/grading-events';
 
 import { formatIsoDate } from '@/shared/lib/grading-readiness';
 
 /** Date, time, place and organiser of a grading, as one compact block. */
-export function GradingEventSummary({ event }: { event: GradingEvent }): React.ReactElement {
+export function GradingEventSummary({
+  event,
+}: {
+  event: Pick<GradingEvent, 'title' | 'date' | 'startsAt' | 'location'> & {
+    organisation: LocalisedNames;
+  };
+}): React.ReactElement {
   const { t, i18n } = useTranslation();
   return (
     <div className="space-y-1 text-sm">

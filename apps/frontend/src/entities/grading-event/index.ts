@@ -9,6 +9,10 @@ export type {
   GradingEventDetail,
   GradingEventExaminer,
   GradingEventExaminerCandidate,
+  GradingGuestApplication,
+  GradingGuestApplicationView,
+  GradingGuestForm,
+  GuestGradingClaim,
   GradingEventOrganiserOption,
   GradingEventRank,
   GradingEventStatus,
@@ -48,6 +52,16 @@ export {
   withdrawGradingEnrolment,
 } from './api/grading-events.api.js';
 export {
+  applyAsGuest,
+  claimGuestGrading,
+  confirmGuestApplication,
+  decideGuestApplication,
+  getGuestApplication,
+  getGuestForm,
+  setGuestLink,
+  withdrawGuestApplication,
+} from './api/grading-guest.api.js';
+export {
   gradingEventKeys,
   useEnrolmentCandidatesQuery,
   useEventExaminerCandidatesQuery,
@@ -61,6 +75,8 @@ export {
   useGradingOrganisersQuery,
   useGradingReportOrganisationsQuery,
   useGradingReportQuery,
+  useGuestApplicationsQuery,
+  useGuestGradingClaimsQuery,
   useMyExaminerAppointmentsQuery,
   useNextGradingEventQuery,
 } from './lib/hooks.js';

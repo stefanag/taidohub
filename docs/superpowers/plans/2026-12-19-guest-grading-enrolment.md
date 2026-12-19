@@ -150,25 +150,25 @@ results page and the CSV show it.
 
 ## Tasks
 
-- [ ] **1. Contracts and error codes** — `packages/contracts/src/grading-guest.ts` (public event
+- [x] **1. Contracts and error codes** — `packages/contracts/src/grading-guest.ts` (public event
       view, application input/response, manage view, application list item, claim item), `isGuest` on
       `GradingEnrolmentSchema`, `SbkId` in the report schema and columns, feature flag code, error
       codes; contract tests round-trip every example.
-- [ ] **2. Schema and migration** — `guest_link_token`, `grading_guest_application`; copy policy;
+- [x] **2. Schema and migration** — `guest_link_token`, `grading_guest_application`; copy policy;
       `db:generate`, `db:migrate`, `info-model:generate`.
 - [x] **3. Report SbkId** — repository join, `toCsv` column, unit + e2e test, admin results page
       column. (Independent of the rest; can ship first.)
-- [ ] **4. Repository** — `GradingGuestRepository` (applications, token lookups by hash, approval
+- [x] **4. Repository** — `GradingGuestRepository` (applications, token lookups by hash, approval
       insert in one transaction with the enrolment); spec mocking Drizzle.
-- [ ] **5. Guest link and public application** — `GradingGuestService.publicView/apply/confirm/
+- [x] **5. Guest link and public application** — `GradingGuestService.publicView/apply/confirm/
 manage/withdraw`, rate limit, age, scope and rank checks; emails; controller; unit + e2e.
-- [ ] **6. Approval** — link on/off/renew (`canManage`), list and approve/decline (event examiners only); abilities spec;
+- [x] **6. Approval** — link on/off/renew (`canManage`), list and approve/decline (event examiners only); abilities spec;
       `snapshotSource` from the application; `reportResult` and `resolveCondition` on guests; e2e
       covering Review Focus 1–2.
-- [ ] **7. Result email** — after commit, retry endpoint and button, templates in three locales.
-- [ ] **8. Claim** — `me/guest-gradings`, claim with rank history; e2e for Review Focus 3.
-- [ ] **9. Web: public pages** — form, confirm, manage; `.test.tsx` and `.api.test.ts`; Playwright
+- [x] **7. Result email** — after commit, retry endpoint and button, templates in three locales.
+- [x] **8. Claim** — `me/guest-gradings`, claim with rank history; e2e for Review Focus 3.
+- [x] **9. Web: public pages** — form, confirm, manage; `.test.tsx` and `.api.test.ts`; Playwright
       flow (apply → confirm via the logged mail → approve → report → result mail logged).
-- [ ] **10. Web: organiser and dashboard** — link panel, applications list, Guest badge, claim
+- [x] **10. Web: organiser and dashboard** — link panel, applications list, Guest badge, claim
       card; tests; mobile layout pages; help articles.
-- [ ] **11. Docs and gate** — `docs/architecture.md`, Review Focus 5 checks, `ci-verify`.
+- [x] **11. Docs and gate** — `docs/architecture.md`, Review Focus 5 checks, `ci-verify`.

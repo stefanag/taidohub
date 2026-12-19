@@ -2338,5 +2338,73 @@
       "staging": "Staging",
       "dev": "Utveckling"
     }
+  },
+  "gradingGuest": {
+    "title": "Anmäl dig till graderingen",
+    "intro": "Anmäl dig utan konto. Vi skickar en länk till din e-postadress för att bekräfta den. Sedan godkänner graderingens förrättare din anmälan, och du får ditt resultat per e-post.",
+    "registerInstead": "Skapa ett konto i stället",
+    "choose": "Välj …",
+    "club": "Klubb",
+    "clubHelp": "Klubben du tränar i. Bara klubbarna som graderingen gäller visas.",
+    "heldRank": "Grad du har nu",
+    "noRank": "Ingen grad än",
+    "rank": "Grad att graderas till",
+    "emailHelp": "Hit skickas ditt resultat. Skapa ett konto med samma adress senare för att behålla graderingen i din gradhistorik.",
+    "submit": "Anmäl",
+    "fillAll": "Fyll i alla fält.",
+    "tooYoung": "Du måste vara minst {{minAge}} år för att anmäla dig själv. Be din instruktör att anmäla dig.",
+    "readPrivacyFirst": "Läs integritetspolicyn först.",
+    "checkEmail": "Titta i din e-post: vi har skickat en länk till {{email}}. Öppna den inom 24 timmar för att bekräfta din anmälan.",
+    "confirmTitle": "Anmälan bekräftad",
+    "manageTitle": "Din anmälan",
+    "applicationFor": "{{name}}, till {{rank}}",
+    "withdraw": "Återkalla min anmälan",
+    "confirmWithdraw": "Ja, återkalla",
+    "guest": "Gäst",
+    "status": {
+      "unconfirmed": "Inte bekräftad",
+      "pending": "Väntar på godkännande",
+      "approved": "Godkänd",
+      "declined": "Inte godkänd",
+      "withdrawn": "Återkallad"
+    },
+    "statusHelp": {
+      "unconfirmed": "Öppna bekräftelselänken i din e-post för att bekräfta din adress.",
+      "pending": "Din adress är bekräftad. Graderingens förrättare godkänner din anmälan, och du får ett mejl när de har gjort det.",
+      "approved": "Du står på graderingens lista. Ditt resultat mejlas till dig när du blir godkänd.",
+      "declined": "Förrättarna godkände inte din anmälan. Kontakta din klubb om du har frågor.",
+      "withdrawn": "Du har återkallat din anmälan."
+    },
+    "link": {
+      "title": "Anmälningslänk för gäster",
+      "help": "Dela länken så kan taidokas anmäla sig utan konto. Graderingens förrättare godkänner varje anmälan.",
+      "url": "Anmälningslänk",
+      "copy": "Kopiera länken",
+      "copied": "Kopierad",
+      "renew": "Ny länk",
+      "turnOff": "Stäng av",
+      "turnOn": "Skapa en länk",
+      "closed": "Anmälan till graderingen är stängd: länken visar att den inte längre tar emot anmälningar.",
+      "pending_one": "{{count}} anmälan väntar på förrättarnas godkännande.",
+      "pending_other": "{{count}} anmälningar väntar på förrättarnas godkännande."
+    },
+    "applications": {
+      "title_one": "Gästanmälningar ({{count}} väntar)",
+      "title_other": "Gästanmälningar ({{count}} väntar)",
+      "none": "Inga gästanmälningar väntar på godkännande.",
+      "approve": "Godkänn",
+      "decline": "Avslå",
+      "decided_one": "{{count}} avgjord",
+      "decided_other": "{{count}} avgjorda",
+      "ranks": "Har {{held}}, graderas till {{rank}}",
+      "resendResult": "Skicka resultatet igen"
+    },
+    "claims": {
+      "title": "Graderingar med din e-postadress",
+      "help": "Du anmälde dig till de här graderingarna som gäst med ditt kontos e-postadress. Lägg till dem i ditt konto så finns de kvar i din gradhistorik.",
+      "passed": "Godkänd till {{rank}}",
+      "enrolled": "Anmäld till {{rank}}",
+      "attach": "Lägg till i mitt konto"
+    }
   }
 }

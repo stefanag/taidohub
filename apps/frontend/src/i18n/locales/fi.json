@@ -2338,5 +2338,73 @@
       "staging": "Testi (staging)",
       "dev": "Kehitys"
     }
+  },
+  "gradingGuest": {
+    "title": "Ilmoittaudu vyökokeeseen",
+    "intro": "Ilmoittaudu ilman tiliä. Lähetämme sähköpostiisi linkin osoitteen vahvistamiseksi. Sen jälkeen vyökokeen tarkastajat hyväksyvät ilmoittautumisesi, ja saat tuloksesi sähköpostilla.",
+    "registerInstead": "Luo mieluummin tili",
+    "choose": "Valitse…",
+    "club": "Seura",
+    "clubHelp": "Seura, jossa harjoittelet. Vain seurat, joita vyökoe koskee, näytetään.",
+    "heldRank": "Nykyinen vyöarvosi",
+    "noRank": "Ei vielä vyöarvoa",
+    "rank": "Vyöarvo, johon suoritat kokeen",
+    "emailHelp": "Tuloksesi lähetetään tähän osoitteeseen. Luo myöhemmin tili samalla osoitteella, niin vyökoe säilyy vyöhistoriassasi.",
+    "submit": "Ilmoittaudu",
+    "fillAll": "Täytä kaikki kentät.",
+    "tooYoung": "Sinun on oltava vähintään {{minAge}}-vuotias ilmoittautuaksesi itse. Pyydä ohjaajaasi ilmoittamaan sinut.",
+    "readPrivacyFirst": "Lue ensin tietosuojaseloste.",
+    "checkEmail": "Katso sähköpostisi: lähetimme linkin osoitteeseen {{email}}. Avaa se 24 tunnin kuluessa vahvistaaksesi ilmoittautumisesi.",
+    "confirmTitle": "Ilmoittautuminen vahvistettu",
+    "manageTitle": "Ilmoittautumisesi",
+    "applicationFor": "{{name}}, arvoon {{rank}}",
+    "withdraw": "Peru ilmoittautumiseni",
+    "confirmWithdraw": "Kyllä, peru se",
+    "guest": "Vieras",
+    "status": {
+      "unconfirmed": "Vahvistamatta",
+      "pending": "Odottaa hyväksyntää",
+      "approved": "Hyväksytty",
+      "declined": "Ei hyväksytty",
+      "withdrawn": "Peruttu"
+    },
+    "statusHelp": {
+      "unconfirmed": "Avaa sähköpostisi vahvistuslinkki vahvistaaksesi osoitteesi.",
+      "pending": "Osoitteesi on vahvistettu. Vyökokeen tarkastajat hyväksyvät ilmoittautumisesi, ja saat sähköpostin, kun he ovat tehneet sen.",
+      "approved": "Olet vyökokeen listalla. Tuloksesi lähetetään sinulle sähköpostilla, kun läpäiset kokeen.",
+      "declined": "Tarkastajat eivät hyväksyneet ilmoittautumistasi. Ota yhteyttä seuraasi, jos sinulla on kysyttävää.",
+      "withdrawn": "Peruit ilmoittautumisesi."
+    },
+    "link": {
+      "title": "Ilmoittautumislinkki vieraille",
+      "help": "Jaa linkki, niin taidokat voivat ilmoittautua ilman tiliä. Vyökokeen tarkastajat hyväksyvät jokaisen ilmoittautumisen.",
+      "url": "Ilmoittautumislinkki",
+      "copy": "Kopioi linkki",
+      "copied": "Kopioitu",
+      "renew": "Uusi linkki",
+      "turnOff": "Poista käytöstä",
+      "turnOn": "Luo linkki",
+      "closed": "Ilmoittautuminen vyökokeeseen on päättynyt: linkki kertoo, ettei ilmoittautumisia enää oteta vastaan.",
+      "pending_one": "{{count}} ilmoittautuminen odottaa tarkastajien hyväksyntää.",
+      "pending_other": "{{count}} ilmoittautumista odottaa tarkastajien hyväksyntää."
+    },
+    "applications": {
+      "title_one": "Vieraiden ilmoittautumiset ({{count}} odottaa)",
+      "title_other": "Vieraiden ilmoittautumiset ({{count}} odottaa)",
+      "none": "Yksikään vieraan ilmoittautuminen ei odota hyväksyntää.",
+      "approve": "Hyväksy",
+      "decline": "Hylkää",
+      "decided_one": "{{count}} ratkaistu",
+      "decided_other": "{{count}} ratkaistua",
+      "ranks": "Vyöarvo nyt {{held}}, koe arvoon {{rank}}",
+      "resendResult": "Lähetä tulos uudelleen"
+    },
+    "claims": {
+      "title": "Vyökokeet sähköpostiosoitteellasi",
+      "help": "Ilmoittauduit näihin vyökokeisiin vieraana tilisi sähköpostiosoitteella. Lisää ne tiliisi, niin ne säilyvät vyöhistoriassasi.",
+      "passed": "Läpäisty arvoon {{rank}}",
+      "enrolled": "Ilmoittautunut arvoon {{rank}}",
+      "attach": "Lisää tiliini"
+    }
   }
 }

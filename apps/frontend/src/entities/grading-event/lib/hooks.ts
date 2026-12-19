@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import * as api from '../api/grading-events.api.js';
+import * as guest from '../api/grading-guest.api.js';
 
 export const gradingEventKeys = {
   all: ['grading-events'] as const,
@@ -19,6 +20,9 @@ export const gradingEventKeys = {
   conditions: (scope: 'responsible' | 'own') => ['grading-events', 'conditions', scope] as const,
   reportOrganisations: ['grading-events', 'report', 'organisations'] as const,
   report: (f: api.GradingReportFilter) => ['grading-events', 'report', f] as const,
+  guestApplications: (eventId: string) =>
+    ['grading-events', 'guest-applications', eventId] as const,
+  guestClaims: ['grading-events', 'guest-claims'] as const,
 };
 
 export function useGradingEventsQuery(when: 'upcoming' | 'past', options?: { enabled?: boolean }) {
@@ -142,5 +146,23 @@ export function useGradingEventMutation<TArgs, TResult>(fn: (args: TArgs) => Pro
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: gradingEventKeys.all });
     },
+  });
+}
+
+/** The event's guest applications, for its examiners. */
+export function useGuestApplicationsQuery(eventId: string, options?: { enabled?: boolean }) {
+  return useQuery({
+    queryKey: gradingEventKeys.guestApplications(eventId),
+    queryFn: () => guest.listGuestApplications(eventId),
+    enabled: options?.enabled ?? true,
+  });
+}
+
+/** Guest gradings with the signed-in user's verified email, to attach to the account. */
+export function useGuestGradingClaimsQuery(options?: { enabled?: boolean }) {
+  return useQuery({
+    queryKey: gradingEventKeys.guestClaims,
+    queryFn: guest.listGuestGradingClaims,
+    enabled: options?.enabled ?? true,
   });
 }

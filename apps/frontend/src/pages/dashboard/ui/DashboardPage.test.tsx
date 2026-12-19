@@ -14,6 +14,7 @@ vi.mock('@/widgets/attention-list', () => ({
   AttentionList: () => <div data-testid="attention-list" />,
 }));
 vi.mock('@/widgets/next-grading-card', () => ({ NextGradingCard: () => null }));
+vi.mock('./GuestGradingClaims.js', () => ({ GuestGradingClaims: () => null }));
 vi.mock('@/features/training-goal', () => ({
   TrainingGoalCard: () => <div data-testid="training-goal-card" />,
 }));

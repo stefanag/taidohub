@@ -57,6 +57,8 @@ import { Route as AppSettingsIndexRouteImport } from './routes/_app.settings.ind
 import { Route as AppSettingsLabelsRouteImport } from './routes/_app.settings.labels'
 import { Route as AppStudentsIndexRouteImport } from './routes/_app.students.index'
 import { Route as AppStudentsUserIdRouteImport } from './routes/_app.students.$userId'
+import { Route as PublicGradingGuestTokenRouteImport } from './routes/_public.grading-guest.$token'
+import { Route as PublicGradingGuestConfirmRouteImport } from './routes/_public.grading-guest.confirm'
 import { Route as PublicHelpIndexRouteImport } from './routes/_public.help.index'
 import { Route as PublicHelpSlugRouteImport } from './routes/_public.help.$slug'
 import { Route as PublicOauthConsentRouteImport } from './routes/_public.oauth.consent'
@@ -76,6 +78,7 @@ import { Route as AppGradingsEventIdIndexRouteImport } from './routes/_app.gradi
 import { Route as AppGradingsEventIdEditRouteImport } from './routes/_app.gradings.$eventId.edit'
 import { Route as AppGradingsChecklistsFormRouteImport } from './routes/_app.gradings.checklists.$form'
 import { Route as AppOrganisationIdStatisticsRouteImport } from './routes/_app.organisation.$id.statistics'
+import { Route as PublicGradingGuestManageTokenRouteImport } from './routes/_public.grading-guest.manage.$token'
 import { Route as PublicLegalOwnerKindRouteImport } from './routes/_public.legal.$owner.$kind'
 import { Route as AppAdminOrganisationsOrganisationIdIndexRouteImport } from './routes/_app.admin.organisations.$organisationId.index'
 import { Route as AppAdminOrganisationsOrganisationIdEditRouteImport } from './routes/_app.admin.organisations.$organisationId.edit'
@@ -325,6 +328,17 @@ const AppStudentsUserIdRoute = AppStudentsUserIdRouteImport.update({
   path: '/$userId',
   getParentRoute: () => AppStudentsRoute,
 } as any)
+const PublicGradingGuestTokenRoute = PublicGradingGuestTokenRouteImport.update({
+  id: '/grading-guest/$token',
+  path: '/grading-guest/$token',
+  getParentRoute: () => PublicRoute,
+} as any)
+const PublicGradingGuestConfirmRoute =
+  PublicGradingGuestConfirmRouteImport.update({
+    id: '/grading-guest/confirm',
+    path: '/grading-guest/confirm',
+    getParentRoute: () => PublicRoute,
+  } as any)
 const PublicHelpIndexRoute = PublicHelpIndexRouteImport.update({
   id: '/help/',
   path: '/help/',
@@ -429,6 +443,12 @@ const AppOrganisationIdStatisticsRoute =
     path: '/organisation/$id/statistics',
     getParentRoute: () => AppRoute,
   } as any)
+const PublicGradingGuestManageTokenRoute =
+  PublicGradingGuestManageTokenRouteImport.update({
+    id: '/grading-guest/manage/$token',
+    path: '/grading-guest/manage/$token',
+    getParentRoute: () => PublicRoute,
+  } as any)
 const PublicLegalOwnerKindRoute = PublicLegalOwnerKindRouteImport.update({
   id: '/legal/$owner/$kind',
   path: '/legal/$owner/$kind',
@@ -521,6 +541,8 @@ export interface FileRoutesByFullPath {
   '/gradings/new': typeof AppGradingsNewRoute
   '/settings/labels': typeof AppSettingsLabelsRoute
   '/students/$userId': typeof AppStudentsUserIdRoute
+  '/grading-guest/$token': typeof PublicGradingGuestTokenRoute
+  '/grading-guest/confirm': typeof PublicGradingGuestConfirmRoute
   '/help/$slug': typeof PublicHelpSlugRoute
   '/oauth/consent': typeof PublicOauthConsentRoute
   '/ranks/$slug': typeof PublicRanksSlugRoute
@@ -537,6 +559,7 @@ export interface FileRoutesByFullPath {
   '/gradings/$eventId/edit': typeof AppGradingsEventIdEditRoute
   '/gradings/checklists/$form': typeof AppGradingsChecklistsFormRoute
   '/organisation/$id/statistics': typeof AppOrganisationIdStatisticsRoute
+  '/grading-guest/manage/$token': typeof PublicGradingGuestManageTokenRoute
   '/legal/$owner/$kind': typeof PublicLegalOwnerKindRoute
   '/admin/organisations/': typeof AppAdminOrganisationsIndexRoute
   '/admin/patterns/': typeof AppAdminPatternsIndexRoute
@@ -587,6 +610,8 @@ export interface FileRoutesByTo {
   '/gradings/new': typeof AppGradingsNewRoute
   '/settings/labels': typeof AppSettingsLabelsRoute
   '/students/$userId': typeof AppStudentsUserIdRoute
+  '/grading-guest/$token': typeof PublicGradingGuestTokenRoute
+  '/grading-guest/confirm': typeof PublicGradingGuestConfirmRoute
   '/help/$slug': typeof PublicHelpSlugRoute
   '/oauth/consent': typeof PublicOauthConsentRoute
   '/ranks/$slug': typeof PublicRanksSlugRoute
@@ -600,6 +625,7 @@ export interface FileRoutesByTo {
   '/gradings/$eventId/edit': typeof AppGradingsEventIdEditRoute
   '/gradings/checklists/$form': typeof AppGradingsChecklistsFormRoute
   '/organisation/$id/statistics': typeof AppOrganisationIdStatisticsRoute
+  '/grading-guest/manage/$token': typeof PublicGradingGuestManageTokenRoute
   '/legal/$owner/$kind': typeof PublicLegalOwnerKindRoute
   '/admin/organisations': typeof AppAdminOrganisationsIndexRoute
   '/admin/patterns': typeof AppAdminPatternsIndexRoute
@@ -662,6 +688,8 @@ export interface FileRoutesById {
   '/_app/gradings/new': typeof AppGradingsNewRoute
   '/_app/settings/labels': typeof AppSettingsLabelsRoute
   '/_app/students/$userId': typeof AppStudentsUserIdRoute
+  '/_public/grading-guest/$token': typeof PublicGradingGuestTokenRoute
+  '/_public/grading-guest/confirm': typeof PublicGradingGuestConfirmRoute
   '/_public/help/$slug': typeof PublicHelpSlugRoute
   '/_public/oauth/consent': typeof PublicOauthConsentRoute
   '/_public/ranks/$slug': typeof PublicRanksSlugRoute
@@ -678,6 +706,7 @@ export interface FileRoutesById {
   '/_app/gradings/$eventId/edit': typeof AppGradingsEventIdEditRoute
   '/_app/gradings/checklists/$form': typeof AppGradingsChecklistsFormRoute
   '/_app/organisation/$id/statistics': typeof AppOrganisationIdStatisticsRoute
+  '/_public/grading-guest/manage/$token': typeof PublicGradingGuestManageTokenRoute
   '/_public/legal/$owner/$kind': typeof PublicLegalOwnerKindRoute
   '/_app/admin/organisations/': typeof AppAdminOrganisationsIndexRoute
   '/_app/admin/patterns/': typeof AppAdminPatternsIndexRoute
@@ -739,6 +768,8 @@ export interface FileRouteTypes {
     | '/gradings/new'
     | '/settings/labels'
     | '/students/$userId'
+    | '/grading-guest/$token'
+    | '/grading-guest/confirm'
     | '/help/$slug'
     | '/oauth/consent'
     | '/ranks/$slug'
@@ -755,6 +786,7 @@ export interface FileRouteTypes {
     | '/gradings/$eventId/edit'
     | '/gradings/checklists/$form'
     | '/organisation/$id/statistics'
+    | '/grading-guest/manage/$token'
     | '/legal/$owner/$kind'
     | '/admin/organisations/'
     | '/admin/patterns/'
@@ -805,6 +837,8 @@ export interface FileRouteTypes {
     | '/gradings/new'
     | '/settings/labels'
     | '/students/$userId'
+    | '/grading-guest/$token'
+    | '/grading-guest/confirm'
     | '/help/$slug'
     | '/oauth/consent'
     | '/ranks/$slug'
@@ -818,6 +852,7 @@ export interface FileRouteTypes {
     | '/gradings/$eventId/edit'
     | '/gradings/checklists/$form'
     | '/organisation/$id/statistics'
+    | '/grading-guest/manage/$token'
     | '/legal/$owner/$kind'
     | '/admin/organisations'
     | '/admin/patterns'
@@ -879,6 +914,8 @@ export interface FileRouteTypes {
     | '/_app/gradings/new'
     | '/_app/settings/labels'
     | '/_app/students/$userId'
+    | '/_public/grading-guest/$token'
+    | '/_public/grading-guest/confirm'
     | '/_public/help/$slug'
     | '/_public/oauth/consent'
     | '/_public/ranks/$slug'
@@ -895,6 +932,7 @@ export interface FileRouteTypes {
     | '/_app/gradings/$eventId/edit'
     | '/_app/gradings/checklists/$form'
     | '/_app/organisation/$id/statistics'
+    | '/_public/grading-guest/manage/$token'
     | '/_public/legal/$owner/$kind'
     | '/_app/admin/organisations/'
     | '/_app/admin/patterns/'
@@ -1254,6 +1292,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppStudentsUserIdRouteImport
       parentRoute: typeof AppStudentsRoute
     }
+    '/_public/grading-guest/$token': {
+      id: '/_public/grading-guest/$token'
+      path: '/grading-guest/$token'
+      fullPath: '/grading-guest/$token'
+      preLoaderRoute: typeof PublicGradingGuestTokenRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_public/grading-guest/confirm': {
+      id: '/_public/grading-guest/confirm'
+      path: '/grading-guest/confirm'
+      fullPath: '/grading-guest/confirm'
+      preLoaderRoute: typeof PublicGradingGuestConfirmRouteImport
+      parentRoute: typeof PublicRoute
+    }
     '/_public/help/': {
       id: '/_public/help/'
       path: '/help'
@@ -1386,6 +1438,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/organisation/$id/statistics'
       preLoaderRoute: typeof AppOrganisationIdStatisticsRouteImport
       parentRoute: typeof AppRoute
+    }
+    '/_public/grading-guest/manage/$token': {
+      id: '/_public/grading-guest/manage/$token'
+      path: '/grading-guest/manage/$token'
+      fullPath: '/grading-guest/manage/$token'
+      preLoaderRoute: typeof PublicGradingGuestManageTokenRouteImport
+      parentRoute: typeof PublicRoute
     }
     '/_public/legal/$owner/$kind': {
       id: '/_public/legal/$owner/$kind'
@@ -1719,10 +1778,13 @@ interface PublicRouteChildren {
   PublicSetPasswordRoute: typeof PublicSetPasswordRoute
   PublicVerifyEmailRoute: typeof PublicVerifyEmailRoute
   PublicIndexRoute: typeof PublicIndexRoute
+  PublicGradingGuestTokenRoute: typeof PublicGradingGuestTokenRoute
+  PublicGradingGuestConfirmRoute: typeof PublicGradingGuestConfirmRoute
   PublicHelpSlugRoute: typeof PublicHelpSlugRoute
   PublicOauthConsentRoute: typeof PublicOauthConsentRoute
   PublicRanksSlugRoute: typeof PublicRanksSlugRoute
   PublicHelpIndexRoute: typeof PublicHelpIndexRoute
+  PublicGradingGuestManageTokenRoute: typeof PublicGradingGuestManageTokenRoute
   PublicLegalOwnerKindRoute: typeof PublicLegalOwnerKindRoute
 }
 
@@ -1734,10 +1796,13 @@ const PublicRouteChildren: PublicRouteChildren = {
   PublicSetPasswordRoute: PublicSetPasswordRoute,
   PublicVerifyEmailRoute: PublicVerifyEmailRoute,
   PublicIndexRoute: PublicIndexRoute,
+  PublicGradingGuestTokenRoute: PublicGradingGuestTokenRoute,
+  PublicGradingGuestConfirmRoute: PublicGradingGuestConfirmRoute,
   PublicHelpSlugRoute: PublicHelpSlugRoute,
   PublicOauthConsentRoute: PublicOauthConsentRoute,
   PublicRanksSlugRoute: PublicRanksSlugRoute,
   PublicHelpIndexRoute: PublicHelpIndexRoute,
+  PublicGradingGuestManageTokenRoute: PublicGradingGuestManageTokenRoute,
   PublicLegalOwnerKindRoute: PublicLegalOwnerKindRoute,
 }
 
