@@ -1396,6 +1396,10 @@
     "network": "Palvelimeen ei saatu yhteyttä. Tarkista yhteys ja yritä uudelleen.",
     "generic": "Jokin meni vikaan. Yritä uudelleen.",
     "api": {
+      "GUEST_LINK_INVALID": "Ilmoittautumislinkki ei ole voimassa, tai vyökokeeseen ei enää voi ilmoittautua.",
+      "GUEST_TOKEN_INVALID": "Linkki on virheellinen tai vanhentunut.",
+      "GUEST_APPLICATION_DECIDED": "Ilmoittautuminen on jo hyväksytty, hylätty tai peruttu.",
+      "GUEST_EMAIL_NOT_VERIFIED": "Vahvista sähköpostiosoitteesi ennen kuin lisäät vyökokeita tiliisi.",
       "SBK_ID_TAKEN": "Seuralla {{club}} on jo tämä SB&K-tunnus.",
       "SBK_ID_NOT_APPLICABLE": "Vain ruotsalaisella seuralla on SB&K-tunnus.",
       "FILE_INVALID": "Tiedostoa ei voitu käyttää. Tarkista, että tiedostotyyppi on sallittu tässä ja ettei SVG-tiedostossa ole skriptejä tai ulkoisia linkkejä.",

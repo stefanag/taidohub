@@ -164,6 +164,14 @@ export const ErrorCodes = {
   NOT_A_FEDERATION: 'NOT_A_FEDERATION',
   CONDITION_DEADLINE_BEFORE_GRADING: 'CONDITION_DEADLINE_BEFORE_GRADING',
   CONDITION_RESOLVED: 'CONDITION_RESOLVED',
+  /** The grading's shared guest-enrolment link is off, unknown, or the grading no longer takes enrolments. */
+  GUEST_LINK_INVALID: 'GUEST_LINK_INVALID',
+  /** A guest's confirmation or manage link is unknown or has expired. */
+  GUEST_TOKEN_INVALID: 'GUEST_TOKEN_INVALID',
+  /** The guest application was already approved, declined or withdrawn. */
+  GUEST_APPLICATION_DECIDED: 'GUEST_APPLICATION_DECIDED',
+  /** Attaching a guest grading needs a verified email address. */
+  GUEST_EMAIL_NOT_VERIFIED: 'GUEST_EMAIL_NOT_VERIFIED',
 
   // Labels and feedback
   PARENT_CATEGORY_NOT_FOUND: 'PARENT_CATEGORY_NOT_FOUND',

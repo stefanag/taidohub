@@ -72,6 +72,7 @@ function renderSheet({
           help: false,
           'guided-tour': false,
           'offline-protocols': false,
+          'guest-grading-enrolment': false,
         }}
       >
         <FeedbackThreadSheet

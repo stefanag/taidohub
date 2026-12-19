@@ -74,6 +74,7 @@ entity "grading_event" as t_grading_event {
   notes : text
   enrolment_closes_on : date
   * status : text
+  guest_link_token : text <<UQ>>
   created_by_user_id : text <<FK>>
   * created_at : timestamp with time zone
   * updated_at : timestamp with time zone
@@ -101,6 +102,34 @@ entity "grading_examiner" as t_grading_examiner {
   * appointed_at : timestamp with time zone
   revoked_at : timestamp with time zone
   revoked_by_user_id : text <<FK>>
+}
+
+entity "grading_guest_application" as t_grading_guest_application {
+  * **id** : uuid <<PK>>
+  --
+  * event_id : uuid <<FK>>
+  * rank_id : uuid <<FK>>
+  held_rank_id : uuid <<FK>>
+  * first_name : text
+  * last_name : text
+  * birth_date : date
+  * sex : text
+  club_organisation_id : uuid <<FK>>
+  email : text
+  * locale : text
+  privacy_version_id : uuid
+  confirm_token_hash : text <<UQ>>
+  confirm_expires_at : timestamp with time zone
+  confirmed_at : timestamp with time zone
+  manage_token_hash : text <<UQ>>
+  * status : text
+  decided_by_user_id : text <<FK>>
+  decided_at : timestamp with time zone
+  enrolment_id : uuid <<FK>> <<UQ>>
+  result_mailed_at : timestamp with time zone
+  * result_mail_failed : boolean
+  erased_at : timestamp with time zone
+  * created_at : timestamp with time zone
 }
 
 entity "grading_protocol" as t_grading_protocol {
@@ -163,6 +192,12 @@ t_grading_examiner }o--|| t_organisations : organisation_id
 t_grading_examiner }o--o| t_user : appointed_by_user_id
 t_grading_examiner }o--o| t_user : revoked_by_user_id
 t_grading_examiner }o--|| t_user : user_id
+t_grading_guest_application }o--o| t_belt_ranks : held_rank_id
+t_grading_guest_application }o--|| t_belt_ranks : rank_id
+t_grading_guest_application |o--o| t_grading_enrolment : enrolment_id
+t_grading_guest_application }o--|| t_grading_event : event_id
+t_grading_guest_application }o--o| t_organisations : club_organisation_id
+t_grading_guest_application }o--o| t_user : decided_by_user_id
 t_grading_protocol }o--|| t_grading_enrolment : enrolment_id
 t_grading_protocol }o--o| t_user : examiner_user_id
 t_grading_protocol_mark }o--o| t_grading_protocol : copied_from_protocol_id

@@ -80,6 +80,7 @@ describe('FeatureFlagsService', () => {
         help: false,
         'guided-tour': false,
         'offline-protocols': false,
+        'guest-grading-enrolment': false,
       });
     });
 
@@ -103,6 +104,7 @@ describe('FeatureFlagsService', () => {
         'grading-history',
         'grading-history-verification',
         'grading-readiness',
+        'guest-grading-enrolment',
         'guided-tour',
         'help',
         'instructor-feedback',

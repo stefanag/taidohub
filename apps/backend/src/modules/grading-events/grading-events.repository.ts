@@ -33,6 +33,7 @@ import {
   gradingEventExaminers,
   gradingEventRanks,
   gradingEvents,
+  gradingGuestApplications,
   organisationMembership,
   organisations,
   user,
@@ -73,8 +74,12 @@ export interface EnrolmentRow extends DbGradingEnrolment {
   userName: string | null;
   userEmail: string | null;
   rank: RankSummary;
-  /** The first club the taidoka is a member of, for display. */
+  /** The first club the taidoka is a member of (a guest's chosen club), for display. */
   club: Names | null;
+  /** Enrolled through the shared link without an account (plan 2026-12-19). */
+  guestApplicationId: string | null;
+  /** The rank a guest said they hold. */
+  guestHeldRankId: string | null;
 }
 
 export interface EventExaminerRow {
@@ -292,23 +297,37 @@ export class GradingEventsRepository {
   }
 
   private enrolmentSelect(tx: DrizzleExecutor) {
-    const club = sql<Names | null>`(
+    const club = sql<Names | null>`CASE WHEN ${gradingGuestApplications.id} IS NOT NULL
+      AND ${gradingEnrolments.userId} IS NULL THEN (
+      SELECT json_build_object('nameEn', o.name_en, 'nameSv', o.name_sv, 'nameFi', o.name_fi)
+      FROM ${organisations} o WHERE o.id = ${gradingEnrolments.clubOrganisationId}
+    ) ELSE (
       SELECT json_build_object('nameEn', o.name_en, 'nameSv', o.name_sv, 'nameFi', o.name_fi)
       FROM ${organisationMembership} m
       JOIN ${organisations} o ON o.id = m.organisation_id
       WHERE m.user_id = ${gradingEnrolments.userId} AND o.type = 'club'
       ORDER BY o.name_en LIMIT 1
-    )`;
+    ) END`;
+    // A guest has no account: their name is the one written on the enrolment.
+    const userName = sql<
+      string | null
+    >`coalesce(${user.name}, CASE WHEN ${gradingGuestApplications.id} IS NOT NULL THEN ${gradingEnrolments.taidokaName} END)`;
     return tx
       .select({
         enrolment: gradingEnrolments,
-        userName: user.name,
+        userName,
         userEmail: user.email,
         rank: rankColumns,
         club,
+        guestApplicationId: gradingGuestApplications.id,
+        guestHeldRankId: gradingGuestApplications.heldRankId,
       })
       .from(gradingEnrolments)
       .leftJoin(user, eq(user.id, gradingEnrolments.userId))
+      .leftJoin(
+        gradingGuestApplications,
+        eq(gradingGuestApplications.enrolmentId, gradingEnrolments.id),
+      )
       .innerJoin(beltRanks, eq(beltRanks.id, gradingEnrolments.rankId));
   }
 
@@ -318,6 +337,8 @@ export class GradingEventsRepository {
     userEmail: string | null;
     rank: RankSummary;
     club: Names | null;
+    guestApplicationId: string | null;
+    guestHeldRankId: string | null;
   }): EnrolmentRow {
     return {
       ...r.enrolment,
@@ -325,13 +346,15 @@ export class GradingEventsRepository {
       userEmail: r.userEmail,
       rank: r.rank,
       club: r.club,
+      guestApplicationId: r.guestApplicationId,
+      guestHeldRankId: r.guestHeldRankId,
     };
   }
 
   async activeEnrolmentsForEvent(eventId: string): Promise<EnrolmentRow[]> {
     const rows = await this.enrolmentSelect(this.db)
       .where(and(eq(gradingEnrolments.eventId, eventId), isNull(gradingEnrolments.withdrawnAt)))
-      .orderBy(asc(user.name), asc(user.email));
+      .orderBy(asc(sql`coalesce(${user.name}, ${gradingEnrolments.taidokaName})`), asc(user.email));
     return rows.map(GradingEventsRepository.toEnrolmentRow);
   }
 
@@ -589,6 +612,8 @@ export class GradingEventsRepository {
     appliedRankId: string | null,
     /** The rank the taidoka was graded to, when not `rankId` (a two-step pass). */
     resultRankId: string = rankId,
+    /** A guest (plan 2026-12-19): the person and club come from their application. */
+    guestApplicationId: string | null = null,
   ): Promise<SnapshotSource> {
     const grade = async (id: string) => {
       const [r] = await tx
@@ -636,6 +661,30 @@ export class GradingEventsRepository {
         .orderBy(asc(organisations.nameEn))
         .limit(1);
       club = c ?? null;
+    } else if (guestApplicationId) {
+      const [g] = await tx
+        .select({
+          firstName: gradingGuestApplications.firstName,
+          lastName: gradingGuestApplications.lastName,
+          birthDate: gradingGuestApplications.birthDate,
+          sex: gradingGuestApplications.sex,
+          clubId: organisations.id,
+          clubName: organisations.nameEn,
+        })
+        .from(gradingGuestApplications)
+        .leftJoin(organisations, eq(organisations.id, gradingGuestApplications.clubOrganisationId))
+        .where(eq(gradingGuestApplications.id, guestApplicationId))
+        .limit(1);
+      if (g) {
+        person = {
+          name: `${g.firstName} ${g.lastName}`,
+          firstName: g.firstName,
+          lastName: g.lastName,
+          birthDate: g.birthDate,
+          sex: g.sex,
+        };
+        club = g.clubId && g.clubName ? { id: g.clubId, nameEn: g.clubName } : null;
+      }
     }
     return {
       ...person,

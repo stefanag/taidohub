@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { ChecklistFormSchema, GradingThresholdsSchema } from './grading-checklists.js';
+import { LegalLocaleSchema, PublishedLegalDocumentSchema } from './legal-documents.js';
 import { OrganisationTypeSchema } from './organisations.js';
 import { VALIDATION_MESSAGES } from './validation-messages.js';
 
@@ -119,6 +120,8 @@ export const GradingEnrolmentSchema = z
     resultByName: z.string().nullable(),
     /** The caller may report (or, having reported it, correct) the result now. */
     canReport: z.boolean(),
+    /** Enrolled through the grading's shared link, without an account (`userId` is null). */
+    isGuest: z.boolean(),
     /** The condition of a conditional pass. */
     condition: GradingConditionSchema.nullable(),
     /**
@@ -163,6 +166,7 @@ export const GradingEnrolmentSchema = z
       condition: null,
       twoStepRank: null,
       twoSteps: false,
+      isGuest: false,
       approvedProtocol: null,
     },
   });
@@ -249,6 +253,13 @@ export const GradingEventDetailSchema = GradingEventSchema.extend({
   isExaminer: z.boolean(),
   /** The score thresholds behind the suggested result: the organiser's nearest federation's, else STF's. */
   gradingThresholds: GradingThresholdsSchema,
+  /**
+   * The code of the shared guest-enrolment link, for those who manage the event; null when the link
+   * is off or the caller does not manage the event.
+   */
+  guestLinkToken: z.string().nullable(),
+  /** Guest applications waiting for an examiner's approval; null unless the caller examines or manages the event. */
+  pendingGuestApplications: z.number().int().nonnegative().nullable(),
 }).meta({
   id: 'GradingEventDetail',
   description: 'A grading event with its examiners and the enrolments the caller may see.',
@@ -631,6 +642,196 @@ export const GradingReportQuerySchema = z
   });
 export type GradingReportQuery = z.infer<typeof GradingReportQuerySchema>;
 
+// ---------------------------------------------------------------------------
+// Guest enrolment through a shared link
+// (docs/superpowers/plans/2026-12-19-guest-grading-enrolment.md)
+// ---------------------------------------------------------------------------
+
+/** The youngest a taidoka may be to enrol themselves through the shared link. */
+export const GUEST_ENROLMENT_MIN_AGE = 13;
+
+const GUEST_EVENT_SAMPLE = {
+  id: UUID_EXAMPLE,
+  title: 'Spring grading',
+  date: '2027-03-14',
+  startsAt: '10:00',
+  location: 'Stockholm',
+  organiser: { nameEn: 'Stockholm Taido', nameSv: 'Stockholm Taido', nameFi: 'Stockholm Taido' },
+};
+
+export const GradingGuestEventSchema = z
+  .object({
+    id: z.uuid(),
+    title: z.string().nullable(),
+    date: z.iso.date(),
+    startsAt: z
+      .string()
+      .regex(/^\d{2}:\d{2}$/)
+      .nullable(),
+    location: z.string().nullable(),
+    organiser: LocalisedNamesSchema,
+  })
+  .meta({ id: 'GradingGuestEvent', description: 'A grading as a guest sees it.' });
+
+export const GradingGuestClubSchema = LocalisedNamesSchema.extend({ id: z.uuid() }).meta({
+  id: 'GradingGuestClub',
+  description: 'A club in the grading’s scope that a guest can belong to.',
+});
+
+export const GradingGuestFormSchema = z
+  .object({
+    event: GradingGuestEventSchema,
+    /** The ranks graded to at the event. */
+    ranks: z.array(GradingEventRankSchema),
+    /** The ranks of the same ladders, lowest first, to say which one the taidoka holds now. */
+    ladder: z.array(GradingEventRankSchema),
+    clubs: z.array(GradingGuestClubSchema),
+    enrolmentClosesOn: z.iso.date().nullable(),
+    /** The platform’s privacy notice the guest is shown, when one is published. */
+    privacy: PublishedLegalDocumentSchema.nullable(),
+  })
+  .meta({
+    id: 'GradingGuestForm',
+    description:
+      'What the shared guest-enrolment link shows: the grading, its ranks, the clubs in its scope and the privacy notice.',
+  });
+export type GradingGuestForm = z.infer<typeof GradingGuestFormSchema>;
+
+export const GradingGuestSexSchema = z.enum(['F', 'M', 'X']);
+
+export const GradingGuestApplicationInputSchema = z
+  .object({
+    firstName: z.string().trim().min(1).max(100),
+    lastName: z.string().trim().min(1).max(100),
+    birthDate: z.iso.date(),
+    sex: GradingGuestSexSchema,
+    clubId: z.uuid(),
+    /** The rank held now; null when none. */
+    heldRankId: z.uuid().nullable(),
+    rankId: z.uuid(),
+    email: z.email().max(254),
+    locale: LegalLocaleSchema,
+    /** The privacy notice version shown, when one was. */
+    privacyVersionId: z.uuid().nullable(),
+  })
+  .meta({
+    id: 'GradingGuestApplicationInput',
+    description: 'A guest’s enrolment, as everything the federation report needs about them.',
+    example: {
+      firstName: 'Aiko',
+      lastName: 'Tanaka',
+      birthDate: '2010-05-17',
+      sex: 'F',
+      clubId: ORG_EXAMPLE,
+      heldRankId: RANK_EXAMPLE,
+      rankId: RANK_EXAMPLE,
+      email: 'aiko@example.com',
+      locale: 'sv',
+      privacyVersionId: null,
+    },
+  });
+export type GradingGuestApplicationInput = z.infer<typeof GradingGuestApplicationInputSchema>;
+
+export const GradingGuestApplyResponseSchema = z
+  .object({ status: z.literal('confirmation_sent') })
+  .meta({
+    id: 'GradingGuestApplyResponse',
+    description:
+      'The same answer whether or not the address already has an application: a confirmation link is mailed when it does not.',
+  });
+export type GradingGuestApplyResponse = z.infer<typeof GradingGuestApplyResponseSchema>;
+
+export const GradingGuestTokenSchema = z
+  .object({ token: z.string().min(20).max(200) })
+  .meta({ id: 'GradingGuestToken', description: 'A confirmation token from the guest’s email.' });
+export type GradingGuestTokenInput = z.infer<typeof GradingGuestTokenSchema>;
+
+export const GradingGuestStatusSchema = z
+  .enum(['unconfirmed', 'pending', 'approved', 'declined', 'withdrawn'])
+  .meta({
+    id: 'GradingGuestStatus',
+    description:
+      'unconfirmed: the email is not confirmed; pending: waiting for an examiner; approved: on the grading’s list; declined or withdrawn: not.',
+  });
+export type GradingGuestStatus = z.infer<typeof GradingGuestStatusSchema>;
+
+export const GradingGuestApplicationViewSchema = z
+  .object({
+    id: z.uuid(),
+    status: GradingGuestStatusSchema,
+    event: GradingGuestEventSchema,
+    rank: GradingEventRankSchema,
+    firstName: z.string(),
+    lastName: z.string(),
+    /** The guest may still withdraw (not withdrawn or declined, before the grading day). */
+    canWithdraw: z.boolean(),
+  })
+  .meta({
+    id: 'GradingGuestApplicationView',
+    description: 'A guest’s own application, as the links in their emails show it.',
+    example: {
+      id: UUID_EXAMPLE,
+      status: 'pending',
+      event: GUEST_EVENT_SAMPLE,
+      rank: RANK_SAMPLE,
+      firstName: 'Aiko',
+      lastName: 'Tanaka',
+      canWithdraw: true,
+    },
+  });
+export type GradingGuestApplicationView = z.infer<typeof GradingGuestApplicationViewSchema>;
+
+export const GradingGuestApplicationSchema = z
+  .object({
+    id: z.uuid(),
+    status: GradingGuestStatusSchema,
+    firstName: z.string(),
+    lastName: z.string(),
+    birthDate: z.iso.date(),
+    sex: GradingGuestSexSchema,
+    club: GradingGuestClubSchema.nullable(),
+    heldRank: GradingEventRankSchema.nullable(),
+    rank: GradingEventRankSchema,
+    /** Null once erased, 12 months after the grading. */
+    email: z.string().nullable(),
+    createdAt: z.iso.datetime(),
+    confirmedAt: z.iso.datetime().nullable(),
+    decidedAt: z.iso.datetime().nullable(),
+    decidedByName: z.string().nullable(),
+    enrolmentId: z.uuid().nullable(),
+    /** The last result mail could not be sent; an examiner can send it again. */
+    resultMailFailed: z.boolean(),
+  })
+  .meta({
+    id: 'GradingGuestApplication',
+    description:
+      'A guest application as the grading’s examiners see it. Unconfirmed ones are not listed.',
+  });
+export type GradingGuestApplication = z.infer<typeof GradingGuestApplicationSchema>;
+
+export const GradingGuestLinkSchema = z.object({ token: z.string().nullable() }).meta({
+  id: 'GradingGuestLink',
+  description:
+    'The code of the grading’s shared guest-enrolment link (`/grading-guest/<token>`); null when off.',
+});
+export type GradingGuestLink = z.infer<typeof GradingGuestLinkSchema>;
+
+export const GuestGradingClaimSchema = z
+  .object({
+    applicationId: z.uuid(),
+    event: GradingGuestEventSchema,
+    rank: GradingEventRankSchema,
+    result: GradingResultSchema.nullable(),
+    /** A pass the claim registers in the rank history (a fulfilled condition counts). */
+    passed: z.boolean(),
+  })
+  .meta({
+    id: 'GuestGradingClaim',
+    description:
+      'A grading the caller was enrolled in as a guest with their verified email, which they can attach to their account.',
+  });
+export type GuestGradingClaim = z.infer<typeof GuestGradingClaimSchema>;
+
 export const GradingEventsOpenApiRegistry = {
   LocalisedNames: LocalisedNamesSchema,
   GradingOrganisation: GradingOrganisationSchema,
@@ -662,4 +863,15 @@ export const GradingEventsOpenApiRegistry = {
   GradingReportRow: GradingReportRowSchema,
   GradingResultExport: GradingResultExportSchema,
   GradingReportQuery: GradingReportQuerySchema,
+  GradingGuestEvent: GradingGuestEventSchema,
+  GradingGuestClub: GradingGuestClubSchema,
+  GradingGuestForm: GradingGuestFormSchema,
+  GradingGuestApplicationInput: GradingGuestApplicationInputSchema,
+  GradingGuestApplyResponse: GradingGuestApplyResponseSchema,
+  GradingGuestToken: GradingGuestTokenSchema,
+  GradingGuestStatus: GradingGuestStatusSchema,
+  GradingGuestApplicationView: GradingGuestApplicationViewSchema,
+  GradingGuestApplication: GradingGuestApplicationSchema,
+  GradingGuestLink: GradingGuestLinkSchema,
+  GuestGradingClaim: GuestGradingClaimSchema,
 } as const;

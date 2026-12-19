@@ -1413,6 +1413,10 @@
     "network": "Couldn't reach the server. Check your connection and try again.",
     "generic": "Something went wrong. Try again.",
     "api": {
+      "GUEST_LINK_INVALID": "This enrolment link is not valid, or the grading no longer takes enrolments.",
+      "GUEST_TOKEN_INVALID": "This link is invalid or has expired.",
+      "GUEST_APPLICATION_DECIDED": "This enrolment is already approved, declined or withdrawn.",
+      "GUEST_EMAIL_NOT_VERIFIED": "Confirm your email address before attaching gradings to your account.",
       "SBK_ID_TAKEN": "{{club}} already has this SB&K ID.",
       "SBK_ID_NOT_APPLICABLE": "Only a Swedish club has an SB&K ID.",
       "FILE_INVALID": "The file could not be used. Check that its type is allowed here, and that an SVG has no scripts or outside links.",

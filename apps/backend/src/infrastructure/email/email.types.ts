@@ -40,12 +40,59 @@ export interface SendEmailVerificationArgs {
   verifyUrl: string;
 }
 
+/** The grading a guest mail is about (plan 2026-12-19-guest-grading-enrolment). */
+export interface GuestGradingMailEvent {
+  title: string | null;
+  /** `YYYY-MM-DD`. */
+  date: string;
+  location: string | null;
+  /** The organiser's name, in the recipient's language. */
+  organiser: string;
+}
+
+export interface SendGuestEnrolmentConfirmArgs {
+  to: string;
+  locale: string;
+  event: GuestGradingMailEvent;
+  /** The rank applied for, in the recipient's language. */
+  rank: string;
+  /** Absolute URL that confirms the address. */
+  confirmUrl: string;
+  /** Absolute URL where the guest sees and can withdraw the application. */
+  manageUrl: string;
+}
+
+export interface SendGuestEnrolmentDecisionArgs {
+  to: string;
+  locale: string;
+  event: GuestGradingMailEvent;
+  rank: string;
+  approved: boolean;
+  manageUrl: string;
+}
+
+export interface SendGuestGradingResultArgs {
+  to: string;
+  locale: string;
+  event: GuestGradingMailEvent;
+  /** The rank passed to (the higher one after a two-step pass), in the recipient's language. */
+  rank: string;
+  score: number | null;
+  /** The result was corrected after an earlier mail. */
+  corrected: boolean;
+  /** Absolute URL where the guest can create an account and attach the grading. */
+  registerUrl: string;
+}
+
 /** The abstraction the app depends on. v1 impl: `ConsoleEmailService`. */
 export interface EmailService {
   sendInvite(args: SendInviteArgs): Promise<void>;
   sendPasswordReset(args: SendPasswordResetArgs): Promise<void>;
   sendAdminPasswordReset(args: SendAdminPasswordResetArgs): Promise<void>;
   sendEmailVerification(args: SendEmailVerificationArgs): Promise<void>;
+  sendGuestEnrolmentConfirm(args: SendGuestEnrolmentConfirmArgs): Promise<void>;
+  sendGuestEnrolmentDecision(args: SendGuestEnrolmentDecisionArgs): Promise<void>;
+  sendGuestGradingResult(args: SendGuestGradingResultArgs): Promise<void>;
 }
 
 /** DI token for injecting the `EmailService` implementation. */

@@ -9,11 +9,19 @@ import {
   type RenderedEmail,
   type SendAdminPasswordResetArgs,
   type SendEmailVerificationArgs,
+  type SendGuestEnrolmentConfirmArgs,
+  type SendGuestEnrolmentDecisionArgs,
+  type SendGuestGradingResultArgs,
   type SendInviteArgs,
   type SendPasswordResetArgs,
 } from './email.types.js';
 import { renderAdminPasswordResetEmail } from './templates/admin-password-reset.template.js';
 import { renderEmailVerificationEmail } from './templates/email-verification.template.js';
+import {
+  renderGuestEnrolmentConfirmEmail,
+  renderGuestEnrolmentDecisionEmail,
+  renderGuestGradingResultEmail,
+} from './templates/guest-grading.template.js';
 import { renderInviteEmail } from './templates/invite.template.js';
 import { renderPasswordResetEmail } from './templates/password-reset.template.js';
 
@@ -55,6 +63,18 @@ export class SmtpEmailService implements EmailService {
 
   sendEmailVerification(args: SendEmailVerificationArgs): Promise<void> {
     return this.send('email-verification', args.to, renderEmailVerificationEmail(args));
+  }
+
+  sendGuestEnrolmentConfirm(args: SendGuestEnrolmentConfirmArgs): Promise<void> {
+    return this.send('guest-enrolment-confirm', args.to, renderGuestEnrolmentConfirmEmail(args));
+  }
+
+  sendGuestEnrolmentDecision(args: SendGuestEnrolmentDecisionArgs): Promise<void> {
+    return this.send('guest-enrolment-decision', args.to, renderGuestEnrolmentDecisionEmail(args));
+  }
+
+  sendGuestGradingResult(args: SendGuestGradingResultArgs): Promise<void> {
+    return this.send('guest-grading-result', args.to, renderGuestGradingResultEmail(args));
   }
 
   private async send(kind: string, to: string, email: RenderedEmail): Promise<void> {
