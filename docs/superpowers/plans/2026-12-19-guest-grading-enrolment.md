@@ -3,8 +3,7 @@
 > **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:subagent-driven-development`
 > (recommended) or `superpowers:executing-plans` to implement this plan task-by-task.
 
-**Status:** proposed (2026-12-19). Decisions 1–7 agreed with Stefan; Q4 is open and only affects
-task 7.
+**Status:** agreed (Stefan, 2026-12-19): decisions 1–7.
 
 **Goal:** A grading's organiser can share a link through which a taidoka enrols without an account.
 After the taidoka confirms their address and the organiser approves, the guest is on the grading's
@@ -36,18 +35,14 @@ legal texts), `2026-12-18-club-sbk-id.md`.
 5. **The grading's examiners approve.** Only the examiners assigned to the event
    (`grading_event_examiner`) see the pending applications and approve or decline them. The
    organiser's admins turn the link on and off but do not approve; until examiners are assigned,
-   applications wait.
+   applications wait. Sysadmin does not approve either.
 6. **When the result is mailed:** when a pass is reported or corrected to a pass, so the guest has
    a new rank (a two-step pass included), and when the condition of a conditional pass is fulfilled.
-   Contents: grading, date, rank passed, score; no protocol notes.
+   Contents: grading, date, rank passed, score; no protocol notes. No mail on a fail, on a
+   conditional pass when it is reported, or when a condition is not fulfilled.
 7. **Retention: 12 months.** The guest's email and tokens are erased 12 months after the grading,
    which is also the window for claiming it; the name, birth date, sex and club stay on the
    enrolment for the federation reports, as for deleted accounts today.
-
-## Open question
-
-- **Q4 Other outcomes:** is the guest mailed on a fail, on a conditional pass when it is reported,
-  and when a condition is not fulfilled? Until answered: not mailed (decision 6 read literally).
 
 ## Architecture
 
