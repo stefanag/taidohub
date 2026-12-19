@@ -156,7 +156,7 @@ results page and the CSV show it.
       codes; contract tests round-trip every example.
 - [ ] **2. Schema and migration** — `guest_link_token`, `grading_guest_application`; copy policy;
       `db:generate`, `db:migrate`, `info-model:generate`.
-- [ ] **3. Report SbkId** — repository join, `toCsv` column, unit + e2e test, admin results page
+- [x] **3. Report SbkId** — repository join, `toCsv` column, unit + e2e test, admin results page
       column. (Independent of the rest; can ship first.)
 - [ ] **4. Repository** — `GradingGuestRepository` (applications, token lookups by hash, approval
       insert in one transaction with the enrolment); spec mocking Drizzle.

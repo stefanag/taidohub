@@ -245,7 +245,7 @@ test('the club’s admin sees the passed gradings and downloads the report', asy
   const csv = readFileSync((await download.path())!, 'utf8').replace(/^\uFEFF/, '');
   const [header, ...lines] = csv.split('\r\n');
   expect(header).toBe(
-    'FirstName,LastName,DateOfBirth,Sex,AppliedGrade,Score,ResultGrade,Club,Location,Date',
+    'FirstName,LastName,DateOfBirth,Sex,AppliedGrade,Score,ResultGrade,Club,SbkId,Location,Date',
   );
   expect(lines.some((l) => l.endsWith(`,${today}`) && l.includes(w.club.nameEn))).toBe(true);
   await admin.context().close();

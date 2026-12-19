@@ -196,6 +196,7 @@ export function AdminGradingResultsPage(): React.ReactElement {
                         <td className="py-2 pr-3">{r.score ?? ''}</td>
                         <td className="whitespace-nowrap py-2 pr-3">{r.resultGrade}</td>
                         <td className="py-2 pr-3">{r.club ?? ''}</td>
+                        <td className="whitespace-nowrap py-2 pr-3">{r.sbkId ?? ''}</td>
                         <td className="py-2 pr-3">{r.location ?? ''}</td>
                         <td className="whitespace-nowrap py-2 pr-3">{r.date}</td>
                       </tr>

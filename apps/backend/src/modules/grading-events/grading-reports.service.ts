@@ -100,6 +100,7 @@ export function toReportRow(r: ReportRow): GradingReportRow {
     score: r.score,
     resultGrade: r.resultGrade ?? '',
     club: r.clubName,
+    sbkId: r.clubSbkId,
     location: r.location,
     date: r.date,
   };
@@ -124,6 +125,7 @@ export function toCsv(rows: readonly GradingReportRow[]): string {
         r.score,
         r.resultGrade,
         r.club,
+        r.sbkId,
         r.location,
         r.date,
       ]

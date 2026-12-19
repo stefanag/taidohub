@@ -816,6 +816,10 @@ describe.skipIf(!hasDatabase())('Grading events (integration)', () => {
       .send({ result: 'pass', score: 82 })
       .expect(200);
 
+    // clubA's SB&K number, set after the result: the report reads the club's current one.
+    const sbkId = String(Date.now()).slice(-6);
+    await db.update(organisations).set({ sbkId }).where(eq(organisations.id, org.clubA));
+
     const query = (organisationId: string, extra = '') =>
       `organisationId=${organisationId}&from=${today}&to=${today}${extra}`;
     const rows = z
@@ -832,6 +836,7 @@ describe.skipIf(!hasDatabase())('Grading events (integration)', () => {
       score: 82,
       resultGrade: '2 Kyu',
       club: `clubA ${stamp}`,
+      sbkId,
       date: today,
     });
 
@@ -840,9 +845,11 @@ describe.skipIf(!hasDatabase())('Grading events (integration)', () => {
     expect(csv.headers['content-disposition']).toContain('attachment');
     const lines = csv.text.replace(/^\uFEFF/, '').split('\r\n');
     expect(lines[0]).toBe(
-      'FirstName,LastName,DateOfBirth,Sex,AppliedGrade,Score,ResultGrade,Club,Location,Date',
+      'FirstName,LastName,DateOfBirth,Sex,AppliedGrade,Score,ResultGrade,Club,SbkId,Location,Date',
     );
-    expect(lines).toContain(`Aiko,Tanaka,2010-05-17,F,3 Kyu,82,2 Kyu,clubA ${stamp},,${today}`);
+    expect(lines).toContain(
+      `Aiko,Tanaka,2010-05-17,F,3 Kyu,82,2 Kyu,clubA ${stamp},${sbkId},,${today}`,
+    );
 
     // Only the organisation's admins (or those above it); without the clubs below on request.
     await agents.adminA.get(`/api/grading-results?${query(org.nf)}`).expect(403);
