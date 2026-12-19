@@ -3,8 +3,8 @@
 > **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:subagent-driven-development`
 > (recommended) or `superpowers:executing-plans` to implement this plan task-by-task.
 
-**Status:** proposed (2026-12-19). Decisions 1–4 agreed with Stefan; the defaults under "Open
-questions" await his answer before the tasks that depend on them.
+**Status:** proposed (2026-12-19). Decisions 1–7 agreed with Stefan; Q4 is open and only affects
+task 7.
 
 **Goal:** A grading's organiser can share a link through which a taidoka enrols without an account.
 After the taidoka confirms their address and the organiser approves, the guest is on the grading's
@@ -33,16 +33,21 @@ legal texts), `2026-12-18-club-sbk-id.md`.
 4. **No guests under 13** (`SELF_REGISTRATION_MIN_AGE`). Younger taidokas are enrolled by their
    instructor as today.
 
-## Open questions (defaults used below until answered)
+5. **The grading's examiners approve.** Only the examiners assigned to the event
+   (`grading_event_examiner`) see the pending applications and approve or decline them. The
+   organiser's admins turn the link on and off but do not approve; until examiners are assigned,
+   applications wait.
+6. **When the result is mailed:** when a pass is reported or corrected to a pass, so the guest has
+   a new rank (a two-step pass included), and when the condition of a conditional pass is fulfilled.
+   Contents: grading, date, rank passed, score; no protocol notes.
+7. **Retention: 12 months.** The guest's email and tokens are erased 12 months after the grading,
+   which is also the window for claiming it; the name, birth date, sex and club stay on the
+   enrolment for the federation reports, as for deleted accounts today.
 
-- **Q1 Who approves:** anyone who manages the event (`canManage`: the organiser's orgadmins and
-  instructors, sysadmin). Alternative: also the instructors of the club the guest chose.
-- **Q2 Result email:** sent when a result is reported (pass, fail or conditional pass with its
-  condition and deadline) and again when a condition is resolved or a reported result is
-  corrected. Contents: grading, date, rank, result, score; no protocol notes.
-- **Q3 Retention:** the guest's email and tokens are erased 12 months after the grading (the claim
-  window); the name, birth date, sex and club stay on the enrolment for the federation reports, as
-  for deleted accounts today.
+## Open question
+
+- **Q4 Other outcomes:** is the guest mailed on a fail, on a conditional pass when it is reported,
+  and when a condition is not fulfilled? Until answered: not mailed (decision 6 read literally).
 
 ## Architecture
 
@@ -82,14 +87,17 @@ rate limiter keyed on the client address, `GradingGuestController`):
 - `GET|DELETE /api/grading-guest/manage/:token` — the guest sees their application and withdraws it
   (before the grading day). Withdrawing an approved one withdraws its enrolment.
 
-**Signed-in endpoints** (`GradingEventsController`, gate `@CheckAbility('update', 'GradingEvent')`,
-service checks `canManage` on the concrete event):
+**Signed-in endpoints** (`GradingEventsController`):
 
-- `PUT|DELETE /api/grading-events/:id/guest-link` — turn on/renew (returns the URL) or off.
-- `GET /api/grading-events/:id/guest-applications` — pending and decided ones.
-- `POST /api/grading-events/:id/guest-applications/:appId/approve|decline` — approve creates the
-  enrolment (same rank, scope and duplicate checks as `enrol`; a guest and a member with the same
-  name are both allowed). Both mail the guest.
+- `PUT|DELETE /api/grading-events/:id/guest-link` — turn on/renew (returns the URL) or off. Gate
+  `@CheckAbility('update', 'GradingEvent')`, service checks `canManage` on the concrete event.
+- `GET /api/grading-events/:id/guest-applications` and
+  `POST /api/grading-events/:id/guest-applications/:appId/approve|decline` — gate
+  `@CheckAbility('update', 'GradingEnrolment')` (as result reporting), service checks that the actor
+  is an examiner of this event (`examinedEvents`); others get 404. Approve creates the enrolment
+  (same rank, scope and duplicate checks as `enrol`; a guest and a member with the same name are
+  both allowed). Both mail the guest. The event page shows managers the number of pending
+  applications, without their contents.
 - `GET /api/me/guest-gradings` and `POST /api/me/guest-gradings/:appId/claim` — for a user with
   `emailVerified` (invited accounts count as verified once their password is set): the approved
   applications with the same email; claiming sets `enrolment.user_id`, records the passes through
@@ -159,7 +167,7 @@ results page and the CSV show it.
       insert in one transaction with the enrolment); spec mocking Drizzle.
 - [ ] **5. Guest link and public application** — `GradingGuestService.publicView/apply/confirm/
 manage/withdraw`, rate limit, age, scope and rank checks; emails; controller; unit + e2e.
-- [ ] **6. Approval** — link on/off/renew, list, approve/decline with `canManage`; abilities spec;
+- [ ] **6. Approval** — link on/off/renew (`canManage`), list and approve/decline (event examiners only); abilities spec;
       `snapshotSource` from the application; `reportResult` and `resolveCondition` on guests; e2e
       covering Review Focus 1–2.
 - [ ] **7. Result email** — after commit, retry endpoint and button, templates in three locales.
