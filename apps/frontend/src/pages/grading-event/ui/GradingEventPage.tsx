@@ -2,6 +2,9 @@ import { Link, useNavigate, useParams } from '@tanstack/react-router';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { GuestApplicationsCard } from './GuestApplicationsCard.js';
+import { GuestLinkCard } from './GuestLinkCard.js';
+
 import {
   DeadlineBadge,
   deleteGradingEvent,
@@ -90,6 +93,7 @@ function GradingEventView({ event }: { event: GradingEventDetail }): React.React
   const [confirmDelete, setConfirmDelete] = React.useState(false);
   const remove = useGradingEventMutation(deleteGradingEvent);
   const withdraw = useGradingEventMutation(withdrawGradingEnrolment);
+  const guests = useFeatureFlag('guest-grading-enrolment');
 
   const onDelete = () =>
     remove.mutate(event.id, { onSuccess: () => void navigate({ to: '/gradings' }) });
@@ -173,6 +177,9 @@ function GradingEventView({ event }: { event: GradingEventDetail }): React.React
           </CardContent>
         </Card>
       </div>
+
+      {guests && event.canManage ? <GuestLinkCard event={event} /> : null}
+      {guests && event.isExaminer ? <GuestApplicationsCard eventId={event.id} /> : null}
 
       <Card data-testid="grading-examiners">
         <CardHeader className="flex flex-row items-center justify-between gap-3">
@@ -274,7 +281,16 @@ function GradingEventView({ event }: { event: GradingEventDetail }): React.React
                   id: 'taidoka',
                   header: t('gradings.taidoka'),
                   card: 'title',
-                  cell: (en) => en.userName ?? t('gradings.deletedAccount'),
+                  cell: (en) => (
+                    <>
+                      {en.userName ?? t('gradings.deletedAccount')}
+                      {en.isGuest ? (
+                        <Badge variant="outline" className="ml-2" data-testid="guest-badge">
+                          {t('gradingGuest.guest')}
+                        </Badge>
+                      ) : null}
+                    </>
+                  ),
                   className: 'align-top',
                 },
                 {

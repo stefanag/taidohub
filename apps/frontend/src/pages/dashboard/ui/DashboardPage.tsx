@@ -2,6 +2,8 @@ import { Link } from '@tanstack/react-router';
 import { Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
+import { GuestGradingClaims } from './GuestGradingClaims.js';
+
 import { useMyMembershipsQuery, useSession } from '@/entities/me';
 import { JoinClubButton } from '@/features/join-club';
 import { PracticeReminders, RankStatusCard } from '@/features/next-rank-card';
@@ -71,6 +73,8 @@ export function DashboardPage(): React.ReactElement {
           </div>
           <QuoteCard className="min-w-0 flex-[1_1_300px]" />
         </section>
+
+        <GuestGradingClaims />
 
         <OwnGradingConditionsSection />
 

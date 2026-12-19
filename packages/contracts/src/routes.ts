@@ -67,6 +67,22 @@ export const GradingEventRoutes = {
   result: (enrolmentId: string) => `/api/grading-enrolments/${enrolmentId}/result` as const,
 } as const;
 
+/** Guest enrolment through a grading's shared link (plan 2026-12-19-guest-grading-enrolment). */
+export const GradingGuestRoutes = {
+  form: (token: string) => `/api/grading-guest/form/${encodeURIComponent(token)}` as const,
+  confirm: '/api/grading-guest/confirm',
+  manage: (token: string) => `/api/grading-guest/manage/${encodeURIComponent(token)}` as const,
+  link: (eventId: string) => `/api/grading-events/${eventId}/guest-link` as const,
+  applications: (eventId: string) => `/api/grading-events/${eventId}/guest-applications` as const,
+  decide: (
+    eventId: string,
+    applicationId: string,
+    action: 'approve' | 'decline' | 'resend-result',
+  ) => `/api/grading-events/${eventId}/guest-applications/${applicationId}/${action}` as const,
+  claims: '/api/me/guest-gradings',
+  claim: (applicationId: string) => `/api/me/guest-gradings/${applicationId}/claim` as const,
+} as const;
+
 export const GradingProtocolRoutes = {
   forEnrolment: (enrolmentId: string) =>
     `/api/grading-enrolments/${enrolmentId}/protocols` as const,

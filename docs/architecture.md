@@ -79,7 +79,9 @@ with `user_id` NULL and the person written on it, so protocols, results and the 
 work unchanged. A pass (also corrected, two-step or a fulfilled condition) is mailed to the guest.
 A user whose verified email matches attaches the grading (`/me/guest-gradings`), which registers the
 passes in their rank history. Emails and tokens (stored as SHA-256 hashes) are erased 12 months
-after the grading by a daily job.
+after the grading by a daily job. Web: the public pages `pages/grading-guest` (`/grading-guest/$token`,
+`/confirm`, `/manage/$token`), the link and applications cards on the grading page, and the claim
+section on the dashboard.
 
 Swagger at `/api/docs` (README §11) lists every endpoint; `packages/contracts/openapi/` holds the
 same spec as committed files.

@@ -2355,5 +2355,73 @@
       "staging": "Staging",
       "dev": "Development"
     }
+  },
+  "gradingGuest": {
+    "title": "Enrol in the grading",
+    "intro": "Enrol without an account. We send a link to your email address to confirm it; then the grading’s examiners approve your enrolment, and you get your result by email.",
+    "registerInstead": "Create an account instead",
+    "choose": "Choose…",
+    "club": "Club",
+    "clubHelp": "The club you train in. Only the clubs this grading is for are listed.",
+    "heldRank": "Rank you hold now",
+    "noRank": "No rank yet",
+    "rank": "Rank to grade to",
+    "emailHelp": "Your result is sent here. Create an account with the same address later to keep the grading in your rank history.",
+    "submit": "Enrol",
+    "fillAll": "Fill in every field.",
+    "tooYoung": "You must be at least {{minAge}} to enrol yourself. Ask your instructor to enrol you.",
+    "readPrivacyFirst": "Read the privacy notice first.",
+    "checkEmail": "Check your email: we sent a link to {{email}}. Open it within 24 hours to confirm your enrolment.",
+    "confirmTitle": "Enrolment confirmed",
+    "manageTitle": "Your enrolment",
+    "applicationFor": "{{name}}, to {{rank}}",
+    "withdraw": "Withdraw my enrolment",
+    "confirmWithdraw": "Yes, withdraw it",
+    "guest": "Guest",
+    "status": {
+      "unconfirmed": "Not confirmed",
+      "pending": "Waiting for approval",
+      "approved": "Approved",
+      "declined": "Not approved",
+      "withdrawn": "Withdrawn"
+    },
+    "statusHelp": {
+      "unconfirmed": "Open the confirmation link in your email to confirm your address.",
+      "pending": "Your address is confirmed. The grading’s examiners approve your enrolment; you get an email when they have.",
+      "approved": "You are on the grading’s list. Your result is emailed to you when you pass.",
+      "declined": "The examiners did not approve your enrolment. Contact your club if you have questions.",
+      "withdrawn": "You withdrew your enrolment."
+    },
+    "link": {
+      "title": "Enrolment link for guests",
+      "help": "Share this link so taidokas can enrol without an account. The grading’s examiners approve each enrolment.",
+      "url": "Enrolment link",
+      "copy": "Copy link",
+      "copied": "Copied",
+      "renew": "New link",
+      "turnOff": "Turn off",
+      "turnOn": "Create a link",
+      "closed": "Enrolment for this grading is closed: the link shows that it no longer takes enrolments.",
+      "pending_one": "{{count}} enrolment waits for the examiners’ approval.",
+      "pending_other": "{{count}} enrolments wait for the examiners’ approval."
+    },
+    "applications": {
+      "title_one": "Guest enrolments ({{count}} waiting)",
+      "title_other": "Guest enrolments ({{count}} waiting)",
+      "none": "No guest enrolments wait for approval.",
+      "approve": "Approve",
+      "decline": "Decline",
+      "decided_one": "{{count}} decided",
+      "decided_other": "{{count}} decided",
+      "ranks": "Holds {{held}}, grades to {{rank}}",
+      "resendResult": "Send the result again"
+    },
+    "claims": {
+      "title": "Gradings with your email address",
+      "help": "You enrolled in these gradings as a guest with your account’s email address. Add them to your account to keep them in your rank history.",
+      "passed": "Passed to {{rank}}",
+      "enrolled": "Enrolled for {{rank}}",
+      "attach": "Add to my account"
+    }
   }
 }
