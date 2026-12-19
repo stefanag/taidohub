@@ -74,9 +74,12 @@ module (README §8). REST paths are under `/api`.
 Swagger at `/api/docs` (README §11) lists every endpoint; `packages/contracts/openapi/` holds the
 same spec as committed files.
 
-`GET /api/health` is public and also says which build runs: `version` (the commit date and short id,
-`2026-12-18.3f9a1c2`; `dev` locally), `commit`, `commitDate`, `environment` and `deployedAt`, from the
-`APP_*` variables the deploy sets (§6).
+`GET /api/health` is public. It answers 200 with `status: ok` when the database answers a query
+within two seconds, and 503 with `status: error` and `database: unavailable` when it does not, so
+the container healthcheck, the deploy's smoke test and an external monitor all notice a database
+that is down or cannot write. It also says which build runs: `version` (the commit date and short
+id, `2026-12-18.3f9a1c2`; `dev` locally), `commit`, `commitDate`, `environment` and `deployedAt`,
+from the `APP_*` variables the deploy sets (§6).
 
 ### Infrastructure (`src/infrastructure/`)
 
@@ -232,9 +235,10 @@ and shadcn/ui, in `apps/frontend/src`, organised by Feature-Sliced Design:
   prompt where there is one and the help article otherwise.
 - **Starting without a network**: the app remembers the last feature-flag map and the signed-in
   user in localStorage (`shared/lib/offline`; the session without its token, never while
-  impersonating, forgotten at sign-out). When the server cannot be reached, the sign-in guard in
-  `_app.tsx` opens with that session, the top bar says "Offline", and every page says it needs a
-  network except a grading and its protocols (`app/router/offline.ts`) with the
+  impersonating, forgotten at sign-out). When the server cannot be reached (no network, a failed
+  fetch, or Caddy's 502/503/504 while the app is down; a 500 is an answer, not "offline"), the
+  sign-in guard in `_app.tsx` opens with that session, the top bar says "Offline", and every page
+  says it needs a network except a grading and its protocols (`app/router/offline.ts`) with the
   `offline-protocols` flag on. Signed out, the app says it is offline (`app/router/boot.tsx`).
 - **Offline grading protocols** (`offline-protocols`): opening a grading one examines, from the
   day before to the day after, with a network prepares it (`features/prepare-grading-offline`):
@@ -260,7 +264,8 @@ and shadcn/ui, in `apps/frontend/src`, organised by Feature-Sliced Design:
 - **Deploy** (`.github/workflows/deploy.yml`): builds the `app` and `web` images with the commit,
   its date and the environment as build arguments (`APP_COMMIT`, `APP_COMMIT_DATE`,
   `APP_ENVIRONMENT`), pushes them to GHCR, backs up the database and runs
-  `deploy/hetzner/deploy.sh`, which migrates before starting the new app and records `DEPLOYED_AT`.
+  `deploy/hetzner/deploy.sh`, which migrates before starting the new app, records `DEPLOYED_AT`
+  and, once the app is healthy, removes the images of older deploys except the previous one.
   The smoke test then checks that `/api/health` reports the commit just deployed. Production is a
   manual, approved run; staging deploys after CI on `main` (unless `STAGING_AUTO_DEPLOY` is
   `false`) and then runs the `@smoke` tests.

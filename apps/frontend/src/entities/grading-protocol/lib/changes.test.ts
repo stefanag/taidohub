@@ -136,6 +136,23 @@ describe('the change queue', () => {
     });
   });
 
+  it('keeps trying while the server fails or cannot be reached, and gives up on a refusal', () => {
+    const retry = client.getMutationDefaults(protocolChangeKeys.all).retry as (
+      failures: number,
+      error: unknown,
+    ) => boolean;
+    // A server error or a gateway error: an offline mark must not be lost.
+    expect(retry(10, new HttpError(500, { code: 'INTERNAL_ERROR', message: 'boom' }))).toBe(true);
+    expect(retry(10, new HttpError(502, { code: 'INTERNAL_ERROR', message: 'down' }))).toBe(true);
+    expect(retry(10, new HttpError(429, { code: 'TOO_MANY_REQUESTS', message: 'slow' }))).toBe(
+      true,
+    );
+    expect(retry(0, new HttpError(409, { code: 'GRADING_PROTOCOL_LOCKED', message: 'x' }))).toBe(
+      false,
+    );
+    expect(retry(3, new Error('parse'))).toBe(false);
+  });
+
   it('records a refusal once, when the same change is sent again after a restart', async () => {
     // The refusal is kept at once, but the change can still be written to the
     // device as waiting when the app closes right then; at the next start it

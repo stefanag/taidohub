@@ -11,6 +11,7 @@ import { httpClient } from '@/shared/api';
 
 const HEALTH = {
   status: 'ok',
+  database: 'ok',
   uptime: 12.5,
   version: '2026-12-18.3f9a1c2',
   commit: '3f9a1c2e5b7d4a6c8e0f1a2b3c4d5e6f7a8b9c0d',

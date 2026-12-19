@@ -78,12 +78,16 @@ describe('isUnreachable', () => {
     vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(true);
     expect(isUnreachable(new TypeError('Failed to fetch'))).toBe(true);
     expect(isUnreachable({ status: 502 })).toBe(true);
+    expect(isUnreachable({ status: 503 })).toBe(true);
+    expect(isUnreachable({ status: 504 })).toBe(true);
     expect(isUnreachable({ status: 0 })).toBe(true);
   });
 
   it('is false for an answer from the server', () => {
     vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(true);
     expect(isUnreachable({ status: 401 })).toBe(false);
+    // The backend answered, but failed: an error, not "offline".
+    expect(isUnreachable({ status: 500 })).toBe(false);
     expect(isUnreachable(new Error('boom'))).toBe(false);
   });
 });

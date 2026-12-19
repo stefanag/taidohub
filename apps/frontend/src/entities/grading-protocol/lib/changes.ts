@@ -136,11 +136,12 @@ export function applyChange(protocol: GradingProtocol, change: ProtocolChange): 
 export function registerProtocolChanges(client: QueryClient): void {
   client.setMutationDefaults(protocolChangeKeys.all, {
     mutationFn: (change: ProtocolChange) => send(change),
-    // Keep trying while the server cannot be reached (or asks to slow down);
-    // a refusal is final at once; anything else gets a few tries.
+    // Keep trying while the server cannot be reached, fails (5xx: an
+    // examiner's offline marks must not be lost to a server error) or asks
+    // to slow down; a refusal is final at once; anything else gets a few tries.
     retry: (failures, error) => {
       if (isUnreachable(error)) return true;
-      if (error instanceof HttpError) return error.status === 429;
+      if (error instanceof HttpError) return error.status === 429 || error.status >= 500;
       return failures < 3;
     },
     retryDelay: (failures) => Math.min(1000 * 2 ** failures, 30_000),

@@ -80,12 +80,21 @@ export function forgetSession(): void {
 }
 
 /**
+ * Statuses that mean the backend itself did not answer: Caddy's answer while
+ * the app is down or restarting (502, 503) or too slow (504).
+ */
+const GATEWAY_STATUSES = new Set([502, 503, 504]);
+
+/**
  * Whether a failed request means the server could not be reached: no
  * network, a fetch that threw, or a gateway error while the backend is down.
+ * A 500 is an answer from the backend (it is up, but something failed), so
+ * it is not "offline": treating it as such once kept users on "Offline"
+ * with no way to sign in while staging's database could not write.
  */
 export function isUnreachable(error: unknown): boolean {
   if (typeof navigator !== 'undefined' && !navigator.onLine) return true;
   if (error instanceof TypeError) return true;
   const status = (error as { status?: unknown } | null)?.status;
-  return typeof status === 'number' && (status === 0 || status >= 500);
+  return typeof status === 'number' && (status === 0 || GATEWAY_STATUSES.has(status));
 }
