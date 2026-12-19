@@ -13,6 +13,24 @@ cd "$(dirname "$0")"
 
 dc() { docker compose --env-file .env --env-file .image.env "$@"; }
 
+# Remove the app and web images of older deploys, keeping the tags in $@
+# (the one now running and the one --rollback goes back to). Every deploy
+# pulls two new images and `docker image prune` only removes untagged ones,
+# so without this the disk fills up; a full disk once stopped staging's
+# database from writing. Best effort: a failure here never fails a deploy.
+prune_old_images() {
+  local ref keep
+  { docker image ls --format '{{.Repository}}:{{.Tag}}' || true; } |
+    { grep -E '/taidohub-(app|web):' || true; } |
+    while read -r ref; do
+      for keep in "$@"; do
+        [[ -n "$keep" && "${ref##*:}" == "$keep" ]] && continue 2
+      done
+      docker image rm "$ref" >/dev/null 2>&1 || true
+    done
+  docker image prune -f >/dev/null 2>&1 || true
+}
+
 if [[ "${1:-}" == "--rollback" ]]; then
   [[ -f .image.env.prev ]] || { echo "no previous tag recorded" >&2; exit 1; }
   tag="$(sed -n 's/^IMAGE_TAG=//p' .image.env.prev)"
@@ -50,7 +68,7 @@ for _ in $(seq 1 40); do
   state="$(docker inspect -f '{{.State.Health.Status}}' "$(dc ps -q app)" 2>/dev/null || true)"
   if [[ "$state" == "healthy" ]]; then
     echo "Deployed ${tag}."
-    docker image prune -f >/dev/null
+    prune_old_images "$tag" "$(sed -n 's/^IMAGE_TAG=//p' .image.env.prev 2>/dev/null || true)" || true
     exit 0
   fi
   sleep 3

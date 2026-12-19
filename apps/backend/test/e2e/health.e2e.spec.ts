@@ -18,10 +18,11 @@ describe.skipIf(!hasDatabase())('GET /api/health', () => {
     await close?.();
   });
 
-  it('responds 200 with { status: "ok" }', async () => {
+  it('responds 200 with { status: "ok", database: "ok" }', async () => {
     const res = await request(app.getHttpServer()).get('/api/health');
     expect(res.status).toBe(200);
     expect(res.body.status).toBe('ok');
+    expect(res.body.database).toBe('ok');
     expect(typeof res.body.uptime).toBe('number');
   });
 });

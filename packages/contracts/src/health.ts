@@ -34,13 +34,20 @@ export const BuildInfoSchema = z
   });
 
 export const HealthResponseSchema = BuildInfoSchema.extend({
-  status: z.literal('ok'),
+  status: z
+    .enum(['ok', 'error'])
+    .describe('`ok` when the server and its database answer; `error` (with HTTP 503) otherwise.'),
+  database: z
+    .enum(['ok', 'unavailable'])
+    .describe('Whether the database answered a query within two seconds.'),
   uptime: z.number().describe('Seconds since the server process started.'),
 }).meta({
   id: 'HealthResponse',
-  description: 'Liveness probe: the service is up, and which build it runs.',
+  description:
+    'Health probe: the server is up, its database answers, and which build it runs. HTTP 503 with `status: error` when the database does not answer.',
   example: {
     status: 'ok',
+    database: 'ok',
     uptime: 42.13,
     version: '2026-12-18.3f9a1c2',
     commit: '3f9a1c2e5b7d4a6c8e0f1a2b3c4d5e6f7a8b9c0d',
