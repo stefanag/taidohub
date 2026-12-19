@@ -142,6 +142,11 @@ export interface ConditionListRow {
 
 const responsible = alias(user, 'responsible_examiner');
 const resolver = alias(user, 'condition_resolver');
+/**
+ * The taidoka's club as it is now, for its SB&K number in the reports: the
+ * number belongs to the club, not the grading, so it is not snapshotted.
+ */
+const reportClub = alias(organisations, 'report_club');
 
 export interface ReportRow {
   enrolmentId: string;
@@ -155,6 +160,8 @@ export interface ReportRow {
   resultGrade: string | null;
   score: number | null;
   clubName: string | null;
+  /** The club's current SB&K number (Swedish clubs), or null. */
+  clubSbkId: string | null;
   location: string | null;
   date: string;
 }
@@ -685,12 +692,14 @@ export class GradingEventsRepository {
         resultGrade: gradingEnrolments.resultGrade,
         score: gradingEnrolments.score,
         clubName: gradingEnrolments.clubName,
+        clubSbkId: reportClub.sbkId,
         location: gradingEvents.location,
         date: gradingEvents.date,
       })
       .from(gradingEnrolments)
       .innerJoin(gradingEvents, eq(gradingEvents.id, gradingEnrolments.eventId))
       .leftJoin(gradingConditions, eq(gradingConditions.enrolmentId, gradingEnrolments.id))
+      .leftJoin(reportClub, eq(reportClub.id, gradingEnrolments.clubOrganisationId))
       .where(
         and(
           inArray(gradingEvents.organisationId, [...organisationIds]),

@@ -568,6 +568,7 @@ export const GRADING_REPORT_COLUMNS = [
   'Score',
   'ResultGrade',
   'Club',
+  'SbkId',
   'Location',
   'Date',
 ] as const;
@@ -587,6 +588,8 @@ export const GradingReportRowSchema = z
     /** The grade passed to, e.g. "5 Kyu". */
     resultGrade: z.string(),
     club: z.string().nullable(),
+    /** The club's SB&K number (Svenska Budo & Kampsportsförbundet), for Swedish clubs; as it is now. */
+    sbkId: z.string().nullable(),
     location: z.string().nullable(),
     /** The grading date, `YYYY-MM-DD`. */
     date: z.iso.date(),
@@ -594,7 +597,7 @@ export const GradingReportRowSchema = z
   .meta({
     id: 'GradingReportRow',
     description:
-      'One passed grading (a pass, or a conditional pass whose condition was fulfilled) as the federations report it. Names, birth date, sex, club and grades are as they were when the result was reported.',
+      'One passed grading (a pass, or a conditional pass whose condition was fulfilled) as the federations report it. Names, birth date, sex, club and grades are as they were when the result was reported; the club’s SB&K number is its current one.',
     example: {
       enrolmentId: UUID_EXAMPLE,
       eventId: UUID_EXAMPLE,
@@ -606,6 +609,7 @@ export const GradingReportRowSchema = z
       score: 82,
       resultGrade: '5 Kyu',
       club: 'Stockholm Taido',
+      sbkId: '12345',
       location: 'Stockholm',
       date: '2027-03-14',
     },

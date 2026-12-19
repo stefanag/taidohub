@@ -15,6 +15,7 @@ const row: ReportRow = {
   resultGrade: '5 Kyu',
   score: 82,
   clubName: 'Stockholm Taido',
+  clubSbkId: '12345',
   location: 'Stockholm',
   date: '2027-03-14',
 };
@@ -22,8 +23,8 @@ const row: ReportRow = {
 describe('grading report', () => {
   it('writes the federations’ columns in order, with a BOM and CRLF', () => {
     expect(toCsv([toReportRow(row)])).toBe(
-      '﻿FirstName,LastName,DateOfBirth,Sex,AppliedGrade,Score,ResultGrade,Club,Location,Date\r\n' +
-        'Aiko,Tanaka,2010-05-17,F,6 Kyu,82,5 Kyu,Stockholm Taido,Stockholm,2027-03-14\r\n',
+      '﻿FirstName,LastName,DateOfBirth,Sex,AppliedGrade,Score,ResultGrade,Club,SbkId,Location,Date\r\n' +
+        'Aiko,Tanaka,2010-05-17,F,6 Kyu,82,5 Kyu,Stockholm Taido,12345,Stockholm,2027-03-14\r\n',
     );
   });
 
@@ -35,10 +36,11 @@ describe('grading report', () => {
         score: null,
         taidokaSex: null,
         appliedGrade: null,
+        clubSbkId: null,
       }),
     ]);
     expect(csv.split('\r\n')[1]).toBe(
-      'Aiko,Tanaka,2010-05-17,,,,5 Kyu,"Taido, ""Södra""",Stockholm,2027-03-14',
+      'Aiko,Tanaka,2010-05-17,,,,5 Kyu,"Taido, ""Södra""",,Stockholm,2027-03-14',
     );
   });
 
