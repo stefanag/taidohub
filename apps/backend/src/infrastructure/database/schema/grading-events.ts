@@ -45,6 +45,9 @@ export const gradingEvents = pgTable(
     status: text('status', { enum: ['draft', 'published', 'cancelled'] })
       .notNull()
       .default('draft'),
+    // The code of the shared guest-enrolment link (plan 2026-12-19); NULL
+    // while the link is off. Renewing it gives a new code.
+    guestLinkToken: text('guest_link_token').unique(),
     createdByUserId: text('created_by_user_id').references(() => user.id, { onDelete: 'set null' }),
     createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
@@ -212,6 +215,69 @@ export const gradingEventExaminers = pgTable(
   }),
 );
 
+/**
+ * A taidoka's enrolment through the grading's shared link, without an
+ * account (plan 2026-12-19-guest-grading-enrolment). It counts once the
+ * guest confirms their email (`pending`) and joins the grading's list once
+ * an examiner of the event approves it: approval inserts a normal
+ * enrolment with `user_id` NULL and links it here. The person's details are
+ * everything the federation report needs. Tokens are kept as SHA-256 hashes;
+ * the email and tokens are erased 12 months after the grading.
+ */
+export const gradingGuestApplications = pgTable(
+  'grading_guest_application',
+  {
+    id: uuid('id').defaultRandom().primaryKey(),
+    eventId: uuid('event_id')
+      .notNull()
+      .references(() => gradingEvents.id, { onDelete: 'restrict' }),
+    rankId: uuid('rank_id')
+      .notNull()
+      .references(() => beltRanks.id, { onDelete: 'restrict' }),
+    heldRankId: uuid('held_rank_id').references(() => beltRanks.id, { onDelete: 'restrict' }),
+    firstName: text('first_name').notNull(),
+    lastName: text('last_name').notNull(),
+    birthDate: date('birth_date', { mode: 'string' }).notNull(),
+    sex: text('sex', { enum: ['F', 'M', 'X'] }).notNull(),
+    clubOrganisationId: uuid('club_organisation_id').references(() => organisations.id, {
+      onDelete: 'set null',
+    }),
+    email: text('email'),
+    locale: text('locale').notNull().default('en'),
+    privacyVersionId: uuid('privacy_version_id'),
+    confirmTokenHash: text('confirm_token_hash').unique(),
+    confirmExpiresAt: timestamp('confirm_expires_at', { withTimezone: true, mode: 'date' }),
+    confirmedAt: timestamp('confirmed_at', { withTimezone: true, mode: 'date' }),
+    manageTokenHash: text('manage_token_hash').unique(),
+    status: text('status', {
+      enum: ['unconfirmed', 'pending', 'approved', 'declined', 'withdrawn'],
+    })
+      .notNull()
+      .default('unconfirmed'),
+    decidedByUserId: text('decided_by_user_id').references(() => user.id, {
+      onDelete: 'set null',
+    }),
+    decidedAt: timestamp('decided_at', { withTimezone: true, mode: 'date' }),
+    enrolmentId: uuid('enrolment_id')
+      .unique()
+      .references(() => gradingEnrolments.id, { onDelete: 'restrict' }),
+    // When the last result mail went out, and whether the last attempt
+    // failed (an examiner can then send it again).
+    resultMailedAt: timestamp('result_mailed_at', { withTimezone: true, mode: 'date' }),
+    resultMailFailed: boolean('result_mail_failed').notNull().default(false),
+    erasedAt: timestamp('erased_at', { withTimezone: true, mode: 'date' }),
+    createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow(),
+  },
+  (table) => ({
+    oneOpenPerEmail: uniqueIndex('grading_guest_application_one_open_per_email')
+      .on(table.eventId, table.email)
+      .where(sql`${table.status} IN ('unconfirmed', 'pending', 'approved')`),
+    eventIdx: index('grading_guest_application_event_id_idx').on(table.eventId),
+    emailIdx: index('grading_guest_application_email_idx').on(table.email),
+  }),
+);
+
+export type DbGradingGuestApplication = typeof gradingGuestApplications.$inferSelect;
 export type DbGradingEvent = typeof gradingEvents.$inferSelect;
 export type DbNewGradingEvent = typeof gradingEvents.$inferInsert;
 export type DbGradingEnrolment = typeof gradingEnrolments.$inferSelect;

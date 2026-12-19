@@ -8959,6 +8959,353 @@
         ]
       }
     },
+    "/api/grading-guest/form/{token}": {
+      "get": {
+        "operationId": "GradingGuestController_form",
+        "parameters": [
+          {
+            "name": "token",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "locale",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "grading-guest"
+        ]
+      },
+      "post": {
+        "operationId": "GradingGuestController_apply",
+        "parameters": [
+          {
+            "name": "token",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "grading-guest"
+        ]
+      }
+    },
+    "/api/grading-guest/confirm": {
+      "post": {
+        "operationId": "GradingGuestController_confirm",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "grading-guest"
+        ]
+      }
+    },
+    "/api/grading-guest/manage/{token}": {
+      "get": {
+        "operationId": "GradingGuestController_manage",
+        "parameters": [
+          {
+            "name": "token",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "grading-guest"
+        ]
+      },
+      "delete": {
+        "operationId": "GradingGuestController_withdraw",
+        "parameters": [
+          {
+            "name": "token",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "grading-guest"
+        ]
+      }
+    },
+    "/api/grading-events/{id}/guest-link": {
+      "put": {
+        "operationId": "GradingGuestController_linkOn",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "tags": [
+          "grading-guest"
+        ]
+      },
+      "delete": {
+        "operationId": "GradingGuestController_linkOff",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "tags": [
+          "grading-guest"
+        ]
+      }
+    },
+    "/api/grading-events/{id}/guest-applications": {
+      "get": {
+        "operationId": "GradingGuestController_list",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "tags": [
+          "grading-guest"
+        ]
+      }
+    },
+    "/api/grading-events/{id}/guest-applications/{applicationId}/approve": {
+      "post": {
+        "operationId": "GradingGuestController_approve",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "applicationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "tags": [
+          "grading-guest"
+        ]
+      }
+    },
+    "/api/grading-events/{id}/guest-applications/{applicationId}/decline": {
+      "post": {
+        "operationId": "GradingGuestController_decline",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "applicationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "tags": [
+          "grading-guest"
+        ]
+      }
+    },
+    "/api/grading-events/{id}/guest-applications/{applicationId}/resend-result": {
+      "post": {
+        "operationId": "GradingGuestController_resendResult",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "applicationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "tags": [
+          "grading-guest"
+        ]
+      }
+    },
+    "/api/me/guest-gradings": {
+      "get": {
+        "operationId": "GradingGuestController_claims",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "tags": [
+          "grading-guest"
+        ]
+      }
+    },
+    "/api/me/guest-gradings/{applicationId}/claim": {
+      "post": {
+        "operationId": "GradingGuestController_claim",
+        "parameters": [
+          {
+            "name": "applicationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "tags": [
+          "grading-guest"
+        ]
+      }
+    },
     "/api/club-join-requests/clubs": {
       "get": {
         "operationId": "ClubJoinRequestsController_clubs",
@@ -42302,6 +42649,39 @@
       },
       "GradingReportQuery": {
         "$ref": "#/components/schemas/GradingReportQuery"
+      },
+      "GradingGuestEvent": {
+        "$ref": "#/components/schemas/GradingGuestEvent"
+      },
+      "GradingGuestClub": {
+        "$ref": "#/components/schemas/GradingGuestClub"
+      },
+      "GradingGuestForm": {
+        "$ref": "#/components/schemas/GradingGuestForm"
+      },
+      "GradingGuestApplicationInput": {
+        "$ref": "#/components/schemas/GradingGuestApplicationInput"
+      },
+      "GradingGuestApplyResponse": {
+        "$ref": "#/components/schemas/GradingGuestApplyResponse"
+      },
+      "GradingGuestToken": {
+        "$ref": "#/components/schemas/GradingGuestToken"
+      },
+      "GradingGuestStatus": {
+        "$ref": "#/components/schemas/GradingGuestStatus"
+      },
+      "GradingGuestApplicationView": {
+        "$ref": "#/components/schemas/GradingGuestApplicationView"
+      },
+      "GradingGuestApplication": {
+        "$ref": "#/components/schemas/GradingGuestApplication"
+      },
+      "GradingGuestLink": {
+        "$ref": "#/components/schemas/GradingGuestLink"
+      },
+      "GuestGradingClaim": {
+        "$ref": "#/components/schemas/GuestGradingClaim"
       },
       "ProtocolScore": {
         "$ref": "#/components/schemas/ProtocolScore"

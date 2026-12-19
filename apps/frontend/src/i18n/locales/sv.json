@@ -1396,6 +1396,10 @@
     "network": "Det gick inte att nå servern. Kontrollera anslutningen och försök igen.",
     "generic": "Något gick fel. Försök igen.",
     "api": {
+      "GUEST_LINK_INVALID": "Länken till anmälan gäller inte, eller så tar graderingen inte längre emot anmälningar.",
+      "GUEST_TOKEN_INVALID": "Länken är ogiltig eller har slutat gälla.",
+      "GUEST_APPLICATION_DECIDED": "Anmälan är redan godkänd, avslagen eller återkallad.",
+      "GUEST_EMAIL_NOT_VERIFIED": "Bekräfta din e-postadress innan du lägger till graderingar i ditt konto.",
       "SBK_ID_TAKEN": "{{club}} har redan det här SB&K-id:t.",
       "SBK_ID_NOT_APPLICABLE": "Bara en svensk klubb har ett SB&K-id.",
       "FILE_INVALID": "Filen gick inte att använda. Kontrollera att filtypen är tillåten här och att en SVG saknar skript och länkar utåt.",

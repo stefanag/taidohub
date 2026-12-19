@@ -42,6 +42,7 @@ const ENROLMENT: GradingEnrolment = {
   condition: null,
   twoStepRank: null,
   twoSteps: false,
+  isGuest: false,
   approvedProtocol: null,
 };
 

@@ -93,6 +93,7 @@ describe('FeatureFlagsProvider', () => {
           help: false,
           'guided-tour': false,
           'offline-protocols': false,
+          'guest-grading-enrolment': false,
         }}
       >
         <Probe code="grading-history" />
@@ -116,6 +117,7 @@ describe('FeatureFlagsProvider', () => {
       help: false,
       'guided-tour': false,
       'offline-protocols': false,
+      'guest-grading-enrolment': false,
     });
 
     renderWithQuery(

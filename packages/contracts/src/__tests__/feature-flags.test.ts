@@ -24,6 +24,7 @@ describe('FEATURE_FLAG_CODES', () => {
       'help',
       'guided-tour',
       'offline-protocols',
+      'guest-grading-enrolment',
     ]);
   });
 });

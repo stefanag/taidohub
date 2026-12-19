@@ -59,17 +59,27 @@ NestJS 11 on Express, in `apps/backend/src`.
 Each module in `src/modules/` follows schema → repository → service → controller → abilities →
 module (README §8). REST paths are under `/api`.
 
-| Area                  | Modules                                                                                                     | Main routes                                                                                                                     |
-| --------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Identity              | `auth`, `registration`, `profile`, `users`, `user-impersonation`, `account-export`                          | `/auth`, `/registration`, `/account`, `/users`, `/admin/impersonate-user`                                                       |
-| Organisations         | `organisations`, `memberships`, `club-join-requests`                                                        | `/admin/organisations`, `/memberships`, `/club-join-requests`                                                                   |
-| Ranks                 | `belt-catalog`, `rank-history`, `grading-history-projection`                                                | `/belt-systems`, `/ranks`, `/shogo-titles`, `/public/ranks`, `/rank-history`, `/grading-events`                                 |
-| Gradings              | `grading-events`                                                                                            | `/grading-events`, `/grading-enrolments`, `/grading-examiners`, `/grading-conditions`, `/grading-results`, `/grading-protocols` |
-| Curriculum            | `technique`, `pattern`, `classification-category`, `labels`                                                 | `/techniques`, `/patterns`, `/classification-categories`, `/labels`                                                             |
-| Requirements          | `grading-requirements`                                                                                      | `/requirement-sets`, `/requirements`                                                                                            |
-| Students and training | `progress`, `students`, `feedback`, `training-log`, `pending-operations`                                    | `/progress`, `/students`, `/feedback`, `/training-sessions`, `/training-goals`, `/pending-operations`                           |
-| Legal                 | `legal-documents`                                                                                           | `/legal`, `/legal-documents`                                                                                                    |
-| Platform              | `audit-log`, `feature-flags`, `statistics`, `health`, `mcp`, `files`, `quotes`, `dashboard`, `guided-tours` | `/admin/audit-log`, `/feature-flags`, `/statistics`, `/health`, `/files`, `/quotes`, `/dashboard`, `/me/tours`                  |
+| Area                  | Modules                                                                                                     | Main routes                                                                                                                                                             |
+| --------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Identity              | `auth`, `registration`, `profile`, `users`, `user-impersonation`, `account-export`                          | `/auth`, `/registration`, `/account`, `/users`, `/admin/impersonate-user`                                                                                               |
+| Organisations         | `organisations`, `memberships`, `club-join-requests`                                                        | `/admin/organisations`, `/memberships`, `/club-join-requests`                                                                                                           |
+| Ranks                 | `belt-catalog`, `rank-history`, `grading-history-projection`                                                | `/belt-systems`, `/ranks`, `/shogo-titles`, `/public/ranks`, `/rank-history`, `/grading-events`                                                                         |
+| Gradings              | `grading-events`                                                                                            | `/grading-events`, `/grading-enrolments`, `/grading-examiners`, `/grading-conditions`, `/grading-results`, `/grading-protocols`, `/grading-guest`, `/me/guest-gradings` |
+| Curriculum            | `technique`, `pattern`, `classification-category`, `labels`                                                 | `/techniques`, `/patterns`, `/classification-categories`, `/labels`                                                                                                     |
+| Requirements          | `grading-requirements`                                                                                      | `/requirement-sets`, `/requirements`                                                                                                                                    |
+| Students and training | `progress`, `students`, `feedback`, `training-log`, `pending-operations`                                    | `/progress`, `/students`, `/feedback`, `/training-sessions`, `/training-goals`, `/pending-operations`                                                                   |
+| Legal                 | `legal-documents`                                                                                           | `/legal`, `/legal-documents`                                                                                                                                            |
+| Platform              | `audit-log`, `feature-flags`, `statistics`, `health`, `mcp`, `files`, `quotes`, `dashboard`, `guided-tours` | `/admin/audit-log`, `/feature-flags`, `/statistics`, `/health`, `/files`, `/quotes`, `/dashboard`, `/me/tours`                                                          |
+
+**Guest enrolment** (`guest-grading-enrolment`, plan 2026-12-19): a grading's organisers turn on a
+shared link (`grading_event.guest_link_token`); through it a taidoka aged 13 or over enrols without
+an account (`grading_guest_application`, public `/grading-guest/*`, rate limited). The guest
+confirms their address, then only the event's examiners approve, which inserts a normal enrolment
+with `user_id` NULL and the person written on it, so protocols, results and the federation report
+work unchanged. A pass (also corrected, two-step or a fulfilled condition) is mailed to the guest.
+A user whose verified email matches attaches the grading (`/me/guest-gradings`), which registers the
+passes in their rank history. Emails and tokens (stored as SHA-256 hashes) are erased 12 months
+after the grading by a daily job.
 
 Swagger at `/api/docs` (README §11) lists every endpoint; `packages/contracts/openapi/` holds the
 same spec as committed files.
@@ -153,7 +163,7 @@ not add to them:
 
 ## 3. Data
 
-PostgreSQL 18, 66 tables. The [information model](information-model/README.md) is generated from
+PostgreSQL 18, 67 tables. The [information model](information-model/README.md) is generated from
 the Drizzle schema and drawn per area; CI fails if it drifts. Migrations come from `drizzle-kit
 generate` and run through `db:migrate` (`DIRECT_URL`); on the servers only from `deploy.sh`.
 Statistics triggers are SQL in the migrations. The better-auth tables (`user`, `session`, `account`,

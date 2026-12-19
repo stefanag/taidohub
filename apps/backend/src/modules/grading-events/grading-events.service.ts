@@ -66,6 +66,8 @@ import {
   type TwoStepRank,
 } from './grading-events.rules.js';
 import { GradingExaminersService } from './grading-examiners.service.js';
+import { GradingGuestMailer } from './grading-guest.mailer.js';
+import { GradingGuestRepository } from './grading-guest.repository.js';
 import { toEventRank } from './grading-mapping.js';
 
 /**
@@ -102,6 +104,8 @@ export class GradingEventsService {
     private readonly abilities: AbilityFactory,
     private readonly audit: AuditLogService,
     private readonly examiners: GradingExaminersService,
+    private readonly guests: GradingGuestRepository,
+    private readonly guestMailer: GradingGuestMailer,
   ) {}
 
   // ---------- reads ----------
@@ -159,7 +163,17 @@ export class GradingEventsService {
       name: x.name,
       isHead: x.isHead,
     }));
-    return { ...event!, enrolments, examiners, isExaminer, gradingThresholds };
+    const pending =
+      canManage || isExaminer ? ((await this.guests.countPending([id])).get(id) ?? 0) : null;
+    return {
+      ...event!,
+      enrolments,
+      examiners,
+      isExaminer,
+      gradingThresholds,
+      guestLinkToken: canManage ? row.guestLinkToken : null,
+      pendingGuestApplications: pending,
+    };
   }
 
   /** Appointed examiners whose appointment covers the event, for its organisers to choose from. */
@@ -567,7 +581,7 @@ export class GradingEventsService {
     // The grade held before the grading, for the federation reports.
     const appliedRankId = enrolment.userId
       ? await this.rankHistory.passedRankBefore(enrolment.userId, event.date, event.id)
-      : null;
+      : enrolment.guestHeldRankId;
 
     await this.repo.transaction(async (tx) => {
       if (enrolment.rankHistoryId) {
@@ -592,6 +606,7 @@ export class GradingEventsService {
         enrolment.rankId,
         appliedRankId,
         twoStepRankId ?? enrolment.rankId,
+        enrolment.userId ? null : enrolment.guestApplicationId,
       );
       const examinerName = actor.name;
       const organisationName = event.organisation.nameEn;
@@ -663,6 +678,10 @@ export class GradingEventsService {
         { result: input.result, score, rankHistoryId, twoStepRankId, condition: newCondition },
       );
     });
+    // Decision 6: a guest is mailed when they pass (a correction to a pass too).
+    if (enrolment.guestApplicationId && input.result === 'pass') {
+      await this.guestMailer.sendResult(enrolmentId);
+    }
     return this.findOne(actor, event.id);
   }
 
@@ -723,6 +742,10 @@ export class GradingEventsService {
       });
       await this.record(tx, actor, 'grading_condition', conditionId, 'update', condition, input);
     });
+    // Decision 6: a guest is mailed when their condition is fulfilled.
+    if (enrolment.guestApplicationId && input.outcome === 'fulfilled') {
+      await this.guestMailer.sendResult(enrolment.id);
+    }
     return this.findOne(actor, event.id);
   }
 
@@ -760,7 +783,7 @@ export class GradingEventsService {
     const rankRow = ranks.find((r) => r.id === enrolment.rankId);
     const heldId = enrolment.userId
       ? await this.rankHistory.passedRankBefore(enrolment.userId, event.date, event.id)
-      : null;
+      : enrolment.guestHeldRankId;
     const held = heldId ? ranks.find((r) => r.id === heldId) : undefined;
     return {
       event: { id: event.id, date: event.date, organisationId: event.organisationId },
@@ -1121,6 +1144,7 @@ export class GradingEventsService {
       rank: toEventRank(e.rank),
       enrolledByUserId: e.enrolledByUserId,
       enrolledAt: e.enrolledAt.toISOString(),
+      isGuest: e.guestApplicationId !== null && e.userId === null,
       canWithdraw: event.date >= todayIso() && (await this.canWithdraw(ctx, event, e)),
       result: e.result,
       score: e.score,
@@ -1192,6 +1216,8 @@ export class GradingEventsService {
       if (id === null && e.userId) {
         const held = await this.rankHistory.passedRankBefore(e.userId, event.date, event.id);
         id = twoStepRankId(ranks, e.rankId, held);
+      } else if (id === null && e.guestApplicationId) {
+        id = twoStepRankId(ranks, e.rankId, e.guestHeldRankId);
       }
       const rank = id ? byId.get(id) : undefined;
       return rank ? toEventRank(rank) : null;

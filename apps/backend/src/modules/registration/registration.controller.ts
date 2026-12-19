@@ -29,7 +29,7 @@ import type { Request } from 'express';
  * The client's address for rate limiting. Caddy sets X-Forwarded-For to the
  * address it saw, so the last entry is the one it vouches for.
  */
-function clientKey(req: Request): string {
+export function clientKey(req: Request): string {
   const forwarded = req.headers['x-forwarded-for'];
   const value = Array.isArray(forwarded) ? forwarded.at(-1) : forwarded;
   return value?.split(',').at(-1)?.trim() || req.ip || 'unknown';

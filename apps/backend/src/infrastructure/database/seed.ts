@@ -33,6 +33,9 @@ async function main(): Promise<void> {
     sendPasswordReset: async () => undefined,
     sendAdminPasswordReset: async () => undefined,
     sendEmailVerification: async () => undefined,
+    sendGuestEnrolmentConfirm: async () => undefined,
+    sendGuestEnrolmentDecision: async () => undefined,
+    sendGuestGradingResult: async () => undefined,
   };
   const auth = buildBetterAuth(db, env, noopEmail);
 

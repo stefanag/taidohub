@@ -11,6 +11,8 @@ import {
   ReportGradingResultSchema,
   SaveGradingEventSchema,
   SetGradingEventExaminersSchema,
+  GradingGuestApplicationInputSchema,
+  GradingGuestApplicationViewSchema,
 } from '../grading-events.js';
 
 describe('grading-events contracts', () => {
@@ -20,10 +22,22 @@ describe('grading-events contracts', () => {
       GradingEnrolmentSchema,
       GradingConditionSchema,
       GradingReportRowSchema,
+      GradingGuestApplicationInputSchema,
+      GradingGuestApplicationViewSchema,
     ]) {
       const example = schema.meta()?.example;
       expect(schema.parse(example)).toEqual(example);
     }
+  });
+
+  it('refuses a guest application without a valid email or name', () => {
+    const example = GradingGuestApplicationInputSchema.meta()!.example as Record<string, unknown>;
+    expect(
+      GradingGuestApplicationInputSchema.safeParse({ ...example, email: 'nope' }).success,
+    ).toBe(false);
+    expect(
+      GradingGuestApplicationInputSchema.safeParse({ ...example, firstName: ' ' }).success,
+    ).toBe(false);
   });
 
   const base = {

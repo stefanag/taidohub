@@ -44,6 +44,9 @@ const sqlArray = (values: readonly string[]): string =>
 const pick = (values: readonly string[], byte: number): string =>
   `(${sqlArray(values)})[get_byte(decode(md5(id), 'hex'), ${byte}) % ${values.length} + 1]`;
 
+/** `pick` for a table whose `id` is a uuid rather than text. */
+const byUuid = (picked: string): string => picked.replace('md5(id)', 'md5(id::text)');
+
 /** Birth dates keep their year (age groups and age limits still work). */
 const yearOnly = (column: string): string =>
   `CASE WHEN ${column} IS NULL THEN NULL ELSE make_date(extract(year FROM ${column})::int, 7, 1) END`;
@@ -111,6 +114,22 @@ export const PSEUDONYMISE_STATEMENTS: readonly { columns: readonly string[]; sql
         taidoka_name = CASE WHEN taidoka_name IS NULL THEN NULL ELSE '${P.formerFirstName} ${P.formerLastName}' END,
         taidoka_sex = NULL
       WHERE user_id IS NULL`,
+  },
+  {
+    // Guests (plan 2026-12-19) have no user: a name derived from the row's id.
+    columns: [
+      'grading_guest_application.first_name',
+      'grading_guest_application.last_name',
+      'grading_guest_application.birth_date',
+      'grading_guest_application.sex',
+      'grading_guest_application.email',
+    ],
+    sql: `UPDATE grading_guest_application SET
+        first_name = ${byUuid(pick(FIRST_NAMES, 0))},
+        last_name = ${byUuid(pick(LAST_NAMES, 1))},
+        birth_date = ${yearOnly('birth_date')},
+        sex = ${byUuid(pick(['F', 'M'], 2))},
+        email = CASE WHEN email IS NULL THEN NULL ELSE 'g-' || id || '@example.org' END`,
   },
   {
     columns: ['grading_enrolment.taidoka_birth_date'],
