@@ -4,16 +4,18 @@ Running list of work explicitly deferred out of a v1 feature. When picking the n
 build, this is the backlog to draw from. Move an item out of this file (with a strikethrough or a
 deletion) the moment a plan is written for it.
 
-Last reviewed 2026-12-07: the audit log's "Who" column, which now shows the name or email, was
-removed as done; the rest is still open as far as the code shows.
+Last reviewed 2026-12-19: everything below is still open as far as the code shows. The logo
+upload item now points at the file area that belt pictures and quote backgrounds already use.
 
 ## Organisations admin
 
 Deferred from the v1 organisations admin (spec: `superpowers/specs/2026-05-15-organisations-admin-design.md`).
 
-- **Logo upload**: v1 stores `logo_url` as a plain text URL. Add object-store
-  (for example Hetzner Object Storage) upload with the file picker, image validation
-  (max size, dimensions, mime type), and a signed-URL refresh path.
+- **Logo upload**: organisations still store `logo_url` as a plain text URL. Upload the
+  logo through the file area instead, as belt pictures are: a new public purpose in
+  `FILE_PURPOSES`, an `image_file_id` on the organisation, `PUT
+  /api/admin/organisations/:id/logo`, and `FileUploadField` in the organisation form (see
+  architecture.md, "Uploaded files").
 - **Bulk import / CSV**: sysadmin uploads a CSV of organisations (e.g. seed
   a country's club list). Needs a dry-run validation step and a row-level
   error report.

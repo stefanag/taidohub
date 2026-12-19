@@ -59,20 +59,24 @@ NestJS 11 on Express, in `apps/backend/src`.
 Each module in `src/modules/` follows schema → repository → service → controller → abilities →
 module (README §8). REST paths are under `/api`.
 
-| Area                  | Modules                                                                                     | Main routes                                                                                                                     |
-| --------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Identity              | `auth`, `registration`, `profile`, `users`, `user-impersonation`, `account-export`          | `/auth`, `/registration`, `/account`, `/users`, `/admin/impersonate-user`                                                       |
-| Organisations         | `organisations`, `memberships`, `club-join-requests`                                        | `/admin/organisations`, `/memberships`, `/club-join-requests`                                                                   |
-| Ranks                 | `belt-catalog`, `rank-history`, `grading-history-projection`                                | `/belt-systems`, `/ranks`, `/shogo-titles`, `/public/ranks`, `/rank-history`, `/grading-events`                                 |
-| Gradings              | `grading-events`                                                                            | `/grading-events`, `/grading-enrolments`, `/grading-examiners`, `/grading-conditions`, `/grading-results`, `/grading-protocols` |
-| Curriculum            | `technique`, `pattern`, `classification-category`, `labels`                                 | `/techniques`, `/patterns`, `/classification-categories`, `/labels`                                                             |
-| Requirements          | `grading-requirements`                                                                      | `/requirement-sets`, `/requirements`                                                                                            |
-| Students and training | `progress`, `students`, `feedback`, `training-log`, `pending-operations`                    | `/progress`, `/students`, `/feedback`, `/training-sessions`, `/training-goals`, `/pending-operations`                           |
-| Legal                 | `legal-documents`                                                                           | `/legal`, `/legal-documents`                                                                                                    |
-| Platform              | `audit-log`, `feature-flags`, `statistics`, `health`, `mcp`, `files`, `quotes`, `dashboard` | `/admin/audit-log`, `/feature-flags`, `/statistics`, `/health`, `/files`, `/quotes`, `/dashboard`                               |
+| Area                  | Modules                                                                                                     | Main routes                                                                                                                     |
+| --------------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Identity              | `auth`, `registration`, `profile`, `users`, `user-impersonation`, `account-export`                          | `/auth`, `/registration`, `/account`, `/users`, `/admin/impersonate-user`                                                       |
+| Organisations         | `organisations`, `memberships`, `club-join-requests`                                                        | `/admin/organisations`, `/memberships`, `/club-join-requests`                                                                   |
+| Ranks                 | `belt-catalog`, `rank-history`, `grading-history-projection`                                                | `/belt-systems`, `/ranks`, `/shogo-titles`, `/public/ranks`, `/rank-history`, `/grading-events`                                 |
+| Gradings              | `grading-events`                                                                                            | `/grading-events`, `/grading-enrolments`, `/grading-examiners`, `/grading-conditions`, `/grading-results`, `/grading-protocols` |
+| Curriculum            | `technique`, `pattern`, `classification-category`, `labels`                                                 | `/techniques`, `/patterns`, `/classification-categories`, `/labels`                                                             |
+| Requirements          | `grading-requirements`                                                                                      | `/requirement-sets`, `/requirements`                                                                                            |
+| Students and training | `progress`, `students`, `feedback`, `training-log`, `pending-operations`                                    | `/progress`, `/students`, `/feedback`, `/training-sessions`, `/training-goals`, `/pending-operations`                           |
+| Legal                 | `legal-documents`                                                                                           | `/legal`, `/legal-documents`                                                                                                    |
+| Platform              | `audit-log`, `feature-flags`, `statistics`, `health`, `mcp`, `files`, `quotes`, `dashboard`, `guided-tours` | `/admin/audit-log`, `/feature-flags`, `/statistics`, `/health`, `/files`, `/quotes`, `/dashboard`, `/me/tours`                  |
 
 Swagger at `/api/docs` (README §11) lists every endpoint; `packages/contracts/openapi/` holds the
 same spec as committed files.
+
+`GET /api/health` is public and also says which build runs: `version` (the commit date and short id,
+`2026-12-18.3f9a1c2`; `dev` locally), `commit`, `commitDate`, `environment` and `deployedAt`, from the
+`APP_*` variables the deploy sets (§6).
 
 ### Infrastructure (`src/infrastructure/`)
 
@@ -101,7 +105,7 @@ same spec as committed files.
 ### Authorization
 
 CASL is the only authorization layer. Each module contributes its rules with an
-`@AbilityContributor()` class (20 today); `AbilityFactory` discovers them at startup and builds a
+`@AbilityContributor()` class (24 today); `AbilityFactory` discovers them at startup and builds a
 user's ability from all of them. Two layers apply to anything with per-record rules: the controller
 gate, and a check on the concrete row inside the service (ownership, organisation scope, status).
 Roles: `sysadmin` (platform-wide `manage all`) and per-organisation memberships as `orgadmin`,
@@ -146,7 +150,7 @@ not add to them:
 
 ## 3. Data
 
-PostgreSQL 18, 60 tables. The [information model](information-model/README.md) is generated from
+PostgreSQL 18, 66 tables. The [information model](information-model/README.md) is generated from
 the Drizzle schema and drawn per area; CI fails if it drifts. Migrations come from `drizzle-kit
 generate` and run through `db:migrate` (`DIRECT_URL`); on the servers only from `deploy.sh`.
 Statistics triggers are SQL in the migrations. The better-auth tables (`user`, `session`, `account`,
@@ -172,7 +176,7 @@ and shadcn/ui, in `apps/frontend/src`, organised by Feature-Sliced Design:
 | ----------- | ----------------------------------------------------------------------------------------------------------------- |
 | `app/`      | providers (Query, Router, Auth, Ability, feature flags), routes, global styles, Zod config                        |
 | `pages/`    | one slice per route, e.g. `admin-users`, `students`, `training`, `admin-system-docs`                              |
-| `widgets/`  | composed sections: sidebar, header, impersonation banner, organisation tree, tables                               |
+| `widgets/`  | composed sections: sidebar, header, impersonation banner, organisation tree, tables, catalogue browser            |
 | `features/` | user actions: forms, dialogs, editors, sign-in, joining a club, exporting own data                                |
 | `entities/` | one slice per domain noun: `api/` (fetchers parsing through contracts) and `lib/hooks.ts` (queries)               |
 | `shared/`   | `ui/` (shadcn primitives), `api/` (HTTP client, query client, error texts), `lib/` (CASL, feature flags, helpers) |
@@ -187,6 +191,25 @@ and shadcn/ui, in `apps/frontend/src`, organised by Feature-Sliced Design:
 - **Start page**: `/` is a public page for clubs and their taidoka (`pages/landing`) on what the
   app gives them, with sign-up and sign-in; a signed-in user goes straight to `/dashboard`. It
   brings its own header. It only claims what the app does today.
+- **Dashboard** (`/dashboard`): the user's rank and status (`RankStatusCard`, with the shogo
+  title's belt for those who hold one), the quote of the day (`QuoteCard`: club quotes and the
+  standard ones, in the user's language), practice reminders, the next grading, training goals, the
+  user's own open grading conditions (`widgets/grading-conditions-list`), and what needs the user's
+  attention: join requests to decide, changes proposed by an AI client, protocols to approve,
+  conditions to follow up, enrolments in the next grading (`AttentionList`, from
+  `GET /api/dashboard/attention`; hidden when there is nothing). A user without a club sees a note
+  with a button that opens the request to join a club (`features/join-club`).
+- **Catalogue pages**: techniques and patterns, for students (`/techniques`, `/patterns`, with their
+  progress) and for admins (`/admin/techniques`, `/admin/patterns`), share `widgets/catalogue-browser`:
+  a list or cards (remembered per page on the device), a search over all names, and filters per
+  classification root (and the user's progress) that combine as "any within a group, all groups
+  together", with a count per choice. The whole catalogue is loaded once and filtered in the
+  browser (`features/catalogue-filters`); search, filters and view live in the URL.
+- **Version**: the deploy bakes the commit and environment into the build (`VITE_APP_*`,
+  `shared/config/build-info.ts`). The bottom of the sidebar shows the version to everyone (with a
+  "Staging" mark on staging); "About TaidoHub" in the user menu shows the app's and the server's
+  versions, the environment and the deploy time, and offers a reload when the app is older than the
+  server.
 - **Feature flags**: `FeatureFlagsProvider` loads the enabled flags; `<FeatureFlag code="…">` and
   `useFeatureFlag()` hide what is off.
 - **Help** (flag `help`): articles in Markdown per language under `entities/help/content/`, with a
@@ -234,10 +257,13 @@ and shadcn/ui, in `apps/frontend/src`, organised by Feature-Sliced Design:
   the information-model check; backend e2e tests against Postgres 18; Playwright browser tests with
   axe against the built app behind the production Caddyfile, on desktop and at 390 and 320 px
   phone widths; and the OpenAPI drift check.
-- **Deploy** (`.github/workflows/deploy.yml`): builds the `app` and `web` images, pushes them to
-  GHCR, backs up the database and runs `deploy/hetzner/deploy.sh`, which migrates before starting
-  the new app. Production is a manual, approved run; staging deploys after CI on `main` (unless
-  `STAGING_AUTO_DEPLOY` is `false`) and then runs the `@smoke` tests.
+- **Deploy** (`.github/workflows/deploy.yml`): builds the `app` and `web` images with the commit,
+  its date and the environment as build arguments (`APP_COMMIT`, `APP_COMMIT_DATE`,
+  `APP_ENVIRONMENT`), pushes them to GHCR, backs up the database and runs
+  `deploy/hetzner/deploy.sh`, which migrates before starting the new app and records `DEPLOYED_AT`.
+  The smoke test then checks that `/api/health` reports the commit just deployed. Production is a
+  manual, approved run; staging deploys after CI on `main` (unless `STAGING_AUTO_DEPLOY` is
+  `false`) and then runs the `@smoke` tests.
 - **Copy production to staging** (`.github/workflows/copy-production-to-staging.yml`): a manual,
   approved run that streams production's database to staging, pseudonymised by default or raw.
   `deploy/hetzner/export-copy.sh` cleans the copy on production with the rules in
